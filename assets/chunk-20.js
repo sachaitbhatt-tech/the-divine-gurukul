@@ -93,7 +93,7 @@
     unlockItems[ui2].textContent=unlockItems[ui2].textContent.replace(/^\d+/,String(nb));
   }
   var aboutStats=document.querySelectorAll(".dg911Stat b");
-  if(aboutStats.length>=2){aboutStats[0].textContent=String(nb);aboutStats[1].textContent=String(nc);}
+  
  }catch(e){}
  if(typeof bookBadge==="function"){
   var _bookBadgeNp=bookBadge;
