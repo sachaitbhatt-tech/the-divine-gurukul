@@ -833,7 +833,7 @@ function yogaLevelLabel(l){
 }
 function yogaPhoto(p){
  if(p.id==="trataka"&&typeof SITE_PHOTOS!=="undefined"&&SITE_PHOTOS["diya"])
-  return '<img class="dg68Photo" src="'+SITE_PHOTOS["diya"].src+'" alt="'+esc(T("A diya flame — the object of trataka gazing","दीया-ज्योति — त्राटक का लक्ष्य"))+'" loading="lazy" decoding="async">';
+  return '<img loading="lazy" decoding="async" class="dg68Photo" src="'+SITE_PHOTOS["diya"].src+'" alt="'+esc(T("A diya flame — the object of trataka gazing","दीया-ज्योति — त्राटक का लक्ष्य"))+'" loading="lazy" decoding="async">';
  return '<div class="dg68Plate" role="img" aria-label="'+esc(p.name+" — "+T("original photograph awaited","मूल तस्वीर प्रतीक्षित"))+'">'
   +'<span class="dev" aria-hidden="true">'+esc(p.deva)+"</span><small>"
   +esc(T("Original photograph awaited","मूल तस्वीर प्रतीक्षित"))+"</small></div>";
@@ -1065,7 +1065,7 @@ if(typeof renderWisdom==="function"){
   var isToday=wisOffset===0;
   var dateEl=$("#wisDate");
   if(dateEl)dateEl.textContent=wisFmt(key,"long")+" · IST"
-   +(isToday?" · "+T("Today · Aaj Ka Gyaan","आज · आज का ज्ञान")
+   +(isToday?" · "+T("Today · Daily Wisdom","आज · आज का ज्ञान")
      :wisOffset===-1?" · "+T("Yesterday","कल"):" · "+T("From the archive","संग्रह से"));
   var flow=wisFlow();
   var gitaRef=(w.gita.match(/^(\d+)\.(\d+)/)||[])[0]||"";
