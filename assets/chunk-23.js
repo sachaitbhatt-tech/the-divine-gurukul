@@ -40,10 +40,10 @@
   var txt=bd.textContent;
   if(typeof lang!=="undefined"&&lang==="hi"){
    txt=txt.replace(/श्रेणी अनुसार सजे \d+ ग्रन्थ/,"श्रेणी अनुसार सजे "+n+" ग्रन्थ")
-          .replace("ब्रह्म, नारद और मार्कण्डेय पुराण","ब्रह्म, नारद, मार्कण्डेय, अग्नि और लिङ्ग पुराण");
+          .replace("ब्रह्म, नारद और मार्कण्डेय पुराण","ब्रह्म, विष्णु, शिव, भागवत, नारद, मार्कण्डेय, अग्नि, लिङ्ग, वराह और वामन पुराण");
   }else if(typeof lang==="undefined"||lang==="en"){
    txt=txt.replace(/^Ninety-two granthas/,n+" granthas")
-          .replace("the Brahma, Narada and Markandeya Puranas complete","the Brahma, Narada, Markandeya, Agni and Linga Puranas complete");
+          .replace("the Brahma, Narada and Markandeya Puranas complete","the Brahma, Vishnu, Shiva, Bhagavata, Narada, Markandeya, Agni, Linga, Varaha and Vamana Puranas complete");
   }else{
    txt=txt.replace(/^\d+/,String(n));
   }
