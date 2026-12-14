@@ -85,7 +85,19 @@ addCart:{en:'Add to Cart',hi:'कार्ट में डालें'},buy:{e
  close:{en:'Close',hi:'बंद करें'}
 };
 function stT(k){return su(ST_UI[k]||{en:k,hi:k})}
-function fmtRs(n){return '₹'+Number(n).toLocaleString('en-IN')}
+function fmtRs(n){
+ n=Number(n)||0;
+ if(typeof dgVisitorRegion!=="function"||dgVisitorRegion()==="in")return '₹'+n.toLocaleString('en-IN');
+ return '$'+Math.max(1,Math.round(n/85)).toLocaleString('en-US');
+}
+function fmtPriceRange(a,b){
+ if(typeof dgVisitorRegion!=="function"||dgVisitorRegion()==="in")return '₹'+Number(a).toLocaleString('en-IN')+' – ₹'+Number(b).toLocaleString('en-IN');
+ return '$'+Math.ceil(a/85)+' – $'+Math.floor(b/85);
+}
+function fmtPriceMin(a){
+ if(typeof dgVisitorRegion!=="function"||dgVisitorRegion()==="in")return '₹'+Number(a).toLocaleString('en-IN')+'+';
+ return '$'+Math.ceil(a/85)+'+';
+}
 function offPct(p){return Math.round((1-p.price/p.mrp)*100)}
 function stars(r){var f=Math.round(r),s='';for(var i=1;i<=5;i++)s+=(i<=f?'★':'☆');return s}
 function prodById(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
@@ -146,7 +158,7 @@ function renderStore(){
  var deals=PRODUCTS.slice().sort(function(a,b){return b.rc-a.rc}).slice(0,10);
  document.getElementById('storeDeals').innerHTML=deals.map(productCard).join('');
  var f=document.getElementById('storeFilters');
- var priceOpts=[['all',stT('allPrices')],['0-299','₹0 – ₹299'],['300-699','₹300 – ₹699'],['700-1199','₹700 – ₹1,199'],['1200-99999','₹1,200+']];
+ var priceOpts=[['all',stT('allPrices')],['0-299',fmtPriceRange(0,299)],['300-699',fmtPriceRange(300,699)],['700-1199',fmtPriceRange(700,1199)],['1200-99999',fmtPriceMin(1200)]];
  f.innerHTML='<h4>'+stT('filters')+'</h4><h4>'+stT('category')+'</h4>'
   +ST_CATS.map(function(c){return '<label><input type="radio" name="stCatF" '+(ST.cat===c.id?'checked':'')+' onchange="setStoreCat(\''+c.id+'\')"> '+esc(su(c))+'</label>'}).join('')
   +'<h4>'+stT('price')+'</h4>'+priceOpts.map(function(o){return '<label><input type="radio" name="stPriceF" '+(ST.price===o[0]?'checked':'')+' onchange="setStorePrice(\''+o[0]+'\')"> '+o[1]+'</label>'}).join('')

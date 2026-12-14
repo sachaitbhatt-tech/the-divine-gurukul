@@ -845,6 +845,7 @@ function markUpMantra(b,sec,ref){readUp[b.id]=readUp[b.id]||{};readUp[b.id][ref]
 function upSecName(x){return lang==='hi'?x.hi:x.en}
 function upToolsHTML(b){
  var d=UP_DATA[b.id];
+ if(upSec<0||upSec>=d.sections.length)upSec=0;
  var sOpts=d.sections.map(function(x,i){return '<option value="'+i+'"'+(i===upSec?' selected':'')+'>'+esc(upSecName(x))+'</option>'}).join('');
  var mOpts=d.sections[upSec].mantras.map(function(m){return '<option value="'+m[0]+'"'+(m[0]===upCurRef(b)?' selected':'')+'>'+m[0]+'</option>'}).join('');
  return '<div class="gitaTools"><input type="search" id="upSearch" placeholder="'+(lang==='hi'?'इस ग्रन्थ में खोजें — शब्द, अर्थ या 1.1…':'Search within this book — word, meaning, or 1.1…')+'" oninput="upSearchRun(this.value)" aria-label="Search within this Upanishad">'
@@ -888,7 +889,11 @@ function upSearchRun(q){
  }).join('')):'<p>'+t('noResults')+'</p>';
 }
 function renderUpReader(){
- var b=curBook,d=UP_DATA[b.id],up=upProgress(b);
+ var b=curBook,d=UP_DATA[b.id];
+ if(upSec<0||upSec>=d.sections.length)upSec=0;
+ if(curPage>=d.sections.length)curPage=d.sections.length-1;
+ if(upMantra<1)upMantra=1;
+ var up=upProgress(b);
  var noun=lang==='hi'?(d.nounHi||'मंत्र'):(d.nounEn||'mantras');var nounS=lang==='hi'?(d.nounSHi||'मंत्र'):(d.nounSEn||'Mantra');
  var extent=lang==='hi'?d.extentHi:d.extentEn;
  var toc='<button class="tocBtn'+(curPage===-1?' on':'')+'" onclick="goPage(-1)"><b>❧</b>'+t('coverWord')+'</button>'+d.sections.map(function(x,i){
@@ -1001,7 +1006,7 @@ function bookCardHTML(b){
 }
 function bookShelfHTML(title,list,note){
  if(!list.length)return '';
- return '<div class="dg2ShelfHead"><h3>'+esc(title)+'</h3><span class="dg2Count">'+list.length+' '+(list.length===1?dg2('result'):dg2('results'))+'</span>'+(note?'<span class="dg2Count">· '+esc(note)+'</span>':'')+'</div>'
+ return '<div class="dg2ShelfHead"><h3>'+esc(title)+'</h3>'+(note?'<span class="dg2Count">'+esc(note)+'</span>':'')+'</div>'
   +'<div class="shelf">'+list.map(bookCardHTML).join('')+'</div>';
 }
 function setBookSort(v){bookSort=v;renderBooks()}
@@ -1011,7 +1016,7 @@ function renderBooks(){
  var counts={};BOOKS.forEach(function(b){counts[b.cat]=(counts[b.cat]||0)+1});
  $('#bookChips').innerHTML=BOOK_CATS.map(function(c){
   var n=c==='All'?BOOKS.length:(counts[c]||0);
-  return '<button type="button" class="chip'+(c===bookFilter?' on':'')+'" aria-pressed="'+(c===bookFilter)+'" onclick="setBookCat(\''+c+'\')">'+(c==='All'?t('all'):c)+' · '+n+'</button>';
+  return '<button type="button" class="chip'+(c===bookFilter?' on':'')+'" aria-pressed="'+(c===bookFilter)+'" onclick="setBookCat(\''+c+'\')">'+(c==='All'?t('all'):c)+'</button>';
  }).join(' ');
  var sortSel=$('#bookSort');
  if(sortSel){
@@ -1040,7 +1045,7 @@ function renderBooks(){
  $('#shelf').innerHTML=html;
  var line=$('#bookResultLine');
  if(line){
-  line.innerHTML=list.length+' '+(list.length===1?dg2('result'):dg2('results'))
+  line.innerHTML=(q||bookFilter!=='All')?list.length+' '+(list.length===1?dg2('result'):dg2('results')):''
    +(bookFilter!=='All'?' · '+esc(bookFilter):'')
    +(q?' · “'+esc(($('#bookSearch')||{}).value||'')+'”':'')+((q||bookFilter!=='All')?' <button type="button" class="dg2Clear" onclick="clearBookSearch()">'+dg2('clear')+'</button>':'');
  }
@@ -1058,6 +1063,7 @@ function openBook(id,page){
  if(id==='brahma-sutras'&&curPage>=0){brahmaPada=curPage;brahmaSutra=1;markBrahmaSutra(curPage,1)}
  if(id==='ashtadhyayi'&&curPage>=0){ashtaPada=curPage;ashtaSutra=1;markAshtaSutra(curPage,1)}
  if(UP_DATA[id]&&curPage>=0){upSec=Math.min(curPage,UP_DATA[id].sections.length-1);upMantra=1;markUpMantra(curBook,upSec,UP_DATA[id].sections[upSec].mantras[0][0])}
+ else if(curPage<0){upSec=0;upMantra=1}
  renderBookReader();
  $('#bookReader').classList.add('open');document.body.style.overflow='hidden';
 }
