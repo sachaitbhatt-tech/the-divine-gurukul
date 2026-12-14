@@ -9054,8 +9054,13 @@ footer nav .dgPolicyLinks{display:flex;gap:8px;justify-content:center;flex-wrap:
 <script src="assets/chunk-53.js"></script>
 
 <!-- Lecture Theatre rebuild (2026-12-14): zero-air-gap narration.
-     Women's voice is the default for every language; men's voice is an
-     optional choice. Device voices only — pitch is never shifted.
+     Voice clarity pass (2026-12-15): device voices are ranked so the
+     clearest natural voice wins (exact locale, Natural/Neural/Google/
+     Microsoft names), narration text is cleaned and split into short
+     smooth phrases, the rate is steady (Clear 0.92 default / Normal 1.0)
+     and pitch is always 1.0. Women's voice is the default for every
+     language; men's voice is an optional choice. Device voices only —
+     pitch is never shifted.
      All remaining sentences are pre-queued into speechSynthesis at Play,
      so the next sentence is already queued before the current one ends:
      no pause timers, no waiting for scene transitions. Visuals and
@@ -9119,6 +9124,8 @@ var DG={
  watchdogRetries:0,
  testing:false,
  resumeAfterTest:false,
+ quality:"clear",       /* 'clear' (0.92, default) | 'normal' (1.0) */
+ lastQueue:null,        /* last queued narration, for verification */
  streak:0,
  completed:{},
  lastVoiceCount:-1
@@ -9131,7 +9138,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  rate:lecVid.rate,speed:lecVid.speed}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -9139,14 +9146,24 @@ function dgSavePrefs(){
   if(!saved)return;
   if(saved.prefs)DG.prefs=saved.prefs;
   if(saved.narrUserSet&&saved.narrLang){lecVid.narrLang=saved.narrLang;DG.narrUserSet=true}
-  if(saved.rate)lecVid.rate=saved.rate;
+  if(saved.quality==="normal"||saved.quality==="clear")DG.quality=saved.quality;
   if(saved.speed)lecVid.speed=saved.speed;
  }catch(e){}
 })();
+lecVid.rate=dgQualityRate(); /* steady base rate; Clear is the default */
 
 function dgPref(code){
  if(!DG.prefs[code])DG.prefs[code]={gender:"female",voiceName:""};
  return DG.prefs[code];
+}
+/* Voice Quality: Clear speaks slightly slower and steady (0.92) so every
+   word lands; Normal is the device's natural pace (1.0). Pitch is always
+   1.0 — never shifted. The rate is computed once per queue and applied
+   unchanged to every phrase, so there are no rate jumps mid-lecture. */
+function dgQualityRate(){return DG.quality==="normal"?1:0.92}
+function dgSpeechRate(includeSpeed){
+ var r=dgQualityRate()*(includeSpeed?(lecVid.speed||1):1);
+ return Math.min(1.8,Math.max(0.5,r));
 }
 function dgEscA(s){return esc(s).replace(/"/g,"&quot;")}
 function dgCode(){return lecVid.narrLang||"en"}
@@ -9169,6 +9186,9 @@ var DGT={
  testAll:{en:"Test voice in every language",hi:"हर भाषा में आवाज़ जाँचें",sa:"सर्वभाषासु स्वरपरीक्षा",mr:"प्रत्येक भाषेत आवाज तपासा",bn:"প্রতিটি ভাষায় কণ্ঠ পরীক্ষা",ta:"ஒவ்வொரு மொழியிலும் குரல் சோதனை",te:"ప్రతి భాషలో స్వర పరీక్ష",gu:"દરેક ભાષામાં અવાજ ચકાસો",kn:"ಪ್ರತಿ ಭಾಷೆಯಲ್ಲಿ ಧ್ವನಿ ಪರೀಕ್ಷೆ",ml:"ഓരോ ഭാഷയിലും ശബ്ദ പരീക്ഷ",pa:"ਹਰ ਭਾਸ਼ਾ ਵਿੱਚ ਆਵਾਜ਼ ਜਾਂਚੋ"},
  transcript:{en:"Transcript — tap a sentence to play from there",hi:"पाठ — किसी वाक्य को छुएँ, वहीं से चलेगा",sa:"पाठः — वाक्यं स्पृशतु",mr:"पाठ — वाक्यावर टिचकी द्या",bn:"পাঠ — বাক্যে স্পর্শ করুন",ta:"உரை — வாக்கியத்தைத் தொடவும்",te:"పాఠ్యం — వాక్యాన్ని తాకండి",gu:"પાઠ — વાક્યને સ્પર્શો",kn:"ಪಠ್ಯ — ವಾಕ್ಯವನ್ನು ಮುಟ್ಟಿ",ml:"പാഠം — വാക്യം തൊടുക",pa:"ਪਾਠ — ਵਾਕ ਨੂੰ ਛੂਹੋ"},
  preparing:{en:"Preparing narration…",hi:"वाचन तैयार हो रहा है…",sa:"वाचनं सज्जीभवति…",mr:"वाचन तयार होत आहे…",bn:"বর্ণনা প্রস্তুত হচ্ছে…",ta:"விவரணை தயாராகிறது…",te:"వివరణ సిద్ధమవుతోంది…",gu:"વર્ણન તૈયાર થઈ રહ્યું છે…",kn:"ವಿವರಣೆ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…",ml:"വിവരണം തയ്യാറാകുന്നു…",pa:"ਬਿਆਨ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…"},
+ quality:{en:"Voice quality",hi:"आवाज़ की गुणवत्ता",sa:"स्वरगुणः",mr:"आवाज गुणवत्ता",bn:"কণ্ঠের মান",ta:"குரல் தரம்",te:"స్వర నాణ్యత",gu:"અવાજ ગુણવત્તા",kn:"ಧ್ವನಿ ಗುಣಮಟ್ಟ",ml:"ശബ്ദ നിലവാരം",pa:"ਆਵਾਜ਼ ਗੁਣਵੱਤਾ"},
+ clear:{en:"Clear",hi:"स्पष्ट",sa:"स्पष्टम्",mr:"स्पष्ट",bn:"স্পষ্ট",ta:"தெளிவு",te:"స్పష్టం",gu:"સ્પષ્ટ",kn:"ಸ್ಪಷ್ಟ",ml:"വ്യക്തം",pa:"ਸਪੱਸ਼ਟ"},
+ normal:{en:"Normal",hi:"सामान्य",sa:"सामान्यम्",mr:"सामान्य",bn:"সাধারণ",ta:"சாதாரணம்",te:"సాధారణం",gu:"સામાન્ય",kn:"ಸಾಮಾನ್ಯ",ml:"സാധാരണ",pa:"ਆਮ"},
  streak:{en:"Lectures completed this visit",hi:"इस यात्रा में पूर्ण व्याख्यान",sa:"अस्मिन् आगमने पूर्णानि व्याख्यानानि",mr:"या भेटीत पूर्ण व्याख्याने",bn:"এই সফরে সম্পূর্ণ বক্তৃতা",ta:"இந்த வருகையில் முடிந்த சொற்பொழிவுகள்",te:"ఈ సందర్శనలో పూర్తయిన ప్రసంగాలు",gu:"આ મુલાકાતમાં પૂર્ણ વ્યાખ્યાનો",kn:"ಈ ಭೇಟಿಯಲ್ಲಿ ಪೂರ್ಣಗೊಂಡ ಉಪನ್ಯಾಸಗಳು",ml:"ഈ സന്ദർശനത്തിൽ പൂർത്തിയായ പ്രഭാഷണങ്ങൾ",pa:"ਇਸ ਫੇਰੀ ਵਿੱਚ ਪੂਰੇ ਵਿਆਖਿਆਨ"}
 };
 function dgT(k){
@@ -9214,6 +9234,8 @@ var DG_SAMPLE={
 /* ---------- device voice discovery + gender classification ---------- */
 var DG_FEMALE=["female","woman","veena","lekha","priya","neerja","swara","aarohi","tanishaa","tanisha","pallavi","shruti","sapna","sobhana","dhwani","kalpana","heera","zira","samantha","karen","moira","fiona","tessa","vani","ananya","divya","kavya","meera","sangeeta","aditi","ishita","riya","sneha","pooja","rekha","sunita","geeta","lakshmi","laxmi","saraswati","ambika","chitra","nandini","shreya","vaishnavi","harini","janani","keerti","malini","padma","radha","uma","vidya","yamini","gayatri","indira","kamala","lalita","manjula","nalini","rohini","seeta","sita","tara","usha","vasanti","bharti","deepa","gauri","hema","jaya","lata","mamta","neha","rashmi","shanti","tulsi","varsha","aisha","bina","durga","esha","gita","hansa","jyoti","kajal","leela","maya","nisha","parul","rani","simran","tanvi","urvashi","vibha","amrita","bindu","charu","devika","ekta","garima","indu","komal","lavanya","namita","priti","sakshi","vandana","manisha","nidhi","rachna","shilpa","tanya","vaidehi","kiran","anjali","archana","asha","bhavna","chetna","darshana","gitanjali","harsha","jagruti","kanchan","latika","ojaswini","padmini","rajni","savita","shobha","smita","sudha","suman","supriya","ujwala","vimala","yamuna","zeenat","farah","yasmin","zoya","wafa"];
 var DG_MALE=["male","man","madhur","manohar","bashkar","bhaskar","valluvar","mohan","gagan","midhun","niranjan","hemant","ravi","prabhat","rishi","david","daniel","alex","fred","thomas","arjun","rohit","amit","rahul","vikram","sanjay","rajesh","suresh","anil","sunil","prasad","krishna","shiva","vishnu","ganesh","karthik","surya","aditya","varun","nikhil","pradeep","deepak","ashok","manoj","vijay","ajay","sachin","naveen","praveen","harish","girish","satish","ramesh","mahesh","dinesh","rakesh","mukesh","yogesh","lokesh","bhavesh","jignesh","alpesh","kalpesh","ritesh","hitesh","mitesh","nilesh","paresh","shankar","narayan","balaji","venkat","srinivas","anand","chandra","prakash","kishore","manish","ashish","nitin","vipin","arun","tarun","karan","gaurav","saurav","abhishek","vivek","alok","pankaj","neeraj","dheeraj","suraj","balram","jagdish","narendra","surendra","mahendra","rajendra","devendra","jitendra","dharmendra","virendra","upendra","lokendra","yogendra","bhupendra","raghavendra","shailendra","kumar","raj","dev","omkar","sandeep","kuldeep","pradeep","rajiv","sanjiv","ashutosh","avinash","bharat","chetan","dattatraya","eknath","gajanan","hanuman","indrajeet","jayant","kailas","laxman","madhav","nagnath","pandurang","ramdas","shridhar","tukaram","uttam","vasant","yashwant","abdul","imran","salman","shahrukh","aamir","irfan","javed","kabir","nadeem","osman","raheem","sameer","tariq","wasim","yusuf","zafar","anwar","bilal","faisal","hamid","iqbal","jamal","khalid","latif","majid","nasir","qasim","rashid","sajid","tahir","umar","wahid","yasin","zahid"];
+DG_FEMALE.push("aria","jenny","sonia","libby","emma","ava","joanna","amy","nicole","michelle","ana","clara","natasha","allison","susan","catherine","isha","aanya","diya","kiara","myra","saanvi","advika","anika","navya","prisha","aadhya","ira","mira","naina","tanya","zara");
+DG_MALE.push("ryan","christopher","eric","guy","brian","matthew","justin","joey","kevin","george","arthur","kabir","aarav","vivaan","aditya","vihaan","reyansh","krishna","ishaan","shaurya","atharv","advait","dhruv","kabir","rudra","yash","om","devansh","aayan","shlok");
 function dgClassify(voice){
  var n=" "+String((voice&&voice.name)||"").toLowerCase().replace(/[^a-z]+/g," ")+" ";
  var i;
@@ -9237,27 +9259,55 @@ function dgVoicesFor(code){
  }
  return {list:list,fallback:fallback};
 }
+/* Rank device voices by clarity: exact locale first, then natural/neural
+   engine names (Natural, Neural, WaveNet, Google, Microsoft, Enhanced),
+   with robotic/compact engines pushed to the bottom. Gender choice is
+   honoured inside this ranking — women's voice by default, men's voice
+   only when chosen, pitch never shifted to fake either. */
+function dgVoiceScore(v,code){
+ var n=String((v&&v.name)||"").toLowerCase();
+ var lang=String((v&&v.lang)||"").toLowerCase().replace(/_/g,"-");
+ var bcp=dgBcpFor(code).toLowerCase(),score=0;
+ if(lang===bcp)score+=60;
+ else if(lang.split("-")[0]===bcp.split("-")[0])score+=12;
+ if(/natural/.test(n))score+=50;
+ if(/neural/.test(n))score+=48;
+ if(/wavenet|studio|journey/.test(n))score+=44;
+ if(/\bgoogle\b/.test(n))score+=40;
+ if(/\bmicrosoft\b/.test(n))score+=36;
+ if(/enhanced|premium/.test(n))score+=34;
+ if(/\bonline\b/.test(n))score+=24;
+ if(/\bsiri\b/.test(n))score+=18;
+ if(/compact/.test(n))score-=45;
+ if(/espeak|robot|synthetic|festival|flite/.test(n))score-=55;
+ if(/\bdesktop\b/.test(n))score-=6;
+ if(v&&v.default)score+=4;
+ if(v&&v.localService)score+=3;
+ return score;
+}
+function dgRankedVoices(code){
+ var got=dgVoicesFor(code);
+ var sorted=got.list.slice().sort(function(a,b){
+  var d=dgVoiceScore(b,code)-dgVoiceScore(a,code);
+  if(d)return d;
+  return String(a.name||"").localeCompare(String(b.name||""));
+ });
+ return {list:sorted,fallback:got.fallback};
+}
 function dgPickVoice(code,genderWanted,exactName){
- var got=dgVoicesFor(code),list=got.list;
+ var got=dgRankedVoices(code),list=got.list;
  if(!list.length)return {voice:null,list:list,fallback:got.fallback,genderMatched:false};
- var bcp=dgBcpFor(code).toLowerCase();
- function score(v){
-  var s=0,n=(v.name||"").toLowerCase();
-  if((v.lang||"").toLowerCase().replace("_","-")===bcp)s+=4;
-  if(/natural|neural|online|enhanced|premium/.test(n))s+=2;
-  if(v.localService)s+=1;
-  if(v.default)s+=1;
-  return s;
- }
- var sorted=list.slice().sort(function(a,b){return score(b)-score(a)});
  if(exactName){
-  var exact=sorted.filter(function(v){return v.name===exactName})[0];
+  var exact=list.filter(function(v){return v.name===exactName})[0];
   if(exact)return {voice:exact,list:list,fallback:got.fallback,
-   genderMatched:dgClassify(exact)===genderWanted,exact:true};
+   genderMatched:dgClassify(exact)===genderWanted,exact:true,
+   score:dgVoiceScore(exact,code)};
  }
- var matched=sorted.filter(function(v){return dgClassify(v)===genderWanted});
- if(matched.length)return {voice:matched[0],list:list,fallback:got.fallback,genderMatched:true};
- return {voice:sorted[0],list:list,fallback:got.fallback,genderMatched:false};
+ var matched=list.filter(function(v){return dgClassify(v)===genderWanted});
+ if(matched.length)return {voice:matched[0],list:list,fallback:got.fallback,
+  genderMatched:true,score:dgVoiceScore(matched[0],code)};
+ return {voice:list[0],list:list,fallback:got.fallback,genderMatched:false,
+  score:dgVoiceScore(list[0],code)};
 }
 function dgCurrentPick(){
  var code=dgCode(),pref=dgPref(code);
@@ -9305,6 +9355,167 @@ function dgSpokenText(idx){
  return dgCode()==="en"?s.en:s.hi;
 }
 
+
+/* ---------- narration text cleaning + smooth phrase splitting ----------
+   The displayed subtitle/transcript keeps the original text; only the
+   spoken copy is cleaned. Symbols, markdown, brackets and doubled
+   punctuation that make TTS stumble are removed, common abbreviations
+   are expanded, and long sentences are split at natural commas and
+   conjunctions into short phrases. A quoted shloka and its meaning are
+   separate utterances. Every phrase of the whole lecture is still
+   pre-queued in one go, so splitting never opens an air gap. */
+function dgCleanSpeechText(text,code){
+ var deva=(code==="hi"||code==="sa"||code==="mr");
+ var t=String(text||"");
+ t=t.replace(/!\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1");
+ t=t.replace(/\[\s*\d+\s*\]/g," ");                 /* citation markers */
+ t=t.replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g," "); /* emoji */
+ t=t.replace(/[•·▪◦●○◆◇■□★☆✓✔✕✖→←↑↓↔⇒\uFE0F]/g," ");
+ t=t.replace(/ॐ/g,deva?"ओम्":"Om");
+ /* common abbreviations, expanded so they are spoken as words */
+ t=t.replace(/\be\.g\./gi,"for example").replace(/\bi\.e\./gi,"that is")
+  .replace(/\betc\./gi,"and so on").replace(/\bvs\./gi,"versus")
+  .replace(/\bapprox\./gi,"approximately").replace(/\bDr\./g,"Doctor")
+  .replace(/\bProf\./g,"Professor").replace(/\bMr\./g,"Mister")
+  .replace(/\bMrs\./g,"Missus").replace(/\bMs\./g,"Miss")
+  .replace(/\bSr\./g,"Senior").replace(/\bJr\./g,"Junior")
+  .replace(/\bNo\.(?=\s*\d)/g,"Number").replace(/\bfig\./gi,"figure")
+  .replace(/डॉ\./g,"डॉक्टर").replace(/प्रो\./g,"प्रोफेसर");
+ /* symbols spoken as words */
+ t=t.replace(/&/g,deva?" और ":" and ")
+  .replace(/%/g,deva?" प्रतिशत ":" percent ")
+  .replace(/₹/g,deva?" रुपये ":" rupees ")
+  .replace(/\$/g," dollars ")
+  .replace(/\s=\s/g," equals ").replace(/\s\+\s/g," plus ");
+ /* brackets: keep the words, drop the fences, breathe with commas */
+ t=t.replace(/[\[\]{}【】「」<>]/g," ")
+  .replace(/\(/g,", ").replace(/\)/g,", ");
+ t=t.replace(/[“”"]/g," ").replace(/’/g,"'");
+ t=t.replace(/[—–]/g,", ").replace(/\s-\s/g,", ");
+ t=t.replace(/\.{3,}|…/g,". ");
+ t=t.replace(/॥/g,". ");
+ t=t.replace(/(\d):(\d)/g,"$1\u2236$2").replace(/[:;]/g,", ").replace(/\u2236/g,":");
+ t=t.replace(/([A-Za-z\u0900-\u097F])\/([A-Za-z\u0900-\u097F])/g,
+   "$1 "+(deva?"या":"or")+" $2").replace(/\//g," ");
+ t=t.replace(/[*_`#~^|\\]/g," ");
+ /* ordinals and shouted words are read as plain words */
+ var ord={1:"first",2:"second",3:"third",4:"fourth",5:"fifth",6:"sixth",
+  7:"seventh",8:"eighth",9:"ninth",10:"tenth"};
+ t=t.replace(/\b(10|[1-9])(?:st|nd|rd|th)\b/gi,function(m,n){return ord[+n]||m})
+  .replace(/\b(\d+)(?:st|nd|rd|th)\b/gi,"$1")
+  .replace(/\b[A-Z]{4,}\b/g,function(w){
+    return w.charAt(0)+w.slice(1).toLowerCase()});
+ /* tidy punctuation so the voice never trips on it */
+ t=t.replace(/([.!?,।])\1+/g,"$1").replace(/\?!|!\?/g,"?")
+  .replace(/\s+([,.!?।])/g,"$1").replace(/,\s*,/g,",")
+  .replace(/,\s*([.!?।])/g,"$1").replace(/([.!?।])\s*,/g,"$1 ")
+  .replace(/\s+/g," ").replace(/^[\s,]+/,"").replace(/[\s,]+$/,"").trim();
+ return t;
+}
+function dgPackPhrases(parts,maxLen){
+ var out=[],cur="";
+ parts.forEach(function(part){
+  part=String(part||"").trim();if(!part)return;
+  if(!cur){cur=part;return}
+  if((cur+", "+part).length<=maxLen)cur=cur+", "+part;
+  else{out.push(cur);cur=part}
+ });
+ if(cur)out.push(cur);
+ /* a tiny trailing fragment rides with the previous phrase */
+ if(out.length>1&&out[out.length-1].length<20&&
+    (out[out.length-2].length+out[out.length-1].length)<=maxLen+15){
+  out[out.length-2]=out[out.length-2]+", "+out.pop();
+ }
+ return out;
+}
+function dgSplitLongSentence(sentence){
+ var m=String(sentence).match(/^(.*?)([.!?।])?$/);
+ var body=(m?m[1]:sentence).trim(),term=(m&&m[2])?m[2]:".";
+ if(body.length<=110)return [body+term];
+ var parts=dgPackPhrases(body.split(/,\s+/),95);
+ var finer=[];
+ parts.forEach(function(part){
+  if(part.length<=110){finer.push(part);return}
+  var bits=part.split(/\s+(and|but|because|which|when|while|so that|yet|और|लेकिन|क्योंकि|जब|ताकि|इसलिए|अर्थात्|फिर)\s+/);
+  var rebuilt=[];
+  for(var i=0;i<bits.length;i++){
+   if(i%2===1&&i+1<bits.length)rebuilt.push(bits[i]+" "+bits[i+1]),i++;
+   else if(bits[i])rebuilt.push(bits[i]);
+  }
+  dgPackPhrases(rebuilt,95).forEach(function(x){finer.push(x)});
+ });
+ var out=[];
+ finer.forEach(function(part){
+  while(part.length>130){ /* last resort: break at a word boundary */
+   var cut=part.lastIndexOf(" ",95);
+   if(cut<40)cut=part.indexOf(" ",60);
+   if(cut<1)break;
+   out.push(part.slice(0,cut).trim());
+   part=part.slice(cut+1).trim();
+  }
+  if(part)out.push(part);
+ });
+ return out.map(function(part,i){
+  return part+(i===out.length-1?term:",");
+ });
+}
+function dgScriptRuns(text){
+ /* Separate a Devanagari shloka from a Latin-script meaning (or the
+    reverse) when both sides carry real words. */
+ var words=String(text).split(/\s+/).filter(Boolean);
+ if(words.length<4)return [text];
+ function scriptOf(w){
+  if(/[\u0900-\u097F]/.test(w))return "deva";
+  if(/[A-Za-z]/.test(w))return "latin";
+  return "other";
+ }
+ var runs=[],cur=[],curScript=null;
+ words.forEach(function(w){
+  var sc=scriptOf(w);
+  if(sc==="other")sc=curScript||"other";
+  if(curScript&&sc!==curScript&&cur.join(" ").length>=15){
+   runs.push(cur.join(" "));cur=[w];curScript=sc;
+  }else{cur.push(w);if(!curScript||curScript==="other")curScript=sc}
+ });
+ if(cur.length)runs.push(cur.join(" "));
+ if(runs.length>1&&runs[runs.length-1].length<15){
+  runs[runs.length-2]+=" "+runs.pop();
+ }
+ return runs;
+}
+function dgSpeechChunks(text,code){
+ var raw=String(text||"");
+ /* quoted verse first: a shloka in quotes is spoken on its own */
+ var segments=[],re=/[“"]([^”"]{4,})[”"]/g,last=0,m;
+ while((m=re.exec(raw))!==null){
+  var quoted=m[1];
+  if(quoted.length>=12||/[\u0900-\u097F]/.test(quoted)){
+   if(m.index>last)segments.push(raw.slice(last,m.index));
+   segments.push(quoted);
+   last=m.index+m[0].length;
+  }
+ }
+ if(last<raw.length)segments.push(raw.slice(last));
+ if(!segments.length)segments=[raw];
+ var chunks=[];
+ segments.forEach(function(seg){
+  var clean=dgCleanSpeechText(seg,code);
+  if(!clean)return;
+  dgScriptRuns(clean).forEach(function(run){
+   var sentences=run.match(/[^.!?।]+[.!?।]+|[^.!?।]+$/g)||[run];
+   sentences.forEach(function(sentence){
+    sentence=sentence.trim();
+    if(!sentence||/^[.!?।,\s]+$/.test(sentence))return;
+    dgSplitLongSentence(sentence).forEach(function(c){
+     c=c.trim();
+     if(c&&!/^[.!?।,\s]+$/.test(c))chunks.push(c);
+    });
+   });
+  });
+ });
+ return chunks;
+}
+
 /* ---------- honest voice note ---------- */
 function dgVoiceNoteText(){
  var code=dgCode(),pref=dgPref(code);
@@ -9339,7 +9550,7 @@ narrControlsHTML=function(){
  var code=dgCode(),pref=dgPref(code);
  var prep=dgPreparedSync();
  var spokenCode=prep?prep.spokenCode:code;
- var voices=dgVoicesFor(spokenCode).list;
+ var voices=dgRankedVoices(spokenCode).list; /* clearest first */
  var exactOpts='<option value="">'+esc(dgT("autoVoice"))+'</option>'
   +voices.map(function(v){
      var g=dgClassify(v);
@@ -9358,8 +9569,10 @@ narrControlsHTML=function(){
   +'<label>'+esc(dgT("voice"))+' '+dgGenderButtonsHTML()+'</label>'
   +'<label>'+esc(dgT("exactVoice"))+' <select id="dgExactVoiceSel" onchange="dgSetExactVoice(this.value)" aria-label="'+dgEscA(dgT("exactVoice"))+'">'
   +exactOpts+'</select></label>'
+  +'<label>'+esc(dgT("quality"))+' <span class="dgGenderSeg" role="group" aria-label="'+dgEscA(dgT("quality"))+'">'
+  +'<button type="button" class="'+(DG.quality==="clear"?"on":"")+'" aria-pressed="'+(DG.quality==="clear")+'" onclick="dgSetVoiceQuality(\'clear\')">'+esc(dgT("clear"))+'</button>'
+  +'<button type="button" class="'+(DG.quality==="normal"?"on":"")+'" aria-pressed="'+(DG.quality==="normal")+'" onclick="dgSetVoiceQuality(\'normal\')">'+esc(dgT("normal"))+'</button></span></label>'
   +'<button type="button" class="tab dgVoiceTestBtn" onclick="lecVoiceTest()">'+esc(lv("voiceTest"))+'</button>'
-  +'<label>'+esc(nv("rate"))+' <input type="range" min="0.7" max="1.4" step="0.05" value="'+lecVid.rate+'" onchange="dgSetVoiceRate(this.value)" aria-label="'+dgEscA(nv("rate"))+'"></label>'
   +'</div>'
   +'<details class="dgTestAll"><summary>'+esc(dgT("testAll"))+'</summary>'
   +'<div class="dgTestAllGrid">'+testAll+'</div></details>'
@@ -9395,10 +9608,15 @@ window.dgSetExactVoice=function(name){
  if(lecVid.playing&&DG.mode==="voice")dgQueueVoice(DG.currentIdx);
  else if(readSpeak.on)dgRestartRead();
 };
-window.dgSetVoiceRate=function(v){
- lecVid.rate=+v||1;dgSavePrefs();dgInvalidatePausedQueue();
+window.dgSetVoiceQuality=function(q){
+ DG.quality=(q==="normal"?"normal":"clear");
+ lecVid.rate=dgQualityRate();
+ dgSavePrefs();dgRefreshVoiceUI();dgInvalidatePausedQueue();
  if(lecVid.playing&&DG.mode==="voice")dgQueueVoice(DG.currentIdx);
  else if(readSpeak.on)dgRestartRead();
+};
+window.dgSetVoiceRate=function(v){
+ window.dgSetVoiceQuality((+v||1)<=0.95?"clear":"normal");
 };
 lecVidSetNarrLang=function(v){
  lecVid.narrLang=v;DG.narrUserSet=true;dgSavePrefs();dgInvalidatePausedQueue();
@@ -9612,32 +9830,49 @@ function dgQueueVoice(fromIdx,isRetry){
  DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
  dgRenderScene(fromIdx);
  var started=false;
- var rate=Math.min(2,Math.max(0.5,lecVid.speed*lecVid.rate));
+ var rate=dgSpeechRate(true); /* one steady rate for every phrase */
+ /* Build the whole phrase plan first, then pre-queue every phrase of
+    every remaining scene in one go: zero air gap, subtitles change on
+    the first phrase of each scene under continuous speech. */
+ var plan=[];
  for(var i=fromIdx;i<lecVid.scenes.length;i++){
-  (function(idx){
-   var u=new SpeechSynthesisUtterance(prep.texts[idx]||dgSpokenText(idx));
-   u.lang=dgBcpFor(prep.spokenCode);
-   u.voice=pick.voice;
-   u.rate=rate;u.pitch=1;u.volume=1; /* pitch never shifted */
-   u.onstart=function(){
-    if(seq!==DG.seq)return;
-    started=true;dgClearWatchdog();
-    DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
-    dgRenderScene(idx);
-   };
-   u.onend=function(){
-    if(seq!==DG.seq)return;
-    if(idx===lecVid.scenes.length-1)dgFinishLecture();
-   };
-   u.onerror=function(ev){
-    if(seq!==DG.seq)return;
-    if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;
-    if(idx===lecVid.scenes.length-1&&started)dgFinishLecture();
-   };
-   DG.utterances.push(u);
-   speechSynthesis.speak(u); /* pre-queued: zero air gap */
-  })(i);
+  var chunks=dgSpeechChunks(prep.texts[i]||dgSpokenText(i),prep.spokenCode);
+  chunks.forEach(function(text,j){
+   plan.push({idx:i,text:text,firstOfScene:j===0});
+  });
  }
+ if(!plan.length){dgStartCaptionMode(fromIdx);return}
+ DG.lastQueue={voice:pick.voice.name,lang:dgBcpFor(prep.spokenCode),
+  rate:rate,pitch:1,quality:DG.quality,chunks:plan.length,
+  scenes:lecVid.scenes.length-fromIdx,
+  texts:plan.map(function(x){return x.text})};
+ var renderedIdx=fromIdx;
+ plan.forEach(function(entry,k){
+  var u=new SpeechSynthesisUtterance(entry.text);
+  u.lang=dgBcpFor(prep.spokenCode);
+  u.voice=pick.voice;
+  u.rate=rate;u.pitch=1;u.volume=1; /* pitch never shifted */
+  u.onstart=function(){
+   if(seq!==DG.seq)return;
+   started=true;dgClearWatchdog();
+   if(entry.firstOfScene||entry.idx!==renderedIdx){
+    renderedIdx=entry.idx;
+    DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
+    dgRenderScene(entry.idx);
+   }
+  };
+  u.onend=function(){
+   if(seq!==DG.seq)return;
+   if(k===plan.length-1)dgFinishLecture();
+  };
+  u.onerror=function(ev){
+   if(seq!==DG.seq)return;
+   if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;
+   if(k===plan.length-1&&started)dgFinishLecture();
+  };
+  DG.utterances.push(u);
+  speechSynthesis.speak(u); /* pre-queued: zero air gap */
+ });
  try{speechSynthesis.resume()}catch(e){}
  /* Watchdog only for a voice that never starts (some phones silently
     drop the first queue after cancel). It never inserts a pause between
@@ -9830,9 +10065,14 @@ window.dgVoiceTestLang=function(code){
  if(readSpeak.on){readSpeak.on=false;readSpeak.paused=false;readListenBtn()}
  DG.testing=true;
  try{speechSynthesis.cancel()}catch(e){}
- var u=new SpeechSynthesisUtterance(DG_SAMPLE[code]||DG_SAMPLE.en);
- u.lang=dgBcpFor(code);u.voice=pick.voice;
- u.rate=Math.min(1.4,Math.max(0.7,lecVid.rate));u.pitch=1;u.volume=1;
+ /* The test uses exactly the lecture settings: same ranked voice,
+    same cleaned short phrases, same steady rate, pitch 1.0. */
+ var testChunks=dgSpeechChunks(DG_SAMPLE[code]||DG_SAMPLE.en,code);
+ if(!testChunks.length)testChunks=[DG_SAMPLE[code]||DG_SAMPLE.en];
+ var testRate=dgSpeechRate(false);
+ DG.lastQueue={voice:pick.voice.name,lang:dgBcpFor(code),rate:testRate,
+  pitch:1,quality:DG.quality,chunks:testChunks.length,test:true,
+  texts:testChunks.slice()};
  function after(){
   if(!DG.testing)return;
   DG.testing=false;
@@ -9843,12 +10083,17 @@ window.dgVoiceTestLang=function(code){
    if(lecVid.playing)dgQueueVoice(DG.currentIdx);
   }
  }
- u.onend=after;u.onerror=after;
- speechSynthesis.speak(u);
+ testChunks.forEach(function(text,k){
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=dgBcpFor(code);u.voice=pick.voice;
+  u.rate=testRate;u.pitch=1;u.volume=1;
+  if(k===testChunks.length-1){u.onend=after;u.onerror=after}
+  speechSynthesis.speak(u); /* pre-queued, like the lecture */
+ });
  try{speechSynthesis.resume()}catch(e){}
  if(note){
   var msg=dgLangName(code)+" · "+(pref.gender==="male"?dgT("men"):dgT("women"))
-   +" · "+pick.voice.name;
+   +" · "+pick.voice.name+" · "+dgT(DG.quality==="normal"?"normal":"clear");
   if(code==="sa"&&pick.fallback)msg+=" — "+dgNote("saVoice");
   else if(!pick.genderMatched&&!pick.exact)
    msg+=" — "+dgNote(pref.gender==="male"?"noMen":"noWomen");
@@ -9908,11 +10153,19 @@ readListenToggle=function(id){
   }
   dgCancelSpeech();
   DG.utterances=[];
-  prep.texts.forEach(function(text,i){
+  var readPlan=[];
+  prep.texts.forEach(function(text){
+   dgSpeechChunks(text,prep.spokenCode).forEach(function(c){readPlan.push(c)});
+  });
+  var readRate=dgSpeechRate(false);
+  DG.lastQueue={voice:pick.voice.name,lang:dgBcpFor(prep.spokenCode),
+   rate:readRate,pitch:1,quality:DG.quality,chunks:readPlan.length,
+   texts:readPlan.slice()};
+  readPlan.forEach(function(text,i){
    var u=new SpeechSynthesisUtterance(text);
    u.lang=dgBcpFor(prep.spokenCode);u.voice=pick.voice;
-   u.rate=Math.min(1.8,Math.max(0.5,lecVid.rate));u.pitch=1;u.volume=1;
-   if(i===prep.texts.length-1)u.onend=function(){
+   u.rate=readRate;u.pitch=1;u.volume=1;
+   if(i===readPlan.length-1)u.onend=function(){
     readSpeak.on=false;readSpeak.paused=false;readListenBtn();
    };
    DG.utterances.push(u);
@@ -10001,6 +10254,26 @@ document.addEventListener("keydown",function(e){
   ["EN","HI"].forEach(function(w){var b=document.getElementById("lecCc"+w);if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}});
   dgRenderScene(DG.currentIdx)}
 });
+/* Invisible verification hooks: ranking, cleaning, rate, last queue. */
+window.dgVoiceDebug={
+ clean:dgCleanSpeechText,
+ chunks:dgSpeechChunks,
+ score:dgVoiceScore,
+ rank:function(code){
+  return dgRankedVoices(code).list.map(function(v){
+   return {name:v.name,lang:v.lang,score:dgVoiceScore(v,code),
+    gender:dgClassify(v)};
+  });
+ },
+ pick:function(code,gender){
+  var p=dgPickVoice(code,gender||"female","");
+  return p.voice?{name:p.voice.name,lang:p.voice.lang,
+   genderMatched:p.genderMatched,score:p.score}:null;
+ },
+ rate:function(){return dgSpeechRate(true)},
+ quality:function(){return DG.quality},
+ lastQueue:function(){return DG.lastQueue}
+};
 /* warm the voice list so the first Play never waits for it */
 dgAllVoices();
 DG.lastVoiceCount=dgAllVoices().length;
