@@ -97,7 +97,7 @@ function copyText(text,msg){function done(){toast(msg||stT('copied'))}
 function shareText(title,text){if(navigator.share){navigator.share({title:title,text:text}).catch(function(){})}else copyText(text,stT('copied')+': '+title)}
 function stCoverTile(p){var cols={books:'#7a3418'};return '<span class="st-coverTile" style="display:flex;background:linear-gradient(160deg,#5b3a1e,#173D2C)"><span class="g" aria-hidden="true">'+esc(p.glyph)+'</span><span class="t">'+esc(lang==='hi'?p.hi:p.en)+'</span><span class="p">THE DIVINE GURUKUL</span></span>'}
 function stPhoto(p,cls){if(p.cat==='books')return stCoverTile(p);
- if(p.img)return '<img src="'+p.img+'" alt="'+esc(p.en)+'" loading="lazy" decoding="async">';
+ if(p.img)return '<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+esc(p.en)+'" loading="lazy" decoding="async">';
  return '<span class="st-phTile '+(cls||'')+'"><span class="g" aria-hidden="true">'+esc(p.glyph)+'</span><small>'+esc(lang==='hi'?p.hi:p.en)+'</small></span>'}
 function productCard(p){
  var wish=ST.wish[p.id]?' on':'';
@@ -181,7 +181,7 @@ function openProduct(id,keep){var p=prodById(id);if(!p)return;
  var html='<button class="closeX" onclick="closeDetail()" aria-label="'+stT('close')+'">✕</button>'
  +'<nav class="dg45Crumb" aria-label="Breadcrumb"><button type="button" onclick="closeDetail();document.getElementById(\'store\').scrollIntoView({behavior:\'smooth\'})">'+stT('storeName')+'</button><span aria-hidden="true">›</span><button type="button" onclick="closeDetail();setStoreCat(\''+p.cat+'\');document.getElementById(\'store\').scrollIntoView({behavior:\'smooth\'})">'+esc(su(catObj))+'</button><span aria-hidden="true">›</span><b>'+esc(lang==='hi'?p.hi:p.en)+'</b></nav>'
  +'<div class="st-detailGrid"><div>'
- +(p.cat==='books'||!img||ST.detailView==='tile'?'<div style="height:340px;border-radius:16px;overflow:hidden">'+(p.cat==='books'?stCoverTile(p):'<span class="st-phTile" style="height:340px"><span class="g">'+esc(p.glyph)+'</span><small>'+esc(lang==='hi'?p.hi:p.en)+'</small></span>')+'</div>':'<img class="st-mainImg" src="'+img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">')
+ +(p.cat==='books'||!img||ST.detailView==='tile'?'<div style="height:340px;border-radius:16px;overflow:hidden">'+(p.cat==='books'?stCoverTile(p):'<span class="st-phTile" style="height:340px"><span class="g">'+esc(p.glyph)+'</span><small>'+esc(lang==='hi'?p.hi:p.en)+'</small></span>')+'</div>':'<img loading="lazy" decoding="async" class="st-mainImg" src="'+img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">')
  +(p.cat!=='books'&&img?'<div class="st-thumbs"><button type="button" class="'+(ST.detailView!=='tile'?'on':'')+'" onclick="setDetailView(\'photo\')" aria-label="'+(lang==='hi'?'तस्वीर देखें':'Show photograph')+'"><img src="'+img+'" alt=""></button><button type="button" class="dg45TileThumb'+(ST.detailView==='tile'?' on':'')+'" onclick="setDetailView(\'tile\')" aria-label="'+(lang==='hi'?'नाम-पट्ट देखें':'Show name plate')+'">'+esc(p.glyph)+'</button></div>':'')
  +'</div><div>'
  +'<span class="tag">'+esc(su(catObj))+'</span>'
@@ -216,7 +216,7 @@ function closeDetail(){document.getElementById('stDetail').classList.remove('ope
 function cartTotals(){var mrp=0,sub=0;for(var k in ST.cart){var p=prodById(ST.cart[k].id);mrp+=p.mrp*ST.cart[k].qty;sub+=p.price*ST.cart[k].qty}
  return{mrp:mrp,sub:sub,discount:mrp-sub,total:sub}}
 function cartLineHTML(k,line,later){var p=prodById(line.id);
- return '<div class="st-line">'+(p.cat!=='books'&&p.img?'<img src="'+p.img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">':'<span class="g">'+esc(p.glyph)+'</span>')
+ return '<div class="st-line">'+(p.cat!=='books'&&p.img?'<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">':'<span class="g">'+esc(p.glyph)+'</span>')
  +'<div style="flex:1"><b>'+esc(lang==='hi'?p.hi:p.en)+'</b><br><span class="st-hi">'+esc(lang==='hi'?p.en:p.hi)+(line.variant?' · '+esc(line.variant):'')+'</span>'
  +'<br><span class="st-price" style="font-size:1.05rem">'+fmtRs(p.price*line.qty)+'</span> <span class="st-del">'+stT('sampleTag')+'</span>'
  +(later?'<br><button type="button" class="st-linkBtn" onclick="moveToCart(\''+k+'\')">'+stT('moveCart')+'</button> <button type="button" class="st-linkBtn" onclick="removeLater(\''+k+'\')">'+stT('remove')+'</button>'
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded',function(){
    var q=ST.q.toLowerCase();
    var hits=PRODUCTS.filter(function(p){return (p.en+' '+p.hi).toLowerCase().indexOf(q)>=0}).slice(0,6);
    sug.innerHTML=hits.map(function(p){return '<button type="button" onclick="openProduct(\''+p.id+'\');document.getElementById(\'storeSuggest\').hidden=true">'
-    +(p.cat!=='books'&&p.img?'<img src="'+p.img+'" alt="">':'<span style="width:40px;text-align:center">'+esc(p.glyph)+'</span>')
+    +(p.cat!=='books'&&p.img?'<img loading="lazy" decoding="async" src="'+p.img+'" alt="">':'<span style="width:40px;text-align:center">'+esc(p.glyph)+'</span>')
     +'<span>'+esc(lang==='hi'?p.hi:p.en)+'<br><small>'+esc(lang==='hi'?p.en:p.hi)+' · '+fmtRs(p.price)+' ('+stT('sample')+')</small></span></button>'}).join('');
    sug.hidden=!hits.length;renderStore();});
   search.addEventListener('blur',function(){setTimeout(function(){sug.hidden=true},250)});}

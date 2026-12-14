@@ -345,7 +345,7 @@ if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined){
 
 
 var EG={
- en:{fav:'♡ Save for this visit',faved:'♥ Saved for this visit',copy:'⧉ Copy text',copied:'Copied ✓',related:'Iske baad ye padhein / sunein — read or listen next',visit:'Your Gurukul visit',visitNote:'Small steps, daily. Progress here is for this visit only.',lecturesDone:'lectures completed',herbsSeen:'aushadhis explored',booksOpened:'granthas opened',quizResult:'⧉ Copy my quiz result',continueNext:'Continue your journey'},
+ en:{fav:'♡ Save for this visit',faved:'♥ Saved for this visit',copy:'⧉ Copy text',copied:'Copied ✓',related:'Read or listen next',visit:'Your Gurukul visit',visitNote:'Small steps, daily. Progress here is for this visit only.',lecturesDone:'lectures completed',herbsSeen:'aushadhis explored',booksOpened:'granthas opened',quizResult:'⧉ Copy my quiz result',continueNext:'Continue your journey'},
  hi:{fav:'♡ इस यात्रा के लिए सहेजें',faved:'♥ इस यात्रा के लिए सहेजा गया',copy:'⧉ पाठ कॉपी करें',copied:'कॉपी हो गया ✓',related:'इसके बाद यह पढ़ें / सुनें',visit:'आपकी गुरुकुल यात्रा',visitNote:'छोटे कदम, रोज़। यह प्रगति केवल इस यात्रा के लिए है।',lecturesDone:'व्याख्यान पूर्ण',herbsSeen:'औषधियाँ देखीं',booksOpened:'ग्रंथ खोले',quizResult:'⧉ मेरा प्रश्नोत्तरी परिणाम कॉपी करें',continueNext:'अपनी यात्रा जारी रखें'}
 };
 function eg(k){var u=dgUIT(EG.en[k]);if(u)return u;var d=EG[lang]||EG.en;return d[k]||EG.en[k]||k}
@@ -477,7 +477,7 @@ function dlT(k){
   sections:{en:'sections',hi:'खण्ड'},
   preparing:{en:'Preparing your book…',hi:'आपकी पुस्तक तैयार हो रही है…'},
   done:{en:'Download ready — check your downloads.',hi:'डाउनलोड तैयार है — अपने डाउनलोड देखें।'},
-  freeRule:{en:'Pehla download muft · ₹10 mein 10 download — first download free, then a pack of 10 downloads for ₹10 in India / $1 outside India. Reading always stays free.',hi:'Pehla download muft · ₹10 mein 10 download — पहला डाउनलोड मुफ़्त, उसके बाद भारत में ₹10 में 10 डाउनलोड का पैक / भारत के बाहर $1 में 10 डाउनलोड। पढ़ना हमेशा मुफ़्त है।'},
+  freeRule:{en:'First download free, then a pack of 10 downloads for ₹10 in India / $1 outside India. Reading always stays free.',hi:'पहला डाउनलोड मुफ़्त, उसके बाद भारत में ₹10 में 10 डाउनलोड का पैक / भारत के बाहर $1 में 10 डाउनलोड। पढ़ना हमेशा मुफ़्त है।'},
   exhausted:{en:'Your free download of this book is complete. Take a pack of 10 downloads for ₹10 in India / $1 outside India — reading always stays free.',hi:'इस किताब का आपका मुफ़्त डाउनलोड पूरा हो गया। भारत में ₹10 में 10 डाउनलोड / भारत के बाहर $1 में 10 डाउनलोड का पैक लें — पढ़ना हमेशा मुफ़्त है।'},
   close:{en:'Close',hi:'बंद करें'}
  };
@@ -508,7 +508,7 @@ function dlLimitText(b){
 }
 function dlUnlockBtnHTML(){
  return '<button type="button" class="cta" onclick="dgDlUnlock()">🔓 '
-  +esc(lang==='hi'?(dlPrice()==='₹10'?'₹10 mein 10 download pack lein':'$1 mein 10 download pack lein'):('Get 10-download pack · '+dlPrice()))+'</button>';
+  +esc(lang==='hi'?(dlPrice()==='₹10'?'₹10 में 10 डाउनलोड पैक लें':'$1 में 10 डाउनलोड पैक लें'):('Get 10-download pack · '+dlPrice()))+'</button>';
 }
 window.dgDlUnlock=function(){
  if(typeof dg9Unlock==='function'){dg9Unlock();return}
@@ -875,7 +875,7 @@ function poster(l,rank,note){
  var pct=lecProgressPct(l);
  var started=lecPos[l.id]&&lecPos[l.id]>2&&!done[l.id];
  return '<button type="button" class="poster" onclick="openLectureVideo('+l.id+')" aria-label="'+esc(lv('watchVideo')+': '+L(l.title))+'">'
-  +'<span class="art" style="display:block"><img src="'+(SITE_PHOTOS[LECTURE_PHOTOS[l.id]]?SITE_PHOTOS[LECTURE_PHOTOS[l.id]].src:IMG[l.img])+'" alt="'+esc(L(l.title))+'" loading="lazy" decoding="async">'
+  +'<span class="art" style="display:block"><img loading="lazy" decoding="async" src="'+(SITE_PHOTOS[LECTURE_PHOTOS[l.id]]?SITE_PHOTOS[LECTURE_PHOTOS[l.id]].src:IMG[l.img])+'" alt="'+esc(L(l.title))+'" loading="lazy" decoding="async">'
   +'<span class="lecVidBadge">▶ '+esc(lv('video'))+' · '+lecDuration(l)+'</span>'
   +(rank?'<span class="rank">'+rank+'</span>':'')
   +(myList[l.id]?'<span class="dg2ListBadge" aria-label="'+esc(t('inList'))+'">♥</span>':'')
@@ -933,7 +933,7 @@ function renderBillboard(){
  var feats=[LECTURES[0],LECTURES[6],LECTURES[10]];var l=feats[bbIdx%feats.length];
  var pct=lecProgressPct(l);
  var started=lecPos[l.id]&&lecPos[l.id]>2&&!done[l.id];
- $('#billboard').innerHTML='<img src="'+(SITE_PHOTOS[LECTURE_PHOTOS[l.id]]?SITE_PHOTOS[LECTURE_PHOTOS[l.id]].src:IMG[l.img])+'" alt="'+esc(L(l.title))+'">'
+ $('#billboard').innerHTML='<img loading="lazy" decoding="async" src="'+(SITE_PHOTOS[LECTURE_PHOTOS[l.id]]?SITE_PHOTOS[LECTURE_PHOTOS[l.id]].src:IMG[l.img])+'" alt="'+esc(L(l.title))+'">'
   +'<div class="bbIn"><span class="badge">'+t('featured')+' · '+esc(l.cat)+'</span><h3>'+esc(L(l.title))+'</h3><p>'+esc(L(l.desc))+'</p>'
   +(pct?'<div class="dg2Prog dg2BbProg" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+pct+'%"><i style="width:'+pct+'%"></i></div>':'')
   +'<div class="btnRow"><button type="button" class="cta" onclick="openLectureVideo('+l.id+')">'+(started?'▶ '+esc(dg2('resume'))+' · '+lecFmt(lecPos[l.id]):lv('watchVideo')+' · '+lecDuration(l))+'</button>'
@@ -1039,7 +1039,7 @@ function herbCardPhoto(h){
  var ps=herbPhotos(h);
  if(!ps.length)return '<span class="herbPhoto herbPlaceholder" role="img" aria-label="'+esc(herbPhotoAlt(h)+' — '+hu('noPhoto'))+'"><span class="dev" aria-hidden="true">'+esc(h.sa.charAt(0))+'</span><small>'+esc(hu('noPhoto'))+'</small></span>';
  var p=ps[0];
- return '<span class="herbPhoto"><img src="'+p.src+'" alt="'+esc(herbPhotoAlt(h))+'" loading="lazy" decoding="async" width="640" height="480"></span>'
+ return '<span class="herbPhoto"><img loading="lazy" decoding="async" src="'+p.src+'" alt="'+esc(herbPhotoAlt(h))+'" loading="lazy" decoding="async" width="640" height="480"></span>'
   +(ps.length>1?'<span class="herbCredit">+'+(ps.length-1)+' '+esc(hu('morePhotos'))+'</span>':'');
 }
 function herbGalleryHTML(h){
@@ -1049,7 +1049,7 @@ function herbGalleryHTML(h){
   html+='<div class="herbPhoto herbPlaceholder herbPlaceholderBig" role="img" aria-label="'+esc(herbPhotoAlt(h)+' — '+hu('noPhoto'))+'"><span class="dev" aria-hidden="true">'+esc(h.sa.charAt(0))+'</span><small>'+esc(hu('noPhotoLong'))+'</small></div>';
  }else{
   html+='<div class="herbGallery">'+ps.map(function(p,i){
-   return '<figure><button type="button" class="herbGalBtn" onclick="openHerbLightbox('+curHerb+','+i+')" aria-label="'+esc(hu('enlarge')+': '+herbPhotoAlt(h))+'"><img src="'+p.src+'" alt="'+esc(herbPhotoAlt(h))+'" loading="lazy" decoding="async"></button>'
+   return '<figure><button type="button" class="herbGalBtn" onclick="openHerbLightbox('+curHerb+','+i+')" aria-label="'+esc(hu('enlarge')+': '+herbPhotoAlt(h))+'"><img loading="lazy" decoding="async" src="'+p.src+'" alt="'+esc(herbPhotoAlt(h))+'" loading="lazy" decoding="async"></button>'
     +'<figcaption>'+esc(p.cap?L(p.cap):herbPhotoAlt(h))+'</figcaption></figure>';
   }).join('')+'</div>';
  }
@@ -1071,7 +1071,7 @@ function renderHerbLightbox(){
  if(herbLbIdx<0)herbLbIdx=ps.length-1;if(herbLbIdx>=ps.length)herbLbIdx=0;
  var p=ps[herbLbIdx];
  $('#herbLbIn').innerHTML='<button class="closeX" onclick="closeHerbLightbox()" aria-label="'+esc(t('close'))+'">✕</button>'
-  +'<figure><img src="'+p.src+'" alt="'+esc(herbPhotoAlt(h))+'">'
+  +'<figure><img loading="lazy" decoding="async" src="'+p.src+'" alt="'+esc(herbPhotoAlt(h))+'">'
   +'<figcaption><b>'+esc(herbPhotoAlt(h))+'</b>'+(p.cap?'<br>'+esc(L(p.cap)):'')
   +'<br><span class="herbCredit">'+(herbLbIdx+1)+' / '+ps.length+'</span></figcaption></figure>'
   +(ps.length>1?'<div class="btnRow" style="justify-content:center"><button type="button" class="tab" onclick="herbLbStep(-1)">← '+esc(hu('prevPhoto'))+'</button><button type="button" class="tab" onclick="herbLbStep(1)">'+esc(hu('nextPhoto'))+' →</button></div>':'');
