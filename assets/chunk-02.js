@@ -999,9 +999,9 @@ function bookCardHTML(b){
   +'</div>'
   +'<div class="dg2Actions">'
   +'<button type="button" class="dg2Act primary" onclick="openBook(\''+b.id+'\''+(last>=0?','+last:'')+')">'+(opened||read?dg2('continueBtn'):dg2('open'))+'</button>'
-  +'<button type="button" class="dg2Act" onclick="openBookDownload(\''+b.id+'\')" aria-label="'+dg2('download')+': '+esc(L(b.t))+'" title="'+dg2('download')+'">⬇</button>'
-  +'<button type="button" class="dg2Act'+(fav?' on':'')+'" onclick="toggleFavBook(\''+b.id+'\')" aria-pressed="'+!!fav+'" aria-label="'+(fav?dg2('saved'):dg2('save'))+': '+esc(L(b.t))+'" title="'+(fav?dg2('saved'):dg2('save'))+'">'+(fav?'♥':'♡')+'</button>'
-  +'<button type="button" class="dg2Act" onclick="shareBook(\''+b.id+'\')" aria-label="'+dg2('share')+': '+esc(L(b.t))+'" title="'+dg2('share')+'">↗</button>'
+  +'<button type="button" class="dg2Act dl" onclick="openBookDownload(\''+b.id+'\')" aria-label="'+dg2('download')+': '+esc(L(b.t))+'">⬇ '+dg2('download')+'</button>'
+  +'<button type="button" class="dg2Act icon'+(fav?' on':'')+'" onclick="toggleFavBook(\''+b.id+'\')" aria-pressed="'+!!fav+'" aria-label="'+(fav?dg2('saved'):dg2('save'))+': '+esc(L(b.t))+'" title="'+(fav?dg2('saved'):dg2('save'))+'">'+(fav?'♥':'♡')+'</button>'
+  +'<button type="button" class="dg2Act icon" onclick="shareBook(\''+b.id+'\')" aria-label="'+dg2('share')+': '+esc(L(b.t))+'" title="'+dg2('share')+'">↗</button>'
   +'</div></article>';
 }
 function bookShelfHTML(title,list,note){

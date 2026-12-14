@@ -504,8 +504,9 @@ function dgMbSubparts(){
  parts.forEach(function(x,i){x.globalIdx=i});
  return parts;
 }
-function dgMbDownloadModal(){
+function dgMbDownloadModal(keepLang){
  var b=BOOKS.filter(function(x){return x.id==="mahabharata"})[0];
+ if(!keepLang)dlChosenLang=lang;
  dgMbLoadIndex(function(ok){
   if(!ok)return;
   var parts=dgMb.index.parvas.map(function(p){
@@ -522,14 +523,13 @@ function dgMbDownloadModal(){
    +'<h3 class="qpTitle">'+esc(dlT("title"))+'</h3>'
    +'<p class="qpBook">'+esc(L(b.t))+' · <span class="dev">'+esc(b.dev)+"</span></p>"
    +'<p class="qpNote">'+esc(dlT("completeSub"))+"</p>"
-   +'<p class="qpMeta">18 '+esc(dgMbT("parvas","पर्व"))+" · 2,315 "+esc(dgMbT("adhyayas","अध्याय"))+" · 96,660 "+esc(dgMbT("verses","श्लोक"))+"</p>"
    +'<p class="qpNote"><b id="dlLimitLine">'+esc(dlLimitText(b))+'</b> · '+esc(dlT("freeRule"))+'</p>'
    +'<p class="qpNote" id="dlExhaustedMsg"'+(dlRemaining(b.id)>0?' hidden':'')+'>'+esc(dlT("exhausted"))+'</p>'
    +'<div class="btnRow" id="dlUnlockRow" style="justify-content:flex-start;margin-top:10px"'+(dlRemaining(b.id)>0?' hidden':'')+'>'+dlUnlockBtnHTML()+'</div>'
-   +'<p class="qpNote">'+esc(dlT("pdfNote"))+"</p>"
+   +dlLangChooserHTML()
    +'<div class="dlProg" id="dlProg" hidden><div class="progress"><i id="dlProgBar" style="width:0%"></i></div>'
    +'<p id="dlProgText" role="status"></p></div>'
-   +'<h4 class="qpH4">'+esc(dlT("parts"))+'</h4><div class="dlParts" id="dgMbDlParts">'+parts+"</div></div>";
+   +'<h4 class="dlStep"><b>2</b>'+esc(dlT("chooseFormat"))+'</h4><p class="qpNote">'+esc(dlT("parts"))+'</p><div class="dlParts" id="dgMbDlParts">'+parts+"</div></div>";
   dlModalEl().classList.add("open");
  });
 }
@@ -538,7 +538,7 @@ function dgMbPdfParts(parvaN){
  var mine=dgMbSubparts().filter(function(x){return x.parva===parvaN});
  var box=document.getElementById("dgMbDlParts");if(!box)return;
  box.innerHTML='<div class="dlPart"><span><b>'+esc(lang==="hi"?p.hi:p.en)+'</b> · PDF</span>'
-  +'<span class="dlPartBtns"><button type="button" class="tab" onclick="dgMbDownloadModal()">'+esc(dgMbT("← All parvas","← सभी पर्व"))+'</button></span></div>'
+  +'<span class="dlPartBtns"><button type="button" class="tab" onclick="dgMbDownloadModal(1)">'+esc(dgMbT("← All parvas","← सभी पर्व"))+'</button></span></div>'
   +mine.map(function(x){
     var a=dgMbSecMeta(x.from),z=dgMbSecMeta(x.to-1);
     return '<div class="dlPart"><span><b>'+esc(dlT("part"))+" "+(x.sub+1)+" / "+mine.length+"</b> · "
@@ -549,6 +549,7 @@ function dgMbPdfParts(parvaN){
 }
 function dgMbDownload(format,parvaN,subIdx){
  if(format!=="pdf"&&format!=="txt")return;
+ var code=dlChosenLang||lang;
  var b=BOOKS.filter(function(x){return x.id==="mahabharata"})[0];
  var prog=document.getElementById("dlProg"),bar=document.getElementById("dlProgBar"),txt=document.getElementById("dlProgText");
  function setPct(pct,label){
@@ -575,10 +576,10 @@ function dgMbDownload(format,parvaN,subIdx){
   if(format==="pdf"&&p.verses>900){
    var part=mine[subIdx||0];if(!part){setPct(100,dlT("error"));return}
    from=part.from;to=part.to;globalIdx=part.globalIdx;
-   partLabel=dgMbT("Parva","पर्व")+" "+parvaN+" / 18 · "+dlT("part")+" "+(part.sub+1)+" / "+mine.length;
+   partLabel=(code==="hi"?"पर्व":"Parva")+" "+parvaN+" / 18 · "+dlT("part",code)+" "+(part.sub+1)+" / "+mine.length;
   }else{
    from=p.first;to=p.first+p.adh;
-   partLabel=dgMbT("Parva","पर्व")+" "+parvaN+" / 18";
+   partLabel=(code==="hi"?"पर्व":"Parva")+" "+parvaN+" / 18";
    if(format==="pdf"&&mine.length)globalIdx=mine[0].globalIdx;
   }
   var files=p.files.filter(function(f){return f.to>=from&&f.from<to}).map(function(f){return f.f});
@@ -608,11 +609,11 @@ function dgMbDownload(format,parvaN,subIdx){
     function finish(local){
      if(token.cancelled)return;
      var dg=local.dg||{};local.dg=dg;
-     dg.extent=lang==="hi"?dgMb.index.extentHi:dgMb.index.extentEn;
-     if(!dg.languageNote)dg.languageNote=dlT("languageNote");
-     if(!dg.sourceNote)dg.sourceNote=lang==="hi"?(dgMb.index.noteHi||""):(dgMb.index.noteEn||"");
+     dg.extent=code==="hi"?dgMb.index.extentHi:dgMb.index.extentEn;
+     if(!dg.languageNote)dg.languageNote=dlT("languageNote",code);
+     if(!dg.sourceNote)dg.sourceNote=code==="hi"?(dgMb.index.noteHi||""):(dgMb.index.noteEn||"");
      local.sections.forEach(function(sec){sec.dgLabels=dg.labels;sec.dgCode=dg.code});
-     var filename="divine-gurukul-mahabharata-"+lang+"-complete-parva-"+parvaN
+     var filename="divine-gurukul-mahabharata-"+code+"-complete-parva-"+parvaN
       +(format==="pdf"&&p.verses>900?"-part-"+((subIdx||0)+1):"")+"."+format;
      function record(){
       if(format==="txt"){
@@ -633,15 +634,15 @@ function dgMbDownload(format,parvaN,subIdx){
      setPct(48);
      dgLoadPdfEngine().then(function(){
       if(token.cancelled)return null;
-      var author=dg.author||((typeof BOOK_AUTHORS!=="undefined"&&BOOK_AUTHORS[b.id])?(lang==="hi"?BOOK_AUTHORS[b.id].hi:BOOK_AUTHORS[b.id].en):"");
+      var author=dg.author||((typeof BOOK_AUTHORS!=="undefined"&&BOOK_AUTHORS[b.id])?(code==="hi"?BOOK_AUTHORS[b.id].hi:BOOK_AUTHORS[b.id].en):"");
       var glyph=b.glyph||"ॐ";
-      if(lang!=="en"&&lang!=="hi"&&lang!=="mr"&&lang!=="sa"&&typeof dgScript==="function"){
-       try{glyph=dgScript(glyph,lang)||glyph}catch(e){}
+      if(code!=="en"&&code!=="hi"&&code!=="mr"&&code!=="sa"&&typeof dgScript==="function"){
+       try{glyph=dgScript(glyph,code)||glyph}catch(e){}
       }
       return window.dgBuildBookPdf({
        book:b,local:local,partLabel:partLabel,author:author,glyph:glyph,
        languageNote:dg.languageNote,sourceNote:dg.sourceNote,
-       sourceNoteLabel:dlT("sourceNote"),closingTranslation:dlT("closing"),
+       sourceNoteLabel:dlT("sourceNote",code),closingTranslation:dlT("closing",code),
        iti:(dg.labels&&dg.labels.iti)||"इति",
        onProgress:function(pct){setPct(48+pct*0.48)},
        isCancelled:function(){return token.cancelled}
@@ -654,7 +655,7 @@ function dgMbDownload(format,parvaN,subIdx){
      }).catch(function(){if(!token.cancelled)setPct(100,dlT("error"))});
     }
     if(window.dgPrepareDownload){
-     dgPrepareDownload(b,data2,0,secs.length,function(pct){setPct(40+pct*0.08)})
+     dgPrepareDownload(b,data2,0,secs.length,function(pct){setPct(40+pct*0.08)},code)
       .then(finish)
       .catch(function(){if(!token.cancelled)setPct(100,dlT("error"))});
     }else{
