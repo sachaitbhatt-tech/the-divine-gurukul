@@ -475,17 +475,47 @@ if(typeof openBook==="function"){
   return _openBookMb(id,page);
  };
 }
-/* Mahabharata download: complete book or parva by parva. Chunks are
-   fetched only for the part being downloaded. */
+/* Mahabharata download: PDF (book-style) and Text only, parva by
+   parva; large parvas split into ~600-verse PDF parts. The whole
+   Mahabharata counts as one download only when every part of the
+   same format has been delivered. Chunks are fetched only for the
+   part being downloaded. */
+var dgMbDlToken=null;
+window.dgMbDlCancel=function(){if(dgMbDlToken)dgMbDlToken.cancelled=true};
+function dgMbSubparts(){
+ var parts=[];
+ dgMb.index.parvas.forEach(function(p){
+  var from=p.first,count=0,sub=0;
+  for(var i=p.first;i<p.first+p.adh;i++){
+   count+=dgMbSecMeta(i).c||0;
+   if(count>=600&&i<p.first+p.adh-1){
+    parts.push({parva:p.n,sub:sub++,from:from,to:i+1,entries:count});
+    from=i+1;count=0;
+   }
+  }
+  if(from<p.first+p.adh)parts.push({parva:p.n,sub:sub,from:from,to:p.first+p.adh,entries:count});
+  var mine=parts.filter(function(x){return x.parva===p.n});
+  if(mine.length>1&&mine[mine.length-1].entries<200){
+   var last=parts.pop();
+   parts[parts.length-1].to=last.to;
+   parts[parts.length-1].entries+=last.entries;
+  }
+ });
+ parts.forEach(function(x,i){x.globalIdx=i});
+ return parts;
+}
 function dgMbDownloadModal(){
  var b=BOOKS.filter(function(x){return x.id==="mahabharata"})[0];
  dgMbLoadIndex(function(ok){
   if(!ok)return;
   var parts=dgMb.index.parvas.map(function(p){
+   var pdfBtn=p.verses<=900
+    ?"dgMbDownload('pdf',"+p.n+",0)"
+    :"dgMbPdfParts("+p.n+")";
    return '<div class="dlPart"><span><b>'+esc(dgMbT("Parva","पर्व"))+" "+p.n+"</b> · "+esc(lang==="hi"?p.hi:p.en)
     +" <small>("+p.adh+" "+esc(dgMbT("adhyayas","अध्याय"))+" · "+p.verses.toLocaleString("en-IN")+" "+esc(dgMbT("verses","श्लोक"))+")</small></span>"
-    +'<span class="dlPartBtns"><button type="button" class="tab" onclick="dgMbDownload(\'html\','+p.n+')">HTML</button>'
-    +'<button type="button" class="tab" onclick="dgMbDownload(\'txt\','+p.n+')">TXT</button></span></div>';
+    +'<span class="dlPartBtns"><button type="button" class="tab" onclick="'+pdfBtn+'">PDF</button>'
+    +'<button type="button" class="tab" onclick="dgMbDownload(\'txt\','+p.n+',0)">Text</button></span></div>';
   }).join("");
   dlModalEl().innerHTML='<div class="qpSheet"><button type="button" class="closeX" onclick="closeBookDownload()" aria-label="'+esc(dlT("close"))+'">✕</button>'
    +'<span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span>'
@@ -493,104 +523,142 @@ function dgMbDownloadModal(){
    +'<p class="qpBook">'+esc(L(b.t))+' · <span class="dev">'+esc(b.dev)+"</span></p>"
    +'<p class="qpNote">'+esc(dlT("completeSub"))+"</p>"
    +'<p class="qpMeta">18 '+esc(dgMbT("parvas","पर्व"))+" · 2,315 "+esc(dgMbT("adhyayas","अध्याय"))+" · 96,660 "+esc(dgMbT("verses","श्लोक"))+"</p>"
-   +'<div class="btnRow" style="justify-content:flex-start;margin-top:14px">'
-   +'<button type="button" class="cta" onclick="dgMbDownload(\'html\',0)">⬇ '+esc(dlT("html"))+"</button>"
-   +'<button type="button" class="tab" onclick="dgMbDownload(\'txt\',0)">⬇ '+esc(dlT("txt"))+"</button></div>"
+   +'<p class="qpNote"><b id="dlLimitLine">'+esc(dlLimitText(b))+'</b> · '+esc(dlT("freeRule"))+'</p>'
+   +'<p class="qpNote" id="dlExhaustedMsg"'+(dlRemaining(b.id)>0?' hidden':'')+'>'+esc(dlT("exhausted"))+'</p>'
+   +'<div class="btnRow" id="dlUnlockRow" style="justify-content:flex-start;margin-top:10px"'+(dlRemaining(b.id)>0?' hidden':'')+'>'+dlUnlockBtnHTML()+'</div>'
    +'<p class="qpNote">'+esc(dlT("pdfNote"))+"</p>"
-   +'<h4 class="qpH4">'+esc(dlT("parts"))+'</h4><div class="dlParts">'+parts+"</div>"
    +'<div class="dlProg" id="dlProg" hidden><div class="progress"><i id="dlProgBar" style="width:0%"></i></div>'
-   +'<p id="dlProgText" role="status"></p></div></div>';
+   +'<p id="dlProgText" role="status"></p></div>'
+   +'<h4 class="qpH4">'+esc(dlT("parts"))+'</h4><div class="dlParts" id="dgMbDlParts">'+parts+"</div></div>";
   dlModalEl().classList.add("open");
  });
 }
-function dgMbDownload(format,parvaN){
+function dgMbPdfParts(parvaN){
+ var p=dgMbParva(parvaN);if(!p)return;
+ var mine=dgMbSubparts().filter(function(x){return x.parva===parvaN});
+ var box=document.getElementById("dgMbDlParts");if(!box)return;
+ box.innerHTML='<div class="dlPart"><span><b>'+esc(lang==="hi"?p.hi:p.en)+'</b> · PDF</span>'
+  +'<span class="dlPartBtns"><button type="button" class="tab" onclick="dgMbDownloadModal()">'+esc(dgMbT("← All parvas","← सभी पर्व"))+'</button></span></div>'
+  +mine.map(function(x){
+    var a=dgMbSecMeta(x.from),z=dgMbSecMeta(x.to-1);
+    return '<div class="dlPart"><span><b>'+esc(dlT("part"))+" "+(x.sub+1)+" / "+mine.length+"</b> · "
+     +esc(lang==="hi"?a.hi:a.en)+" — "+esc(lang==="hi"?z.hi:z.en)
+     +" <small>("+x.entries.toLocaleString("en-IN")+" "+esc(dlT("entries"))+")</small></span>"
+     +'<span class="dlPartBtns"><button type="button" class="tab" onclick="dgMbDownload(\'pdf\','+parvaN+','+x.sub+')">PDF</button></span></div>';
+   }).join("");
+}
+function dgMbDownload(format,parvaN,subIdx){
+ if(format!=="pdf"&&format!=="txt")return;
  var b=BOOKS.filter(function(x){return x.id==="mahabharata"})[0];
  var prog=document.getElementById("dlProg"),bar=document.getElementById("dlProgBar"),txt=document.getElementById("dlProgText");
- if(prog)prog.hidden=false;
  function setPct(pct,label){
+  if(prog)prog.hidden=false;
   if(bar)bar.style.width=Math.max(2,Math.min(100,pct))+"%";
   if(txt)txt.textContent=label||(dlT("preparing")+" "+Math.round(pct)+"%");
  }
+ if(dlRemaining(b.id)<=0){
+  var ex=document.getElementById("dlExhaustedMsg");if(ex){ex.hidden=false;ex.textContent=dlT("exhausted")}
+  var row=document.getElementById("dlUnlockRow");if(row)row.hidden=false;
+  setPct(100,dlT("exhausted"));
+  return;
+ }
+ var token={cancelled:false};
+ dgMbDlToken=token;
  setPct(4);
  dgMbLoadIndex(function(ok){
-  if(!ok){setPct(100,dgMbT("Could not load. Check your connection and try again.","लोड नहीं हो सका। इंटरनेट जाँचकर पुनः प्रयास करें।"));return}
-  var parvas=parvaN? [dgMbParva(parvaN)] : dgMb.index.parvas;
-  var files=[];
-  parvas.forEach(function(p){p.files.forEach(function(f){files.push(f.f)})});
+  if(token.cancelled)return;
+  if(!ok){setPct(100,dlT("error"));return}
+  var p=dgMbParva(parvaN);if(!p){setPct(100,dlT("error"));return}
+  var allParts=dgMbSubparts();
+  var mine=allParts.filter(function(x){return x.parva===parvaN});
+  var from,to,partLabel,globalIdx=-1;
+  if(format==="pdf"&&p.verses>900){
+   var part=mine[subIdx||0];if(!part){setPct(100,dlT("error"));return}
+   from=part.from;to=part.to;globalIdx=part.globalIdx;
+   partLabel=dgMbT("Parva","पर्व")+" "+parvaN+" / 18 · "+dlT("part")+" "+(part.sub+1)+" / "+mine.length;
+  }else{
+   from=p.first;to=p.first+p.adh;
+   partLabel=dgMbT("Parva","पर्व")+" "+parvaN+" / 18";
+   if(format==="pdf"&&mine.length)globalIdx=mine[0].globalIdx;
+  }
+  var files=p.files.filter(function(f){return f.to>=from&&f.from<to}).map(function(f){return f.f});
   var done=0,failed=false;
+  if(!files.length){setPct(100,dlT("error"));return}
   files.forEach(function(f){
    dgMbLoadChunk(f,function(ok2){
+    if(token.cancelled)return;
     if(!ok2)failed=true;
-    done++;setPct(4+done/files.length*40);
+    done++;setPct(4+done/files.length*36);
     if(done<files.length)return;
-    if(failed){setPct(100,dgMbT("Could not load every part. Check your connection and try again.","सभी भाग लोड नहीं हो सके। इंटरनेट जाँचकर पुनः प्रयास करें।"));return}
+    if(failed){setPct(100,dlT("error"));return}
     var secs=[];
-    parvas.forEach(function(p){
+    if(format==="txt"||!subIdx){
      secs.push({en:p.en+" — Parva summary",hi:p.hi+" — पर्व-सार",dev:p.dev,
       sumEn:p.sumEn,sumHi:p.sumHi,entries:[]});
-     for(var i=p.first;i<p.first+p.adh;i++){
-      var meta=dgMbSecMeta(i),data=dgMbSecData(i);
-      secs.push({en:meta.en,hi:meta.hi,dev:meta.dev,sumEn:meta.sumEn,sumHi:meta.sumHi||"",
-       entries:data.mantras.map(function(m){return {ref:m[0],dev:m[1],iast:m[2],hi:"",en:""}})});
-     }
-    });
-    var total=secs.reduce(function(n,s){return n+s.entries.length},0);
-    var data2={sections:secs,total:total,complete:true};
-    function build(local){
-     var dg=local.dg||{};
+    }
+    for(var i=from;i<to;i++){
+     var meta=dgMbSecMeta(i),data=dgMbSecData(i);
+     if(!meta||!data){setPct(100,dlT("error"));return}
+     secs.push({en:meta.en,hi:meta.hi,dev:meta.dev,sumEn:meta.sumEn,sumHi:meta.sumHi||"",
+      entries:data.mantras.map(function(m){return {ref:m[0],dev:m[1],iast:m[2],hi:"",en:""}})});
+    }
+    var total=secs.reduce(function(n,x){return n+x.entries.length},0);
+    var data2={sections:secs,total:total,complete:true,
+     noteEn:dgMb.index.noteEn||"",noteHi:dgMb.index.noteHi||""};
+    function finish(local){
+     if(token.cancelled)return;
+     var dg=local.dg||{};local.dg=dg;
      dg.extent=lang==="hi"?dgMb.index.extentHi:dgMb.index.extentEn;
-     dg.noteLarge=lang==="hi"?dgMb.index.noteHi:dgMb.index.noteEn;
-     if(typeof STRUCT!=="undefined"&&STRUCT["mahabharata"]&&lang==="hi"){
-      dg.structLine=STRUCT["mahabharata"].t.hi;dg.structItems=STRUCT["mahabharata"].items.slice();
-     }
+     if(!dg.languageNote)dg.languageNote=dlT("languageNote");
+     if(!dg.sourceNote)dg.sourceNote=lang==="hi"?(dgMb.index.noteHi||""):(dgMb.index.noteEn||"");
      local.sections.forEach(function(sec){sec.dgLabels=dg.labels;sec.dgCode=dg.code});
-     var partLabel=parvaN?(dgMbT("Parva","पर्व")+" "+parvaN+" / 18"):"";
-     var chunks=[],idx=0,allSecs=local.sections;
-     if(format==="html"){
-      var toc='<nav class="toc"><h2>'+dlEsc(dg.contents||"Contents")+"</h2><ol>"
-       +allSecs.map(function(sec){return '<li><a href="#s'+sec.dgIdx+'">'+dlEsc(sec.dgTitle||sec.en)+"</a></li>"}).join("")
-       +"</ol></nav>";
-      chunks.push(dlHeadHTML(b,local,partLabel)+toc);
-     }else{
-      chunks.push("THE DIVINE GURUKUL\n"+(dg.title||b.t.en)+"\n"+b.dev+"\n"
-       +(partLabel?partLabel+"\n":"")+(dg.extent?dg.extent+"\n":"")
-       +"\n"+((dg.labels&&dg.labels.aboutBook)||"About this book")+": "+(dg.about||b.about.en)+"\n"
-       +(dg.noteLarge?"\n"+dg.noteLarge+"\n":""));
-      if(dg.structLine||(dg.structItems&&dg.structItems.length))
-       chunks.push("\n"+(dg.structTitle||"Structure")+": "+(dg.structLine||"")+"\n"
-        +(dg.structItems||[]).map(function(x){return "- "+x}).join("\n")+"\n");
+     var filename="divine-gurukul-mahabharata-"+lang+"-complete-parva-"+parvaN
+      +(format==="pdf"&&p.verses>900?"-part-"+((subIdx||0)+1):"")+"."+format;
+     function record(){
+      if(format==="txt"){
+       dlMarkParts(b,"txt",mine.map(function(x){return x.globalIdx}),allParts.length);
+      }else{
+       dlRecordDownload(b,globalIdx,"pdf",allParts.length);
+      }
      }
-     function step(){
-      var end=Math.min(allSecs.length,idx+4);
-      for(;idx<end;idx++)chunks.push(format==="html"?dlSectionHTML(allSecs[idx],allSecs[idx].dgIdx):dlSectionTXT(allSecs[idx]));
-      setPct(50+idx/allSecs.length*50);
-      if(idx<allSecs.length){setTimeout(step,0);return}
-      var iti=window.dgScript?dgScript("इति",lang):"इति";
-      if(format==="html")chunks.push("<footer>॥ "+dlEsc(iti)+" ॥<br>The Divine Gurukul — Ancient Wisdom. Eternal Knowledge.</footer></main></body></html>");
-      else chunks.push("\n॥ "+iti+" ॥\nThe Divine Gurukul — Ancient Wisdom. Eternal Knowledge.\n");
-      var blob=new Blob(chunks,{type:(format==="html"?"text/html":"text/plain")+";charset=utf-8"});
-      var name="divine-gurukul-mahabharata-"+lang+"-complete"+(parvaN?"-parva-"+parvaN:"")+"."+(format==="html"?"html":"txt");
-      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
-      document.body.appendChild(a);a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600);
-      setPct(100,dlT("done"));
+     if(format==="txt"){
+      setPct(80);
+      var text=dgBookText(b,local,partLabel);
+      if(token.cancelled)return;
+      dgTriggerDownload(new Blob([text],{type:"text/plain;charset=utf-8"}),filename);
+      record();
+      setPct(100,dlT("done")+" · "+partLabel+" · "+dlLimitText(b));
+      return;
      }
-     setTimeout(step,30);
+     setPct(48);
+     dgLoadPdfEngine().then(function(){
+      if(token.cancelled)return null;
+      var author=dg.author||((typeof BOOK_AUTHORS!=="undefined"&&BOOK_AUTHORS[b.id])?(lang==="hi"?BOOK_AUTHORS[b.id].hi:BOOK_AUTHORS[b.id].en):"");
+      var glyph=b.glyph||"ॐ";
+      if(lang!=="en"&&lang!=="hi"&&lang!=="mr"&&lang!=="sa"&&typeof dgScript==="function"){
+       try{glyph=dgScript(glyph,lang)||glyph}catch(e){}
+      }
+      return window.dgBuildBookPdf({
+       book:b,local:local,partLabel:partLabel,author:author,glyph:glyph,
+       languageNote:dg.languageNote,sourceNote:dg.sourceNote,
+       sourceNoteLabel:dlT("sourceNote"),closingTranslation:dlT("closing"),
+       iti:(dg.labels&&dg.labels.iti)||"इति",
+       onProgress:function(pct){setPct(48+pct*0.48)},
+       isCancelled:function(){return token.cancelled}
+      }).then(function(result){
+       if(token.cancelled)return;
+       dgTriggerDownload(result.blob,filename);
+       record();
+       setPct(100,dlT("done")+" · "+partLabel+" · "+result.pageCount+" pp. · "+dlLimitText(b));
+      });
+     }).catch(function(){if(!token.cancelled)setPct(100,dlT("error"))});
     }
     if(window.dgPrepareDownload){
-     dgPrepareDownload(b,data2,0,secs.length,function(pct){setPct(44+pct*0.06)})
-      .then(build)
-      .catch(function(){
-       var localSecs=secs.map(function(sec,k){
-        return {en:sec.en,hi:sec.hi,dev:sec.dev,sumEn:sec.sumEn,sumHi:sec.sumHi,dgIdx:k,
-         dgTitle:lang==="hi"?sec.hi:sec.en,dgSum:lang==="hi"?sec.sumHi:sec.sumEn,
-         entries:sec.entries.map(function(e){return {ref:e.ref,dev:e.dev,iast:e.iast,hi:e.hi,en:e.en,
-          dgTranslit:window.dgTranslit?dgTranslit(e.dev,e.iast,lang):e.iast,dgMeaning:null}})};
-       });
-       build({sections:localSecs,total:total,complete:true,
-        dg:{code:lang,labels:{},title:lang==="hi"?b.t.hi:b.t.en,about:lang==="hi"?b.about.hi:b.about.en,
-            cat:b.cat,extent:"",contents:"Contents"}});
-      });
+     dgPrepareDownload(b,data2,0,secs.length,function(pct){setPct(40+pct*0.08)})
+      .then(finish)
+      .catch(function(){if(!token.cancelled)setPct(100,dlT("error"))});
+    }else{
+     setPct(100,dlT("error"));
     }
    });
   });
@@ -606,7 +674,7 @@ if(typeof openBookDownload==="function"){
 
 
 /* expose Mahabharata reader handlers for inline onclick (this script is scoped) */
-window.dgMb=dgMb;window.dgMbRetry=dgMbRetry;window.dgMbGoParva=dgMbGoParva;window.dgMbGoCover=dgMbGoCover;window.dgMbGoSec=dgMbGoSec;window.dgMbGoRef=dgMbGoRef;window.dgMbStep=dgMbStep;window.dgMbBookmark=dgMbBookmark;window.dgMbGoBookmark=dgMbGoBookmark;window.dgMbJump=dgMbJump;window.dgMbSearch=dgMbSearch;window.dgMbLoadAllSearch=dgMbLoadAllSearch;window.dgMbRetryChunk=dgMbRetryChunk;window.dgMbDownload=dgMbDownload;window.dgMbDownloadModal=dgMbDownloadModal;
+window.dgMb=dgMb;window.dgMbRetry=dgMbRetry;window.dgMbGoParva=dgMbGoParva;window.dgMbGoCover=dgMbGoCover;window.dgMbGoSec=dgMbGoSec;window.dgMbGoRef=dgMbGoRef;window.dgMbStep=dgMbStep;window.dgMbBookmark=dgMbBookmark;window.dgMbGoBookmark=dgMbGoBookmark;window.dgMbJump=dgMbJump;window.dgMbSearch=dgMbSearch;window.dgMbLoadAllSearch=dgMbLoadAllSearch;window.dgMbRetryChunk=dgMbRetryChunk;window.dgMbDownload=dgMbDownload;window.dgMbDownloadModal=dgMbDownloadModal;window.dgMbPdfParts=dgMbPdfParts;
 
 var HERB_ALIASES={
  "Guduchi":"giloy","Amalaki":"amla awla","Haridra":"haldi","Shunthi / Ardraka":"adrak sonth",
@@ -676,9 +744,7 @@ if(typeof renderHerbs==="function"){
   if(q)scored.sort(function(a,b){return b.score-a.score||a.h.n.localeCompare(b.h.n)});
   herbList=scored;
   var shown=Math.min(herbLimit,herbList.length);
-  $("#herbCount").textContent=hi()
-   ? herbList.length+" "+hu("matching")+" "+hu("plants")+" "+hu("of")+" "+shown+" "+hu("showing")+" · "+hu("all")+" "+HERBS.length
-   : hu("showing")+" "+shown+" "+hu("of")+" "+herbList.length+" "+hu("matching")+" "+hu("plants")+" · "+HERBS.length+" "+hu("all").toLowerCase();
+  $("#herbCount").textContent="";
   var moreBtn=$("#herbMore");
   moreBtn.style.display=herbList.length>shown?"":"none";
   moreBtn.textContent=hu("showMore")+" ("+(herbList.length-shown)+" "+hu("plants")+")";
