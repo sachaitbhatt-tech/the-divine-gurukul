@@ -146,7 +146,7 @@ function courseSeva(id){sevaNotice('course')}
 function openCourse(id){var c=courseById(id);if(!c)return;CR.detail=id;var pr=courseProgress(c);
  var related=COURSES.filter(function(x){return x.cat===c.cat&&x.id!==c.id}).slice(0,3);
  var html='<button class="closeX" onclick="closeDetail()" aria-label="'+stT('close')+'">✕</button>'
- +'<div class="st-detailGrid"><div style="position:sticky;top:12px;align-self:start"><img class="st-mainImg" src="'+c.img+'" alt="'+esc(c.en)+'">'
+ +'<div class="st-detailGrid"><div style="position:sticky;top:12px;align-self:start"><img loading="lazy" decoding="async" class="st-mainImg" src="'+c.img+'" alt="'+esc(c.en)+'">'
  +'<p class="st-priceRow" style="margin-top:14px"><span class="st-del">'+(lang==='hi'?'यहाँ निःशुल्क पढ़ें · नमूना कोर्स, कोई भुगतान नहीं':'Free to read here · sample course, no payment')+'</span></p>'
  +'<p>'+crT('guidance')+'<br>'+crT(c.level)+' · '+esc(su(c.dur))+' · '+courseLessons(c)+' '+crT('lessons')+'<br>'+(lang==='hi'?'स्व-गति · हिन्दी + English':'Self-paced · Hindi + English')+'</p>'
  +'<div class="st-actions" style="flex-direction:column;align-items:stretch">'
