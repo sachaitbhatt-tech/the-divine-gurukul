@@ -1,3 +1,7 @@
+/* The Divine Gurukul — app code part 76 of 78 (original order).
+   Split out of index.html so the shell/splash paint first; loaded with defer.
+   One file per original script on purpose: merging them changes function
+   hoisting and breaks boot. Keep order; bump ?v= in index.html + sw.js together. */
 
 (function(){
 "use strict";
@@ -26,7 +30,9 @@ var DG={
  lastQueue:null,        /* last queued narration, for verification */
  streak:0,
  completed:{},
- lastVoiceCount:-1
+ lastVoiceCount:-1,
+ run:null,              /* rolling-window speech run (see engine below) */
+ voiceRefreshTimer:null
 };
 lecVid.pitch=1; /* never pitch-shifted */
 if(!lecVid.narrLang)lecVid.narrLang=(typeof lang!=="undefined"?lang:"en");
@@ -261,7 +267,7 @@ function dgSpokenText(idx){
    are expanded, and long sentences are split at natural commas and
    conjunctions into short phrases. A quoted shloka and its meaning are
    separate utterances. Every phrase of the whole lecture is still
-   pre-queued in one go, so splitting never opens an air gap. */
+   held in the rolling queue, so splitting never opens an air gap. */
 function dgCleanSpeechText(text,code){
  var deva=(code==="hi"||code==="sa"||code==="mr");
  var t=String(text||"");
@@ -329,25 +335,25 @@ function dgPackPhrases(parts,maxLen){
 function dgSplitLongSentence(sentence){
  var m=String(sentence).match(/^(.*?)([.!?।])?$/);
  var body=(m?m[1]:sentence).trim(),term=(m&&m[2])?m[2]:".";
- if(body.length<=110)return [body+term];
- var parts=dgPackPhrases(body.split(/,\s+/),95);
+ if(body.length<=160)return [body+term];
+ var parts=dgPackPhrases(body.split(/,\s+/),140);
  var finer=[];
  parts.forEach(function(part){
-  if(part.length<=110){finer.push(part);return}
+  if(part.length<=160){finer.push(part);return}
   var bits=part.split(/\s+(and|but|because|which|when|while|so that|yet|और|लेकिन|क्योंकि|जब|ताकि|इसलिए|अर्थात्|फिर)\s+/);
   var rebuilt=[];
   for(var i=0;i<bits.length;i++){
    if(i%2===1&&i+1<bits.length)rebuilt.push(bits[i]+" "+bits[i+1]),i++;
    else if(bits[i])rebuilt.push(bits[i]);
   }
-  dgPackPhrases(rebuilt,95).forEach(function(x){finer.push(x)});
+  dgPackPhrases(rebuilt,140).forEach(function(x){finer.push(x)});
  });
  var out=[];
  finer.forEach(function(part){
-  while(part.length>130){ /* last resort: break at a word boundary */
-   var cut=part.lastIndexOf(" ",95);
-   if(cut<40)cut=part.indexOf(" ",60);
-   if(cut<1)break;
+  while(part.length>160){ /* last resort: break at a word boundary */
+   var cut=part.lastIndexOf(" ",150);
+   if(cut<60)cut=part.indexOf(" ",80);
+   if(cut<1)cut=160; /* one very long word: hard cut, never over-long */
    out.push(part.slice(0,cut).trim());
    part=part.slice(cut+1).trim();
   }
@@ -694,11 +700,12 @@ function dgStopProgress(){
 }
 
 /* ---------- ZERO AIR GAP engine ----------
-   Every remaining sentence is queued into speechSynthesis in one go at
-   Play (and at every seek / speed / language / voice change). The next
-   utterance is therefore already queued before the current one ends.
-   There are no pause timers between sentences and visuals never wait:
-   each utterance's onstart swaps scene + subtitle under continuous speech. */
+   A rolling window of the next few chunks sits in speechSynthesis at
+   all times, refilled the moment a chunk ends, so the next phrase is
+   already queued before the current one finishes — with no air gap,
+   and without the whole-lecture queue Android TTS drops. There are no
+   pause timers between sentences and visuals never wait: each
+   utterance's onstart swaps scene + subtitle under continuous speech. */
 function dgClearCaptionTimer(){
  if(DG.captionTimer){clearTimeout(DG.captionTimer);DG.captionTimer=null}
 }
@@ -707,7 +714,226 @@ function dgClearWatchdog(){
 }
 function dgCancelSpeech(){
  DG.queueActive=false;DG.utterances=[];
+ if(DG.run){dgClearRunTimers(DG.run);DG.run=null}
  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+}
+function dgClearRunTimers(run){
+ if(run.watchdogTimer){clearTimeout(run.watchdogTimer);run.watchdogTimer=null}
+ if(run.startTimer){clearTimeout(run.startTimer);run.startTimer=null}
+ if(run.refillTimer){clearTimeout(run.refillTimer);run.refillTimer=null}
+ if(run.idleTimer){clearInterval(run.idleTimer);run.idleTimer=null}
+}
+/* Rolling-window speech runner (lecture, read mode and voice test all
+   share it). Only the next DG_WINDOW chunks sit in speechSynthesis at
+   any moment — pre-queuing a whole lecture makes Android TTS drop
+   utterances, and one-at-a-time opens an air gap. Three queued chunks
+   keep speech continuous while each chunk end refills the window.
+   Every callback checks the run token (DG.seq): seek / speed /
+   language / voice changes cancel first and bump the token, so stale
+   callbacks from the old voice can never overlap, repeat or skip. */
+var DG_WINDOW=3;
+function dgRunIsLive(run){return DG.run===run&&run.seq===DG.seq&&!run.paused}
+function dgArmWatchdog(run,pos){
+ if(run.watchdogTimer)clearTimeout(run.watchdogTimer);
+ var entry=run.plan[pos];if(!entry)return;
+ /* Generous ceiling for this chunk: ~110ms per character at rate 1
+    plus grace. A healthy chunk always ends well before this; only a
+    chunk stuck without end/error (speaking stuck true, or silently
+    dropped) ever reaches it. */
+ var ms=Math.min(60000,Math.max(8000,entry.text.length*95/run.rate))+5000;
+ run.watchdogTimer=setTimeout(function(){
+  if(!dgRunIsLive(run))return;
+  if(run.current!==pos)return; /* speech moved on: not stuck */
+  dgRecoverStuck(run,pos);
+ },ms);
+}
+function dgRecoverStuck(run,pos){
+ /* Restart cleanly from the stuck chunk; after two failed restarts of
+    the same chunk, skip it so narration can never wedge on one phrase. */
+ run.retries[pos]=(run.retries[pos]||0)+1;
+ var from=run.retries[pos]>2?pos+1:pos;
+ DG.seq++;run.seq=DG.seq;
+ dgClearRunTimers(run);
+ run.queued={};DG.utterances=[];run.current=null;run.next=from;
+ run.chunkStartedAt=Date.now();run.idleChecks=0;
+ try{speechSynthesis.cancel()}catch(e){}
+ if(from>=run.plan.length){dgFinishRun(run);return}
+ run.refillTimer=setTimeout(function(){
+  if(dgRunIsLive(run))dgRefillRun(run);
+ },80);
+}
+function dgFinishRun(run){
+ if(DG.run!==run)return;
+ dgClearRunTimers(run);
+ DG.run=null;DG.queueActive=false;DG.utterances=[];
+ var done=run.onDone;run.onDone=null;
+ if(done)done();
+}
+function dgChunkDone(run,pos,failed){
+ if(!dgRunIsLive(run))return;
+ run.startedAny=true;run.chunkStartedAt=Date.now();run.idleChecks=0;
+ if(run.startTimer){clearTimeout(run.startTimer);run.startTimer=null}
+ delete run.queued[pos];
+ DG.utterances=Object.keys(run.queued).map(function(k){return run.queued[k]});
+ if(pos>=run.plan.length-1){dgFinishRun(run);return}
+ /* Some Android engines skip onstart: advance scene/subtitle and the
+    watchdog from the previous chunk's end, so sync never lags. */
+ if(run.current===pos||run.current==null){
+  var nextEntry=run.plan[pos+1];
+  run.current=pos+1;
+  if(nextEntry&&run.onScene&&nextEntry.firstOfScene&&nextEntry.idx!==run.renderedIdx){
+   run.renderedIdx=nextEntry.idx;run.onScene(nextEntry.idx);
+  }
+  dgArmWatchdog(run,pos+1);
+ }
+ dgRefillRun(run);
+}
+function dgRefillRun(run){
+ if(!dgRunIsLive(run))return;
+ while(Object.keys(run.queued).length<DG_WINDOW&&run.next<run.plan.length){
+  dgEnqueueChunk(run,run.next);
+  run.next++;
+ }
+ try{speechSynthesis.resume()}catch(e){}
+}
+function dgEnqueueChunk(run,pos){
+ var entry=run.plan[pos];
+ var u=new SpeechSynthesisUtterance(entry.text);
+ u.lang=run.lang;u.voice=run.voice;
+ u.rate=run.rate;u.pitch=1;u.volume=1; /* pitch never shifted */
+ run.queued[pos]=u; /* keep the reference: GC'd utterances lose events */
+ DG.utterances.push(u);
+ u.onstart=function(){
+  if(!dgRunIsLive(run))return;
+  run.startedAny=true;run.current=pos;
+ run.chunkStartedAt=Date.now();run.idleChecks=0;
+  if(run.startTimer){clearTimeout(run.startTimer);run.startTimer=null}
+  dgArmWatchdog(run,pos);
+  if(run.onScene&&(entry.firstOfScene||entry.idx!==run.renderedIdx)){
+   run.renderedIdx=entry.idx;run.onScene(entry.idx);
+  }
+ };
+ u.onend=function(){dgChunkDone(run,pos,false)};
+ u.onerror=function(ev){
+  if(!dgRunIsLive(run))return;
+  var err=ev&&ev.error;
+  if(err==="interrupted"||err==="canceled")return; /* our own cancel */
+  if(!run.startedAny&&run.onNeverStarted){dgNeverStarted(run);return}
+  dgChunkDone(run,pos,true); /* skip the failed chunk, keep narrating */
+ };
+ speechSynthesis.speak(u);
+}
+function dgNeverStarted(run){
+ /* The voice never began (dropped first queue, or engine refusal):
+    retry the whole run once from the same place, then hand over to
+    the caller's fallback (captions for a lecture) — never a stuck UI. */
+ if(run.neverStartedRetries<1){
+  run.neverStartedRetries++;
+  DG.seq++;run.seq=DG.seq;
+  dgClearRunTimers(run);
+  run.queued={};DG.utterances=[];run.current=null;run.next=run.fromPos;
+  try{speechSynthesis.cancel()}catch(e){}
+  run.refillTimer=setTimeout(function(){
+   if(!dgRunIsLive(run))return;
+   dgRefillRun(run);dgArmStartWatchdog(run);
+  },120);
+  return;
+ }
+ var fallback=run.onNeverStarted;run.onNeverStarted=null;
+ dgClearRunTimers(run);
+ if(DG.run===run){DG.run=null;DG.queueActive=false;DG.utterances=[]}
+ try{speechSynthesis.cancel()}catch(e){}
+ if(fallback)fallback();
+}
+function dgArmStartWatchdog(run){
+ if(run.startTimer)clearTimeout(run.startTimer);
+ run.startTimer=setTimeout(function(){
+  if(!dgRunIsLive(run)||run.startedAny)return;
+  /* Busy but never started is just as stuck as idle: recover either way. */
+  dgNeverStarted(run);
+ },3500);
+}
+function dgStartRun(opts){
+ var wasBusy=false;
+ try{wasBusy=!!(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))}catch(e){}
+ dgCancelSpeech();
+ var run={
+  seq:++DG.seq,kind:opts.kind,plan:opts.plan,voice:opts.voice,
+  lang:opts.lang,rate:opts.rate,next:0,fromPos:0,current:null,
+  queued:{},paused:false,startedAny:false,neverStartedRetries:0,
+  retries:{},renderedIdx:opts.renderedIdx,
+  onScene:opts.onScene||null,onDone:opts.onDone||null,
+  onNeverStarted:opts.onNeverStarted||null,
+  watchdogTimer:null,startTimer:null,refillTimer:null,idleTimer:null,
+  chunkStartedAt:Date.now(),idleChecks:0
+ };
+ DG.run=run;DG.queueActive=true;
+ /* Fast drop detector: if the engine goes completely idle mid-run
+    (not speaking, nothing pending) for a couple of seconds with no
+    end event, the queue was silently dropped — restart from the
+    current chunk at once instead of waiting out the long watchdog.
+    Skipped while the tab is hidden, where timers are throttled. */
+ run.idleTimer=setInterval(function(){
+  if(!dgRunIsLive(run)||!run.startedAny)return;
+  if(typeof document!=="undefined"&&document.hidden)return;
+  var busy=false;
+  try{busy=!!(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
+  if(busy||Date.now()-run.chunkStartedAt<2000){run.idleChecks=0;return}
+  if(++run.idleChecks>=2){
+   run.idleChecks=0;
+   var pos=run.current;
+   if(pos==null){
+    var keys=Object.keys(run.queued).map(Number);
+    pos=keys.length?Math.min.apply(null,keys):run.next;
+   }
+   if(pos<run.plan.length)dgRecoverStuck(run,pos);
+  }
+ },1000);
+ DG.lastQueue={voice:opts.voice.name,lang:opts.lang,rate:opts.rate,
+  pitch:1,quality:DG.quality,chunks:opts.plan.length,window:DG_WINDOW,
+  maxChunk:opts.plan.reduce(function(m,x){return Math.max(m,x.text.length)},0),
+  scenes:opts.scenes,test:!!opts.test,
+  texts:opts.plan.map(function(x){return x.text})};
+ /* After a cancel, Chrome Android can drop an utterance spoken in the
+    same tick; a breath of 70ms on a change (never between chunks)
+    makes the new voice start reliably. */
+ if(wasBusy){
+  run.refillTimer=setTimeout(function(){
+   if(dgRunIsLive(run)){dgRefillRun(run);dgArmStartWatchdog(run)}
+  },70);
+ }else{
+  dgRefillRun(run);dgArmStartWatchdog(run);
+ }
+ return run;
+}
+/* Pause that works everywhere: speechSynthesis.pause() is unreliable
+   (notably Chrome Android), so pause cancels and remembers the current
+   chunk; resume speaks that same chunk again from its start. Chunks
+   are short, so the repeat is a phrase at most. */
+function dgPauseRun(){
+ var run=DG.run;if(!run||run.paused)return false;
+ var pos=run.current;
+ if(pos==null){
+  var keys=Object.keys(run.queued).map(Number);
+  pos=keys.length?Math.min.apply(null,keys):run.next;
+ }
+ run.paused=true;run.fromPos=Math.min(pos,run.plan.length-1);
+ run.next=run.fromPos;run.current=null;run.queued={};DG.utterances=[];
+ DG.seq++;run.seq=DG.seq; /* stale callbacks from the cancelled queue */
+ dgClearRunTimers(run);
+ try{speechSynthesis.cancel()}catch(e){}
+ return true;
+}
+function dgResumeRun(){
+ var run=DG.run;if(!run||!run.paused)return false;
+ run.paused=false;run.startedAny=false;run.neverStartedRetries=0;
+ run.chunkStartedAt=Date.now();run.idleChecks=0;
+ run.next=run.fromPos;run.current=null;
+ DG.seq++;run.seq=DG.seq;
+ run.refillTimer=setTimeout(function(){
+  if(dgRunIsLive(run)){dgRefillRun(run);dgArmStartWatchdog(run)}
+ },70);
+ return true;
 }
 function dgQueueVoice(fromIdx,isRetry){
  var lec=dgLecture();if(!lec)return;
@@ -721,17 +947,10 @@ function dgQueueVoice(fromIdx,isRetry){
   dgStartCaptionMode(fromIdx);
   return;
  }
- var seq=++DG.seq;
  dgClearCaptionTimer();dgClearWatchdog();
- dgCancelSpeech();
- DG.mode="voice";DG.queueActive=true;if(!isRetry)DG.watchdogRetries=0;
+ DG.mode="voice";if(!isRetry)DG.watchdogRetries=0;
  DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
  dgRenderScene(fromIdx);
- var started=false;
- var rate=dgSpeechRate(true); /* one steady rate for every phrase */
- /* Build the whole phrase plan first, then pre-queue every phrase of
-    every remaining scene in one go: zero air gap, subtitles change on
-    the first phrase of each scene under continuous speech. */
  var plan=[];
  for(var i=fromIdx;i<lecVid.scenes.length;i++){
   var chunks=dgSpeechChunks(prep.texts[i]||dgSpokenText(i),prep.spokenCode);
@@ -740,56 +959,22 @@ function dgQueueVoice(fromIdx,isRetry){
   });
  }
  if(!plan.length){dgStartCaptionMode(fromIdx);return}
- DG.lastQueue={voice:pick.voice.name,lang:dgBcpFor(prep.spokenCode),
-  rate:rate,pitch:1,quality:DG.quality,chunks:plan.length,
-  scenes:lecVid.scenes.length-fromIdx,
-  texts:plan.map(function(x){return x.text})};
- var renderedIdx=fromIdx;
- plan.forEach(function(entry,k){
-  var u=new SpeechSynthesisUtterance(entry.text);
-  u.lang=dgBcpFor(prep.spokenCode);
-  u.voice=pick.voice;
-  u.rate=rate;u.pitch=1;u.volume=1; /* pitch never shifted */
-  u.onstart=function(){
-   if(seq!==DG.seq)return;
-   started=true;dgClearWatchdog();
-   if(entry.firstOfScene||entry.idx!==renderedIdx){
-    renderedIdx=entry.idx;
-    DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
-    dgRenderScene(entry.idx);
-   }
-  };
-  u.onend=function(){
-   if(seq!==DG.seq)return;
-   if(k===plan.length-1)dgFinishLecture();
-  };
-  u.onerror=function(ev){
-   if(seq!==DG.seq)return;
-   if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;
-   if(k===plan.length-1&&started)dgFinishLecture();
-  };
-  DG.utterances.push(u);
-  speechSynthesis.speak(u); /* pre-queued: zero air gap */
- });
- try{speechSynthesis.resume()}catch(e){}
- /* Watchdog only for a voice that never starts (some phones silently
-    drop the first queue after cancel). It never inserts a pause between
-    sentences: it either re-queues once or hands over to captions. */
- DG.watchdog=setTimeout(function(){
-  if(seq!==DG.seq||started||!lecVid.playing)return;
-  var busy=false;
-  try{busy=!!(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
-  if(busy)return;
-  if(DG.watchdogRetries<1){
-   DG.watchdogRetries++;
-   var retryIdx=DG.currentIdx;
-   dgQueueVoice(retryIdx,true);
-   return;
+ dgStartRun({
+  kind:"lecture",plan:plan,voice:pick.voice,
+  lang:dgBcpFor(prep.spokenCode),rate:dgSpeechRate(true),
+  scenes:lecVid.scenes.length-fromIdx,renderedIdx:fromIdx,
+  onScene:function(idx){
+   DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
+   dgRenderScene(idx);
+  },
+  onDone:function(){dgFinishLecture()},
+  onNeverStarted:function(){
+   var note=document.getElementById("lecVidVoiceNote");
+   if(note)note.textContent=dgNote("voiceDidNotStart");
+   DG.mode=null;
+   dgStartCaptionMode(DG.currentIdx);
   }
-  var note=document.getElementById("lecVidVoiceNote");
-  if(note)note.textContent=dgNote("voiceDidNotStart");
-  dgStartCaptionMode(DG.currentIdx);
- },3000);
+ });
 }
 function dgStartCaptionMode(fromIdx){
  DG.mode="caption";DG.queueActive=false;
@@ -849,9 +1034,7 @@ function dgPauseLecture(){
  DG.sceneBaseElapsed=dgSceneElapsed();
  lecVid.playing=false;
  dgClearCaptionTimer();dgStopProgress();
- if(DG.mode==="voice"&&window.speechSynthesis){
-  try{speechSynthesis.pause()}catch(e){}
- }
+ if(DG.mode==="voice")dgPauseRun(); /* cancel + remember chunk (pause() is unreliable) */
  if(lecVid.id&&lecVid.t>2)lecPos[lecVid.id]=dgCurrentTime();
  dgUpdateBar();
 }
@@ -860,17 +1043,7 @@ function dgResumeLecture(){
  DG.sceneStartedAt=Date.now();
  dgStartProgress();dgUpdateBar();
  if(DG.mode==="caption"){dgCaptionStep(DG.currentIdx);return}
- if(DG.mode==="voice"&&DG.queueActive&&window.speechSynthesis){
-  try{speechSynthesis.resume()}catch(e){}
-  var seq=DG.seq;
-  setTimeout(function(){
-   if(seq!==DG.seq||!lecVid.playing||DG.mode!=="voice")return;
-   var busy=false;
-   try{busy=!!(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
-   if(!busy)dgQueueVoice(DG.currentIdx); /* engine dropped the queue: restart sentence */
-  },450);
-  return;
- }
+ if(DG.mode==="voice"&&DG.run&&DG.run.kind==="lecture"&&dgResumeRun())return;
  dgStartFrom(DG.currentIdx);
 }
 lecVidPlayPause=function(){
@@ -964,13 +1137,11 @@ window.dgVoiceTestLang=function(code){
  DG.testing=true;
  try{speechSynthesis.cancel()}catch(e){}
  /* The test uses exactly the lecture settings: same ranked voice,
-    same cleaned short phrases, same steady rate, pitch 1.0. */
+    same cleaned short phrases, same steady rate, pitch 1.0, and the
+    same rolling-window runner. */
  var testChunks=dgSpeechChunks(DG_SAMPLE[code]||DG_SAMPLE.en,code);
  if(!testChunks.length)testChunks=[DG_SAMPLE[code]||DG_SAMPLE.en];
  var testRate=dgSpeechRate(false);
- DG.lastQueue={voice:pick.voice.name,lang:dgBcpFor(code),rate:testRate,
-  pitch:1,quality:DG.quality,chunks:testChunks.length,test:true,
-  texts:testChunks.slice()};
  function after(){
   if(!DG.testing)return;
   DG.testing=false;
@@ -981,14 +1152,12 @@ window.dgVoiceTestLang=function(code){
    if(lecVid.playing)dgQueueVoice(DG.currentIdx);
   }
  }
- testChunks.forEach(function(text,k){
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang=dgBcpFor(code);u.voice=pick.voice;
-  u.rate=testRate;u.pitch=1;u.volume=1;
-  if(k===testChunks.length-1){u.onend=after;u.onerror=after}
-  speechSynthesis.speak(u); /* pre-queued, like the lecture */
+ dgStartRun({
+  kind:"test",test:true,voice:pick.voice,lang:dgBcpFor(code),
+  rate:testRate,renderedIdx:-1,
+  plan:testChunks.map(function(text){return {idx:-1,text:text,firstOfScene:false}}),
+  onDone:after,onNeverStarted:after
  });
- try{speechSynthesis.resume()}catch(e){}
  if(note){
   var msg=dgLangName(code)+" · "+(pref.gender==="male"?dgT("men"):dgT("women"))
    +" · "+pick.voice.name+" · "+dgT(DG.quality==="normal"?"normal":"clear");
@@ -1006,7 +1175,7 @@ lecVoiceTest=function(){
  window.dgVoiceTestLang(dgCode());
 };
 
-/* ---------- Read-mode listening: same pre-queued continuous narration ---------- */
+/* ---------- Read-mode listening: same rolling-window narration ---------- */
 function dgRestartRead(){
  if(typeof curLec!=="undefined"&&curLec!=null){
   readSpeak.on=false;readSpeak.paused=false;
@@ -1018,18 +1187,12 @@ readListenToggle=function(id){
   var n=document.getElementById("narrNote");if(n)n.textContent=nv("noVoice");return;
  }
  if(readSpeak.on&&!readSpeak.paused){
-  try{speechSynthesis.pause()}catch(e){}
+  dgPauseRun(); /* cancel + remember chunk; resume repeats that phrase */
   readSpeak.paused=true;readListenBtn();return;
  }
  if(readSpeak.on&&readSpeak.paused){
-  try{speechSynthesis.resume()}catch(e){}
   readSpeak.paused=false;readListenBtn();
-  setTimeout(function(){
-   if(!readSpeak.on||readSpeak.paused)return;
-   var busy=false;
-   try{busy=!!(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
-   if(!busy)dgRestartRead();
-  },450);
+  if(!(DG.run&&DG.run.kind==="read"&&dgResumeRun()))dgRestartRead();
   return;
  }
  var lec=LECTURES.filter(function(x){return x.id===id})[0];if(!lec)return;
@@ -1049,27 +1212,28 @@ readListenToggle=function(id){
    if(note)note.textContent=dgVoiceNoteText();
    return;
   }
-  dgCancelSpeech();
-  DG.utterances=[];
   var readPlan=[];
-  prep.texts.forEach(function(text){
-   dgSpeechChunks(text,prep.spokenCode).forEach(function(c){readPlan.push(c)});
+  prep.texts.forEach(function(text,i){
+   dgSpeechChunks(text,prep.spokenCode).forEach(function(c,j){
+    readPlan.push({idx:i,text:c,firstOfScene:j===0});
+   });
   });
-  var readRate=dgSpeechRate(false);
-  DG.lastQueue={voice:pick.voice.name,lang:dgBcpFor(prep.spokenCode),
-   rate:readRate,pitch:1,quality:DG.quality,chunks:readPlan.length,
-   texts:readPlan.slice()};
-  readPlan.forEach(function(text,i){
-   var u=new SpeechSynthesisUtterance(text);
-   u.lang=dgBcpFor(prep.spokenCode);u.voice=pick.voice;
-   u.rate=readRate;u.pitch=1;u.volume=1;
-   if(i===readPlan.length-1)u.onend=function(){
+  if(!readPlan.length){
+   readSpeak.on=false;readSpeak.paused=false;readListenBtn();return;
+  }
+  dgStartRun({
+   kind:"read",plan:readPlan,voice:pick.voice,
+   lang:dgBcpFor(prep.spokenCode),rate:dgSpeechRate(false),
+   scenes:prep.texts.length,renderedIdx:-1,
+   onDone:function(){
     readSpeak.on=false;readSpeak.paused=false;readListenBtn();
-   };
-   DG.utterances.push(u);
-   speechSynthesis.speak(u); /* whole lecture pre-queued: zero air gap */
+   },
+   onNeverStarted:function(){
+    readSpeak.on=false;readSpeak.paused=false;readListenBtn();
+    var note=document.getElementById("narrNote");
+    if(note)note.textContent=dgNote("voiceDidNotStart");
+   }
   });
-  try{speechSynthesis.resume()}catch(e){}
  });
 };
 readListenStop=function(){
@@ -1131,8 +1295,15 @@ if(typeof window.applyLang==="function"){
 }
 if(window.speechSynthesis&&speechSynthesis.addEventListener){
  speechSynthesis.addEventListener("voiceschanged",function(){
-  if(dgAllVoices().length===DG.lastVoiceCount)return;
-  if(document.getElementById("dgNarrWrap"))dgRefreshVoiceUI();
+  /* Refresh on every change (a same-count swap still matters), but
+     debounced: Android fires this in bursts while voices load. A
+     playing lecture keeps its voice; the list is for the next start. */
+  if(DG.voiceRefreshTimer)clearTimeout(DG.voiceRefreshTimer);
+  DG.voiceRefreshTimer=setTimeout(function(){
+   DG.voiceRefreshTimer=null;
+   if(document.getElementById("dgNarrWrap"))dgRefreshVoiceUI();
+   else DG.lastVoiceCount=dgAllVoices().length;
+  },250);
  });
 }
 document.addEventListener("keydown",function(e){
@@ -1170,9 +1341,16 @@ window.dgVoiceDebug={
  },
  rate:function(){return dgSpeechRate(true)},
  quality:function(){return DG.quality},
- lastQueue:function(){return DG.lastQueue}
+ lastQueue:function(){return DG.lastQueue},
+ run:function(){
+  var r=DG.run;if(!r)return null;
+  return {kind:r.kind,plan:r.plan.length,next:r.next,current:r.current,
+   queued:Object.keys(r.queued).length,paused:r.paused,
+   startedAny:r.startedAny,window:DG_WINDOW};
+ }
 };
 /* warm the voice list so the first Play never waits for it */
 dgAllVoices();
 DG.lastVoiceCount=dgAllVoices().length;
 })();
+
