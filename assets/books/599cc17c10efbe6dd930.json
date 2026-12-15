@@ -1,0 +1,592 @@
+{
+ "veda": "Kavya · Udbhata",
+ "extentEn": "6 vargas · 41 alankaras · 75 karikas · complete karika text",
+ "extentHi": "6 वर्ग · 41 अलङ्कार · 75 कारिकाएँ · संपूर्ण कारिका-पाठ",
+ "nounEn": "karikas",
+ "nounHi": "कारिकाएँ",
+ "nounSEn": "Karika",
+ "nounSHi": "कारिका",
+ "noteEn": "Complete karika text of Udbhata's Kavyalankarasarasangraha, also called Kavyalankarasangraha (Bhatta Udbhata, sabhapati of King Jayapida of Kashmir, whose reign Kalhana's Rajatarangini places in 779–813 CE; he also wrote a commentary, now lost, on Bhamaha's Kavyalankara, and a Kumarasambhava poem, also lost): all six vargas and their 75 numbered karikas (23 + 13 + 5 + 10 + 16 + 8 in the numbering followed here), defining 41 alankaras — from punaruktavadabhasa, the anuprasas and rupaka through upama, akshepa, arthantaranyasa, utpreksha, preyas and rasavat with the nine rasas including shanta, apahnuti, virodha, sankara and parivritti, to ananvaya, sasandeha, samsrishti, bhavika, kavyalinga and drishtanta. Base text: the GRETIL e-text of the Kavyalankarasarasangraha with Induraja's Laghuvritti (input by members of the Sansnet project; missing passages supplied from Narayana Daso Banhatti's edition, Poona 1925, Bombay Sanskrit and Prakrit Series 79), from which Udbhata's karikas alone are taken here. The karikas were proofread one by one against Banhatti's printed edition (Bhandarkar Oriental Research Institute, Poona, 1925; public domain), and clear conversion slips in the e-text were corrected in Devanagari and IAST together — for example parusha for the e-text's parasha at 1.4, varnair and gramya vrittim at 1.6, vicyutaih at 1.17, arthantaranyasa and prashamsa at 2.5, vyatireka at 2.8, vaco and atishayokti at 2.11, preyo rasavad urjasvi at 4.1, karuna at 4.4, visheshokti at 5.4, vishishtaih at 5.16, tenaiva at 6.4, pratipadyeta at 6.7 and shunya at 6.8. Numbering: Banhatti numbers the karikas within each varga and also continuously (the last is 75); a few karikas are split in the commentary, an unnumbered half or quarter line standing before the numbered line that completes it (1.3, 2.3, 2.5, 3.4, 5.12) — those lines are joined here into their numbered karika so that no karika text is lost. Secondary summaries often describe the work as 79 verses; that is not Banhatti's numbering and is disclosed rather than followed. Commentary, honestly: Pratiharenduraja's Laghuvritti (Induraja, about the 10th century, a pupil of Mukula), with its 94-odd example verses mostly from Udbhata's lost Kumarasambhava, is not reproduced here — this is the complete karika text only, and the commentary remains awaited for a fuller edition; Induraja's three opening verses are likewise left aside. This is a cleaned reading text, not a critical edition; the printed Banhatti page remains the final authority, and meaning is given as section summaries only, honestly labelled.",
+ "noteHi": "उद्भट के काव्यालङ्कारसारसंग्रह, जिसे काव्यालङ्कारसंग्रह भी कहा जाता है, का संपूर्ण कारिका-पाठ (भट्ट उद्भट, कश्मीर-नरेश जयापीड के सभापति, जिनका राज्यकाल कल्हण की राजतरङ्गिणी के अनुसार 779–813 ई. है; उन्होंने भामह के काव्यालङ्कार पर टीका, जो अब लुप्त है, और कुमारसंभव काव्य, जो भी लुप्त है, लिखा था): सभी छह वर्ग और उनकी 75 संख्याङ्कित कारिकाएँ (यहाँ अपनाई गणना में 23 + 13 + 5 + 10 + 16 + 8), 41 अलङ्कारों का लक्षण करती हुई — पुनरुक्तवदाभास, अनुप्रासों और रूपक से उपमा, आक्षेप, अर्थान्तरन्यास, उत्प्रेक्षा, प्रेयस् और शान्त सहित नौ रसों वाले रसवत्, अपह्नुति, विरोध, संकर और परिवृत्ति होते हुए अनन्वय, ससंदेह, संसृष्टि, भाविक, काव्यलिङ्ग और दृष्टान्त तक। आधार-पाठ: इन्दुराज की लघुवृत्ति सहित काव्यालङ्कारसारसंग्रह का GRETIL ई-पाठ (Sansnet परियोजना के सदस्यों द्वारा प्रविष्ट; लुप्त अंश नारायण दासो बणहट्टी के संस्करण, पूना 1925, Bombay Sanskrit and Prakrit Series 79, से पूरित), जिसमें से यहाँ केवल उद्भट की कारिकाएँ ली गई हैं। कारिकाओं का एक-एक कर बणहट्टी के मुद्रित संस्करण (भाण्डारकर प्राच्यविद्या संशोधन मन्दिर, पूना, 1925; सार्वजनिक क्षेत्र) से मिलान किया गया, और ई-पाठ की स्पष्ट रूपान्तरण-त्रुटियाँ देवनागरी और IAST दोनों में सुधारी गईं — उदाहरणतः 1.4 में ई-पाठ के 'परषा' के स्थान पर 'परुषा', 1.6 में 'वर्णैर्' और 'ग्राम्यां वृत्तिं', 1.17 में 'विच्युतैः', 2.5 में 'अर्थान्तरन्यास' और 'प्रशंसा', 2.8 में 'व्यतिरेक', 2.11 में 'वचो' और 'अतिशयोक्ति', 4.1 में 'प्रेयो रसवद् ऊर्जस्वि', 4.4 में 'करुण', 5.4 में 'विशेषोक्ति', 5.16 में 'विशिष्टैः', 6.4 में 'तेनैव', 6.7 में 'प्रतिपद्येत' और 6.8 में 'शून्य'। गणना: बणहट्टी कारिकाओं को प्रत्येक वर्ग के भीतर और सतत रूप से भी गिनते हैं (अन्तिम 75 है); कुछ कारिकाएँ टीका में विभक्त हैं, असंख्याङ्कित अर्ध या पाद पंक्ति उस संख्याङ्कित पंक्ति से पहले आती है जो उसे पूरा करती है (1.3, 2.3, 2.5, 3.4, 5.12) — वे पंक्तियाँ यहाँ अपनी संख्याङ्कित कारिका में जोड़ दी गई हैं ताकि कोई कारिका-पाठ न छूटे। गौण सारांश प्रायः ग्रन्थ को 79 श्लोकों का बताते हैं; वह बणहट्टी की गणना नहीं है और उसका अनुसरण न कर उसे प्रकट किया गया है। टीका के विषय में ईमानदारी से: प्रतीहारेन्दुराज की लघुवृत्ति (इन्दुराज, लगभग दसवीं शताब्दी, मुकुल के शिष्य), उद्भट के लुप्त कुमारसंभव से लिए गए उसके लगभग 94 उदाहरण-श्लोकों सहित, यहाँ नहीं दी गई है — यह केवल संपूर्ण कारिका-पाठ है, और टीका पूर्णतर संस्करण के लिए प्रतीक्षित है; इन्दुराज के तीन प्रारम्भिक श्लोक भी छोड़ दिए गए हैं। यह स्वच्छ पठन-पाठ है, आलोचनात्मक संस्करण नहीं; बणहट्टी का मुद्रित पृष्ठ ही अन्तिम प्रमाण है, और अर्थ केवल खण्ड-सार के रूप में, ईमानदारी से चिह्नित कर, दिया गया है।",
+ "sections": [
+  {
+   "en": "Varga 1 — Punaruktavadabhasa to Prativastupama: Sound, Rupaka, Dipaka and Upama",
+   "hi": "वर्ग 1 — पुनरुक्तवदाभास से प्रतिवस्तूपमा तक: शब्द, रूपक, दीपक और उपमा",
+   "dev": "प्रथमो वर्गः",
+   "sumEn": "English summary — The first varga lists eight figures (1.1–1.2) and defines them in turn: punaruktavadabhasa, words of different form that seem to say the same thing, and chekanuprasa, the repetition of pairs of like-sounding syllable-groups (1.3); anuprasa in the three vrittis, parusha, upanagarika and gramya, called komala (1.4–1.7); latanuprasa, repetition of word or words with a different purport (1.8–1.10); rupaka in four kinds, samasta-vastu-vishaya and ekadesha-vivarti among them (1.11–1.13); dipaka, where a shared property, with an implied comparison, stands at the beginning, middle or end (1.14); upama, the heart-delighting likeness of upamana and upameya, full and elliptical, expressed by yatha and iva, by sadrisha and the like, in sentence and compound and by suffixes such as kyac, kyang, kvip, namul, vati and kalpap (1.15–1.21); and prativastupama, where the likeness-word is stated for the upameya with the upamana near at hand, yet in the end no word of comparison remains (1.22–1.23). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — प्रथम वर्ग आठ अलङ्कारों की सूची देकर (1.1–1.2) उनका क्रम से लक्षण करता है: पुनरुक्तवदाभास, भिन्न रूप के पदों का एकार्थ-सा आभास, और छेकानुप्रास, सदृश अक्षर-समूहों के युग्मों की आवृत्ति (1.3); परुषा, उपनागरिका और ग्राम्या अर्थात् कोमला — तीन वृत्तियों में अनुप्रास (1.4–1.7); लाटानुप्रास, भिन्न तात्पर्य से शब्द या पदों की पुनरुक्ति (1.8–1.10); चार प्रकार का रूपक, समस्तवस्तुविषय और एकदेशविवर्ति सहित (1.11–1.13); दीपक, जहाँ अन्तर्गत उपमा-धर्म आदि, मध्य या अन्त में रहता है (1.14); उपमा, उपमान-उपमेय का चेतोहारि साधर्म्य — पूर्णा और लुप्ता, यथा-इव से, सदृश आदि से, वाक्य और समास में, क्यच्, क्यङ्, क्विप्, णमुल्, वति और कल्पप् आदि प्रत्ययों से (1.15–1.21); और प्रतिवस्तूपमा, जहाँ उपमान के सन्निधान में उपमेय के लिए साम्यवाची शब्द कहा जाता है, फिर भी अन्त में उपमावाची शब्द नहीं रहता (1.22–1.23)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "1.1",
+     "पुनरुक्तवदाभासं छेकानुप्रास एव च ।\nअनुप्रासस्त्रिधा लाटानुप्रासो रूपकं चतुः ॥",
+     "punaruktavadābhāsaṃ chekānuprāsa eva ca /\nanuprāsastridhā lāṭānuprāso rūpakaṃ catuḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.2",
+     "उपमा दीपकं चैव प्रतिवस्तूपमा तथा ।\nइत्येत एवालङ्कारा वाचां कैश्चिदुदाहृताः ॥",
+     "upamā dīpakaṃ caiva prativastūpamā tathā /\nityeta evālaṅkārā vācāṃ kaiścidudāhṛtāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.3",
+     "पुनरुक्ताभासमभिन्नवस्त्विवोद्भासि भिन्नरूपपदम्।\nछेकानुप्रासस्तु द्वयोर्द्वयोः सुसदृशोक्तिकृतौ ॥",
+     "punaruktābhāsamabhinnavastvivodbhāsi bhinnarūpapadam/\nchekānuprāsastu dvayordvayoḥ susadṛśoktikṛtau //",
+     "",
+     ""
+    ],
+    [
+     "1.4",
+     "शषाभ्यां रेफसंयोगैष्टवर्गेण च योजिता ।\nपरुषा नाम वृत्तिः स्याध्लह्वह्याद्यैश्च संयुता ॥",
+     "śaṣābhyāṃ rephasaṃyogaiṣṭavargeṇa ca yojitā /\nparuṣā nāma vṛttiḥ syādhlahvahyādyaiśca saṃyutā //",
+     "",
+     ""
+    ],
+    [
+     "1.5",
+     "सरूपसंयोगयुतां मूर्ध्नि वर्गान्त्ययोगिभिः ।\nस्पर्शैर्युतां च मन्यन्ते उपनागरिकां बुधाः ॥",
+     "sarūpasaṃyogayutāṃ mūrdhni vargāntyayogibhiḥ /\nsparśairyutāṃ ca manyante upanāgarikāṃ budhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.6",
+     "शेषैर्वर्णैर्यथायोगं कथितां कोमलाख्यया ।\nग्राम्यां वृत्तिं प्रशंसन्ति काव्येष्वादृतबुद्धयः ॥",
+     "śeṣairvarṇairyathāyogaṃ kathitāṃ komalākhyayā /\ngrāmyāṃ vṛttiṃ praśaṃsanti kāvyeṣvādṛtabuddhayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.7",
+     "सरूपव्यञ्जनन्यासं तिसृष्वेतासु वृत्तिषु ।\nपृथक्पृथगनुप्रासमुशन्ति कवयः सदा ॥",
+     "sarūpavyañjananyāsaṃ tisṛṣvetāsu vṛttiṣu /\npṛthakpṛthaganuprāsamuśanti kavayaḥ sadā //",
+     "",
+     ""
+    ],
+    [
+     "1.8",
+     "स्वरूपार्थाविशेषेऽपि पुनरुक्तिः फलान्तरात्।\nशब्दानां वा पदानां वा लाटानुप्रास इष्यते ॥",
+     "svarūpārthāviśeṣe'pi punaruktiḥ phalāntarāt/\nśabdānāṃ vā padānāṃ vā lāṭānuprāsa iṣyate //",
+     "",
+     ""
+    ],
+    [
+     "1.9",
+     "स पदद्वितयस्थित्या द्वयोरेकस्य पूर्ववत्।\nतदन्यस्य स्वतन्त्रत्वाद्द्वयोर्वैकपदाश्रयात्॥",
+     "sa padadvitayasthityā dvayorekasya pūrvavat/\ntadanyasya svatantratvāddvayorvaikapadāśrayāt//",
+     "",
+     ""
+    ],
+    [
+     "1.10",
+     "स्वतन्त्रपदरूपेण द्वयोर्वापि प्रयोगतः ।\nभिद्यतेऽनेकधा भेदैः पादाभ्यासक्रमेण च ॥",
+     "svatantrapadarūpeṇa dvayorvāpi prayogataḥ /\nbhidyate'nekadhā bhedaiḥ pādābhyāsakrameṇa ca //",
+     "",
+     ""
+    ],
+    [
+     "1.11",
+     "श्रुत्या संबन्धविरहाद्यत्पदेन पदान्तरम्।\nगुणवृत्तिप्रधानेन युज्यते रूपकं तु तत्॥",
+     "śrutyā saṃbandhavirahādyatpadena padāntaram/\nguṇavṛttipradhānena yujyate rūpakaṃ tu tat//",
+     "",
+     ""
+    ],
+    [
+     "1.12",
+     "बन्धस्तस्य यतः श्रुत्या श्रुत्यर्थाभ्यां च तेन तत्।\nसमस्तवस्तुविषयमेकदेशविवर्ति च ॥",
+     "bandhastasya yataḥ śrutyā śrutyarthābhyāṃ ca tena tat/\nsamastavastuviṣayamekadeśavivarti ca //",
+     "",
+     ""
+    ],
+    [
+     "1.13",
+     "समस्तवस्तुविषयं मालारूपकमुच्यते ।\nयद्वैकदेशवृत्ति स्यात्पररूपेण रूपणात्॥",
+     "samastavastuviṣayaṃ mālārūpakamucyate /\nyadvaikadeśavṛtti syātpararūpeṇa rūpaṇāt//",
+     "",
+     ""
+    ],
+    [
+     "1.14",
+     "आदिमध्यान्तविषयाः प्राधान्येतरयोगिनः ।\nअन्तर्गतोपमाधर्मा यत्र तद्दीपकं विदुः ॥",
+     "ādimadhyāntaviṣayāḥ prādhānyetarayoginaḥ /\nantargatopamādharmā yatra taddīpakaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.15",
+     "यच्चेतोहारिसाधर्म्यमुपमानोपमेययोः ।\nमिथो विभिन्नकालादिशब्दयोरुपमा तु तत्॥",
+     "yaccetohārisādharmyamupamānopameyayoḥ /\nmitho vibhinnakālādiśabdayorupamā tu tat//",
+     "",
+     ""
+    ],
+    [
+     "1.16",
+     "यथेवशब्दयोगेन सा श्रुत्यान्वयमर्हति ।\nसदृशादिपदाश्लेषादन्यथेत्युदिता द्विधा ॥",
+     "yathevaśabdayogena sā śrutyānvayamarhati /\nsadṛśādipadāśleṣādanyathetyuditā dvidhā //",
+     "",
+     ""
+    ],
+    [
+     "1.17",
+     "संक्षेपाभिहिताप्येषा साम्यवाचकविच्युतैः ।\nसाम्योपमेयतद्वाचिवियोगाच्च निबध्यते ॥",
+     "saṃkṣepābhihitāpyeṣā sāmyavācakavicyutaiḥ /\nsāmyopameyatadvāciviyogācca nibadhyate //",
+     "",
+     ""
+    ],
+    [
+     "1.18",
+     "उपमानोपमेयोक्तौ साम्यतद्वाचिविच्यवात्।\nक्वचित्समासे तद्वाचिविरहेण क्वचिच्च सा ॥",
+     "upamānopameyoktau sāmyatadvācivicyavāt/\nkvacitsamāse tadvāciviraheṇa kvacicca sā //",
+     "",
+     ""
+    ],
+    [
+     "1.19",
+     "तथोपमानादाचारक्यच्प्रत्ययबलोक्तितः ।\nक्वचित्सा कर्तुराचारे क्यङा सा च क्विपा क्वचित्॥",
+     "tathopamānādācārakyacpratyayabaloktitaḥ /\nkvacitsā karturācāre kyaṅā sā ca kvipā kvacit//",
+     "",
+     ""
+    ],
+    [
+     "1.20",
+     "उपमाने कर्मणि वा कर्तरि वा यो णमुल्कषादगतः ।\nतद्वाच्या सा वतिना च कर्म सामान्यवचनेन ॥",
+     "upamāne karmaṇi vā kartari vā yo ṇamulkaṣādagataḥ /\ntadvācyā sā vatinā ca karma sāmānyavacanena //",
+     "",
+     ""
+    ],
+    [
+     "1.21",
+     "षष्ठीसप्तम्यन्ताच्च यो वतिर्नामतः तदभिधाये ।\nकल्पत्प्रभृतिभिरन्यैश्च तद्धितैः सा निबध्यते कविभिः ॥",
+     "ṣaṣṭhīsaptamyantācca yo vatirnāmataḥ tadabhidhāye /\nkalpatprabhṛtibhiranyaiśca taddhitaiḥ sā nibadhyate kavibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.22",
+     "उपमानसंनिधाने साम्यवाच्युच्यते बुधैर्यत्र ।\nउपमेयस्य च कविभिः सा प्रतिवस्तूपमा गदिता ॥",
+     "upamānasaṃnidhāne sāmyavācyucyate budhairyatra /\nupameyasya ca kavibhiḥ sā prativastūpamā gaditā //",
+     "",
+     ""
+    ],
+    [
+     "1.23",
+     "प्राकरणिकेतरत्वस्थित्याइकश्चोपमेयतां लभते ।\nउपमानत्वं चापर इत्युपमावाचिशून्यत्वम्॥",
+     "prākaraṇiketaratvasthityāikaścopameyatāṃ labhate /\nupamānatvaṃ cāpara ityupamāvāciśūnyatvam//",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Varga 2 — Akshepa to Atishayokti",
+   "hi": "वर्ग 2 — आक्षेप से अतिशयोक्ति तक",
+   "dev": "द्वितीयो वर्गः",
+   "sumEn": "English summary — Six figures are listed (2.1). Akshepa is the seeming prohibition of what is desired, made to declare a special point, of what is to be said and of what has been said (2.2–2.3). Arthantaranyasa sets the supporting statement before or after the supported, or in reverse order, with the word hi or otherwise, and is distinct from aprastutaprashamsa and drishtanta because it supports the matter in hand (2.4–2.5). Vyatireka states a special excellence of upamana or upameya, seen or unseen in its ground, and includes the contrast-example with yatha and iva and the play on a shlishta word (2.6–2.8). Vibhavana imagines the fruit when the action is denied, where a remedy is at hand (2.9). Samasokti tells of the uncontextual through a sentence of the contextual with like qualifiers (2.10). Atishayokti is speech whose range, by some ground, passes beyond the world: non-difference in difference, difference in non-difference, and the reversal of cause and effect through swiftness (2.11–2.13). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — छह अलङ्कारों की सूची है (2.1)। आक्षेप इष्ट का विशेष कहने के लिए किया गया निषेध-सा है, वक्ष्यमाण और उक्त दोनों विषयों का (2.2–2.3)। अर्थान्तरन्यास समर्थक वाक्य को समर्थ्य से पहले या पीछे, या विपरीत क्रम से, हि शब्द के साथ या अन्यथा रखता है, और प्रकृत अर्थ का समर्थन करने से अप्रस्तुतप्रशंसा और दृष्टान्त से भिन्न है (2.4–2.5)। व्यतिरेक उपमान या उपमेय के विशेष का उपादान है, निमित्त के दृष्ट या अदृष्ट होने से, और यथा-इव वाले वैधर्म्य-दृष्टान्त तथा श्लिष्ट शब्द के खेल को भी समेटता है (2.6–2.8)। विभावना क्रिया के प्रतिषेध पर फल की भावना है, जहाँ समाधान सुलभ हो (2.9)। समासोक्ति समान विशेषणों वाले प्रकृतार्थ वाक्य से अप्रस्तुत अर्थ का कथन है (2.10)। अतिशयोक्ति वह वाणी है जिसका गोचर किसी निमित्त से लोक का अतिक्रमण करता है: भेद में अनन्यत्व, अभेद में नानात्व, और आशुभाव से कार्य-कारण का पौर्वापर्य-विपर्यय (2.11–2.13)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "2.1",
+     "आक्षेपोऽर्थान्तरन्यासो व्यतिरेको विभावना ।\nसमासातिशयोक्ती चेत्यलङ्कारान्परे विदुः ॥",
+     "ākṣepo'rthāntaranyāso vyatireko vibhāvanā /\nsamāsātiśayoktī cetyalaṅkārānpare viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.2",
+     "प्रतिषेध इवेष्टस्य यो विशेषाभिधित्सया ।\nआक्षेप इति तं सन्तः शंसन्ति कवयः सदा ॥",
+     "pratiṣedha iveṣṭasya yo viśeṣābhidhitsayā /\nākṣepa iti taṃ santaḥ śaṃsanti kavayaḥ sadā //",
+     "",
+     ""
+    ],
+    [
+     "2.3",
+     "वक्ष्यमाणोक्तविषयः स च द्विविध इष्यते ।\nनिषेधेनेव तद्बन्धो विधेयस्य च कीर्तितः ॥",
+     "vakṣyamāṇoktaviṣayaḥ sa ca dvividha iṣyate /\nniṣedheneva tadbandho vidheyasya ca kīrtitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.4",
+     "समर्थकस्य पूर्वं यद्वचोऽन्यस्य च पृष्ठतः ।\nविपर्ययेण वा यद्स्याद्धिशब्दोक्त्यान्यथापि वा ॥",
+     "samarthakasya pūrvaṃ yadvaco'nyasya ca pṛṣṭhataḥ /\nviparyayeṇa vā yadsyāddhiśabdoktyānyathāpi vā //",
+     "",
+     ""
+    ],
+    [
+     "2.5",
+     "ज्ञेयः सोऽर्थान्तरन्यासः प्रकृतार्थसमर्थनात्।\nअप्रस्तुतप्रशंसाया दृष्टान्ताच्च पृथक्स्थितः ॥",
+     "jñeyaḥ so'rthāntaranyāsaḥ prakṛtārthasamarthanāt/\naprastutapraśaṃsāyā dṛṣṭāntācca pṛthaksthitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.6",
+     "विशेषोपादानं यद्स्यादुपमानोपमेययोः ।\nनिमित्तादृष्टिदृष्टिभ्यां व्यतिरेको द्विधा तु सः ॥",
+     "viśeṣopādānaṃ yadsyādupamānopameyayoḥ /\nnimittādṛṣṭidṛṣṭibhyāṃ vyatireko dvidhā tu saḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.7",
+     "यो वैधर्म्येण दृष्टान्तो यथेवादिसमन्वितः ।\nव्यतिरेकोऽत्र सोऽपीष्टो विशेषापादनान्वयात्॥",
+     "yo vaidharmyeṇa dṛṣṭānto yathevādisamanvitaḥ /\nvyatireko'tra so'pīṣṭo viśeṣāpādanānvayāt//",
+     "",
+     ""
+    ],
+    [
+     "2.8",
+     "श्लिष्टोक्तियोग्यशब्दस्य पृथक्पृथगुदाहृतौ ।\nविशेषापादनं यद्स्याद्व्यतिरेकः स च स्मृतः ॥",
+     "śliṣṭoktiyogyaśabdasya pṛthakpṛthagudāhṛtau /\nviśeṣāpādanaṃ yadsyādvyatirekaḥ sa ca smṛtaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.9",
+     "क्रियायाः प्रतिषेधे या तत्फलस्य विभावना ।\nज्ञेया विभावनैवासौ समाधौ सुलभे सति ॥",
+     "kriyāyāḥ pratiṣedhe yā tatphalasya vibhāvanā /\njñeyā vibhāvanaivāsau samādhau sulabhe sati //",
+     "",
+     ""
+    ],
+    [
+     "2.10",
+     "प्रकृतार्थेन वाक्येन तत्समानैर्विशेषणैः ।\nअप्रस्तुतार्थकथनं समासोक्तिरुदाहृता ॥",
+     "prakṛtārthena vākyena tatsamānairviśeṣaṇaiḥ /\naprastutārthakathanaṃ samāsoktirudāhṛtā //",
+     "",
+     ""
+    ],
+    [
+     "2.11",
+     "निमित्ततो यद्वचो लोकातिक्रान्तगोचरम्।\nमन्यन्तेऽतिशयोक्तिं तामलङ्कारतया बुधाः ॥",
+     "nimittato yadvaco lokātikrāntagocaram/\nmanyante'tiśayoktiṃ tāmalaṅkāratayā budhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.12",
+     "भेदेऽनन्यत्वमन्यत्र नानात्वं यत्र बध्यते ।\nतथा संभाव्यमानार्थनिबन्धेऽतिशयोक्तिगीः ॥",
+     "bhede'nanyatvamanyatra nānātvaṃ yatra badhyate /\ntathā saṃbhāvyamānārthanibandhe'tiśayoktigīḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.13",
+     "कार्यकारणयोर्यत्र पौर्वापर्यविपर्ययात्।\nआशुभावं समालम्ब्य बध्यते सोऽपि पूर्ववत्॥",
+     "kāryakāraṇayoryatra paurvāparyaviparyayāt/\nāśubhāvaṃ samālambya badhyate so'pi pūrvavat//",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Varga 3 — Yathasankhya, Utpreksha and Svabhavokti",
+   "hi": "वर्ग 3 — यथासंख्य, उत्प्रेक्षा और स्वभावोक्ति",
+   "dev": "तृतीयो वर्गः",
+   "sumEn": "English summary — Three figures are listed (3.1). Yathasankhya is the successive mention, in order, of many things of unlike nature that have been set out (3.2). Utpreksha, rich in atishaya, arises where likeness is not intended to be stated as such and, through the joining of another's quality or action, words beginning with iva are used; it is a supposition whose object passes beyond the world, in the imagining of being or non-being, and is spoken with iva and its fellows (3.3–3.4). Svabhavokti is the depiction of the characteristic gestures — the hevakas — of a fawn or the like engaged in its activity (3.5). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — तीन अलङ्कारों की सूची है (3.1)। यथासंख्य उपदिष्ट अनेक असधर्मा अर्थों का क्रमशः अनुनिर्देश है (3.2)। उत्प्रेक्षा, अतिशय से अन्वित, वहाँ होती है जहाँ साम्य-रूप विवक्षित नहीं और अतद्गुण या अतत्क्रिया के योग से इव आदि पदों का प्रयोग होता है; यह लोकातिक्रान्त विषय की, भाव या अभाव के अभिमान से की गई, संभावना है और इव आदि से कही जाती है (3.3–3.4)। स्वभावोक्ति क्रिया में प्रवृत्त मृगशावक आदि के हेवाकों का निबन्धन है (3.5)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "3.1",
+     "यथासंख्यमथोत्प्रेक्षां स्वभावोक्तिं तथैव च ।\nअपरे त्रीनलङ्कारान्गिरामाहुरलङ्कृतौ ॥",
+     "yathāsaṃkhyamathotprekṣāṃ svabhāvoktiṃ tathaiva ca /\napare trīnalaṅkārāngirāmāhuralaṅkṛtau //",
+     "",
+     ""
+    ],
+    [
+     "3.2",
+     "भूयसामुपदिष्टानामर्थानामसधर्माणाम्।\nक्रमशो योऽनुनिर्देशो यथासंख्यं तदुच्यते ॥",
+     "bhūyasāmupadiṣṭānāmarthānāmasadharmāṇām/\nkramaśo yo'nunirdeśo yathāsaṃkhyaṃ taducyate //",
+     "",
+     ""
+    ],
+    [
+     "3.3",
+     "साम्यरूपाविवक्षायां वाच्येवाद्यात्मभिः पदैः ।\nअतद्गुणक्रियायोगादुत्प्रेक्षातिशयान्विता ॥",
+     "sāmyarūpāvivakṣāyāṃ vācyevādyātmabhiḥ padaiḥ /\natadguṇakriyāyogādutprekṣātiśayānvitā //",
+     "",
+     ""
+    ],
+    [
+     "3.4",
+     "लोकातिक्रान्तविषया भावाभावाभिमानतः ।\nसंभावनेयमुत्प्रेक्षा वाच्येवादिभिरुच्यते ॥",
+     "lokātikrāntaviṣayā bhāvābhāvābhimānataḥ /\nsaṃbhāvaneyamutprekṣā vācyevādibhirucyate //",
+     "",
+     ""
+    ],
+    [
+     "3.5",
+     "क्रियायां संप्रवृत्तस्य हेवाकानां निबन्धनम्।\nकस्यचिन्मृगडिम्भादेः स्वभावोक्तिरुदाहृता ॥",
+     "kriyāyāṃ saṃpravṛttasya hevākānāṃ nibandhanam/\nkasyacinmṛgaḍimbhādeḥ svabhāvoktirudāhṛtā //",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Varga 4 — Preyas, Rasavat and the Nine Rasas, Urjasvi to Shlishta",
+   "hi": "वर्ग 4 — प्रेयस्, रसवत् और नौ रस, ऊर्जस्वी से श्लिष्ट तक",
+   "dev": "चतुर्थो वर्गः",
+   "sumEn": "English summary — Seven figures are listed, udatta in two kinds (4.1). Preyas is poetry bound with the indication, through anubhavas and the like, of bhavas such as rati (4.2). Rasavat clearly displays the arising of shringara and the other rasas, resting on their own words, sthayi and sanchari bhavas, vibhavas and abhinaya (4.3); and here the nine rasas of the theatre are named — shringara, hasya, karuna, raudra, vira, bhayanaka, bibhatsa, adbhuta and shanta (4.4), among the earliest statements of shanta as a ninth rasa. Urjasvi is the binding of bhavas and rasas that have set out improperly, through desire, anger and the like (4.5). Paryayokta says a thing in another manner, by a comprehension empty of the functions of expressed and expresser (4.6). Samahita is the subsiding of rasa, bhava and their semblances, empty of further anubhavas (4.7). Udatta is a thing rich in splendour, and the conduct of the great, taken as a mere indication and not as the story itself (4.8). Shlishta is the binding of words uttered with one effort and bearing one another's shadow, yet divided by accent and like qualities, and it awakens the apprehension of another figure (4.9–4.10). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — सात अलङ्कारों की सूची है, उदात्त दो प्रकार का (4.1)। प्रेयस् वह काव्य है जो रति आदि भावों के अनुभाव आदि से सूचन के साथ बँधा हो (4.2)। रसवत् शृङ्गार आदि रसों के उदय को स्पष्ट दर्शाता है, स्वशब्द, स्थायी-संचारी भाव, विभाव और अभिनय पर आश्रित (4.3); और यहीं नाट्य के नौ रस गिनाए गए हैं — शृङ्गार, हास्य, करुण, रौद्र, वीर, भयानक, बीभत्स, अद्भुत और शान्त (4.4), शान्त को नवम रस कहने के प्राचीनतम कथनों में से एक। ऊर्जस्वी काम-क्रोध आदि कारण से अनौचित्य में प्रवृत्त भावों और रसों का बन्ध है (4.5)। पर्यायोक्त किसी बात को अन्य प्रकार से, वाच्य-वाचक वृत्तियों से शून्य अवगम के द्वारा, कहता है (4.6)। समाहित रस, भाव और उनके आभास की वृत्ति का प्रशम-बन्ध है, अन्य अनुभावों से शून्य (4.7)। उदात्त ऋद्धिमान् वस्तु और महात्माओं का चरित है, उपलक्षण मात्र बनकर, इतिवृत्त न बनकर (4.8)। श्लिष्ट एक प्रयत्न से उच्चरित, एक-दूसरे की छाया धारण करने वाले, फिर भी स्वर आदि गुणों से भिन्न शब्दों का बन्ध है, और अन्य अलङ्कार की प्रतीति जगाता है (4.9–4.10)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "4.1",
+     "प्रेयो रसवदूर्जस्वि पर्यायोक्तं समाहितम्।\nद्विधोदात्तं तथा श्लिष्टमलङ्कारान्परे विदुः ॥",
+     "preyo rasavadūrjasvi paryāyoktaṃ samāhitam/\ndvidhodāttaṃ tathā śliṣṭamalaṅkārānpare viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.2",
+     "रत्यादिकानां भावानामनुभावादिसूचनैः ।\nयत्काव्यं बध्यते सद्भिस्तत्प्रेयस्वदुदाहृतम्॥",
+     "ratyādikānāṃ bhāvānāmanubhāvādisūcanaiḥ /\nyatkāvyaṃ badhyate sadbhistatpreyasvadudāhṛtam//",
+     "",
+     ""
+    ],
+    [
+     "4.3",
+     "रसवद्दर्शितस्पष्टशृङ्गारादिरसादयम्।\nस्वशब्दस्थायिसंचारिविभावाभिनयास्पदम्॥",
+     "rasavaddarśitaspaṣṭaśṛṅgārādirasādayam/\nsvaśabdasthāyisaṃcārivibhāvābhinayāspadam//",
+     "",
+     ""
+    ],
+    [
+     "4.4",
+     "शृङ्गारहास्यकरुणरौद्रवीरभयानकाः ।\nबीभत्साद्भुतशान्ताश्च नव नाट्ये रसाः स्मृताः ॥",
+     "śṛṅgārahāsyakaruṇaraudravīrabhayānakāḥ /\nbībhatsādbhutaśāntāśca nava nāṭye rasāḥ smṛtāḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.5",
+     "अनौचित्यप्रवृत्तानां कामक्रोधादिकारणात्।\nभावानां च रसानां च बन्ध ऊर्जस्वि कथ्यते ॥",
+     "anaucityapravṛttānāṃ kāmakrodhādikāraṇāt/\nbhāvānāṃ ca rasānāṃ ca bandha ūrjasvi kathyate //",
+     "",
+     ""
+    ],
+    [
+     "4.6",
+     "पर्यायोक्तं यदन्येन प्रकारेणाभिधीयते ।\nवाच्यवाचकवृत्तिभ्यां शून्येनावगमात्मना ॥",
+     "paryāyoktaṃ yadanyena prakāreṇābhidhīyate /\nvācyavācakavṛttibhyāṃ śūnyenāvagamātmanā //",
+     "",
+     ""
+    ],
+    [
+     "4.7",
+     "रसभावतदाभासवृत्तेः प्रशमबन्धनम्।\nअन्यानुभावनिःशून्यरूपं यत्तत्समाहितम्॥",
+     "rasabhāvatadābhāsavṛtteḥ praśamabandhanam/\nanyānubhāvaniḥśūnyarūpaṃ yattatsamāhitam//",
+     "",
+     ""
+    ],
+    [
+     "4.8",
+     "उदात्तमृद्धिमद्वस्तु चरितं च महात्मनाम्।\nउपलक्षणतां प्राप्तं नेतिवृत्तत्वमागतम्॥",
+     "udāttamṛddhimadvastu caritaṃ ca mahātmanām/\nupalakṣaṇatāṃ prāptaṃ netivṛttatvamāgatam//",
+     "",
+     ""
+    ],
+    [
+     "4.9",
+     "एकप्रयत्नोच्चार्याणां तच्छायां चैव बिभ्रताम्।\nस्वरितादिगुणैर्भिन्नैर्बन्धः श्लिष्टमिहोच्यते ॥",
+     "ekaprayatnoccāryāṇāṃ tacchāyāṃ caiva bibhratām/\nsvaritādiguṇairbhinnairbandhaḥ śliṣṭamihocyate //",
+     "",
+     ""
+    ],
+    [
+     "4.10",
+     "अलङ्कारान्तरगतां प्रतिभां जनयत्पदैः ।\nद्विविधैरर्थशब्दोक्तिविशिष्टं तत्प्रतीयताम्॥",
+     "alaṅkārāntaragatāṃ pratibhāṃ janayatpadaiḥ /\ndvividhairarthaśabdoktiviśiṣṭaṃ tatpratīyatām//",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Varga 5 — Apahnuti to Parivritti: Concealment, Contradiction and Sankara",
+   "hi": "वर्ग 5 — अपह्नुति से परिवृत्ति तक: अपह्नव, विरोध और संकर",
+   "dev": "पञ्चमो वर्गः",
+   "sumEn": "English summary — Eleven figures are listed (5.1–5.2). Apahnuti, with a comparison held within it, is made by denying the real thing (5.3). Visheshokti binds the non-arising of the fruit even when the powers are complete, to declare a special point, with the ground shown or not shown (5.4–5.5). Virodha speaks of an action contrary to a quality or an action, to declare a special point (5.6). Tulyayogita states likeness through uncontextual things without upamana-upameya speech, or through things that share the context (5.7). Aprastutaprashamsa praises another thing, apart from the topic, yet bound to the matter in hand (5.8). Vyajastuti is where blame seems to be understood by the power of the words, but praise is in truth intended (5.9). Vidarshana, the figure later generally called nidarshana, fashions upamana-upameya-hood from a relation that does not obtain, or that does (5.10). Sankara is the mingling of figures: where many are mentioned together and cannot all stand, one is taken without fault of reasoning; where figures of word and sense shine in one sentence, or enter into one sentence-part; and where figures stand by mutual help and gain no independent being (5.11–5.13). Upameyopama makes each in turn upamana and upameya, excluding the other alternative (5.14). Sahokti states two actions at one time, resting on two things, in a single word (5.15). Parivritti is the exchange of something for what is equal, less or greater, of the nature of gain or loss (5.16). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — ग्यारह अलङ्कारों की सूची है (5.1–5.2)। अपह्नुति, अन्तर्गत उपमा वाली, भूतार्थ के अपह्नव से बनती है (5.3)। विशेषोक्ति शक्तियों की सामग्र्य पर भी फल की अनुत्पत्ति का बन्धन है, विशेष कहने के लिए, निमित्त के दर्शित या अदर्शित होने से दो प्रकार की (5.4–5.5)। विरोध गुण या क्रिया के विरुद्ध अन्य क्रिया का वचन है, विशेष के अभिधान के लिए (5.6)। तुल्ययोगिता उपमान-उपमेय-उक्ति से शून्य अप्रस्तुतों से, या प्रस्ताव-भागियों से, साम्य का अभिधान है (5.7)। अप्रस्तुतप्रशंसा अधिकार से अपेत अन्य वस्तु की स्तुति है, प्रस्तुत अर्थ से अनुबन्धिनी (5.8)। व्याजस्तुति वहाँ है जहाँ शब्दशक्ति से निन्दा-सी गम्य होती है, पर वस्तुतः स्तुति इष्ट है (5.9)। विदर्शना, जिसे बाद में प्रायः निदर्शना कहा गया, अभवन् या भवन् वस्तुसंबन्ध से उपमान-उपमेयता की कल्पना करती है (5.10)। संकर अलङ्कारों का मिश्रण है: जहाँ अनेक का उल्लेख साथ हो और सबकी वृत्ति संभव न हो, वहाँ न्यायदोष के अभाव में एक का ग्रहण; जहाँ शब्दार्थवर्ती अलङ्कार एक वाक्य में भासित हों, या एक वाक्यांश में प्रवेश करें; और जहाँ अलङ्कृतियाँ परस्पर उपकार से स्थित हों और स्वतन्त्र आत्मलाभ न पाएँ (5.11–5.13)। उपमेयोपमा दोनों को बारी-बारी उपमान और उपमेय बनाती है, पक्षान्तर की हानि के साथ (5.14)। सहोक्ति तुल्यकाल की, वस्तुद्वयाश्रित दो क्रियाओं को एक पद से कहती है (5.15)। परिवृत्ति सम, न्यून या विशिष्ट से किसी का परिवर्तन है, अर्थ या अनर्थ स्वभाव वाला (5.16)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "5.1",
+     "अपह्नुतिं विशेषोक्तिं विरोधं तुल्ययोगिताम्।\nअप्रस्तुतप्रशंसा च व्याजस्तुतिविदर्शने ॥",
+     "apahnutiṃ viśeṣoktiṃ virodhaṃ tulyayogitām/\naprastutapraśaṃsā ca vyājastutividarśane //",
+     "",
+     ""
+    ],
+    [
+     "5.2",
+     "उपमेयोपमां चैव सहोक्तिं संकरं तथा ।\nपरिवृत्तिं च जगदुरलङ्कारान्परे गिराम्॥",
+     "upameyopamāṃ caiva sahoktiṃ saṃkaraṃ tathā /\nparivṛttiṃ ca jagaduralaṅkārānpare girām//",
+     "",
+     ""
+    ],
+    [
+     "5.3",
+     "अपह्नुतिरभीष्टा च किञ्चिदन्तर्गतोपमा ।\nभूतार्थापह्नवेनास्या निबन्धः क्रियते बुधैः ॥",
+     "apahnutirabhīṣṭā ca kiñcidantargatopamā /\nbhūtārthāpahnavenāsyā nibandhaḥ kriyate budhaiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.4",
+     "यत्सामग्र्येऽपि शक्तीनां फलानुत्पत्तिबन्धनम्।\nविशेषस्याभिधित्सातस्तद्विशेषोक्तिरुच्यते ॥",
+     "yatsāmagrye'pi śaktīnāṃ phalānutpattibandhanam/\nviśeṣasyābhidhitsātastadviśeṣoktirucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.5",
+     "दर्शितेन निमित्तेन निमित्तादर्शनेन च ।\nतस्या बन्धो द्विधा लक्ष्ये दृश्यते ललितात्मकः ॥",
+     "darśitena nimittena nimittādarśanena ca /\ntasyā bandho dvidhā lakṣye dṛśyate lalitātmakaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.6",
+     "गुणस्य वा क्रियाया वा विरुद्धान्यक्रियावचः ।\nयद्विशेषाभिधानाय विरोधं तं प्रचक्षते ॥",
+     "guṇasya vā kriyāyā vā viruddhānyakriyāvacaḥ /\nyadviśeṣābhidhānāya virodhaṃ taṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "5.7",
+     "उपमानोपमेयोक्तिशून्यैरप्रस्तुतैर्वचः ।\nसाम्याभिधायि प्रस्तावभाग्भिर्वा तुल्ययोगिता ॥",
+     "upamānopameyoktiśūnyairaprastutairvacaḥ /\nsāmyābhidhāyi prastāvabhāgbhirvā tulyayogitā //",
+     "",
+     ""
+    ],
+    [
+     "5.8",
+     "अधिकारादपेतस्य वस्तुनोऽन्यस्य या स्तुतिः ।\nअप्रस्तुतप्रशंसेयं प्रस्तुतार्थानुबन्धिनी ॥",
+     "adhikārādapetasya vastuno'nyasya yā stutiḥ /\naprastutapraśaṃseyaṃ prastutārthānubandhinī //",
+     "",
+     ""
+    ],
+    [
+     "5.9",
+     "शब्दशक्तिस्वभावेन यत्र निन्देव गम्यते ।\nवस्तुतस्तु स्तुतिश्चेष्टा व्याजस्तुतिरसौ मता ॥",
+     "śabdaśaktisvabhāvena yatra nindeva gamyate /\nvastutastu stutiśceṣṭā vyājastutirasau matā //",
+     "",
+     ""
+    ],
+    [
+     "5.10",
+     "अभवन्वस्तुसंबन्धो भवन्वा यत्र कल्पयेत्।\nउपमानोपमेयत्वं कथ्यते सा विदर्शना ॥",
+     "abhavanvastusaṃbandho bhavanvā yatra kalpayet/\nupamānopameyatvaṃ kathyate sā vidarśanā //",
+     "",
+     ""
+    ],
+    [
+     "5.11",
+     "अनेकालङ्क्रियोल्लेखे समं तद्वृत्त्यसंभवे ।\nएकस्य च ग्रहे न्यायदोषाभावे च संकरः ॥",
+     "anekālaṅkriyollekhe samaṃ tadvṛttyasaṃbhave /\nekasya ca grahe nyāyadoṣābhāve ca saṃkaraḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.12",
+     "शब्दार्थवर्त्यलङ्कारा वाक्य एकत्र भासिनः ।\nसंकरो वा एकवाक्यांशप्रवेशाद्वाभिधीयते ॥",
+     "śabdārthavartyalaṅkārā vākya ekatra bhāsinaḥ /\nsaṃkaro vā ekavākyāṃśapraveśādvābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "5.13",
+     "परस्परोपकारेण यत्रालङ्कृतयः स्थिताः ।\nस्वातन्त्र्येणात्मलाभं नो लभन्ते सोऽपि संकरः ॥",
+     "parasparopakāreṇa yatrālaṅkṛtayaḥ sthitāḥ /\nsvātantryeṇātmalābhaṃ no labhante so'pi saṃkaraḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.14",
+     "अन्योन्यमेव यत्र स्यादुपमानोपमेयता ।\nउपमेयोपमामाहुस्तां पक्षान्तरहानिगाम्॥",
+     "anyonyameva yatra syādupamānopameyatā /\nupameyopamāmāhustāṃ pakṣāntarahānigām//",
+     "",
+     ""
+    ],
+    [
+     "5.15",
+     "तुल्यकाले क्रिये यत्र वस्तुद्वयसमाश्रिते ।\nपदेनैकेन कथ्येते सा सहोक्तिर्मता सताम्॥",
+     "tulyakāle kriye yatra vastudvayasamāśrite /\npadenaikena kathyete sā sahoktirmatā satām//",
+     "",
+     ""
+    ],
+    [
+     "5.16",
+     "समन्यूनविशिष्टैस्तु कस्यचित्परिवर्तनम्।\nअर्थानर्थस्वभावं यत्परिवृत्तिरभाणि सा ॥",
+     "samanyūnaviśiṣṭaistu kasyacitparivartanam/\narthānarthasvabhāvaṃ yatparivṛttirabhāṇi sā //",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Varga 6 — Ananvaya, Sasandeha, Samsrishti, Bhavika, Kavyalinga and Drishtanta",
+   "hi": "वर्ग 6 — अनन्वय, ससंदेह, संसृष्टि, भाविक, काव्यलिङ्ग और दृष्टान्त",
+   "dev": "षष्ठो वर्गः",
+   "sumEn": "English summary — Six figures are listed (6.1), and the varga treats them out of list order. Sasandeha is speech, for praise, that states both identity with the upamana and difference from it, and the doubt-formed utterance made by casting the shadow of another figure upon the mind even where there is no doubt (6.2–6.3). Ananvaya makes the same thing its own upamana and upameya, from the intention that there is nothing like it (6.4). Samsrishti is the resort of many figures, or of two, in one place, each independent of the other (6.5). Bhavika is where past and future things are seen as if present, most wonderful, through the unconfusedness of the words (6.6). Kavyalinga, also called kavyahetu in the list, is where one thing heard becomes the ground of the memory or experience of another (6.7). Drishtanta is the clear reflection of the desired matter, without words such as yatha and iva (6.8). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — छह अलङ्कारों की सूची है (6.1), और वर्ग उनका निरूपण सूची-क्रम से हटकर करता है। ससंदेह स्तुति के लिए वह वचन है जो उपमान से तत्त्व और भेद दोनों कहता है, और असंदेह में भी अन्य अलङ्कार की छाया बुद्धि में डालकर बनाया गया संदेह-रूप बन्धन (6.2–6.3)। अनन्वय उसी वस्तु को अपना उपमान और उपमेय बनाता है, असादृश्य की विवक्षा से (6.4)। संसृष्टि अनेक अलङ्कृतियों का, या दो का, एकत्र समाश्रय है, परस्पर निरपेक्ष (6.5)। भाविक वहाँ है जहाँ भूत और भावी अर्थ प्रत्यक्ष-से दिखाई दें, अत्यद्भुत, वाणी के अनाकुल्य से (6.6)। काव्यलिङ्ग, सूची में काव्यहेतु भी कहा गया, वहाँ है जहाँ एक श्रुत वस्तु अन्य की स्मृति या अनुभव का हेतु बनती है (6.7)। दृष्टान्त इष्ट अर्थ का विस्पष्ट प्रतिबिम्ब-निदर्शन है, यथा-इव आदि पदों से शून्य (6.8)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "6.1",
+     "अनन्वयं ससंदेहं संसृष्टिं भाविकं तथा ।\nकाव्यदृष्टान्तहेतू चेत्यलङ्कारान्परे विदुः ॥",
+     "ananvayaṃ sasaṃdehaṃ saṃsṛṣṭiṃ bhāvikaṃ tathā /\nkāvyadṛṣṭāntahetū cetyalaṅkārānpare viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "6.2",
+     "उपमानेन तत्त्वं च भेदं च वदतः पुनः ।\nससंदेहं वचः स्तुत्यै ससंदेहं वदुर्बुधाः ॥",
+     "upamānena tattvaṃ ca bhedaṃ ca vadataḥ punaḥ /\nsasaṃdehaṃ vacaḥ stutyai sasaṃdehaṃ vadurbudhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "6.3",
+     "अलङ्कारान्तरच्छायां यत्कृत्वा धीषु बन्धनम्।\nअसंदेहेऽपि संदेहरूपं संदेहनाम तत्॥",
+     "alaṅkārāntaracchāyāṃ yatkṛtvā dhīṣu bandhanam/\nasaṃdehe'pi saṃdeharūpaṃ saṃdehanāma tat//",
+     "",
+     ""
+    ],
+    [
+     "6.4",
+     "यत्र तेनैव तस्य स्यादुपमानोपमेयता ।\nअसादृश्यविवक्षातस्तमित्याहुरनन्वयम्॥",
+     "yatra tenaiva tasya syādupamānopameyatā /\nasādṛśyavivakṣātastamityāhurananvayam//",
+     "",
+     ""
+    ],
+    [
+     "6.5",
+     "अलङ्कृतीनां बह्वीनां द्वयोर्वापि समाश्रयः ।\nएकत्र निरपेक्षाणां मिथः संसृष्टिरुच्यते ॥",
+     "alaṅkṛtīnāṃ bahvīnāṃ dvayorvāpi samāśrayaḥ /\nekatra nirapekṣāṇāṃ mithaḥ saṃsṛṣṭirucyate //",
+     "",
+     ""
+    ],
+    [
+     "6.6",
+     "प्रत्यक्षा इव यत्रार्था दृश्यन्ते भूतभाविनः ।\nअत्यद्भुताः स्यात्तद्वाचामनाकुल्येन भाविकम्॥",
+     "pratyakṣā iva yatrārthā dṛśyante bhūtabhāvinaḥ /\natyadbhutāḥ syāttadvācāmanākulyena bhāvikam//",
+     "",
+     ""
+    ],
+    [
+     "6.7",
+     "श्रुतमेकं यदन्यत्र स्मृतेरनुभवस्य वा ।\nहेतुतां प्रतिपद्येत काव्यलिङ्गं तदुच्यते ॥",
+     "śrutamekaṃ yadanyatra smṛteranubhavasya vā /\nhetutāṃ pratipadyeta kāvyaliṅgaṃ taducyate //",
+     "",
+     ""
+    ],
+    [
+     "6.8",
+     "इष्टस्यार्थस्य विस्पष्टप्रतिबिम्बनिदर्शनम्।\nयथेवादिपदैः शून्यं बुधैर्दृष्टान्त उच्यते ॥",
+     "iṣṭasyārthasya vispaṣṭapratibimbanidarśanam/\nyathevādipadaiḥ śūnyaṃ budhairdṛṣṭānta ucyate //",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
