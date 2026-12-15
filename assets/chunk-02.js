@@ -982,9 +982,10 @@ function bookIsCompleteShelf(b){
 }
 function shareBook(id){
  var b=BOOKS.filter(function(x){return x.id===id})[0];if(!b)return;
- var text=L(b.t)+' · '+b.dev+'\n'+L(b.about)+'\n— The Divine Gurukul';
- if(navigator.share){navigator.share({title:L(b.t),text:text}).catch(function(){})}
- else if(typeof copyText==='function'){copyText(text)}
+ var url='https://thedivinegurukul.in/books/'+id;
+ var text=L(b.t)+' · '+b.dev+'\n'+L(b.about)+'\n— The Divine Gurukul\n'+url;
+ if(navigator.share){navigator.share({title:L(b.t),text:text,url:url}).catch(function(){})}
+ else if(typeof copyText==='function'){copyText(text,(typeof lang!=='undefined'&&lang==='hi')?'लिंक कॉपी हो गया':'Link copied')}
 }
 function bookCardHTML(b){
  var n=bookChapters(b).length;var read=Object.keys(readPages[b.id]||{}).length;var pct=n?Math.round(read/n*100):0;

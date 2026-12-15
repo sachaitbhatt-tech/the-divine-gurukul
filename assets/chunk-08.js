@@ -3,16 +3,87 @@
 (function(){
 "use strict";
 var PAGES={
- home:{secs:[],nav:"#top"},
- books:{secs:["books","scriptures","library"],nav:"#books"},
- lectures:{secs:["lectures"],nav:"#lectures"},
- pathshala:{secs:["adhyayan","guru-gyaan","courses","live","material","tests","paths"],nav:"#adhyayan"},
+ home:{secs:[],nav:"/"},
+ books:{secs:["books","scriptures","library"],nav:"/books"},
+ lectures:{secs:["lectures"],nav:"/lectures"},
+ pathshala:{secs:["adhyayan","guru-gyaan","courses","live","material","tests","paths"],nav:"/pathshala"},
  ayurveda:{secs:["ayurveda"],nav:null},
  yoga:{secs:["wisdom","yoga","kalas","gurukul"],nav:null},
- store:{secs:["store"],nav:"#store"},
+ store:{secs:["store"],nav:"/store"},
  about:{secs:["about","photoCredits","terms","privacy","refund","contact"],nav:null}
 };
 var SEC2PAGE={};Object.keys(PAGES).forEach(function(p){PAGES[p].secs.forEach(function(id){SEC2PAGE[id]=p})});
+
+/* ===== Clean-URL routing (SEO migration, 2026-12-15) =====
+   Pathname is the canonical route; every legacy #hash route keeps
+   working forever and is normalised to its clean URL on arrival.
+   /terms /refund /contact /shipping are static policy files served
+   by Cloudflare Pages before the SPA fallback, so the router never
+   intercepts those links; /privacy is an in-app section. */
+var ROUTES={
+ "/":["home",null],
+ "/books":["books","books"],
+ "/scriptures":["books","scriptures"],
+ "/library":["books","library"],
+ "/lectures":["lectures","lectures"],
+ "/pathshala":["pathshala","adhyayan"],
+ "/pathshala/guru-gyaan":["pathshala","guru-gyaan"],
+ "/courses":["pathshala","courses"],
+ "/pathshala/live":["pathshala","live"],
+ "/pathshala/material":["pathshala","material"],
+ "/pathshala/tests":["pathshala","tests"],
+ "/paths":["pathshala","paths"],
+ "/ayurveda":["ayurveda","ayurveda"],
+ "/daily-wisdom":["yoga","wisdom"],
+ "/yoga":["yoga","yoga"],
+ "/kalas":["yoga","kalas"],
+ "/gurukul":["yoga","gurukul"],
+ "/store":["store","store"],
+ "/about":["about","about"],
+ "/photo-credits":["about","photoCredits"],
+ "/terms":["about","terms"],
+ "/privacy":["about","privacy"],
+ "/refund":["about","refund"],
+ "/contact":["about","contact"]
+};
+var SEC2PATH={top:"/",photoCredits:"/photo-credits"};
+Object.keys(ROUTES).forEach(function(path){
+ var sec=ROUTES[path][1];
+ if(sec&&!SEC2PATH[sec])SEC2PATH[sec]=path;
+});
+SEC2PATH["photo-credits"]="/photo-credits";
+var STATIC_POLICY={"/terms":1,"/refund":1,"/contact":1,"/shipping":1};
+var ROUTE_META={
+ "/books":["Books","किताबें","Read the Vedas, Upanishads, Bhagavad Gita, Ramayana, Mahabharata, Puranas and more — free, with Sanskrit, Hindi and English meaning.","वेद, उपनिषद, भगवद्गीता, रामायण, महाभारत, पुराण और अधिक पढ़ें — निःशुल्क, संस्कृत, हिन्दी व अंग्रेज़ी अर्थ सहित।"],
+ "/scriptures":["Scriptures","शास्त्र","The scriptures of Bharat — Vedas, Gita, Upanishads and Puranas, open to read with meaning.","भारत के शास्त्र — वेद, गीता, उपनिषद व पुराण, अर्थ सहित पढ़ने के लिए खुले।"],
+ "/library":["Library","पुस्तकालय","The Divine Gurukul digital library — granthas gathered for reading and study.","दिव्य गुरुकुल का डिजिटल ग्रंथालय — पठन व अध्ययन हेतु संकलित ग्रन्थ।"],
+ "/lectures":["Lectures","व्याख्यान","Guided lectures on scripture, yoga and Bharatiya knowledge — watch or read, episode by episode.","शास्त्र, योग व भारतीय ज्ञान पर निर्देशित व्याख्यान — देखें या पढ़ें, एक-एक एपिसोड।"],
+ "/pathshala":["Pathshala","पाठशाला","Pathshala — batches, courses, live classes, study material and tests at The Divine Gurukul.","पाठशाला — दिव्य गुरुकुल में बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।"],
+ "/pathshala/guru-gyaan":["Batches","बैच","Annual learning batches at The Divine Gurukul Pathshala.","दिव्य गुरुकुल पाठशाला के वार्षिक अध्ययन बैच।"],
+ "/courses":["Courses","कोर्स","Courses in scripture, Sanskrit, yoga and Ayurveda at The Divine Gurukul.","दिव्य गुरुकुल में शास्त्र, संस्कृत, योग व आयुर्वेद के कोर्स।"],
+ "/pathshala/live":["Live Classes","लाइव कक्षाएँ","Live classes at The Divine Gurukul Pathshala.","दिव्य गुरुकुल पाठशाला की लाइव कक्षाएँ।"],
+ "/pathshala/material":["Study Material","अध्ययन सामग्री","Study material for Pathshala learners at The Divine Gurukul.","दिव्य गुरुकुल के पाठशाला विद्यार्थियों हेतु अध्ययन सामग्री।"],
+ "/pathshala/tests":["Tests","परीक्षाएँ","Tests and quizzes to check your learning at The Divine Gurukul.","दिव्य गुरुकुल में अपने अध्ययन की जाँच हेतु परीक्षाएँ व प्रश्नोत्तरी।"],
+ "/paths":["Learning Paths","अध्ययन मार्ग","Guided learning paths and quizzes — choose your path through Bharatiya knowledge.","निर्देशित अध्ययन मार्ग व प्रश्नोत्तरी — भारतीय ज्ञान में अपना मार्ग चुनें।"],
+ "/ayurveda":["Ayurveda & Aushadhi","आयुर्वेद व औषधि","Ayurveda and Aushadhi — medicinal plants with photos, dosha and the classical texts.","आयुर्वेद व औषधि — तस्वीरों सहित औषधीय पौधे, दोष व शास्त्रीय ग्रन्थ।"],
+ "/daily-wisdom":["Daily Wisdom","दैनिक ज्ञान","Daily wisdom — a shloka, its meaning and a small practice for every day.","दैनिक ज्ञान — प्रतिदिन एक श्लोक, उसका अर्थ व एक छोटा अभ्यास।"],
+ "/yoga":["Yoga & Daily Life","योग व दैनिक जीवन","Yoga and daily life — asana, pranayama, meditation and the eight limbs.","योग व दैनिक जीवन — आसन, प्राणायाम, ध्यान व अष्टांग योग।"],
+ "/kalas":["64 Kalas","64 कलाएँ","The 64 Kalas — the classical arts and skills of Bharat.","64 कलाएँ — भारत की शास्त्रीय कलाएँ व विद्याएँ।"],
+ "/gurukul":["Gurukul Life","गुरुकुल जीवन","Gurukul life — the daily rhythm of learning, practice and seva.","गुरुकुल जीवन — अध्ययन, साधना व सेवा की दैनिक लय।"],
+ "/store":["Store","स्टोर","The Divine Gurukul Store — printed granth, plants, yoga and puja essentials from trusted partners.","दिव्य गुरुकुल स्टोर — विश्वस्त साझेदारों से मुद्रित ग्रन्थ, पौधे, योग व पूजा आवश्यक वस्तुएँ।"],
+ "/about":["About","परिचय","About The Divine Gurukul — a living library of Bharatiya knowledge, free to read.","दिव्य गुरुकुल का परिचय — भारतीय ज्ञान का जीवंत ग्रंथालय, पढ़ने के लिए निःशुल्क।"],
+ "/photo-credits":["Photo Credits","तस्वीर श्रेय","Photo credits and licences for images used at The Divine Gurukul.","दिव्य गुरुकुल में प्रयुक्त तस्वीरों का श्रेय व लाइसेंस।"],
+ "/terms":["Terms and Conditions","नियम व शर्तें","Terms and conditions of The Divine Gurukul.","दिव्य गुरुकुल के नियम व शर्तें।"],
+ "/privacy":["Privacy Policy","गोपनीयता नीति","Privacy policy of The Divine Gurukul — reading is free and your data stays yours.","दिव्य गुरुकुल की गोपनीयता नीति — पढ़ना निःशुल्क है और आपका डेटा आपका ही रहता है।"],
+ "/refund":["Refund and Cancellation Policy","वापसी व रद्द नीति","Refund and cancellation policy of The Divine Gurukul.","दिव्य गुरुकुल की वापसी व रद्द नीति।"],
+ "/contact":["Contact Us","संपर्क करें","Contact The Divine Gurukul — contact@thedivinegurukul.in.","दिव्य गुरुकुल से संपर्क करें — contact@thedivinegurukul.in।"]
+};
+function pathForSection(sec){return SEC2PATH[sec]||"/"}
+function hrefForHash(h){
+ var id=(h||"").replace(/^#/,"");
+ return SEC2PATH[id]||h;
+}
+
 var LBL={
  en:{home:"Home",books:"Books",lectures:"Lectures",pathshala:"Pathshala",store:"Store",sab:"Everything",ayurveda:"Ayurveda & Aushadhi",yoga:"Yoga & Daily Life",about:"About",open:"Open",searchBig:"Search granth, lecture, aushadhi…",searchTry:"try “Gita”, “Tulsi” or 2.47",paths:"Learning Paths & Quiz",kalas:"64 Kalas",gurukulLife:"Gurukul Life",credits:"Photo credits",cart:"Cart",today:"Today at the Gurukul",shlokaDay:"Shloka of the day",practice:"Today’s practice",openWisdom:"Open Daily Wisdom",continueReading:"Continue Reading",beginReading:"Begin reading",explore:"Explore Knowledge",exploreSub:"Lectures, books and scriptures — choose your path."},
  hi:{home:"मुख्य",books:"किताबें",lectures:"व्याख्यान",pathshala:"पाठशाला",store:"स्टोर",sab:"सब कुछ",ayurveda:"आयुर्वेद व औषधि",yoga:"योग व दैनिक जीवन",about:"परिचय",open:"खोलें",searchBig:"ग्रन्थ, व्याख्यान, औषधि खोजें…",searchTry:"“गीता”, “तुलसी” या 2.47 आज़माएँ",paths:"अध्ययन मार्ग व प्रश्नोत्तरी",kalas:"64 कलाएँ",gurukulLife:"गुरुकुल जीवन",credits:"तस्वीर श्रेय",cart:"कार्ट",today:"आज गुरुकुल में",shlokaDay:"आज का श्लोक",practice:"आज का अभ्यास",openWisdom:"दैनिक ज्ञान खोलें",continueReading:"पढ़ना जारी रखें",beginReading:"पढ़ना शुरू करें",explore:"ज्ञान खोजें",exploreSub:"व्याख्यान, पुस्तकें व शास्त्र — अपना मार्ग चुनें।"}
@@ -26,25 +97,25 @@ function lb(k){
 }
 function pageTitle(p){return p==="home"?lb("home"):lb(p==="books"?"books":p)}
 var CATS=[
- {page:"books",href:"#books",img:"/assets/img/8989e2dbda4e7c264e77.webp",alt:"Ancient Sanskrit inscription carved in stone at Nanaghat, Maharashtra",
+ {page:"books",href:"/books",img:"/assets/img/8989e2dbda4e7c264e77.webp",alt:"Ancient Sanskrit inscription carved in stone at Nanaghat, Maharashtra",
   en:"Gita, Vedas, Ramayana, Mahabharata, Puranas and more, open to read.",
   hi:"गीता, वेद, रामायण, महाभारत, पुराण और अधिक, पढ़ने के लिए खुले।"},
- {page:"lectures",href:"#lectures",img:"/assets/img/670f4ee734048e50f0e8.webp",alt:"A great banyan tree at dawn",
+ {page:"lectures",href:"/lectures",img:"/assets/img/670f4ee734048e50f0e8.webp",alt:"A great banyan tree at dawn",
   en:"Guided lectures — watch as video or read, episode by episode.",
   hi:"निर्देशित व्याख्यान — वीडियो देखें या पढ़ें, एक-एक एपिसोड।"},
- {page:"ayurveda",href:"#ayurveda",img:"/assets/img/bc6cb92a054dba929d66.webp",alt:"Ayurvedic herb garden with rows of medicinal plants",
+ {page:"ayurveda",href:"/ayurveda",img:"/assets/img/bc6cb92a054dba929d66.webp",alt:"Ayurvedic herb garden with rows of medicinal plants",
   en:"Aushadhi plants with photos, dosha and the classical texts.",
   hi:"तस्वीरों सहित औषधि पौधे, दोष व शास्त्रीय ग्रन्थ।"},
- {page:"yoga",href:"#wisdom",img:"/assets/img/c40a04286208dc572b5b.webp",alt:"Sunrise over the Ganga at the ghats of Varanasi",
+ {page:"yoga",href:"/daily-wisdom",img:"/assets/img/c40a04286208dc572b5b.webp",alt:"Sunrise over the Ganga at the ghats of Varanasi",
   en:"Daily wisdom, meditation timer, pranayama and the 64 Kalas.",
   hi:"दैनिक ज्ञान, ध्यान टाइमर, प्राणायाम व 64 कलाएँ।"},
- {page:"pathshala",href:"#adhyayan",img:"/assets/img/c47e8d476803d1eb48b4.webp",alt:"Excavated ruins of Nalanda University, Bihar",
+ {page:"pathshala",href:"/pathshala",img:"/assets/img/c47e8d476803d1eb48b4.webp",alt:"Excavated ruins of Nalanda University, Bihar",
   en:"Annual batches, courses, live classes, study material and tests.",
   hi:"वार्षिक बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।"},
- {page:"store",href:"#store",img:"/assets/img/f673b74105947a74391e.webp",alt:"A lit brass diya",
+ {page:"store",href:"/store",img:"/assets/img/f673b74105947a74391e.webp",alt:"A lit brass diya",
   en:"Printed granth, living plants, yoga and puja essentials.",
   hi:"मुद्रित ग्रन्थ, जीवित पौधे, योग व पूजा आवश्यक वस्तुएँ।"},
- {page:"about",href:"#about",img:"/assets/media-007.webp",alt:"Palm-leaf manuscript library with brass lamp",
+ {page:"about",href:"/about",img:"/assets/media-007.webp",alt:"Palm-leaf manuscript library with brass lamp",
   en:"A living library of Bharatiya knowledge — our purpose and people.",
   hi:"भारतीय ज्ञान का जीवंत ग्रंथालय — हमारा उद्देश्य व लोग।"},
 ];
@@ -116,7 +187,7 @@ function todayStripHTML(){
   +(window.dgTithiLineHTML?window.dgTithiLineHTML():"")
   +(lesson?'<p class="todayPractice"><b>'+esc(lb("practice"))+':</b> '+esc(lesson)+'</p>':"")+lecLine
   +'<div class="todayActions">'+beginBtn
-  +'<a class="todayLink" href="#wisdom">'+esc(lb("openWisdom"))+'</a></div>'
+  +'<a class="todayLink" href="/daily-wisdom">'+esc(lb("openWisdom"))+'</a></div>'
   +(note?'<p class="todayNote">'+esc(note)+'</p>':"")
   +'</div></article>';
 }
@@ -170,9 +241,9 @@ Object.keys(PAGES).forEach(function(p){
 function renderCrumbs(){
  Object.keys(crumbBars).forEach(function(p){
   var subs=(SUBS[p]||[]).map(function(x){
-   return '<a href="#'+x[0]+'">'+subLabel(x[1])+'</a>';
+   return '<a href="'+pathForSection(x[0])+'">'+subLabel(x[1])+'</a>';
   }).join("");
-  crumbBars[p].innerHTML='<nav class="crumbs" aria-label="Breadcrumb"><a href="#top">'+lb("home")+'</a>'
+  crumbBars[p].innerHTML='<nav class="crumbs" aria-label="Breadcrumb"><a href="/">'+lb("home")+'</a>'
    +'<span aria-hidden="true">›</span><b>'+pageTitle(p)+'</b></nav>'
    +(subs?'<div class="subChips">'+subs+'</div>':"");
  });
@@ -182,9 +253,9 @@ function renderCrumbs(){
 var mainNav=document.querySelector("nav.main");
 function renderTopNav(){
  if(!mainNav)return;
- mainNav.innerHTML='<a href="#top">'+lb("home")+'</a><a href="#books">'+lb("books")+'</a>'
-  +'<a href="#lectures">'+lb("lectures")+'</a><a href="#adhyayan">'+lb("pathshala")+'</a>'
-  +'<a href="#store">'+lb("store")+'</a>'
+ mainNav.innerHTML='<a href="/">'+lb("home")+'</a><a href="/books">'+lb("books")+'</a>'
+  +'<a href="/lectures">'+lb("lectures")+'</a><a href="/pathshala">'+lb("pathshala")+'</a>'
+  +'<a href="/store">'+lb("store")+'</a>'
   +'<button type="button" class="sabBtn" id="sabBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mobileMenu">'+lb("sab")+' ▾</button>';
  var sb=document.getElementById("sabBtn");
  sb.addEventListener("click",function(){toggleMenu()});
@@ -205,11 +276,11 @@ var MENU=[
 ];
 function renderMenu(){
  if(!menu)return;
- var html='<h4>'+lb("home")+'</h4><div class="mmGrid"><a href="#top">'+lb("home")+'</a></div>';
+ var html='<h4>'+lb("home")+'</h4><div class="mmGrid"><a href="/">'+lb("home")+'</a></div>';
  MENU.forEach(function(g){
   html+='<h4>'+lb(g[0])+'</h4><div class="mmGrid">'
-   +g[1].map(function(x){return '<a href="'+x[0]+'">'+subLabel(x[1])+'</a>'}).join("")
-   +(g[0]==="store"?'<a href="#store" data-cart="1">🧺 '+lb("cart")+'</a>':"")
+   +g[1].map(function(x){return '<a href="'+hrefForHash(x[0])+'">'+subLabel(x[1])+'</a>'}).join("")
+   +(g[0]==="store"?'<a href="/store" data-cart="1">🧺 '+lb("cart")+'</a>':"")
    +(g[0]==="about"?'<button type="button" class="st-linkBtn" style="color:#e9dec4;text-align:left;padding:11px 6px" onclick="toggleCredits()">'+lb("credits")+'</button>':"")
    +'</div>';
  });
@@ -244,11 +315,11 @@ var bottomNav=document.getElementById("bottomNav");
 function renderBottomNav(){
  if(!bottomNav)return;
  bottomNav.innerHTML=
-  '<a href="#top" data-page="home"><span aria-hidden="true">ॐ</span><span>'+lb("home")+'</span></a>'
- +'<a href="#books" data-page="books"><span aria-hidden="true">📖</span><span>'+lb("books")+'</span></a>'
- +'<a href="#lectures" data-page="lectures"><span aria-hidden="true">▶</span><span>'+lb("lectures")+'</span></a>'
- +'<a href="#adhyayan" data-page="pathshala"><span aria-hidden="true">🎓</span><span>'+lb("pathshala")+'</span></a>'
- +'<a href="#store" data-page="store"><span aria-hidden="true">🛒</span><span>'+lb("store")+'</span></a>';
+  '<a href="/" data-page="home"><span aria-hidden="true">ॐ</span><span>'+lb("home")+'</span></a>'
+ +'<a href="/books" data-page="books"><span aria-hidden="true">📖</span><span>'+lb("books")+'</span></a>'
+ +'<a href="/lectures" data-page="lectures"><span aria-hidden="true">▶</span><span>'+lb("lectures")+'</span></a>'
+ +'<a href="/pathshala" data-page="pathshala"><span aria-hidden="true">🎓</span><span>'+lb("pathshala")+'</span></a>'
+ +'<a href="/store" data-page="store"><span aria-hidden="true">🛒</span><span>'+lb("store")+'</span></a>';
  markActive();
 }
 
@@ -268,6 +339,70 @@ function markActive(){
   if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  });
 }
+
+var SITE="https://thedivinegurukul.in";
+var HOME_DESC=(document.querySelector('meta[name="description"]')||{}).content||"";
+var curPath="/",bookRouteId=null,bookPushed=false,routingBook=false,popClosingBook=false,pendingBook=null;
+function setMetaTag(sel,attr,val){
+ var el=document.querySelector(sel);
+ if(el)el.setAttribute(attr,val);
+}
+function applyMeta(path,title,desc){
+ var url=SITE+(path==="/"?"":path)+(path==="/"?"":"");
+ if(path==="/")url=SITE+"/";
+ document.title=title;
+ setMetaTag('meta[name="description"]',"content",desc);
+ setMetaTag('link[rel="canonical"]',"href",url);
+ setMetaTag('meta[property="og:url"]',"content",url);
+ setMetaTag('meta[property="og:title"]',"content",title);
+ setMetaTag('meta[property="og:description"]',"content",desc);
+ setMetaTag('meta[name="twitter:title"]',"content",title);
+ setMetaTag('meta[name="twitter:description"]',"content",desc);
+}
+function metaForPath(path){
+ if(path==="/"||!ROUTE_META[path]){
+  applyMeta("/",HOME_TITLE,HOME_DESC);return;
+ }
+ var m=ROUTE_META[path];
+ var hi=(typeof lang!=="undefined"&&lang==="hi");
+ applyMeta(path,(hi?m[1]:m[0])+" · The Divine Gurukul",hi?m[3]:m[2]);
+}
+function removeBookLd(){
+ var el=document.getElementById("dgBookLd");
+ if(el)el.remove();
+}
+function bookByIdRoute(id){
+ if(typeof BOOKS==="undefined")return null;
+ return BOOKS.filter(function(b){return b.id===id})[0]||null;
+}
+function applyBookMeta(id){
+ var b=bookByIdRoute(id);if(!b)return false;
+ var title=(typeof L==="function"&&b.t)?L(b.t):((b.t&&b.t.en)||id);
+ var desc=(b.about&&((typeof lang!=="undefined"&&lang==="hi"&&b.about.hi)||b.about.en))||"";
+ if(desc.length>300)desc=desc.slice(0,297).replace(/\s+\S*$/,"")+"…";
+ applyMeta("/books/"+id,title+" · The Divine Gurukul",desc);
+ removeBookLd();
+ var ld=document.createElement("script");
+ ld.type="application/ld+json";ld.id="dgBookLd";
+ ld.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
+  {"@type":"Book","@id":SITE+"/books/"+id+"#book","name":(b.t&&b.t.en)||title,
+   "alternateName":b.dev||undefined,"description":desc,
+   "url":SITE+"/books/"+id,"inLanguage":["sa","hi","en"],
+   "isPartOf":{"@id":SITE+"/#website"},
+   "publisher":{"@id":SITE+"/#organization"}},
+  {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},
+   {"@type":"ListItem","position":2,"name":"Books","item":SITE+"/books"},
+   {"@type":"ListItem","position":3,"name":(b.t&&b.t.en)||title,"item":SITE+"/books/"+id}]}
+ ]});
+ document.head.appendChild(ld);
+ return true;
+}
+function readerIsOpen(){
+ var br=document.getElementById("bookReader");
+ return !!(br&&br.classList.contains("open"));
+}
+
 function showPage(page,sectionId,smooth){
  if(!PAGES[page])page="home";
  curPage=page;
@@ -282,7 +417,8 @@ function showPage(page,sectionId,smooth){
   });
   if(crumbBars[p])crumbBars[p].classList.toggle("layerOn",p===page);
  });
- document.title=page==="home"?HOME_TITLE:pageTitle(page)+" · The Divine Gurukul";
+ curPath=page==="home"?"/":pathForSection(sectionId||PAGES[page].secs[0]);
+ if(!bookRouteId)metaForPath(curPath);
  markActive();
  var target=sectionId&&document.getElementById(sectionId);
  if(target&&PAGES[page].secs.indexOf(sectionId)>0){
@@ -299,36 +435,152 @@ function showPage(page,sectionId,smooth){
  });
 }
 
+/* Book reader URL sync. This wrapper is innermost: chunk-11 and the
+   app layer (chunk-30) wrap around it, so the clean URL is pushed
+   exactly once and app back-button handling stays in chunk-30. */
+function injectShareBtn(id){
+ var shell=document.getElementById("bookShell");if(!shell)return;
+ if(shell.querySelector(".dgShareBookBtn"))return;
+ var close=shell.querySelector(".closeX");if(!close)return;
+ var btn=document.createElement("button");
+ btn.type="button";btn.className="dgShareBookBtn";
+ btn.textContent=(typeof lang!=="undefined"&&lang==="hi")?"\u2197 \u0915\u093f\u0924\u093e\u092c \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902":"\u2197 Share book";
+ btn.setAttribute("aria-label",btn.textContent);
+ btn.style.cssText="float:right;margin:2px 10px 0 0;background:transparent;color:var(--gold,#c9a227);border:1px solid var(--gold,#c9a227);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;max-width:60%";
+ btn.addEventListener("click",function(){if(typeof shareBook==="function")shareBook(id)});
+ close.parentNode.insertBefore(btn,close);
+}
+if(typeof openBook==="function"){
+ var _openBookRoute=openBook;
+ openBook=function(id,page){
+  var out=_openBookRoute.apply(this,arguments);
+  if(typeof curBook!=="undefined"&&curBook&&curBook.id===id){
+   bookRouteId=id;
+   applyBookMeta(id);
+   injectShareBtn(id);
+   if(!routingBook&&location.pathname!=="/books/"+id){
+    try{history.pushState({dgBook:id},"","/books/"+id+location.search);bookPushed=true}catch(e){}
+   }
+  }
+  return out;
+ };
+}
 if(typeof closeBook==="function"){
  var _closeBookHome=closeBook;
- closeBook=function(){_closeBookHome();if(curPage==="home")renderHome()};
+ closeBook=function(){
+  var wasBook=bookRouteId;
+  _closeBookHome();
+  if(curPage==="home")renderHome();
+  if(!wasBook)return;
+  bookRouteId=null;removeBookLd();
+  if(popClosingBook){bookPushed=false;metaForPath(curPath);return}
+  if(bookPushed){
+   bookPushed=false;
+   try{history.back();return}catch(e){}
+  }
+  if(location.pathname==="/books/"+wasBook){
+   try{history.replaceState(null,"","/books"+location.search)}catch(e){}
+   showPage("books","books",false);
+  }else metaForPath(curPath);
+ };
 }
-function routeFromHash(smooth){
- var h=(location.hash||"").replace(/^#/,"");
- if(!h||h==="top"){showPage("home",null,smooth);return}
- if(h==="photo-credits"){
-  var pc=document.getElementById("photoCredits");if(pc)pc.hidden=false;
-  showPage("about","photoCredits",smooth);return;
+function openBookRoute(id){
+ /* BOOKS is completed by later chunks, so a direct deep link waits
+    for DOMContentLoaded (all sync + deferred scripts done). */
+ var go=function(){
+  if(!bookByIdRoute(id)){
+   try{history.replaceState(null,"","/books"+location.search)}catch(e){}
+   showPage("books","books",false);return;
+  }
+  routingBook=true;
+  try{openBook(id)}finally{routingBook=false}
+ };
+ if(document.readyState==="loading"){
+  pendingBook=id;
+  document.addEventListener("DOMContentLoaded",function(){
+   if(pendingBook===id){pendingBook=null;go()}
+  });
+ }else go();
+}
+function route(smooth){
+ var path=(location.pathname||"/").replace(/\/+$/,"")||"/";
+ if(path==="/index.html")path="/";
+ var bookMatch=path.match(/^\/books\/([a-z0-9-]+)$/);
+ if(bookMatch){
+  var id=bookMatch[1];
+  if(bookRouteId===id&&readerIsOpen())return;
+  showPage("books","books",false);
+  bookRouteId=id;applyBookMeta(id);
+  openBookRoute(id);
+  return;
  }
- var page=SEC2PAGE[h];
- if(page)showPage(page,h,smooth);
+ var h=(location.hash||"").replace(/^#/,"");
+ var hashBook=h.match(/^book\/([a-z0-9-]+)$/);
+ if(hashBook){
+  /* #book/<id> share form: normalise to the clean /books/<id> URL
+     (invalid ids fall back to /books inside openBookRoute). */
+  try{history.replaceState(null,"","/books/"+hashBook[1]+location.search)}catch(e){}
+  route(smooth);return;
+ }
+ var hashPath=(h&&SEC2PATH[h])||null;
+ if(hashPath){
+  /* Legacy hash link: show its section, normalise URL to clean. */
+  if(hashPath==="/photo-credits"){
+   var pc=document.getElementById("photoCredits");if(pc)pc.hidden=false;
+  }
+  var hr=ROUTES[hashPath];
+  try{history.replaceState(null,"",hashPath+location.search)}catch(e){}
+  if(readerIsOpen()&&typeof closeBook==="function"){
+   popClosingBook=true;try{closeBook()}finally{popClosingBook=false}
+  }
+  showPage(hr[0],hr[1],smooth);
+  return;
+ }
+ var r=ROUTES[path];
+ if(readerIsOpen()&&typeof closeBook==="function"){
+  popClosingBook=true;try{closeBook()}finally{popClosingBook=false}
+ }
+ bookRouteId=null;removeBookLd();
+ if(path==="/photo-credits"){
+  var pc2=document.getElementById("photoCredits");if(pc2)pc2.hidden=false;
+ }
+ if(r)showPage(r[0],r[1],smooth);
  else showPage("home",null,smooth);
 }
+function routeFromHash(smooth){route(smooth)}
 document.addEventListener("click",function(ev){
- var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null;
- if(!a)return;
- var h=a.getAttribute("href");
- if(h.length<2)return;
- var id=h.slice(1);
- if(id!=="top"&&!SEC2PAGE[id]&&id!=="photo-credits")return;
+ if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+ var a=ev.target.closest?ev.target.closest("a[href]"):null;
+ if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+ var href=a.getAttribute("href")||"";
+ var path=null;
+ if(href.charAt(0)==="#"){
+  if(href.length<2)return;
+  path=SEC2PATH[href.slice(1)];
+  if(!path){
+   /* In-page anchor (skip link): <base> would otherwise turn it
+      into a navigation to /#id from a clean route. */
+   var el=document.getElementById(href.slice(1));
+   if(el){ev.preventDefault();el.scrollIntoView()}
+   return;
+  }
+ }else if(href.charAt(0)==="/"&&href.charAt(1)!=="/"){
+  path=href.split(/[?#]/)[0].replace(/\/+$/,"")||"/";
+  if(STATIC_POLICY[path])return; /* static policy file: real load */
+  if(!ROUTES[path]&&!/^\/books\/[a-z0-9-]+$/.test(path))return;
+ }else return;
  ev.preventDefault();closeMenu();
- var samePage=curPage===(id==="top"?"home":SEC2PAGE[id]);
- if(location.hash!==h)history.pushState(null,"",h);
- routeFromHash(samePage);
+ var samePage=false;
+ var r=ROUTES[path];
+ if(r)samePage=curPage===r[0]&&!bookRouteId;
+ var url=path+location.search;
+ if(location.pathname+location.search!==url){
+  try{history.pushState(null,"",url)}catch(e){}
+ }
+ route(samePage);
 });
-window.addEventListener("hashchange",function(){routeFromHash(false)});
-window.addEventListener("popstate",function(){routeFromHash(false)});
-
+window.addEventListener("hashchange",function(){route(false)});
+window.addEventListener("popstate",function(){route(false)});
 
 var nativeScroll=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(opts){
@@ -343,9 +595,9 @@ var skip=document.querySelector(".skipLink");if(skip)skip.setAttribute("href","#
 
 function renderAll(){renderHome();renderCrumbs();renderTopNav();renderMenu();renderBottomNav();markActive()}
 renderAll();
-routeFromHash(false);
+route(false);
 
 
 var _applyLang2=applyLang;
-applyLang=function(code){_applyLang2(code);renderAll()};
+applyLang=function(code){_applyLang2(code);renderAll();if(bookRouteId)applyBookMeta(bookRouteId);else metaForPath(curPath)};
 })();

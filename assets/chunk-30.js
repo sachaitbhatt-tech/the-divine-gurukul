@@ -161,7 +161,7 @@
       +'<p class="dgShloka" data-no-translate>'+escA(w.shloka)+'</p>'
       +'<p class="dgMeaning">'+escA(curLang()==="hi"?w.hi:w.en)+'</p>'
       +(lesson?'<p class="dgLesson"><b>'+escA(A("Today’s practice","आज का अभ्यास"))+':</b> '+escA(lesson)+'</p>':"")
-      +'<a href="#wisdom">'+escA(A("Open Daily Wisdom","दैनिक ज्ञान खोलें"))+' →</a></article>';
+      +'<a href="/daily-wisdom">'+escA(A("Open Daily Wisdom","दैनिक ज्ञान खोलें"))+' →</a></article>';
   }
   function continueBookCard(){
     var rec=state.book;
@@ -244,21 +244,21 @@
       +continueLectureCard()
       +bookmarksRow()
       +'<div class="dgBigCards">'
-      +'<a class="dgBigCard" href="#books"><img loading="lazy" decoding="async" src="/assets/img/8989e2dbda4e7c264e77.webp" alt="Ancient Sanskrit inscription carved in stone">'
+      +'<a class="dgBigCard" href="/books"><img loading="lazy" decoding="async" src="/assets/img/8989e2dbda4e7c264e77.webp" alt="Ancient Sanskrit inscription carved in stone">'
       +'<span class="dgBigIn"><h3>'+escA(T("navBooks","Books","किताबें"))+'</h3>'
       +'<p>'+escA(A("Gita, Vedas, Ramayana, Mahabharata, Puranas and more, open to read.",
         "गीता, वेद, रामायण, महाभारत, पुराण और अधिक, पढ़ने के लिए खुले।"))+'</p></span></a>'
-      +'<a class="dgBigCard" href="#lectures"><img loading="lazy" decoding="async" src="/assets/img/670f4ee734048e50f0e8.webp" alt="A great banyan tree at dawn">'
+      +'<a class="dgBigCard" href="/lectures"><img loading="lazy" decoding="async" src="/assets/img/670f4ee734048e50f0e8.webp" alt="A great banyan tree at dawn">'
       +'<span class="dgBigIn"><h3>'+escA(T("navLectures","Lectures","व्याख्यान"))+'</h3>'
       +'<p>'+escA(A("Guided lectures — watch as video or read, episode by episode.",
         "निर्देशित व्याख्यान — वीडियो देखें या पढ़ें, एक-एक एपिसोड।"))+'</p></span></a>'
       +'</div>'
       +'<div class="dgExplore"><h2>'+escA(A("Explore the Gurukul","गुरुकुल देखें"))+'</h2>'
-      +'<a href="#adhyayan">'+ICONS.cap+'<span>'+escA(A("Pathshala","पाठशाला"))+'</span><span class="dgChev">›</span></a>'
-      +'<a href="#wisdom">'+ICONS.sun+'<span>'+escA(T("navWisdom","Daily Wisdom","दैनिक ज्ञान"))+'</span><span class="dgChev">›</span></a>'
-      +'<a href="#ayurveda">'+ICONS.leaf+'<span>'+escA(T("navAyurveda","Ayurveda & Aushadhi","आयुर्वेद व औषधि"))+'</span><span class="dgChev">›</span></a>'
-      +'<a href="#yoga">'+ICONS.lotus+'<span>'+escA(T("navYoga","Yoga & Daily Life","योग व दैनिक जीवन"))+'</span><span class="dgChev">›</span></a>'
-      +'<a href="#store">'+ICONS.bag+'<span>'+escA(T("navStore","Store","स्टोर"))+'</span><span class="dgChev">›</span></a>'
+      +'<a href="/pathshala">'+ICONS.cap+'<span>'+escA(A("Pathshala","पाठशाला"))+'</span><span class="dgChev">›</span></a>'
+      +'<a href="/daily-wisdom">'+ICONS.sun+'<span>'+escA(T("navWisdom","Daily Wisdom","दैनिक ज्ञान"))+'</span><span class="dgChev">›</span></a>'
+      +'<a href="/ayurveda">'+ICONS.leaf+'<span>'+escA(T("navAyurveda","Ayurveda & Aushadhi","आयुर्वेद व औषधि"))+'</span><span class="dgChev">›</span></a>'
+      +'<a href="/yoga">'+ICONS.lotus+'<span>'+escA(T("navYoga","Yoga & Daily Life","योग व दैनिक जीवन"))+'</span><span class="dgChev">›</span></a>'
+      +'<a href="/store">'+ICONS.bag+'<span>'+escA(T("navStore","Store","स्टोर"))+'</span><span class="dgChev">›</span></a>'
       +'</div></div>';
     var sb=document.getElementById("dgAppSearchBtn");
     if(sb)sb.addEventListener("click",function(){
@@ -284,20 +284,20 @@
 
   /* ---------- tab bar + More sheet ---------- */
   var MORE_LINKS=[
-    ["#wisdom","sun",function(){return T("navWisdom","Daily Wisdom","दैनिक ज्ञान")}],
-    ["#scriptures","scroll",function(){return T("navScriptures","Scriptures","शास्त्र")}],
-    ["#library","book",function(){return T("navLibrary","Library","पुस्तकालय")}],
-    ["#ayurveda","leaf",function(){return T("navAyurveda","Ayurveda","आयुर्वेद")}],
-    ["#yoga","lotus",function(){return T("navYoga","Yoga","योग")}],
-    ["#kalas","kala",function(){return A("64 Kalas","64 कलाएँ")}],
-    ["#courses","cap",function(){return T("navCourses","Courses","कोर्स")}],
-    ["#guru-gyaan","cap",function(){return T("navBatches","Batches","बैच")}],
-    ["#live","live",function(){return T("navLive","Live Classes","लाइव कक्षाएँ")}],
-    ["#material","scroll",function(){return T("navMaterial","Study Material","अध्ययन सामग्री")}],
-    ["#tests","test",function(){return T("navTests","Tests","परीक्षाएँ")}],
-    ["#store","bag",function(){return T("navStore","Store","स्टोर")}],
-    ["#about","info",function(){return T("navAbout","About","परिचय")}],
-    ["#contact","mail",function(){return A("Contact Us","संपर्क करें")}]
+    ["/daily-wisdom","sun",function(){return T("navWisdom","Daily Wisdom","दैनिक ज्ञान")}],
+    ["/scriptures","scroll",function(){return T("navScriptures","Scriptures","शास्त्र")}],
+    ["/library","book",function(){return T("navLibrary","Library","पुस्तकालय")}],
+    ["/ayurveda","leaf",function(){return T("navAyurveda","Ayurveda","आयुर्वेद")}],
+    ["/yoga","lotus",function(){return T("navYoga","Yoga","योग")}],
+    ["/kalas","kala",function(){return A("64 Kalas","64 कलाएँ")}],
+    ["/courses","cap",function(){return T("navCourses","Courses","कोर्स")}],
+    ["/pathshala/guru-gyaan","cap",function(){return T("navBatches","Batches","बैच")}],
+    ["/pathshala/live","live",function(){return T("navLive","Live Classes","लाइव कक्षाएँ")}],
+    ["/pathshala/material","scroll",function(){return T("navMaterial","Study Material","अध्ययन सामग्री")}],
+    ["/pathshala/tests","test",function(){return T("navTests","Tests","परीक्षाएँ")}],
+    ["/store","bag",function(){return T("navStore","Store","स्टोर")}],
+    ["/about","info",function(){return T("navAbout","About","परिचय")}],
+    ["/contact","mail",function(){return A("Contact Us","संपर्क करें")}]
   ];
   function renderLabels(){
     var labels={
@@ -329,9 +329,21 @@
     "adhyayan":"pathshala","guru-gyaan":"pathshala","courses":"pathshala",
     "live":"pathshala","material":"pathshala","tests":"pathshala","paths":"pathshala"
   };
+  var TAB_FOR_PATH={
+    "/":"home","/books":"books","/scriptures":"books","/library":"books",
+    "/lectures":"lectures","/pathshala":"pathshala","/courses":"pathshala",
+    "/paths":"pathshala"
+  };
   function currentTab(){
+    var path=(location.pathname||"/").replace(/\/+$/,"")||"/";
+    if(path.indexOf("/books/")===0)return "books";
+    if(path.indexOf("/pathshala")===0)return "pathshala";
+    if(TAB_FOR_PATH[path])return TAB_FOR_PATH[path];
     var h=(location.hash||"").replace(/^#/,"");
     return TAB_FOR_HASH[h]||"more";
+  }
+  function routeKey(){
+    return (location.pathname||"/")+(location.hash||"");
   }
   function markTabs(){
     var tab=currentTab();
@@ -384,7 +396,7 @@
     if(scrollTimer)return;
     scrollTimer=setTimeout(function(){
       scrollTimer=null;
-      var h=(location.hash||"#top");
+      var h=routeKey();
       state.scroll[h]=Math.round(window.scrollY||0);
       var keys=Object.keys(state.scroll);
       if(keys.length>24)delete state.scroll[keys[0]];
@@ -392,7 +404,7 @@
     },180);
   },{passive:true});
   function restoreScroll(){
-    var h=(location.hash||"#top");
+    var h=routeKey();
     var y=state.scroll[h];
     if(typeof y!=="number"||y<=0)return;
     [60,180,420].forEach(function(ms){
@@ -406,7 +418,7 @@
   document.querySelectorAll("#dgTabBar a[data-tab]").forEach(function(a){
     a.addEventListener("click",function(){
       var href=a.getAttribute("href");
-      if((location.hash||"#top")===href){
+      if((location.pathname||"/")===href||(location.hash||"#top")===href){
         setTimeout(function(){window.scrollTo({top:0,behavior:"smooth"})},30);
       }else{
         setTimeout(function(){markTabs();restoreScroll()},40);
@@ -434,6 +446,9 @@
     restoreScroll();
   });
   window.addEventListener("hashchange",function(){markTabs()});
+  document.addEventListener("click",function(ev){
+    if(ev.target.closest&&ev.target.closest("a[href]"))setTimeout(markTabs,30);
+  });
 
   /* ---------- progress hooks (wrap, never replace behaviour) ---------- */
   function recordBook(id){
@@ -452,7 +467,7 @@
     window.openBook=function(id,page){
       var out=_openBook.apply(this,arguments);
       recordBook(id);
-      if(!readerPushed){
+      if(!readerPushed&&location.pathname!=="/books/"+id){
         try{history.pushState({dgAppReader:"book"},"");readerPushed="book"}catch(e){}
       }
       return out;

@@ -7,6 +7,10 @@
  var POLICIES=["terms","privacy","refund","contact"];
  function syncPolicies(scroll){
   var h=(location.hash||"").replace(/^#/,"");
+  if(POLICIES.indexOf(h)<0){
+   var pp=(location.pathname||"").replace(/^\//,"").replace(/\/$/,"");
+   if(POLICIES.indexOf(pp)>=0)h=pp;
+  }
   var isPolicy=POLICIES.indexOf(h)>=0;
   POLICIES.forEach(function(id){
    var el=document.getElementById(id);
@@ -24,9 +28,10 @@
   return isPolicy;
  }
  document.addEventListener("click",function(ev){
-  var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+  var a=ev.target.closest?ev.target.closest("a[href]"):null;
   if(!a)return;
-  var id=(a.getAttribute("href")||"").slice(1);
+  var href=a.getAttribute("href")||"";
+  var id=href.charAt(0)==="#"?href.slice(1):href.replace(/^\//,"").split(/[?#]/)[0];
   if(POLICIES.indexOf(id)>=0)setTimeout(function(){syncPolicies(true)},30);
   else if(id)setTimeout(function(){syncPolicies(false)},30);
  });
