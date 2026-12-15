@@ -1,0 +1,4489 @@
+{
+ "veda": "Kavya · Bhoja",
+ "extentEn": "5 paricchedas · 633 karikas · dosha-guna, 24 + 24 + 24 alankaras and rasa · complete karika text",
+ "extentHi": "5 परिच्छेद · 633 कारिकाएँ · दोष-गुण, 24 + 24 + 24 अलङ्कार और रस · संपूर्ण कारिका-पाठ",
+ "nounEn": "karikas",
+ "nounHi": "कारिकाएँ",
+ "nounSEn": "Karika",
+ "nounSHi": "कारिका",
+ "noteEn": "Complete karika text of Bhoja's Sarasvatikanthabharanam on poetics (Maharajadhiraja Bhojadeva of Dhara, 11th century CE; not the grammar of the same name): all five paricchedas and their 633 karikas as transmitted here (160 + 146 + 55 + 93 + 179) — dosha and guna, the twenty-four shabdalankaras, the twenty-four arthalankaras, the twenty-four ubhayalankaras, and rasa with shringara as abhimana. Base text: the Sanskrit Wikisource transcription of the five paricchedas (sa.wikisource.org, Sarasvatikanthabharanam), proofread karika by karika for conversion slips, which were corrected in Devanagari and IAST together — for example jati-gati and shlesha-anuprasa-chitra and gudha-prashnottara and prekshyabhinitayah at 2.3–2.4, prashnottara at 2.132 and prashna at 2.133, the broken tri-clusters restored at 1.29, 1.108, 3.49, 4.25, 5.95 and 5.172, shankyate with the palatal nasal at 4.42, deshadivirodhi at 1.155, vichchhitti at 5.41 and ashnute at 5.52; anusvara before a stop is written as the homorganic nasal throughout. Numbering, honestly: secondary summaries describe the work as 643 karikas, which is the sum of the highest numbers printed in each pariccheda (160 + 158 + 55 + 91 + 179); the transcription itself contains 633 verses, because pariccheda 2 labels its fourteenth verse 2.11 (2.14) and its last three 2.156–2.158 (2.144–2.146), and pariccheda 4 inserts two verses numbered 4.41(A) and 4.42(A) after 4.42. Here the karikas are renumbered sequentially within each pariccheda (so pariccheda 2 runs 2.1–2.146 and pariccheda 4 runs 4.1–4.93) and the source labels are disclosed rather than silently followed; citations to paricchedas 1, 3 and 5 are unaffected. Examples and commentary, honestly: the hundreds of example verses quoted in the printed editions and the commentaries — Ratneshvara's Ratnadarpana, Jagaddhara's Vivaranam on pariccheda 4, Jivananda's Vyakhya and Ramsimha's commentary on paricchedas 1–3 in the Kavyamala edition (Kedarnath Sharma and Vasudev Lakshman Shastri Pansikar, Nirnaya Sagar Press, Bombay, 1934) — are not reproduced here; this is the complete karika text only, and examples and commentary remain awaited for a fuller edition. This is a cleaned reading text, not a critical edition; the printed Kavyamala page remains the final authority, and meaning is given as section summaries only, honestly labelled.",
+ "noteHi": "भोज के काव्यशास्त्रीय सरस्वतीकण्ठाभरण का संपूर्ण कारिका-पाठ (धार के महाराजाधिराज भोजदेव, ग्यारहवीं शताब्दी ई.; उसी नाम का व्याकरण-ग्रन्थ नहीं): सभी पाँच परिच्छेद और यहाँ प्राप्त उनकी 633 कारिकाएँ (160 + 146 + 55 + 93 + 179) — दोष और गुण, चौबीस शब्दालङ्कार, चौबीस अर्थालङ्कार, चौबीस उभयालङ्कार, और अभिमान-रूप शृङ्गार सहित रस। आधार-पाठ: पाँचों परिच्छेदों का संस्कृत विकिस्रोत प्रतिलेखन (sa.wikisource.org, सरस्वतीकण्ठाभरणम्), जिसका कारिका-दर-कारिका मिलान कर रूपान्तरण-त्रुटियाँ देवनागरी और IAST दोनों में सुधारी गईं — उदाहरणतः 2.3–2.4 में जाति-गति, श्लेष-अनुप्रास-चित्र, गूढ-प्रश्नोत्तर और प्रेक्ष्याभिनीतयः, 2.132 में प्रश्नोत्तर और 2.133 में प्रश्न, 1.29, 1.108, 3.49, 4.25, 5.95 और 5.172 में टूटे त्रि-संयोगों की पूर्ति, 4.42 में तालव्य अनुनासिक सहित शङ्क्यते, 1.155 में देशादिविरोधी, 5.41 में विच्छित्ति और 5.52 में अश्नुते; स्पर्श-वर्ण से पहले अनुस्वार सर्वत्र सवर्ण अनुनासिक लिखा गया है। गणना के विषय में ईमानदारी से: गौण सारांश ग्रन्थ को 643 कारिकाओं का बताते हैं, जो प्रत्येक परिच्छेद में छपी सबसे बड़ी संख्याओं का योग है (160 + 158 + 55 + 91 + 179); प्रतिलेखन में स्वयं 633 श्लोक हैं, क्योंकि परिच्छेद 2 अपने चौदहवें श्लोक को 2.11 (2.14) और अन्तिम तीन को 2.156–2.158 (2.144–2.146) लिखता है, और परिच्छेद 4, 4.42 के बाद 4.41(A) और 4.42(A) संख्याङ्कित दो श्लोक जोड़ता है। यहाँ कारिकाएँ प्रत्येक परिच्छेद के भीतर क्रम से पुनः संख्याङ्कित हैं (अतः परिच्छेद 2, 2.1–2.146 और परिच्छेद 4, 4.1–4.93 चलता है) और मूल संख्याएँ चुपचाप अपनाने के बजाय प्रकट की गई हैं; परिच्छेद 1, 3 और 5 के उद्धरण अप्रभावित हैं। उदाहरण और टीका के विषय में ईमानदारी से: मुद्रित संस्करणों में उद्धृत सैकड़ों उदाहरण-श्लोक और टीकाएँ — रत्नेश्वर का रत्नदर्पण, परिच्छेद 4 पर जगद्धर का विवरण, जीवानन्द की व्याख्या और काव्यमाला संस्करण (केदारनाथ शर्मा और वासुदेव लक्ष्मण शास्त्री पणशीकर, निर्णयसागर प्रेस, बम्बई, 1934) में परिच्छेद 1–3 पर रामसिंह की टीका — यहाँ नहीं दी गई हैं; यह केवल संपूर्ण कारिका-पाठ है, और उदाहरण व टीका पूर्णतर संस्करण के लिए प्रतीक्षित हैं। यह स्वच्छ पठन-पाठ है, आलोचनात्मक संस्करण नहीं; काव्यमाला का मुद्रित पृष्ठ ही अन्तिम प्रमाण है, और अर्थ केवल खण्ड-सार के रूप में, ईमानदारी से चिह्नित कर, दिया गया है।",
+ "sections": [
+  {
+   "en": "Pariccheda 1 — Dosha and Guna: Faults and Excellences of Poetry",
+   "hi": "परिच्छेद 1 — दोष और गुण: काव्य के दोष और उत्कर्ष",
+   "dev": "प्रथमः परिच्छेदः — गुणविवेचनम्",
+   "sumEn": "English summary — After the salutation to Vagdevi, whose four seats are dhvani, varna, pada and vakya (1.1), Bhoja defines poetry as faultless, possessed of gunas, adorned with alankaras and endowed with rasa (1.2). Sixteen doshas each of pada, vakya and vakyartha — forty-eight in all — are listed and defined (1.3–1.58), from asadhu, aprayukta and kashta to apartha, virasa, niralankara and viruddha. Then come the gunas in three kinds, external (shabda), internal (artha) and vaisheshika, twenty-four of word and twenty-four of meaning (1.59–1.140): shlesha, prasada, samata, madhurya, sukumarata, arthavyakti, kanti, udarata, ojas, preyan, sushabdata, samadhi, saukshmya, gambhirya, vistara, sankshepa, sammitatva, bhavikatva, gati, riti, ukti and praudhi among them. The pariccheda closes by showing when a dosha itself becomes a guna by context and by the poet's skill (1.141–1.157), and with the famous image of poetry as a young woman's form, lovely when its gunas are pure and its alankaras well devised, unlovely when speech falls from the gunas however rich the ornaments (1.158–1.160). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — वाग्देवी की वन्दना के बाद, जिनके चार आस्पद ध्वनि, वर्ण, पद और वाक्य हैं (1.1), भोज काव्य को निर्दोष, गुणवत्, अलङ्कारों से अलङ्कृत और रसान्वित कहते हैं (1.2)। पद, वाक्य और वाक्यार्थ के सोलह-सोलह — कुल अड़तालीस — दोष गिनाए और लक्षण किए गए हैं (1.3–1.58), असाधु, अप्रयुक्त और कष्ट से अपार्थ, विरस, निरलङ्कार और विरुद्ध तक। फिर तीन प्रकार के गुण आते हैं — बाह्य (शब्द), आभ्यन्तर (अर्थ) और वैशेषिक — शब्द के चौबीस और अर्थ के चौबीस (1.59–1.140): श्लेष, प्रसाद, समता, माधुर्य, सुकुमारता, अर्थव्यक्ति, कान्ति, उदारता, ओजस्, प्रेयान्, सुशब्दता, समाधि, सौक्ष्म्य, गाम्भीर्य, विस्तार, संक्षेप, सम्मितत्व, भाविकत्व, गति, रीति, उक्ति और प्रौढि आदि। परिच्छेद का अन्त यह दिखाकर होता है कि प्रसङ्ग और कवि-कौशल से दोष स्वयं कब गुण बन जाता है (1.141–1.157), और काव्य की युवती-रूप वाली प्रसिद्ध उपमा से — शुद्ध गुण और सुविहित अलङ्कार-विकल्प से वह स्वदता है, गुणों से च्युत वचन पर अलङ्करण दुर्भगत्व ही लाते हैं (1.158–1.160)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "1.1",
+     "ध्वनिर्वर्णाः पदं वाक्यमित्यास्पदचतुष्टयम् ।\nयस्याः सूक्ष्मादिभेदेन वाग्देवीं तामुपास्महे ॥",
+     "dhvanirvarṇāḥ padaṃ vākyamityāspadacatuṣṭayam /\nyasyāḥ sūkṣmādibhedena vāgdevīṃ tāmupāsmahe //",
+     "",
+     ""
+    ],
+    [
+     "1.2",
+     "निर्दोषं गुणवत्काव्यमलङ्कारैरलङ्कृतम् ।\nरसान्वितं कविः कुर्वन्कीर्तिं प्रीतिं च विन्दति ॥",
+     "nirdoṣaṃ guṇavatkāvyamalaṅkārairalaṅkṛtam /\nrasānvitaṃ kaviḥ kurvankīrtiṃ prītiṃ ca vindati //",
+     "",
+     ""
+    ],
+    [
+     "1.3",
+     "दोषाः पदानां वाक्यानां वाक्यार्थानां च षोडश ।\nहेयाः काव्ये कवीन्द्रैर्ये तानेवादौ प्रचक्ष्महे ॥",
+     "doṣāḥ padānāṃ vākyānāṃ vākyārthānāṃ ca ṣoḍaśa /\nheyāḥ kāvye kavīndrairye tānevādau pracakṣmahe //",
+     "",
+     ""
+    ],
+    [
+     "1.4",
+     "असाधु चाप्रयुक्तं च कष्टं चानर्थकं च यत् ।\nअन्यार्थकमपुष्टार्थमसमर्थं तथैव च ॥",
+     "asādhu cāprayuktaṃ ca kaṣṭaṃ cānarthakaṃ ca yat /\nanyārthakamapuṣṭārthamasamarthaṃ tathaiva ca //",
+     "",
+     ""
+    ],
+    [
+     "1.5",
+     "अप्रतीतमथ क्लिष्टं गूढं नेयार्थमेव च ।\nसन्दिग्धं च विरुद्धं च प्रोक्तं यच्चाप्रयोजकम् ॥",
+     "apratītamatha kliṣṭaṃ gūḍhaṃ neyārthameva ca /\nsandigdhaṃ ca viruddhaṃ ca proktaṃ yaccāprayojakam //",
+     "",
+     ""
+    ],
+    [
+     "1.6",
+     "देश्यं ग्राम्यमिति स्पष्टा दोषाः स्युः पदसंश्रयाः ।\nअथैषां लक्षणं सम्यक्सोदाहरणमुच्यते ॥",
+     "deśyaṃ grāmyamiti spaṣṭā doṣāḥ syuḥ padasaṃśrayāḥ /\nathaiṣāṃ lakṣaṇaṃ samyaksodāharaṇamucyate //",
+     "",
+     ""
+    ],
+    [
+     "1.7",
+     "शब्दशास्त्रविरुद्धं यत्तदसाधु प्रचक्षते ।\nकविभिर्न प्रयुक्तं यदप्रयुक्तं तदुच्यते ॥",
+     "śabdaśāstraviruddhaṃ yattadasādhu pracakṣate /\nkavibhirna prayuktaṃ yadaprayuktaṃ taducyate //",
+     "",
+     ""
+    ],
+    [
+     "1.8",
+     "पदं श्रुतेरसुखदं कष्टमित्यभिशब्दितम् ।\nपादपूरणमात्रार्थनर्थकमुदाहृतम् ॥",
+     "padaṃ śruterasukhadaṃ kaṣṭamityabhiśabditam /\npādapūraṇamātrārthanarthakamudāhṛtam //",
+     "",
+     ""
+    ],
+    [
+     "1.9",
+     "रूढिच्युतं पदं यत्तु तदन्यार्थमिति श्रुतम् ।\nयत्तु तुच्छाभिधेयं स्यादपुष्टार्थं तदुच्यते ॥",
+     "rūḍhicyutaṃ padaṃ yattu tadanyārthamiti śrutam /\nyattu tucchābhidheyaṃ syādapuṣṭārthaṃ taducyate //",
+     "",
+     ""
+    ],
+    [
+     "1.10",
+     "असङ्गतं पदं यत्तदसमर्थमिति स्मृतम् ।\nअप्रतीतं तदुद्दिष्टं प्रसिद्धं शास्त्र एव यत् ॥",
+     "asaṅgataṃ padaṃ yattadasamarthamiti smṛtam /\napratītaṃ taduddiṣṭaṃ prasiddhaṃ śāstra eva yat //",
+     "",
+     ""
+    ],
+    [
+     "1.11",
+     "दूरे यस्यार्थसंवित्तिः क्लिष्टं नेष्टं हि तत्सताम् ।\nगूढार्थमप्रसिद्धार्थं प्रयोगं ब्रुवते बुधाः ॥",
+     "dūre yasyārthasaṃvittiḥ kliṣṭaṃ neṣṭaṃ hi tatsatām /\ngūḍhārthamaprasiddhārthaṃ prayogaṃ bruvate budhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.12",
+     "स्वसङ्केतप्रक्लृप्तार्थं नेयार्थमिति कथ्यते ।\nन यत्पदं निश्चयकृत्सन्दिग्धमिति तद्विदुः ॥",
+     "svasaṅketapraklṛptārthaṃ neyārthamiti kathyate /\nna yatpadaṃ niścayakṛtsandigdhamiti tadviduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.13",
+     "विपरीतं विरुद्धार्थप्रकल्पनमिहोच्यते ।\nअप्रयोजकमित्याहुरविशेषविधायकम् ॥",
+     "viparītaṃ viruddhārthaprakalpanamihocyate /\naprayojakamityāhuraviśeṣavidhāyakam //",
+     "",
+     ""
+    ],
+    [
+     "1.14",
+     "तद्देश्यमिति निर्दिष्टं यदव्युत्पत्तिमत्पदम् ।\nअश्लीलामङ्गलघृणावदर्थं ग्राम्यमुच्यते ॥",
+     "taddeśyamiti nirdiṣṭaṃ yadavyutpattimatpadam /\naślīlāmaṅgalaghṛṇāvadarthaṃ grāmyamucyate //",
+     "",
+     ""
+    ],
+    [
+     "1.15",
+     "अत्राश्लीलमसभ्यार्थमसभ्यार्थान्तरं च यत् ।\nअसभ्यस्मृतिहेतुश्च त्रिविधं परिपठ्यते ॥",
+     "atrāślīlamasabhyārthamasabhyārthāntaraṃ ca yat /\nasabhyasmṛtihetuśca trividhaṃ paripaṭhyate //",
+     "",
+     ""
+    ],
+    [
+     "1.16",
+     "लोकेषु यदशस्तार्थमशस्तार्थान्तरं च यत् ।\nअशस्तस्मृतिहेतुश्चामङ्गलार्थं त्रिधैव तत् ॥",
+     "lokeṣu yadaśastārthamaśastārthāntaraṃ ca yat /\naśastasmṛtihetuścāmaṅgalārthaṃ tridhaiva tat //",
+     "",
+     ""
+    ],
+    [
+     "1.17",
+     "पदमर्थं घृणावन्तं यदाहार्थान्तरं च यत् ।\nघृणावत्स्मृतिहेतुर्यत्तद्धृणावदिह त्रिधा ॥",
+     "padamarthaṃ ghṛṇāvantaṃ yadāhārthāntaraṃ ca yat /\nghṛṇāvatsmṛtiheturyattaddhṛṇāvadiha tridhā //",
+     "",
+     ""
+    ],
+    [
+     "1.18",
+     "शब्दहीनं क्रमभ्रष्टं विसन्धि पुनरुक्तिमत् ।\nव्याकीर्णं वाक्यसङ्कीर्णमपदं वाक्यगर्भितम् ॥",
+     "śabdahīnaṃ kramabhraṣṭaṃ visandhi punaruktimat /\nvyākīrṇaṃ vākyasaṅkīrṇamapadaṃ vākyagarbhitam //",
+     "",
+     ""
+    ],
+    [
+     "1.19",
+     "द्वे भिन्नलिङ्गवचने द्वे च न्यूनाधिकोपमे ।\nभग्नच्छन्दोयती च द्वे अशरीरमरीतिमत् ॥",
+     "dve bhinnaliṅgavacane dve ca nyūnādhikopame /\nbhagnacchandoyatī ca dve aśarīramarītimat //",
+     "",
+     ""
+    ],
+    [
+     "1.20",
+     "वाक्यस्यैते महादोषाः षोडशैव प्रकीर्तिताः ।\nअथैषां लक्ष्म सङ्क्षेपात्सनिदर्शनमुच्यते ॥",
+     "vākyasyaite mahādoṣāḥ ṣoḍaśaiva prakīrtitāḥ /\nathaiṣāṃ lakṣma saṅkṣepātsanidarśanamucyate //",
+     "",
+     ""
+    ],
+    [
+     "1.21",
+     "उच्यते शब्दहीनं तद्वाक्यं यदपशब्दवत् ।\nक्रमभ्रष्टं भवेदार्थः शाब्दो वा यत्र तत्क्रमः ॥",
+     "ucyate śabdahīnaṃ tadvākyaṃ yadapaśabdavat /\nkramabhraṣṭaṃ bhavedārthaḥ śābdo vā yatra tatkramaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.22",
+     "विसंहितो विरूपो वा यस्य सन्धिर्विसन्धि तत् ।\nपदं पदार्थश्चाभिन्नौ यत्र तत्पुनरुक्तिमत् ॥",
+     "visaṃhito virūpo vā yasya sandhirvisandhi tat /\npadaṃ padārthaścābhinnau yatra tatpunaruktimat //",
+     "",
+     ""
+    ],
+    [
+     "1.23",
+     "व्याकीर्णं तन्मिथो यस्मिन्विभक्तीनामसङ्गतिः ।\nवाक्यन्तरपदैर्मिश्रं सङ्कीर्णमिति तद्विदुः ॥",
+     "vyākīrṇaṃ tanmitho yasminvibhaktīnāmasaṅgatiḥ /\nvākyantarapadairmiśraṃ saṅkīrṇamiti tadviduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.24",
+     "विभिन्नप्रकृतिस्थादि पदयुक्त्यपदं विदुः ।\nवाक्यान्तरसगर्भं यत्तदाहुर्वाक्यगर्भितम् ॥",
+     "vibhinnaprakṛtisthādi padayuktyapadaṃ viduḥ /\nvākyāntarasagarbhaṃ yattadāhurvākyagarbhitam //",
+     "",
+     ""
+    ],
+    [
+     "1.25",
+     "यत्रोपमा भिन्नलिङ्गा भिन्नलिङ्गं तदुच्यते ।\nभवेत्तद्भिन्नवचनं यद्भिन्नवचनोपमम् ॥",
+     "yatropamā bhinnaliṅgā bhinnaliṅgaṃ taducyate /\nbhavettadbhinnavacanaṃ yadbhinnavacanopamam //",
+     "",
+     ""
+    ],
+    [
+     "1.26",
+     "न्यूनोपममिह न्यूनमुपमानविशेषणैः ।\nअधिकं यत्पुनस्तैः स्यात्तमाहुरधिकोपमम् ॥",
+     "nyūnopamamiha nyūnamupamānaviśeṣaṇaiḥ /\nadhikaṃ yatpunastaiḥ syāttamāhuradhikopamam //",
+     "",
+     ""
+    ],
+    [
+     "1.27",
+     "भग्नच्छन्द इति प्राहुर्यच्छन्दोभङ्गवद्वचः ।\nअस्थाने विरतिर्यस्य तत्तु भग्नयतीष्यते ॥",
+     "bhagnacchanda iti prāhuryacchandobhaṅgavadvacaḥ /\nasthāne viratiryasya tattu bhagnayatīṣyate //",
+     "",
+     ""
+    ],
+    [
+     "1.28",
+     "क्रियापदविहीनं यदशरीरं तदुच्यते ।\nगुणानां दृश्यते यत्र श्लेषादीनां विपर्ययः ॥",
+     "kriyāpadavihīnaṃ yadaśarīraṃ taducyate /\nguṇānāṃ dṛśyate yatra śleṣādīnāṃ viparyayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.29",
+     "अरीतिमदिति प्राहुस्तत्त्रिधैव प्रचक्षते ।\nशब्दार्थोभययोगस्य प्राधान्यात्प्रथमं त्रिधा ॥",
+     "arītimaditi prāhustattridhaiva pracakṣate /\nśabdārthobhayayogasya prādhānyātprathamaṃ tridhā //",
+     "",
+     ""
+    ],
+    [
+     "1.30",
+     "भूत्वा श्लेषादियोगेन पुनस्त्रेधोपजायते ।\nअत्र यः श्लेषसमता सौकुमार्यविपर्ययः ॥",
+     "bhūtvā śleṣādiyogena punastredhopajāyate /\natra yaḥ śleṣasamatā saukumāryaviparyayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.31",
+     "शब्दप्रधानमाहुस्तमरीतिमतिदूषणम् ।\nविपर्ययेण श्लेषस्य सन्दर्भः शिथिलो भवेत् ॥",
+     "śabdapradhānamāhustamarītimatidūṣaṇam /\nviparyayeṇa śleṣasya sandarbhaḥ śithilo bhavet //",
+     "",
+     ""
+    ],
+    [
+     "1.32",
+     "भवेत्स एव विषमः समताया विपर्ययात् ।\nसौकुमार्यविपर्यासात्कठोर उपजायते ॥",
+     "bhavetsa eva viṣamaḥ samatāyā viparyayāt /\nsaukumāryaviparyāsātkaṭhora upajāyate //",
+     "",
+     ""
+    ],
+    [
+     "1.33",
+     "या तु कान्तिप्रसादार्थव्यक्तीनामन्यथा गतिः ।\nअर्थप्रधानः प्रोक्तः स वाक्ये गुणविपर्ययः ॥",
+     "yā tu kāntiprasādārthavyaktīnāmanyathā gatiḥ /\narthapradhānaḥ proktaḥ sa vākye guṇaviparyayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.34",
+     "अप्रसन्नं भवेद्वाक्यं प्रसादस्य विपर्ययात् ।\nवाक्यं भवति नेयार्थमर्थव्यक्तेर्विपर्ययात् ॥",
+     "aprasannaṃ bhavedvākyaṃ prasādasya viparyayāt /\nvākyaṃ bhavati neyārthamarthavyakterviparyayāt //",
+     "",
+     ""
+    ],
+    [
+     "1.35",
+     "कान्तेर्विपर्ययाद्वाक्यं ग्राम्यमित्यपदिश्यते ।\nओजोमाधुर्यमौदार्यं न प्रकर्षाय जायते ॥",
+     "kānterviparyayādvākyaṃ grāmyamityapadiśyate /\nojomādhuryamaudāryaṃ na prakarṣāya jāyate //",
+     "",
+     ""
+    ],
+    [
+     "1.36",
+     "यस्मिंस्तमाहुरुभयप्रधानं तद्विपर्ययात् ।\nवाक्ये यः खण्डयन्रीतिं भवत्योजोविपर्ययः ।\nअसमस्तमिति प्राहुर्दोषं तमिह तद्विदः ॥",
+     "yasmiṃstamāhurubhayapradhānaṃ tadviparyayāt /\nvākye yaḥ khaṇḍayanrītiṃ bhavatyojoviparyayaḥ /\nasamastamiti prāhurdoṣaṃ tamiha tadvidaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.37",
+     "इत्यादिबन्धपारुष्यं शैथिल्यं च नियच्छति ।\nअतो नैनमनुप्रासं दाक्षिणात्याः प्रयुञ्जते ॥",
+     "ityādibandhapāruṣyaṃ śaithilyaṃ ca niyacchati /\nato nainamanuprāsaṃ dākṣiṇātyāḥ prayuñjate //",
+     "",
+     ""
+    ],
+    [
+     "1.38",
+     "माधुर्यव्यत्ययो यस्तु जायते रीतिखण्डनात् ।\nतदनिर्व्यूढमित्युक्तं काव्यसर्वस्ववेदिभिः ॥",
+     "mādhuryavyatyayo yastu jāyate rītikhaṇḍanāt /\ntadanirvyūḍhamityuktaṃ kāvyasarvasvavedibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.39",
+     "मधुरं रसवद्वाचि वस्तुन्यपि रसस्थितिः ।\nयेन माद्यन्ति धीमन्तो मधुनेव मधुव्रताः ॥",
+     "madhuraṃ rasavadvāci vastunyapi rasasthitiḥ /\nyena mādyanti dhīmanto madhuneva madhuvratāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.40",
+     "यया कयाचिच्छ्रुत्या यत्समानमनुभूयते ।\nतद्रूपा हि पदासत्तिः सानुप्रासा रसावहा ॥",
+     "yayā kayācicchrutyā yatsamānamanubhūyate /\ntadrūpā hi padāsattiḥ sānuprāsā rasāvahā //",
+     "",
+     ""
+    ],
+    [
+     "1.41",
+     "यस्तु रीतेरनिर्वाहादौदार्यस्य विपर्ययः ।\nवाक्यं तदनलङ्कारमलङ्कारविदो विदुः ॥",
+     "yastu rīteranirvāhādaudāryasya viparyayaḥ /\nvākyaṃ tadanalaṅkāramalaṅkāravido viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.42",
+     "श्लाघ्यैर्विशेषणैर्युक्तमुदारं वाक्यमिष्यते ।\nयथा लीलाम्बुजक्रीडासरोहेमाङ्गदादयः ॥",
+     "ślāghyairviśeṣaṇairyuktamudāraṃ vākyamiṣyate /\nyathā līlāmbujakrīḍāsarohemāṅgadādayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.43",
+     "उत्कर्षवान्गुणः कश्चिदुक्तेर्यस्मिन्प्रतीयते ।\nतदुदाराह्वयं तेन सनाथा काव्यपद्धतिः ॥",
+     "utkarṣavānguṇaḥ kaścidukteryasminpratīyate /\ntadudārāhvayaṃ tena sanāthā kāvyapaddhatiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.44",
+     "अपार्थं व्यर्थमेकार्थं ससंशयमपक्रमम् ।\nखिन्नं चैवातिमात्रं च पुरुषं विरसं तथा ॥",
+     "apārthaṃ vyarthamekārthaṃ sasaṃśayamapakramam /\nkhinnaṃ caivātimātraṃ ca puruṣaṃ virasaṃ tathā //",
+     "",
+     ""
+    ],
+    [
+     "1.45",
+     "हीनोपमं भवेच्चान्यदधिकोपममेव च ।\nअसदृक्षोपमं चान्यदप्रसिद्धोपमं तथा ॥",
+     "hīnopamaṃ bhaveccānyadadhikopamameva ca /\nasadṛkṣopamaṃ cānyadaprasiddhopamaṃ tathā //",
+     "",
+     ""
+    ],
+    [
+     "1.46",
+     "निरलङ्कारमश्लीलं विरुद्धमिति षोडश ।\nउक्ता वाक्यार्थजा दोषास्तेषां वक्ष्यामि लक्षणम् ॥",
+     "niralaṅkāramaślīlaṃ viruddhamiti ṣoḍaśa /\nuktā vākyārthajā doṣāsteṣāṃ vakṣyāmi lakṣaṇam //",
+     "",
+     ""
+    ],
+    [
+     "1.47",
+     "समुदायार्थशून्यं यत्तदपार्थं वचः स्मृतम् ।\nव्यर्थमाहुर्गतार्थं यद्यच्च स्यान्निष्प्रयोजकम् ॥",
+     "samudāyārthaśūnyaṃ yattadapārthaṃ vacaḥ smṛtam /\nvyarthamāhurgatārthaṃ yadyacca syānniṣprayojakam //",
+     "",
+     ""
+    ],
+    [
+     "1.48",
+     "उक्त्यभिन्नार्थमेकार्थं ।\nसन्दिग्धार्थं ससंशयम् ।\nवाक्यं यत्तु क्रमभ्रष्टं तदपक्रममुच्यते ॥",
+     "uktyabhinnārthamekārthaṃ /\nsandigdhārthaṃ sasaṃśayam /\nvākyaṃ yattu kramabhraṣṭaṃ tadapakramamucyate //",
+     "",
+     ""
+    ],
+    [
+     "1.49",
+     "जात्याद्युक्तावनिर्व्यूढं खिन्नमाहुर्महाधियः ।\nयत्सर्वलोकातीतार्थमतिमात्रं तदुच्यते ॥",
+     "jātyādyuktāvanirvyūḍhaṃ khinnamāhurmahādhiyaḥ /\nyatsarvalokātītārthamatimātraṃ taducyate //",
+     "",
+     ""
+    ],
+    [
+     "1.50",
+     "यत्तु क्रूरार्थमत्यर्थं परुषं तु तदुच्यते ।\nअप्रस्तुतरसं यत्स्याद्विरसं तन्निगद्यते ॥",
+     "yattu krūrārthamatyarthaṃ paruṣaṃ tu taducyate /\naprastutarasaṃ yatsyādvirasaṃ tannigadyate //",
+     "",
+     ""
+    ],
+    [
+     "1.51",
+     "हीनं यत्रोपमानं स्यात्तत्तु हीनोपमं स्मृतम् ।\nतदेव यस्मिन्नधिकं तद्भवेदधिकोपमम् ॥",
+     "hīnaṃ yatropamānaṃ syāttattu hīnopamaṃ smṛtam /\ntadeva yasminnadhikaṃ tadbhavedadhikopamam //",
+     "",
+     ""
+    ],
+    [
+     "1.52",
+     "यत्त्वत्तुल्योपमानं तद्वदन्त्यसदृशोपमम् ।\nअप्रसिद्धोपमानं यदप्रसिद्धोपमं हि तत् ॥",
+     "yattvattulyopamānaṃ tadvadantyasadṛśopamam /\naprasiddhopamānaṃ yadaprasiddhopamaṃ hi tat //",
+     "",
+     ""
+    ],
+    [
+     "1.53",
+     "यदलङ्कारहीनं तन्निरलङ्कारमुच्यते ।\nअश्लीलमिति निर्दिष्टमश्लीलार्थप्रतीतिकृत् ॥",
+     "yadalaṅkārahīnaṃ tanniralaṅkāramucyate /\naślīlamiti nirdiṣṭamaślīlārthapratītikṛt //",
+     "",
+     ""
+    ],
+    [
+     "1.54",
+     "विरुद्धं नाम तद्यत्र विरोधस्त्रिविधो भवेत् ।\nप्रत्यक्षेणानुमानेन तद्वदागमवर्त्मना ॥",
+     "viruddhaṃ nāma tadyatra virodhastrividho bhavet /\npratyakṣeṇānumānena tadvadāgamavartmanā //",
+     "",
+     ""
+    ],
+    [
+     "1.55",
+     "यो देशकाललोकादिप्रतीपः कोऽपि दृश्यते ।\nतमामनन्ति प्रत्यक्षविरोधं शुद्धबुद्धयः ॥",
+     "yo deśakālalokādipratīpaḥ ko'pi dṛśyate /\ntamāmananti pratyakṣavirodhaṃ śuddhabuddhayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.56",
+     "युक्त्यौचित्यप्रतिज्ञादिकृतो यस्त्विह कश्चन ।\nअनुमानविरोधः स कविमुख्यैर्निगद्यते ॥",
+     "yuktyaucityapratijñādikṛto yastviha kaścana /\nanumānavirodhaḥ sa kavimukhyairnigadyate //",
+     "",
+     ""
+    ],
+    [
+     "1.57",
+     "धर्मार्थकामशास्त्रादिविरोधः कोऽपि यो भवेत् ।\nतमागमविरोधाख्यं दोषमाचक्षते बुधाः ॥",
+     "dharmārthakāmaśāstrādivirodhaḥ ko'pi yo bhavet /\ntamāgamavirodhākhyaṃ doṣamācakṣate budhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.58",
+     "एवं पदानां वाक्यानां वाक्यार्थानां च यः कविः ।\nदोषान्हेयतया वेत्ति स काव्यं कर्तुमर्हति ॥",
+     "evaṃ padānāṃ vākyānāṃ vākyārthānāṃ ca yaḥ kaviḥ /\ndoṣānheyatayā vetti sa kāvyaṃ kartumarhati //",
+     "",
+     ""
+    ],
+    [
+     "1.59",
+     "अलङ्कृतमपि श्रव्यं न काव्यं गुणवर्जितम् ।\nगुणयोगस्तयोर्मुख्यो गुणालङ्कारयोगयोः ॥",
+     "alaṅkṛtamapi śravyaṃ na kāvyaṃ guṇavarjitam /\nguṇayogastayormukhyo guṇālaṅkārayogayoḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.60",
+     "त्रिविधाश्च गुणाः काव्ये भवन्ति कविसम्मताः ।\nबाह्याश्चाभ्यन्तराश्चैव ये च वैशेषिका इति ॥",
+     "trividhāśca guṇāḥ kāvye bhavanti kavisammatāḥ /\nbāhyāścābhyantarāścaiva ye ca vaiśeṣikā iti //",
+     "",
+     ""
+    ],
+    [
+     "1.61",
+     "बाह्याः शब्दगुणास्तेषु चान्तरास्त्वर्थसंश्रयाः ।\nवैशेषिकास्तु ते नूनं दोषत्वेऽपि हि ये गुणाः ॥",
+     "bāhyāḥ śabdaguṇāsteṣu cāntarāstvarthasaṃśrayāḥ /\nvaiśeṣikāstu te nūnaṃ doṣatve'pi hi ye guṇāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.62",
+     "चतुर्विंशतिराख्यातास्तेषु ये शब्दसंश्रयाः ।\nते तावदभिधीयन्ते नामलक्षणयोगतः ॥",
+     "caturviṃśatirākhyātāsteṣu ye śabdasaṃśrayāḥ /\nte tāvadabhidhīyante nāmalakṣaṇayogataḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.63",
+     "श्लेषः प्रसादः समता माधुर्यं सुकुमारता ।\nअर्थव्यक्तिस्तथा कान्तिरुदारत्वमुदात्तता ॥",
+     "śleṣaḥ prasādaḥ samatā mādhuryaṃ sukumāratā /\narthavyaktistathā kāntirudāratvamudāttatā //",
+     "",
+     ""
+    ],
+    [
+     "1.64",
+     "ओजस्तथान्यदौर्जित्यं प्रेयानथ सुशब्दता ।\nतद्वत्समाधिः सौक्ष्म्यं च गाम्भीर्यमथ विस्तरः ॥",
+     "ojastathānyadaurjityaṃ preyānatha suśabdatā /\ntadvatsamādhiḥ saukṣmyaṃ ca gāmbhīryamatha vistaraḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.65",
+     "सङ्क्षेपः सम्मितत्वं च भाविकत्वं गतिस्तथा ।\nरीतिरुक्तिस्तथा प्रौढिरथैषां लक्ष्यलक्षणे ॥",
+     "saṅkṣepaḥ sammitatvaṃ ca bhāvikatvaṃ gatistathā /\nrītiruktistathā prauḍhirathaiṣāṃ lakṣyalakṣaṇe //",
+     "",
+     ""
+    ],
+    [
+     "1.66",
+     "गुणः सुश्लिष्टपदता श्लेष इत्यभिधीयते ।\nप्रसिद्धार्थपदत्वं यत्स प्रसादो निगद्यते ॥",
+     "guṇaḥ suśliṣṭapadatā śleṣa ityabhidhīyate /\nprasiddhārthapadatvaṃ yatsa prasādo nigadyate //",
+     "",
+     ""
+    ],
+    [
+     "1.67",
+     "यन्मृदुप्रस्फुटोन्मिश्रवर्णबन्धविधिं प्रति ।\nअवैषम्येण भणनं समता साभिधीयते ॥",
+     "yanmṛduprasphuṭonmiśravarṇabandhavidhiṃ prati /\navaiṣamyeṇa bhaṇanaṃ samatā sābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.68",
+     "या पृथक्पदता वाक्ये तन्माधुर्यमिति स्मृतम् ।\nअनिष्ठुराक्षरप्रायं सुकुमारमिति स्मृतम् ॥",
+     "yā pṛthakpadatā vākye tanmādhuryamiti smṛtam /\naniṣṭhurākṣaraprāyaṃ sukumāramiti smṛtam //",
+     "",
+     ""
+    ],
+    [
+     "1.69",
+     "यत्र सम्पूर्णवाक्यत्वमर्थव्यक्तिं वदन्ति ताम् ।\nयदुज्ज्वलत्वं बन्धस्य काव्ये सा कान्तिरुच्यते ॥",
+     "yatra sampūrṇavākyatvamarthavyaktiṃ vadanti tām /\nyadujjvalatvaṃ bandhasya kāvye sā kāntirucyate //",
+     "",
+     ""
+    ],
+    [
+     "1.70",
+     "विकटाक्षरबन्धत्वमार्यैरौदार्यमुच्यते ।\nश्लाघ्यैर्विशेषणैर्योगो यस्तु सा स्यादुदात्तता ॥",
+     "vikaṭākṣarabandhatvamāryairaudāryamucyate /\nślāghyairviśeṣaṇairyogo yastu sā syādudāttatā //",
+     "",
+     ""
+    ],
+    [
+     "1.71",
+     "ओजः समासभूयस्त्वम् ।\nऔर्जित्यं गाढबन्धता ।\nप्रेयः प्रियतराख्यानं चाटूक्तौ यद्विधीयते ॥",
+     "ojaḥ samāsabhūyastvam /\naurjityaṃ gāḍhabandhatā /\npreyaḥ priyatarākhyānaṃ cāṭūktau yadvidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.72",
+     "व्युत्पत्तिः सुप्तिङां या तु प्रोच्यते सा सुशब्दता ।\nसमाधिः सोऽन्यधर्माणां यदन्यत्राधिरोपणम् ॥",
+     "vyutpattiḥ suptiṅāṃ yā tu procyate sā suśabdatā /\nsamādhiḥ so'nyadharmāṇāṃ yadanyatrādhiropaṇam //",
+     "",
+     ""
+    ],
+    [
+     "1.73",
+     "अन्तः सज्जल्परूपत्वं शब्दानां सौक्ष्म्यमुच्यते ।\nध्वनिमत्ता तु गाम्भीर्यम् ।\nव्यासेनोक्तिस्तु विस्तरः ॥",
+     "antaḥ sajjalparūpatvaṃ śabdānāṃ saukṣmyamucyate /\ndhvanimattā tu gāmbhīryam /\nvyāsenoktistu vistaraḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.74",
+     "समासेनाभिधानं यत्स सङ्क्षेप उदाहृतः ।\nयावदर्थपदत्वं च सम्मितत्वमुदाहृतम् ॥",
+     "samāsenābhidhānaṃ yatsa saṅkṣepa udāhṛtaḥ /\nyāvadarthapadatvaṃ ca sammitatvamudāhṛtam //",
+     "",
+     ""
+    ],
+    [
+     "1.75",
+     "भावतो वाक्यवृत्तिर्या भाविकं तदुदाहृतम् ।\nगतिर्नाम क्रमो यः स्यादिहारोहावरोहयोः ॥",
+     "bhāvato vākyavṛttiryā bhāvikaṃ tadudāhṛtam /\ngatirnāma kramo yaḥ syādihārohāvarohayoḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.76",
+     "उपक्रमस्य निर्वाहो रीतिरित्यभिधीयते ।\nविशिष्टा भणितिर्या स्यादुक्तिं तां कवयो विदुः ॥",
+     "upakramasya nirvāho rītirityabhidhīyate /\nviśiṣṭā bhaṇitiryā syāduktiṃ tāṃ kavayo viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.77",
+     "उक्तेः प्रौढः परीपाकः प्रोच्यते प्रौढसञ्ज्ञया ।\nउक्ताः शब्दगुणा वाक्ये चतुर्विंशतिरित्यमी ॥",
+     "ukteḥ prauḍhaḥ parīpākaḥ procyate prauḍhasañjñayā /\nuktāḥ śabdaguṇā vākye caturviṃśatirityamī //",
+     "",
+     ""
+    ],
+    [
+     "1.78",
+     "अथैतानेव वाक्यार्थगुणत्वेन प्रचक्ष्महे ।\nतेषां श्लेष इति प्रोक्तः संविधाने सुसूत्रता ॥",
+     "athaitāneva vākyārthaguṇatvena pracakṣmahe /\nteṣāṃ śleṣa iti proktaḥ saṃvidhāne susūtratā //",
+     "",
+     ""
+    ],
+    [
+     "1.79",
+     "यत्तु प्राकट्यमर्थस्य प्रसादः सोऽभिधीयते ।\nअवैषम्यं क्रमवतां समत्वमिति कीर्तितम् ॥",
+     "yattu prākaṭyamarthasya prasādaḥ so'bhidhīyate /\navaiṣamyaṃ kramavatāṃ samatvamiti kīrtitam //",
+     "",
+     ""
+    ],
+    [
+     "1.80",
+     "माधुर्यमुक्तमाचार्यैः क्रोधादावप्यतीव्रता ।\nअनिष्ठुरत्वं यत्प्राहुः सौकुमार्यं तदुच्यते ॥",
+     "mādhuryamuktamācāryaiḥ krodhādāvapyatīvratā /\naniṣṭhuratvaṃ yatprāhuḥ saukumāryaṃ taducyate //",
+     "",
+     ""
+    ],
+    [
+     "1.81",
+     "अर्थव्यक्तिः स्वरूपस्य साक्षात्कथनमुच्यते ।\nकान्तिर्दीप्तरसत्वं स्यात् ।\nभूत्युत्कर्ष उदारता ॥",
+     "arthavyaktiḥ svarūpasya sākṣātkathanamucyate /\nkāntirdīptarasatvaṃ syāt /\nbhūtyutkarṣa udāratā //",
+     "",
+     ""
+    ],
+    [
+     "1.82",
+     "आशयस्य य उत्कर्षस्तदुदात्तत्वमिष्यते ।\nओजः स्वाध्यवसायस्य विशेषोऽर्थेषु यो भवेत् ॥",
+     "āśayasya ya utkarṣastadudāttatvamiṣyate /\nojaḥ svādhyavasāyasya viśeṣo'rtheṣu yo bhavet //",
+     "",
+     ""
+    ],
+    [
+     "1.83",
+     "रूढाहङ्कारतौर्जित्यम् ।\nप्रेयस्त्वर्थेष्वभीष्टता ।\nअदारुणार्थपर्यायो दारुणेषु सुशब्दता ॥",
+     "rūḍhāhaṅkārataurjityam /\npreyastvartheṣvabhīṣṭatā /\nadāruṇārthaparyāyo dāruṇeṣu suśabdatā //",
+     "",
+     ""
+    ],
+    [
+     "1.84",
+     "व्याजावलम्बनं यत्तु स समाधिरिति स्मृतः ।\nसौक्ष्म्यमित्युच्यते तत्तु यत्सूक्ष्मार्थाभिदर्शनम् ॥",
+     "vyājāvalambanaṃ yattu sa samādhiriti smṛtaḥ /\nsaukṣmyamityucyate tattu yatsūkṣmārthābhidarśanam //",
+     "",
+     ""
+    ],
+    [
+     "1.85",
+     "शास्त्रार्थसव्यपेक्षत्वं गाम्भीर्यमभिधीयते ।\nविस्तरोऽर्थविकासः स्यात् ।\nसङ्क्षेपस्तस्य संवृतिः ॥",
+     "śāstrārthasavyapekṣatvaṃ gāmbhīryamabhidhīyate /\nvistaro'rthavikāsaḥ syāt /\nsaṅkṣepastasya saṃvṛtiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.86",
+     "शब्दार्थौ यत्र तुल्यौ स्तः सम्मितत्वं तदुच्यते ।\nसाभिप्रायोक्तिविन्यासो भाविकत्वं निगद्यते ॥",
+     "śabdārthau yatra tulyau staḥ sammitatvaṃ taducyate /\nsābhiprāyoktivinyāso bhāvikatvaṃ nigadyate //",
+     "",
+     ""
+    ],
+    [
+     "1.87",
+     "गतिः सा स्यादवगमो योऽर्थादर्थान्तरस्य तु ।\nरीतिः सा यस्त्विहार्थानामुत्पत्त्यादिक्रियाक्रमः ॥",
+     "gatiḥ sā syādavagamo yo'rthādarthāntarasya tu /\nrītiḥ sā yastvihārthānāmutpattyādikriyākramaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.88",
+     "उक्तिर्नाम यदि स्वार्थो भङ्ग्या भव्योऽभिधीयते ।\nविवक्षितार्थनिर्वाहः काव्ये प्रौढिरिति स्मृता ॥",
+     "uktirnāma yadi svārtho bhaṅgyā bhavyo'bhidhīyate /\nvivakṣitārthanirvāhaḥ kāvye prauḍhiriti smṛtā //",
+     "",
+     ""
+    ],
+    [
+     "1.89",
+     "पदाद्याश्रितदोषाणां ये चानुकरणादिषु ।\nगुणत्वापत्तये नित्यं तेऽत्र दोषगुणाः स्मृताः ॥",
+     "padādyāśritadoṣāṇāṃ ye cānukaraṇādiṣu /\nguṇatvāpattaye nityaṃ te'tra doṣaguṇāḥ smṛtāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.90",
+     "त्रिविधा अपि ते भूयश्चतुर्विंशतिधा बुधैः ।\nप्रोक्ता यथा गुणत्वेन प्रविभज्य तथोच्यते ॥",
+     "trividhā api te bhūyaścaturviṃśatidhā budhaiḥ /\nproktā yathā guṇatvena pravibhajya tathocyate //",
+     "",
+     ""
+    ],
+    [
+     "1.91",
+     "या म्लिष्टम्लेच्छितादीनां पददोषेष्वसाधुता ।\nनिरूपितानुकरणे गुणत्वं सा प्रपद्यते ॥",
+     "yā mliṣṭamlecchitādīnāṃ padadoṣeṣvasādhutā /\nnirūpitānukaraṇe guṇatvaṃ sā prapadyate //",
+     "",
+     ""
+    ],
+    [
+     "1.92",
+     "गुणत्वमप्रयुक्तस्य तथानुकरणे भवेत् ।\nयच्छ्रुतेर्विरसं कष्टं तस्य दुर्वचकादिषु ।\nगुणत्वमनुमन्यन्ते सानुप्रासस्य सूरयः ॥",
+     "guṇatvamaprayuktasya tathānukaraṇe bhavet /\nyacchrutervirasaṃ kaṣṭaṃ tasya durvacakādiṣu /\nguṇatvamanumanyante sānuprāsasya sūrayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.93",
+     "यत्पादपूरणाद्यर्थमनर्थकमुदाहृतम् ।\nगुणत्वमनुमन्यन्ते तस्यापि यमकादिषु ॥",
+     "yatpādapūraṇādyarthamanarthakamudāhṛtam /\nguṇatvamanumanyante tasyāpi yamakādiṣu //",
+     "",
+     ""
+    ],
+    [
+     "1.94",
+     "यत्तु रूढिच्युतत्वेन प्रोक्तमन्यार्थसञ्ज्ञितम् ।\nप्रहेलिकादिषु प्रायो गुणत्वं तस्य युज्यते ॥",
+     "yattu rūḍhicyutatvena proktamanyārthasañjñitam /\nprahelikādiṣu prāyo guṇatvaṃ tasya yujyate //",
+     "",
+     ""
+    ],
+    [
+     "1.95",
+     "तुच्छवाच्यमपुष्टार्थमिति यत्प्राक्प्रकाशितम् ।\nतस्य च्छन्दोऽनुरोधादौ गुणत्वमवधार्यते ॥",
+     "tucchavācyamapuṣṭārthamiti yatprākprakāśitam /\ntasya cchando'nurodhādau guṇatvamavadhāryate //",
+     "",
+     ""
+    ],
+    [
+     "1.96",
+     "प्रतिपादितमादौ यदसमर्थमवाचकम् ।\nतस्यापि खलु मन्यन्ते गुणत्वं सीत्कृतादिषु ॥",
+     "pratipāditamādau yadasamarthamavācakam /\ntasyāpi khalu manyante guṇatvaṃ sītkṛtādiṣu //",
+     "",
+     ""
+    ],
+    [
+     "1.97",
+     "शास्त्रमात्रप्रतीतत्वादप्रतीतं यदुच्यते ।\nगुणत्वं तस्य तद्विद्यसम्भाषादौ विदुर्बुधाः ॥",
+     "śāstramātrapratītatvādapratītaṃ yaducyate /\nguṇatvaṃ tasya tadvidyasambhāṣādau vidurbudhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.98",
+     "अर्थप्रतीतिकृद्दूरे क्लिष्टं नाम यदुच्यते ।\nझटित्यर्थप्रतीतौ तद्गुणत्वमनुगच्छति ॥",
+     "arthapratītikṛddūre kliṣṭaṃ nāma yaducyate /\njhaṭityarthapratītau tadguṇatvamanugacchati //",
+     "",
+     ""
+    ],
+    [
+     "1.99",
+     "अप्रसिद्धार्थसम्बन्धं यद्गूढार्थमिति स्मृतम् ।\nतद्व्याख्यानादिषु प्रायो गुणत्वेन तदिष्यते ॥",
+     "aprasiddhārthasambandhaṃ yadgūḍhārthamiti smṛtam /\ntadvyākhyānādiṣu prāyo guṇatvena tadiṣyate //",
+     "",
+     ""
+    ],
+    [
+     "1.100",
+     "नेयार्थं यत्स्वसङ्केतक्लृप्तवाच्यं निरूपितम् ।\nप्रहेलिकादिषु प्राज्ञैस्तद्गुणत्वेन गण्यते ॥",
+     "neyārthaṃ yatsvasaṅketaklṛptavācyaṃ nirūpitam /\nprahelikādiṣu prājñaistadguṇatvena gaṇyate //",
+     "",
+     ""
+    ],
+    [
+     "1.101",
+     "यदनिश्चयकृत्प्रोक्तं सन्दिग्धं तद्गुणी भवेत् ।\nभवेद्विशेषावगमो यदि प्रकरणादिभिः ॥",
+     "yadaniścayakṛtproktaṃ sandigdhaṃ tadguṇī bhavet /\nbhavedviśeṣāvagamo yadi prakaraṇādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.102",
+     "यत्तद्विरुद्धमित्युक्तं विपरीतप्रकल्पनम् ।\nतथाभूताभिधानेन गुणत्वं प्रतिपद्यते ॥",
+     "yattadviruddhamityuktaṃ viparītaprakalpanam /\ntathābhūtābhidhānena guṇatvaṃ pratipadyate //",
+     "",
+     ""
+    ],
+    [
+     "1.103",
+     "अप्रयोजकमित्युक्तमविशेषविधायकम् ।\nस्वरूपमात्रे वक्तव्ये तस्यापि गुणतेष्यते ॥",
+     "aprayojakamityuktamaviśeṣavidhāyakam /\nsvarūpamātre vaktavye tasyāpi guṇateṣyate //",
+     "",
+     ""
+    ],
+    [
+     "1.104",
+     "यदव्युत्पत्तिमद्देश्यमिति पूर्वं निरूपितम् ।\nमहाकविनिबद्धं सत्तदप्यत्र गुणी भवेत् ॥",
+     "yadavyutpattimaddeśyamiti pūrvaṃ nirūpitam /\nmahākavinibaddhaṃ sattadapyatra guṇī bhavet //",
+     "",
+     ""
+    ],
+    [
+     "1.105",
+     "ग्राम्यं घृणावदश्लीलामङ्गलार्थं यदीरितम् ।\nतत्संवीतेषु गुप्तेषु लक्षितेषु न दुष्यति ॥",
+     "grāmyaṃ ghṛṇāvadaślīlāmaṅgalārthaṃ yadīritam /\ntatsaṃvīteṣu gupteṣu lakṣiteṣu na duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.106",
+     "किञ्चिदाश्रयसम्बन्धाद्धत्ते शोभामसाध्वपि ।\nकान्ताविलोचनन्यस्तं मलीमसमिवाञ्जनम् ॥",
+     "kiñcidāśrayasambandhāddhatte śobhāmasādhvapi /\nkāntāvilocananyastaṃ malīmasamivāñjanam //",
+     "",
+     ""
+    ],
+    [
+     "1.107",
+     "सन्निवेशवशात्किञ्चिद्विरुद्धमपि शोभते ।\nनीलं पलाशमाबद्धमन्तराले स्त्रजामिव ॥",
+     "sanniveśavaśātkiñcidviruddhamapi śobhate /\nnīlaṃ palāśamābaddhamantarāle strajāmiva //",
+     "",
+     ""
+    ],
+    [
+     "1.108",
+     "अश्लीलादेरमी भेदा भिद्यन्ते यत्त्रिधा त्रिधा ।\nभवन्ति नव तेनैते पूर्वोक्ता दश पञ्च च ॥",
+     "aślīlāderamī bhedā bhidyante yattridhā tridhā /\nbhavanti nava tenaite pūrvoktā daśa pañca ca //",
+     "",
+     ""
+    ],
+    [
+     "1.109",
+     "चतुर्विंशतिरित्येषा प्रोक्ता पदसमाश्रया ।\nसमासात्पूर्वनिर्दिष्टदोषाणां गुणक्लृप्तये ॥",
+     "caturviṃśatirityeṣā proktā padasamāśrayā /\nsamāsātpūrvanirdiṣṭadoṣāṇāṃ guṇaklṛptaye //",
+     "",
+     ""
+    ],
+    [
+     "1.110",
+     "इत्येतत्पददोषाणामदोषत्वमुदीरितम् ।\nइदानीं वाक्यदोषाणां गुणत्वमभिधीयते ॥",
+     "ityetatpadadoṣāṇāmadoṣatvamudīritam /\nidānīṃ vākyadoṣāṇāṃ guṇatvamabhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.111",
+     "तत्र शब्दविहीनस्य विवक्षावशतः क्वचित् ।\nनिसर्गसुन्दरत्वेन गुणत्वं परिकल्प्यते ॥",
+     "tatra śabdavihīnasya vivakṣāvaśataḥ kvacit /\nnisargasundaratvena guṇatvaṃ parikalpyate //",
+     "",
+     ""
+    ],
+    [
+     "1.112",
+     "यत्नः सम्बन्धनिर्ज्ञानहेतुः कोऽपि कृतो यदि ।\nक्रमलङ्घनमप्याहुर्न दोषं सूरयो यथा ॥",
+     "yatnaḥ sambandhanirjñānahetuḥ ko'pi kṛto yadi /\nkramalaṅghanamapyāhurna doṣaṃ sūrayo yathā //",
+     "",
+     ""
+    ],
+    [
+     "1.113",
+     "विरूपसन्धि यत्पूर्वं विसन्धि च निरूपितम् ।\nन च दुर्वचके प्रायः प्रगृह्यादौ च दुष्यति ॥",
+     "virūpasandhi yatpūrvaṃ visandhi ca nirūpitam /\nna ca durvacake prāyaḥ pragṛhyādau ca duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.114",
+     "न संहितां विवक्षामीत्यसन्धानं पदेषु यत् ।\nतद्विसन्धीति निर्दिष्टं न प्रगृह्यादिहेतुकम् ॥",
+     "na saṃhitāṃ vivakṣāmītyasandhānaṃ padeṣu yat /\ntadvisandhīti nirdiṣṭaṃ na pragṛhyādihetukam //",
+     "",
+     ""
+    ],
+    [
+     "1.115",
+     "अनुकम्पाद्यतिशयो यदि कश्चिद्विवक्ष्यते ।\nन दोषः पुनरुक्तेऽपि प्रत्युतेयमलङ्क्रिया ॥",
+     "anukampādyatiśayo yadi kaścidvivakṣyate /\nna doṣaḥ punarukte'pi pratyuteyamalaṅkriyā //",
+     "",
+     ""
+    ],
+    [
+     "1.116",
+     "पदानां व्युत्क्रमो यत्र क्रमेण व्युत्क्रमेण वा ।\nतद्व्याकीर्णं विदुस्तस्य न दोषः क्वापि तद्यथा ॥",
+     "padānāṃ vyutkramo yatra krameṇa vyutkrameṇa vā /\ntadvyākīrṇaṃ vidustasya na doṣaḥ kvāpi tadyathā //",
+     "",
+     ""
+    ],
+    [
+     "1.117",
+     "पर्यायेण द्वयोर्यत्र वाक्यं प्रश्नोत्तरादिषु ।\nसङ्कीर्णं तन्न दोषाय वाकोवाक्यविदो विदुः ॥",
+     "paryāyeṇa dvayoryatra vākyaṃ praśnottarādiṣu /\nsaṅkīrṇaṃ tanna doṣāya vākovākyavido viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.118",
+     "प्रकृतिस्थादिभेदेन ग्राम्यादिभिरथापि या ।\nअपदं तस्य चानुज्ञा भाषाचित्रे विधीयते ॥",
+     "prakṛtisthādibhedena grāmyādibhirathāpi yā /\napadaṃ tasya cānujñā bhāṣācitre vidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.119",
+     "वाक्यान्तरसगर्भं यद्वाक्यं तद्वाक्यगर्भितम् ।\nरसान्तरतिरस्कारे तदिष्टं नेष्टमन्यथा ॥",
+     "vākyāntarasagarbhaṃ yadvākyaṃ tadvākyagarbhitam /\nrasāntaratiraskāre tadiṣṭaṃ neṣṭamanyathā //",
+     "",
+     ""
+    ],
+    [
+     "1.120",
+     "यद्भिन्नलिङ्गमित्युक्तं विभिन्नवचनं च यत् ।\nउपमादूषणं तन्न यत्रोद्वेगो न धीमताम् ॥",
+     "yadbhinnaliṅgamityuktaṃ vibhinnavacanaṃ ca yat /\nupamādūṣaṇaṃ tanna yatrodvego na dhīmatām //",
+     "",
+     ""
+    ],
+    [
+     "1.121",
+     "यत्रोपमानधर्माः स्युर्नोपमेयेन सम्मिताः ।\nतद्धीनोपममित्याहुस्तत्प्रसिद्धौ न दुष्यति ॥",
+     "yatropamānadharmāḥ syurnopameyena sammitāḥ /\ntaddhīnopamamityāhustatprasiddhau na duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.122",
+     "क्रमेणानेन कृतिभिरेष्टव्यमधिकोपमम् ।\nविशेषस्तूपमेयाङ्गमनुमानात्प्रतीयते ॥",
+     "krameṇānena kṛtibhireṣṭavyamadhikopamam /\nviśeṣastūpameyāṅgamanumānātpratīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.123",
+     "यदा तीव्रप्रयत्नेन संयोगादेरगौरवम् ।\nन च्छन्दोभङ्ग इत्याहुस्तदा दोषाय सूरयः ॥",
+     "yadā tīvraprayatnena saṃyogāderagauravam /\nna cchandobhaṅga ityāhustadā doṣāya sūrayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.124",
+     "वाक्यमस्थानविरति प्राग्भग्नयतिसञ्ज्ञया ।\nसमुद्दिष्टं यदधुना गुणत्वं तस्य कल्प्यते ॥",
+     "vākyamasthānavirati prāgbhagnayatisañjñayā /\nsamuddiṣṭaṃ yadadhunā guṇatvaṃ tasya kalpyate //",
+     "",
+     ""
+    ],
+    [
+     "1.125",
+     "अशरीरं क्रियाहीनं क्रियापेक्षा न यत्र तु ।\nयत्रास्त्यादेरपेक्षा वा न दोषस्तत्र तद्यथा ॥",
+     "aśarīraṃ kriyāhīnaṃ kriyāpekṣā na yatra tu /\nyatrāstyāderapekṣā vā na doṣastatra tadyathā //",
+     "",
+     ""
+    ],
+    [
+     "1.126",
+     "श्लिष्टमस्पृष्टशैथिल्यं शिथिलं तद्विपर्ययः ।\nगौडीयैरिष्यते तत्तु बन्धप्राशस्त्यगौरवात् ॥",
+     "śliṣṭamaspṛṣṭaśaithilyaṃ śithilaṃ tadviparyayaḥ /\ngauḍīyairiṣyate tattu bandhaprāśastyagauravāt //",
+     "",
+     ""
+    ],
+    [
+     "1.127",
+     "न दोषः क्वापि वैषम्येऽप्यर्थालङ्कारकारणात् ।\nपौरस्त्यैरादृतत्वाच्च शब्दाडम्बरतोऽपि वा ॥",
+     "na doṣaḥ kvāpi vaiṣamye'pyarthālaṅkārakāraṇāt /\npaurastyairādṛtatvācca śabdāḍambarato'pi vā //",
+     "",
+     ""
+    ],
+    [
+     "1.128",
+     "कठोरमपि बध्नन्ति दीप्तमित्यपरे पुनः ।\nतेषां मतेन तस्यापि दूषणं नैव विद्यते ॥",
+     "kaṭhoramapi badhnanti dīptamityapare punaḥ /\nteṣāṃ matena tasyāpi dūṣaṇaṃ naiva vidyate //",
+     "",
+     ""
+    ],
+    [
+     "1.129",
+     "अविद्वदङ्गनाबालप्रसिद्धार्थं प्रसादवत् ।\nविपर्ययोऽस्याप्रसन्नं चित्रादौ तन्न दुष्यति ॥",
+     "avidvadaṅganābālaprasiddhārthaṃ prasādavat /\nviparyayo'syāprasannaṃ citrādau tanna duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.130",
+     "अध्याहारादिगम्यार्थं नेयार्थं प्रागुदाहृतम् ।\nस गम्यते प्रसिद्धश्चेन्न तद्दोषवदिष्यते ॥",
+     "adhyāhārādigamyārthaṃ neyārthaṃ prāgudāhṛtam /\nsa gamyate prasiddhaścenna taddoṣavadiṣyate //",
+     "",
+     ""
+    ],
+    [
+     "1.131",
+     "असभ्यार्थं मतं ग्राम्यं तद्ग्राम्योक्त्यैव दुष्यति ।\nविदग्धोक्तौ तु तस्याहुर्गुणवत्त्वं मनीषिणः ॥",
+     "asabhyārthaṃ mataṃ grāmyaṃ tadgrāmyoktyaiva duṣyati /\nvidagdhoktau tu tasyāhurguṇavattvaṃ manīṣiṇaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.132",
+     "ओजः समासभूयस्त्वं तद्दीप्तार्थेषु वध्यते ।\nविपर्ययोऽस्याः समस्तं तद्दीप्तं चेन्न दोषभाक् ॥",
+     "ojaḥ samāsabhūyastvaṃ taddīptārtheṣu vadhyate /\nviparyayo'syāḥ samastaṃ taddīptaṃ cenna doṣabhāk //",
+     "",
+     ""
+    ],
+    [
+     "1.133",
+     "समस्तमसमस्तं वा न निर्वहति यद्वचः ।\nतदनिर्व्यूढमस्यापि न दोषः क्वापि तद्यथा ॥",
+     "samastamasamastaṃ vā na nirvahati yadvacaḥ /\ntadanirvyūḍhamasyāpi na doṣaḥ kvāpi tadyathā //",
+     "",
+     ""
+    ],
+    [
+     "1.134",
+     "अनलङ्कारमित्याहुरलङ्कारोज्झितं वचः ।\nपूर्वोत्तरानुसन्धाने तस्य साधुत्वमिष्यते ॥",
+     "analaṅkāramityāhuralaṅkārojjhitaṃ vacaḥ /\npūrvottarānusandhāne tasya sādhutvamiṣyate //",
+     "",
+     ""
+    ],
+    [
+     "1.135",
+     "वाक्याश्रयाणां दोषाणां गुणीभावोऽयमीरितः ।\nअथ वाक्यार्थदोषाणामदोषः कथ्यतेऽधुना ॥",
+     "vākyāśrayāṇāṃ doṣāṇāṃ guṇībhāvo'yamīritaḥ /\natha vākyārthadoṣāṇāmadoṣaḥ kathyate'dhunā //",
+     "",
+     ""
+    ],
+    [
+     "1.136",
+     "समुदायार्थशून्यं यत्तदपार्थं प्रचक्षते ।\nतन्मत्तोन्मत्तबालानामुक्तेरन्यत्र दुष्यति ॥",
+     "samudāyārthaśūnyaṃ yattadapārthaṃ pracakṣate /\ntanmattonmattabālānāmukteranyatra duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.137",
+     "यदप्रयोजनं यच्च गतार्थं व्यर्थमेव यत् ।\nतस्यापि क्वापि निर्दोषः प्रयोगो दृश्यते यथा ॥",
+     "yadaprayojanaṃ yacca gatārthaṃ vyarthameva yat /\ntasyāpi kvāpi nirdoṣaḥ prayogo dṛśyate yathā //",
+     "",
+     ""
+    ],
+    [
+     "1.138",
+     "अविशेषेण पूर्वोक्तं यदि भूयोऽपि कीर्त्यते ।\nतदेकार्थं रसाक्षिप्तचेतसां तन्न दूष्यति ॥",
+     "aviśeṣeṇa pūrvoktaṃ yadi bhūyo'pi kīrtyate /\ntadekārthaṃ rasākṣiptacetasāṃ tanna dūṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.139",
+     "संशयायैव सन्दिग्धं यदि जातु प्रयुज्यते ।\nस्यादलङ्कार एवासौ न दोषस्तत्र तद्यथा ॥",
+     "saṃśayāyaiva sandigdhaṃ yadi jātu prayujyate /\nsyādalaṅkāra evāsau na doṣastatra tadyathā //",
+     "",
+     ""
+    ],
+    [
+     "1.140",
+     "वाक्ये प्रबन्धे चार्थानां पौर्वापर्यविपर्ययः ।\nदोषः सोपक्रमो नाम चित्रहेतौ च दुष्यति ॥",
+     "vākye prabandhe cārthānāṃ paurvāparyaviparyayaḥ /\ndoṣaḥ sopakramo nāma citrahetau ca duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.141",
+     "यस्मिन्रीतेरनिर्वाहः खिन्नं तदभिधीयते ।\nन दोषस्तस्य तु क्वापि यत्र च्छाया न हीयते ॥",
+     "yasminrīteranirvāhaḥ khinnaṃ tadabhidhīyate /\nna doṣastasya tu kvāpi yatra cchāyā na hīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.142",
+     "लोकातीत इवार्थे यः सोऽतिमात्र इहेष्यते ।\nवार्तादौ तेन तुष्यन्ति विदग्धा नेतरे जनाः ॥",
+     "lokātīta ivārthe yaḥ so'timātra iheṣyate /\nvārtādau tena tuṣyanti vidagdhā netare janāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.143",
+     "तच्च वार्ताभिधानेषु वर्णनास्वपि विद्यते ।\nकान्तं जगति तत्कान्तं लौकिकार्थानुयायि यत् ॥",
+     "tacca vārtābhidhāneṣu varṇanāsvapi vidyate /\nkāntaṃ jagati tatkāntaṃ laukikārthānuyāyi yat //",
+     "",
+     ""
+    ],
+    [
+     "1.144",
+     "लौकिकार्थमतिक्रम्य प्रस्थानं यत्प्रवर्तते ।\nतदत्युक्तिरिति प्रोक्तं गौडानां मनसो मुदे ॥",
+     "laukikārthamatikramya prasthānaṃ yatpravartate /\ntadatyuktiriti proktaṃ gauḍānāṃ manaso mude //",
+     "",
+     ""
+    ],
+    [
+     "1.145",
+     "परुषं निष्ठुरार्थं तु यदतीव विगर्हितम् ।\nविरुद्धलक्षणाद्यासु तदुक्तिषु न दुष्यति ॥",
+     "paruṣaṃ niṣṭhurārthaṃ tu yadatīva vigarhitam /\nviruddhalakṣaṇādyāsu taduktiṣu na duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.146",
+     "अप्रस्तुतरसं प्राहुर्विरसं वस्तु सूरयः ।\nअप्राधान्ये तदेष्टव्यं शिष्टैः स्याद्रसवस्तुनोः ॥",
+     "aprastutarasaṃ prāhurvirasaṃ vastu sūrayaḥ /\naprādhānye tadeṣṭavyaṃ śiṣṭaiḥ syādrasavastunoḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.147",
+     "हीनं यत्रोपमानं स्यादुपमेयं गुणाधिकम् ।\nहीनोपमं तदस्याहुः कवयः क्वाप्यदुष्टताम् ॥",
+     "hīnaṃ yatropamānaṃ syādupameyaṃ guṇādhikam /\nhīnopamaṃ tadasyāhuḥ kavayaḥ kvāpyaduṣṭatām //",
+     "",
+     ""
+    ],
+    [
+     "1.148",
+     "यत्रोपमानमुत्कृष्टमुपमेयं निकृष्यते ।\nज्ञेयं तदधिकौपम्यमस्यापि क्वाप्यदोषता ॥",
+     "yatropamānamutkṛṣṭamupameyaṃ nikṛṣyate /\njñeyaṃ tadadhikaupamyamasyāpi kvāpyadoṣatā //",
+     "",
+     ""
+    ],
+    [
+     "1.149",
+     "उपमानस्य वैषम्याद्भवेदसदृशोपमम् ।\nतस्याभ्यनुज्ञामिच्छन्ति व्यतिरेकोपमादिषु ॥",
+     "upamānasya vaiṣamyādbhavedasadṛśopamam /\ntasyābhyanujñāmicchanti vyatirekopamādiṣu //",
+     "",
+     ""
+    ],
+    [
+     "1.150",
+     "यस्योपमानं लोकेषु न प्रसिद्धं तदिष्यते ।\nअप्रसिद्धोपमं नाम तत्क्वचिन्नैव दुष्यति ॥",
+     "yasyopamānaṃ lokeṣu na prasiddhaṃ tadiṣyate /\naprasiddhopamaṃ nāma tatkvacinnaiva duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.151",
+     "निरलङ्कारमित्याहुरलङ्कारोज्झितं वचः ।\nअर्थौर्जित्येषु तस्यापि क्वचिन्निर्दोषता मता ॥",
+     "niralaṅkāramityāhuralaṅkārojjhitaṃ vacaḥ /\narthaurjityeṣu tasyāpi kvacinnirdoṣatā matā //",
+     "",
+     ""
+    ],
+    [
+     "1.152",
+     "असभ्यार्थं यदश्लीलं तदर्थान्तरवाचि वा ।\nतस्येह दृश्यते भूम्ना प्रयोगो नापि दुष्यति ॥",
+     "asabhyārthaṃ yadaślīlaṃ tadarthāntaravāci vā /\ntasyeha dṛśyate bhūmnā prayogo nāpi duṣyati //",
+     "",
+     ""
+    ],
+    [
+     "1.153",
+     "देशोऽद्रिवनराष्ट्रादिः कालो रात्रिन्दिवर्तवः ।\nनृत्यगीतप्रभृतयः कलाः कामार्थसंश्रयाः ॥",
+     "deśo'drivanarāṣṭrādiḥ kālo rātrindivartavaḥ /\nnṛtyagītaprabhṛtayaḥ kalāḥ kāmārthasaṃśrayāḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.154",
+     "चराचराणां भूतानां प्रवृत्तिर्लोकसञ्ज्ञिता ।\nहेतुविद्यात्मको न्यायः संस्मृतिः श्रुतिरागमः ॥",
+     "carācarāṇāṃ bhūtānāṃ pravṛttirlokasañjñitā /\nhetuvidyātmako nyāyaḥ saṃsmṛtiḥ śrutirāgamaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.155",
+     "तेषु तेष्वयथारूढं यदि किञ्चित्प्रवर्तते ।\nकवेः प्रमादाद्देशादिविरोधीत्येतदुच्यते ॥",
+     "teṣu teṣvayathārūḍhaṃ yadi kiñcitpravartate /\nkaveḥ pramādāddeśādivirodhītyetaducyate //",
+     "",
+     ""
+    ],
+    [
+     "1.156",
+     "विरोधः सकलेष्वेव कदाचित्कविकौशलात् ।\nउत्क्रम्य दोषगणनां गुणवीथीं विगाहते ॥",
+     "virodhaḥ sakaleṣveva kadācitkavikauśalāt /\nutkramya doṣagaṇanāṃ guṇavīthīṃ vigāhate //",
+     "",
+     ""
+    ],
+    [
+     "1.157",
+     "इत्थं गुणाश्च दोषाश्च काव्ये दोषगुणाश्च ये ।\nआख्यातास्ते स्फुटं सम्प्रत्यलङ्कारान्प्रचक्ष्महे ॥",
+     "itthaṃ guṇāśca doṣāśca kāvye doṣaguṇāśca ye /\nākhyātāste sphuṭaṃ sampratyalaṅkārānpracakṣmahe //",
+     "",
+     ""
+    ],
+    [
+     "1.158",
+     "युवतेरिव रूपमङ्ग काव्यं स्वदते शुद्धगुणं तदप्यतीव ।\nविहितप्रणयं निरन्तराभिः सदलङ्कारविकल्पकल्पनाभिः ॥",
+     "yuvateriva rūpamaṅga kāvyaṃ svadate śuddhaguṇaṃ tadapyatīva /\nvihitapraṇayaṃ nirantarābhiḥ sadalaṅkāravikalpakalpanābhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.159",
+     "यदि भवति वचश्च्युतं गुणेभ्यो ।\nवपुरिव यौवनबन्धमङ्गनायाः ।\nअपि जनदयितानि दुर्भगत्वं ।\nनियतमलङ्करणानि संश्रयन्ते ॥",
+     "yadi bhavati vacaścyutaṃ guṇebhyo /\nvapuriva yauvanabandhamaṅganāyāḥ /\napi janadayitāni durbhagatvaṃ /\nniyatamalaṅkaraṇāni saṃśrayante //",
+     "",
+     ""
+    ],
+    [
+     "1.160",
+     "दीर्घापाङ्गं नयनयुगलं भूषयत्यञ्जनश्रीस्तुङ्गाभोगौ प्रभवति कुचावर्चितुं हारयष्टिः ।\nमध्ये क्षामे वपुषि लभते स्थानकूर्पासलक्ष्मीः ।\nश्रोणीबिम्बे गुरुणि रशनादाम शोभां बिभर्ति ॥",
+     "dīrghāpāṅgaṃ nayanayugalaṃ bhūṣayatyañjanaśrīstuṅgābhogau prabhavati kucāvarcituṃ hārayaṣṭiḥ /\nmadhye kṣāme vapuṣi labhate sthānakūrpāsalakṣmīḥ /\nśroṇībimbe guruṇi raśanādāma śobhāṃ bibharti //",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Pariccheda 2 — Shabdalankara: The Twenty-four Figures of Sound",
+   "hi": "परिच्छेद 2 — शब्दालङ्कार: शब्द के चौबीस अलङ्कार",
+   "dev": "द्वितीयः परिच्छेदः — शब्दालङ्कारनिरूपणम्",
+   "sumEn": "English summary — Alankaras are taught as external, internal and both (2.1); those able to adorn the word are the twenty-four shabdalankaras (2.2–2.5): jati, gati, riti, vritti, chhaya, mudra, ukti, yukti, bhaniti, gumphana, shayya, pathiti, yamaka, shlesha, anuprasa, chitra, vakovakya, prahelika, gudha, prashnottara, adhyeya, shravya, prekshya and abhinita. Jati treats the languages — Sanskrit, Prakrit, Apabhramsha, Paishachi, Magadhi and their fitness for speakers and occasions (2.6–2.16); gati, riti and vritti the movement, path and turn of composition, with the regional ritis; chhaya, mudra and ukti the shadow, seal and utterance of speech; yukti, bhaniti, gumphana, shayya and pathiti its joining, saying, stringing, bed and recitation. Yamaka, shlesha and anuprasa — including latanuprasa — and chitra, the patterned verse of gomutrika, muraja and the shloka-dhenu that yields verses by the lakh and crore, fill the middle (2.71–2.130); vakovakya, prahelika, gudha and prashnottara the riddling and questioning forms (2.131–2.138); and adhyeya, shravya, prekshya and abhinita the kinds to be studied, heard, seen and acted, closing with lasya, tandava, hallisaka and rasa dance (2.139–2.146). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — अलङ्कार बाह्य, आभ्यन्तर और उभय कहे गए हैं (2.1); जो शब्द को अलङ्कृत कर सकें वे चौबीस शब्दालङ्कार हैं (2.2–2.5): जाति, गति, रीति, वृत्ति, छाया, मुद्रा, उक्ति, युक्ति, भणिति, गुम्फना, शय्या, पठिति, यमक, श्लेष, अनुप्रास, चित्र, वाकोवाक्य, प्रहेलिका, गूढ, प्रश्नोत्तर, अध्येय, श्रव्य, प्रेक्ष्य और अभिनीत। जाति में भाषाएँ हैं — संस्कृत, प्राकृत, अपभ्रंश, पैशाची, मागधी और वक्ता-अवसर के अनुसार उनकी योग्यता (2.6–2.16); गति, रीति और वृत्ति में रचना की गति, मार्ग और मोड़, क्षेत्रीय रीतियों सहित; छाया, मुद्रा और उक्ति में वाणी की छाया, मुद्रा और उक्ति; युक्ति, भणिति, गुम्फना, शय्या और पठिति में उसका योग, कथन, गुम्फन, शय्या और पाठ। मध्य में यमक, श्लेष और अनुप्रास — लाटानुप्रास सहित — तथा चित्र हैं, गोमूत्रिका, मुरज और लाख-करोड़ श्लोक देने वाली श्लोकधेनु के बन्ध (2.71–2.130); वाकोवाक्य, प्रहेलिका, गूढ और प्रश्नोत्तर पहेली-प्रश्न के रूप हैं (2.131–2.138); और अध्येय, श्रव्य, प्रेक्ष्य और अभिनीत अध्ययन, श्रवण, दर्शन और अभिनय के प्रकार हैं, अन्त में लास्य, ताण्डव, हल्लीसक और रास नृत्य (2.139–2.146)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "2.1",
+     "शब्दार्थोभयसञ्ज्ञाभिरलङ्कारान्कवीश्वराः ।\nबाह्यानाभ्यन्तरान्बाह्याभ्यन्तरांश्चानुशासति ॥",
+     "śabdārthobhayasañjñābhiralaṅkārānkavīśvarāḥ /\nbāhyānābhyantarānbāhyābhyantarāṃścānuśāsati //",
+     "",
+     ""
+    ],
+    [
+     "2.2",
+     "ये व्युत्पत्त्यादिना शब्दमलङ्कर्तुमिह क्षमाः ।\nशब्दालङ्कारसञ्ज्ञास्ते ज्ञेया जात्यादयो बुधैः ॥",
+     "ye vyutpattyādinā śabdamalaṅkartumiha kṣamāḥ /\nśabdālaṅkārasañjñāste jñeyā jātyādayo budhaiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.3",
+     "जातिर्गतिरीतिवृत्तिच्छायामुद्रोक्तियुक्तयः ।\nभणितिर्गुम्फना शय्या पठितिर्यमकानि च ॥",
+     "jātirgatirītivṛtticchāyāmudroktiyuktayaḥ /\nbhaṇitirgumphanā śayyā paṭhitiryamakāni ca //",
+     "",
+     ""
+    ],
+    [
+     "2.4",
+     "श्लेषानुप्रासचित्राणि वाकोवाक्यं प्रहेलिका ।\nगूढप्रश्नोत्तराध्येयश्रव्यप्रेक्ष्याभिनीतयः ॥",
+     "śleṣānuprāsacitrāṇi vākovākyaṃ prahelikā /\ngūḍhapraśnottarādhyeyaśravyaprekṣyābhinītayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.5",
+     "चतुर्विंशतिरित्युक्ताः शब्दालङ्कारजातयः ।\nअथासां लक्षणं सम्यक्सोदाहरणमुच्यते ॥",
+     "caturviṃśatirityuktāḥ śabdālaṅkārajātayaḥ /\nathāsāṃ lakṣaṇaṃ samyaksodāharaṇamucyate //",
+     "",
+     ""
+    ],
+    [
+     "2.6",
+     "तत्र संस्कृतमित्यादिर्भारती जातिरिष्यते ।\nसा त्वौचित्यादिभिर्वाचामलङ्काराय जायते ॥",
+     "tatra saṃskṛtamityādirbhāratī jātiriṣyate /\nsā tvaucityādibhirvācāmalaṅkārāya jāyate //",
+     "",
+     ""
+    ],
+    [
+     "2.7",
+     "संस्कृतेनैव केऽप्याहुः प्राकृतेनैव केचन ।\nसाधारण्यादिभिः केचित्केचन म्लेच्छभाषया ॥",
+     "saṃskṛtenaiva ke'pyāhuḥ prākṛtenaiva kecana /\nsādhāraṇyādibhiḥ kecitkecana mlecchabhāṣayā //",
+     "",
+     ""
+    ],
+    [
+     "2.8",
+     "न म्लेच्छितव्यं यज्ञादौ स्त्रीषु नाप्राकृतं वदेत् ।\nसङ्कीर्णं नाभिजातेषु नाप्रबुद्धेषु संस्कृतम् ॥",
+     "na mlecchitavyaṃ yajñādau strīṣu nāprākṛtaṃ vadet /\nsaṅkīrṇaṃ nābhijāteṣu nāprabuddheṣu saṃskṛtam //",
+     "",
+     ""
+    ],
+    [
+     "2.9",
+     "देवाद्याः संस्कृतं प्राहुः प्राकृतं किन्नरादयः ।\nपैशाचाद्यं पिशाचाद्या मागधं हीनजातयः ॥",
+     "devādyāḥ saṃskṛtaṃ prāhuḥ prākṛtaṃ kinnarādayaḥ /\npaiśācādyaṃ piśācādyā māgadhaṃ hīnajātayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.10",
+     "संस्कृतेनैव कोऽप्यर्थः प्राकृतेनैव वापरः ।\nशक्यो रचयितुं कश्चिदपभ्रंशेन जायते ॥",
+     "saṃskṛtenaiva ko'pyarthaḥ prākṛtenaiva vāparaḥ /\nśakyo racayituṃ kaścidapabhraṃśena jāyate //",
+     "",
+     ""
+    ],
+    [
+     "2.11",
+     "पैशाच्या शौरसेन्यान्यो मागध्यान्यो निबध्यते ।\nद्वित्राभिः कोऽपि भाषाभिः सर्वाभिरपि कश्चन ॥",
+     "paiśācyā śaurasenyānyo māgadhyānyo nibadhyate /\ndvitrābhiḥ ko'pi bhāṣābhiḥ sarvābhirapi kaścana //",
+     "",
+     ""
+    ],
+    [
+     "2.12",
+     "नात्यन्तं संस्कृतेनैव नात्यन्तं देशभाषया ।\nकथां गोष्ठीषु कथयँल्लोके बहुमतो भवेत् ॥",
+     "nātyantaṃ saṃskṛtenaiva nātyantaṃ deśabhāṣayā /\nkathāṃ goṣṭhīṣu kathayaṁlloke bahumato bhavet //",
+     "",
+     ""
+    ],
+    [
+     "2.13",
+     "शृण्वन्ति लटभं लाटाः प्राकृतं संस्कृतद्विषः ।\nअपभ्रंशेन तुष्यन्ति स्वेन नान्येन गुर्जराः ॥",
+     "śṛṇvanti laṭabhaṃ lāṭāḥ prākṛtaṃ saṃskṛtadviṣaḥ /\napabhraṃśena tuṣyanti svena nānyena gurjarāḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.14",
+     "ब्रह्मन्विज्ञापयामि त्वां स्वाधिकाराजिहासया ।\nगौडस्त्यजतु वा गाथामन्या वास्तु सरस्वती ॥",
+     "brahmanvijñāpayāmi tvāṃ svādhikārājihāsayā /\ngauḍastyajatu vā gāthāmanyā vāstu sarasvatī //",
+     "",
+     ""
+    ],
+    [
+     "2.15",
+     "केऽभूवन्नाढ्यराजस्य राज्ये प्राकृतभाषिणः ।\nकाले श्रीसाहसाङ्कस्य के न संस्कृतवादिनः ॥",
+     "ke'bhūvannāḍhyarājasya rājye prākṛtabhāṣiṇaḥ /\nkāle śrīsāhasāṅkasya ke na saṃskṛtavādinaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.16",
+     "गिरः श्रव्या दिव्याः प्रकृतमधुराः प्राकृतधुराः ।\nसुभव्योऽपभ्रंशः सरसरचनं भूतवचनम् ।\nविदग्धानामिष्टे मगधमथुरावासिभणितिर्निबद्धा यस्तेषां स इह कविराजो विजयते ॥",
+     "giraḥ śravyā divyāḥ prakṛtamadhurāḥ prākṛtadhurāḥ /\nsubhavyo'pabhraṃśaḥ sarasaracanaṃ bhūtavacanam /\nvidagdhānāmiṣṭe magadhamathurāvāsibhaṇitirnibaddhā yasteṣāṃ sa iha kavirājo vijayate //",
+     "",
+     ""
+    ],
+    [
+     "2.17",
+     "शुद्धा साधारणी मिश्रा सङ्कीर्णा नान्यगामिनी ।\nअपभ्रष्टेति साचार्यैर्जातिः षोढा निगद्यते ॥",
+     "śuddhā sādhāraṇī miśrā saṅkīrṇā nānyagāminī /\napabhraṣṭeti sācāryairjātiḥ ṣoḍhā nigadyate //",
+     "",
+     ""
+    ],
+    [
+     "2.18",
+     "पद्यं गद्यं च मिश्रं च काव्यं यत्सा गतिः स्मृता ।\nअर्थौचित्यादिभिः सापि वागलङ्कार इष्यते ॥",
+     "padyaṃ gadyaṃ ca miśraṃ ca kāvyaṃ yatsā gatiḥ smṛtā /\narthaucityādibhiḥ sāpi vāgalaṅkāra iṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.19",
+     "कश्चिद्गद्येन पद्येन कश्चिन्मिश्रेण शक्यते ।\nकवितुं कश्चन द्वाभ्यां काव्येऽर्थः कश्चन त्रिभिः ॥",
+     "kaścidgadyena padyena kaścinmiśreṇa śakyate /\nkavituṃ kaścana dvābhyāṃ kāvye'rthaḥ kaścana tribhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.20",
+     "यादृग्गद्यविधौ बाणः पद्यबन्धेऽपि तादृशः ।\nगत्यां गत्यामियं देवी विचित्रा हि सरस्वती ॥",
+     "yādṛggadyavidhau bāṇaḥ padyabandhe'pi tādṛśaḥ /\ngatyāṃ gatyāmiyaṃ devī vicitrā hi sarasvatī //",
+     "",
+     ""
+    ],
+    [
+     "2.21",
+     "यथामति यथाशक्ति यथौचित्यं यथारुचि ।\nकवेः पात्रस्य चैतस्याः प्रयोग उपपद्यते ॥",
+     "yathāmati yathāśakti yathaucityaṃ yathāruci /\nkaveḥ pātrasya caitasyāḥ prayoga upapadyate //",
+     "",
+     ""
+    ],
+    [
+     "2.22",
+     "द्रुता विलम्बिता मध्या साथ द्रुतविलम्बिता ।\nद्रुतमध्या च विज्ञेया तथा मध्यविलम्बिता ॥",
+     "drutā vilambitā madhyā sātha drutavilambitā /\ndrutamadhyā ca vijñeyā tathā madhyavilambitā //",
+     "",
+     ""
+    ],
+    [
+     "2.23",
+     "सा लघूनां गुरूणां च बाहुल्याल्पत्वमिश्रणैः ।\nपद्ये गद्ये च मिश्रे च षट्प्रकारोपजायते ॥",
+     "sā laghūnāṃ gurūṇāṃ ca bāhulyālpatvamiśraṇaiḥ /\npadye gadye ca miśre ca ṣaṭprakāropajāyate //",
+     "",
+     ""
+    ],
+    [
+     "2.24",
+     "तत्र वृत्तं च जातिं च पद्यमाहुरथो पृथक् ।\nसंम चार्धसमं चैतद्विषमं च प्रचक्षते ॥",
+     "tatra vṛttaṃ ca jātiṃ ca padyamāhuratho pṛthak /\nsaṃma cārdhasamaṃ caitadviṣamaṃ ca pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "2.25",
+     "गद्यमुत्कलिकाप्रायं पद्यगन्धीति च द्विधा ।\nद्विधैव गद्यपद्यादिभेदान्मिश्रमपीष्यते ॥",
+     "gadyamutkalikāprāyaṃ padyagandhīti ca dvidhā /\ndvidhaiva gadyapadyādibhedānmiśramapīṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.26",
+     "ललितं निष्ठुरं चूर्णमाविद्धं चेति योऽपरः ।\nविशेषः स तु गद्यस्य रीतिवृत्त्योर्भविष्यति ॥",
+     "lalitaṃ niṣṭhuraṃ cūrṇamāviddhaṃ ceti yo'paraḥ /\nviśeṣaḥ sa tu gadyasya rītivṛttyorbhaviṣyati //",
+     "",
+     ""
+    ],
+    [
+     "2.27",
+     "वैदर्भादिकृतः पन्थाः काव्ये मार्ग इति स्मृतः ।\nरीङ्गताविति धातोः सा व्युत्पत्त्या रीतिरुच्यते ॥",
+     "vaidarbhādikṛtaḥ panthāḥ kāvye mārga iti smṛtaḥ /\nrīṅgatāviti dhātoḥ sā vyutpattyā rītirucyate //",
+     "",
+     ""
+    ],
+    [
+     "2.28",
+     "वैदर्भी साथ पाञ्चाली गौडीयावन्तिका तथा ।\nलाटीया मागधी चेति षोढा रीतिर्निगद्यते ॥",
+     "vaidarbhī sātha pāñcālī gauḍīyāvantikā tathā /\nlāṭīyā māgadhī ceti ṣoḍhā rītirnigadyate //",
+     "",
+     ""
+    ],
+    [
+     "2.29",
+     "तत्रासमासा निः शेषश्लेषादिगुणगुम्फिता ।\nविपञ्चीस्वरसौभाग्या वैदर्भी रीतिरिष्यते ॥",
+     "tatrāsamāsā niḥ śeṣaśleṣādiguṇagumphitā /\nvipañcīsvarasaubhāgyā vaidarbhī rītiriṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.30",
+     "समस्तपञ्चषपदामोजः कान्तिविवर्जिताम् ।\nमधुरां सुकुमारां च पाञ्चालीं कवयो विदुः ॥",
+     "samastapañcaṣapadāmojaḥ kāntivivarjitām /\nmadhurāṃ sukumārāṃ ca pāñcālīṃ kavayo viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.31",
+     "समस्तात्युद्भटपदामोजः कान्तिगुणान्विताम् ।\nगौडीयेति विजानन्ति रीतिं रीतिविचक्षणाः ॥",
+     "samastātyudbhaṭapadāmojaḥ kāntiguṇānvitām /\ngauḍīyeti vijānanti rītiṃ rītivicakṣaṇāḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.32",
+     "अन्तराले तु पाञ्चालीवैदर्भ्योर्यावतिष्ठते ।\nसावन्तिका समस्तैः स्याद्वित्रैस्त्रिचतुरैः पदैः ॥",
+     "antarāle tu pāñcālīvaidarbhyoryāvatiṣṭhate /\nsāvantikā samastaiḥ syādvitraistricaturaiḥ padaiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.33",
+     "समस्तरीतिर्व्यामिश्रा लाटीया रीतिरुच्यते ।\nपूर्वरीतेरनिर्वाहे खण्डरीतिस्तु मागधी ॥",
+     "samastarītirvyāmiśrā lāṭīyā rītirucyate /\npūrvarīteranirvāhe khaṇḍarītistu māgadhī //",
+     "",
+     ""
+    ],
+    [
+     "2.34",
+     "या विकासेऽथ विक्षेपे सङ्कोचे विस्तरे तथा ।\nचेतसो वर्तयित्री स्यात्सा वृत्तिः सापि षड्विधा ॥",
+     "yā vikāse'tha vikṣepe saṅkoce vistare tathā /\ncetaso vartayitrī syātsā vṛttiḥ sāpi ṣaḍvidhā //",
+     "",
+     ""
+    ],
+    [
+     "2.35",
+     "कैशिक्यारभटी चैव भारती सात्वती परा ।\nमध्यमारभटी चैव तथा मध्यमकैशिकी ॥",
+     "kaiśikyārabhaṭī caiva bhāratī sātvatī parā /\nmadhyamārabhaṭī caiva tathā madhyamakaiśikī //",
+     "",
+     ""
+    ],
+    [
+     "2.36",
+     "सुकुमारार्थसन्दर्भा कैशिकी तासु कथ्यते ।\nया तु प्रौढार्थसन्दर्भा वृत्तिरारभटीति सा ॥",
+     "sukumārārthasandarbhā kaiśikī tāsu kathyate /\nyā tu prauḍhārthasandarbhā vṛttirārabhaṭīti sā //",
+     "",
+     ""
+    ],
+    [
+     "2.37",
+     "कोमलप्रौढसन्दर्भा कोमलार्थाथ भारती ।\nप्रौढार्थां कोमलप्रौढसन्दर्भां सात्वतीं विदुः ॥",
+     "komalaprauḍhasandarbhā komalārthātha bhāratī /\nprauḍhārthāṃ komalaprauḍhasandarbhāṃ sātvatīṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.38",
+     "कोमले प्रौढसन्दर्भा त्वर्थे मध्यमकैशिकी ।\nप्रौढार्था कोमले बन्धे मध्यमारभटीष्यते ॥",
+     "komale prauḍhasandarbhā tvarthe madhyamakaiśikī /\nprauḍhārthā komale bandhe madhyamārabhaṭīṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.39",
+     "अन्योक्तीनामनुकृतिश्छाया सापीह षड्विधा ।\nलोकच्छेकार्भकोन्मत्तपोटामत्तोक्तिभेदतः ॥",
+     "anyoktīnāmanukṛtiśchāyā sāpīha ṣaḍvidhā /\nlokacchekārbhakonmattapoṭāmattoktibhedataḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.40",
+     "साभिप्रायस्य वाक्ये यद्वचसो विनिवेशनम् ।\nमुद्रां तां मुत्प्रदायित्वात्काव्यमुद्राविदो विदुः ॥",
+     "sābhiprāyasya vākye yadvacaso viniveśanam /\nmudrāṃ tāṃ mutpradāyitvātkāvyamudrāvido viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.41",
+     "सास्मिन्पदस्य वाक्यस्य विभक्तेर्वचनस्य च ।\nसमुच्चयस्य संवृत्या षोढा न्यासेन जायते ॥",
+     "sāsminpadasya vākyasya vibhaktervacanasya ca /\nsamuccayasya saṃvṛtyā ṣoḍhā nyāsena jāyate //",
+     "",
+     ""
+    ],
+    [
+     "2.42",
+     "विधिद्वारेण वा यत्र निषेधेनाथ वा पुनः ।\nप्रतीयते विशिष्टोऽर्थः सोक्तिरत्राभिधीयते ॥",
+     "vidhidvāreṇa vā yatra niṣedhenātha vā punaḥ /\npratīyate viśiṣṭo'rthaḥ soktiratrābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "2.43",
+     "विधेरथ निषेधात्स्यादधिकाराद्विकल्पतः ।\nनियमात्परिसङ्ख्याया उपाधेः सेह षड्विधा ॥",
+     "vidheratha niṣedhātsyādadhikārādvikalpataḥ /\nniyamātparisaṅkhyāyā upādheḥ seha ṣaḍvidhā //",
+     "",
+     ""
+    ],
+    [
+     "2.44",
+     "अयुज्यमानस्य मिथः शब्दस्यार्थस्य वा पुनः ।\nयोजना क्रियते यासौ युक्तिरित्युच्यते बुधैः ॥",
+     "ayujyamānasya mithaḥ śabdasyārthasya vā punaḥ /\nyojanā kriyate yāsau yuktirityucyate budhaiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.45",
+     "पदं चैव पदार्थश्च वाक्यं वाक्यार्थ एव च ।\nविषयोऽस्याः प्रकरणं प्रबन्धश्चाभिधीयते ॥",
+     "padaṃ caiva padārthaśca vākyaṃ vākyārtha eva ca /\nviṣayo'syāḥ prakaraṇaṃ prabandhaścābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "2.46",
+     "योगकारणपर्यायाङ्गाङ्गिभावपरम्पराः ।\nपदयुक्तेर्निमित्तं स्युर्निरूढाः पदसिद्धये ॥",
+     "yogakāraṇaparyāyāṅgāṅgibhāvaparamparāḥ /\npadayukternimittaṃ syurnirūḍhāḥ padasiddhaye //",
+     "",
+     ""
+    ],
+    [
+     "2.47",
+     "विरुद्धानां पदार्थानां जात्यादीनां परस्परम् ।\nयोजना येह तां युक्तिं पदार्थविषयां विदुः ॥",
+     "viruddhānāṃ padārthānāṃ jātyādīnāṃ parasparam /\nyojanā yeha tāṃ yuktiṃ padārthaviṣayāṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.48",
+     "गर्भः सह निगर्भेण संवृत्तिः ससमुच्चया ।\nहेतवो वाक्ययुक्तीनां क्रियतामेवमादयः ॥",
+     "garbhaḥ saha nigarbheṇa saṃvṛttiḥ sasamuccayā /\nhetavo vākyayuktīnāṃ kriyatāmevamādayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.49",
+     "यत्तदादेरुपादानं क्रियाभ्याससमुच्चयौ ।\nक्रियासमभिहारश्च वाक्यार्थान्युज्यते मिथः ॥",
+     "yattadāderupādānaṃ kriyābhyāsasamuccayau /\nkriyāsamabhihāraśca vākyārthānyujyate mithaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.50",
+     "यदश्रद्धेयशैलादिवर्णनाभ्युपपत्तये ।\nवाक्यं सेह प्रकरणविषया युक्तिरिष्यते ॥",
+     "yadaśraddheyaśailādivarṇanābhyupapattaye /\nvākyaṃ seha prakaraṇaviṣayā yuktiriṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.51",
+     "प्रबन्धविषयाप्येवं युक्तिरुक्ता मनीषिभिः ।\nउदाहरणमालासां रूपव्यक्त्यै निदर्श्यते ॥",
+     "prabandhaviṣayāpyevaṃ yuktiruktā manīṣibhiḥ /\nudāharaṇamālāsāṃ rūpavyaktyai nidarśyate //",
+     "",
+     ""
+    ],
+    [
+     "2.52",
+     "उक्तिप्रकारो भणितिः सम्भवेऽसम्भवे च सा ।\nविशेषसंवृत्त्याश्चर्यकल्पनासु च कल्प्यते ॥",
+     "uktiprakāro bhaṇitiḥ sambhave'sambhave ca sā /\nviśeṣasaṃvṛttyāścaryakalpanāsu ca kalpyate //",
+     "",
+     ""
+    ],
+    [
+     "2.53",
+     "वाक्ये शब्दार्थयोः सम्यग्रचना गुम्फना स्मृता ।\nशब्दार्थक्रमपर्यायपदवाक्यकृता च सा ॥",
+     "vākye śabdārthayoḥ samyagracanā gumphanā smṛtā /\nśabdārthakramaparyāyapadavākyakṛtā ca sā //",
+     "",
+     ""
+    ],
+    [
+     "2.54",
+     "शय्येत्याहुः पदार्थानां घटनायां परस्परम् ।\nसा प्रक्रान्तेन कस्मिंश्चिदप्रक्रान्तेन कुत्रचित् ॥",
+     "śayyetyāhuḥ padārthānāṃ ghaṭanāyāṃ parasparam /\nsā prakrāntena kasmiṃścidaprakrāntena kutracit //",
+     "",
+     ""
+    ],
+    [
+     "2.55",
+     "अतिक्रान्तेन कुत्रापि पदार्थं वर्णयोः क्वचित् ।\nवाक्यार्थे वाक्ययोः क्वापि प्रकीर्णानां च दृश्यते ॥",
+     "atikrāntena kutrāpi padārthaṃ varṇayoḥ kvacit /\nvākyārthe vākyayoḥ kvāpi prakīrṇānāṃ ca dṛśyate //",
+     "",
+     ""
+    ],
+    [
+     "2.56",
+     "काकुस्वरपदच्छेदभेदाभिनयकान्तिभिः ।\nपाठो योऽर्थविशेषाय पठितिः सेह षड्विधा ॥",
+     "kākusvarapadacchedabhedābhinayakāntibhiḥ /\npāṭho yo'rthaviśeṣāya paṭhitiḥ seha ṣaḍvidhā //",
+     "",
+     ""
+    ],
+    [
+     "2.57",
+     "पदपादार्धभाषाणामन्यथाकरणेन यः ।\nपाठः पूर्वोक्तसूक्तस्य पठितिं तां प्रचक्षते ॥",
+     "padapādārdhabhāṣāṇāmanyathākaraṇena yaḥ /\npāṭhaḥ pūrvoktasūktasya paṭhitiṃ tāṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "2.58",
+     "विभिन्नार्थैकरूपाया या वृत्तिर्वर्णसंहतेः ।\nअव्यपेतव्यपेतात्मा यमकं तन्निगद्यते ॥",
+     "vibhinnārthaikarūpāyā yā vṛttirvarṇasaṃhateḥ /\navyapetavyapetātmā yamakaṃ tannigadyate //",
+     "",
+     ""
+    ],
+    [
+     "2.59",
+     "तदव्यपेतयमकं व्यपेतयमकं तथा ।\nस्थानास्थानविभागाभ्यां पादभेदाच्च भिद्यते ॥",
+     "tadavyapetayamakaṃ vyapetayamakaṃ tathā /\nsthānāsthānavibhāgābhyāṃ pādabhedācca bhidyate //",
+     "",
+     ""
+    ],
+    [
+     "2.60",
+     "यत्र पादादिमध्यान्ताः स्थानं तेषूपकल्प्यते ।\nयदव्यपेतमन्यद्वा तत्स्थानयमकं विदुः ॥",
+     "yatra pādādimadhyāntāḥ sthānaṃ teṣūpakalpyate /\nyadavyapetamanyadvā tatsthānayamakaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.61",
+     "चतुस्त्रिद्व्येकपादेषु यमकानां विकल्पनाः ।\nआदिमध्यान्तमध्यान्तमध्याद्यन्ताश्च सर्वतः ॥",
+     "catustridvyekapādeṣu yamakānāṃ vikalpanāḥ /\nādimadhyāntamadhyāntamadhyādyantāśca sarvataḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.62",
+     "अत्यन्तबहवस्तेषां भेदाः सम्भेदयोनयः ।\nसुकरा दुष्कराश्चैव दर्श्यन्ते तत्र केचन ॥",
+     "atyantabahavasteṣāṃ bhedāḥ sambhedayonayaḥ /\nsukarā duṣkarāścaiva darśyante tatra kecana //",
+     "",
+     ""
+    ],
+    [
+     "2.63",
+     "नादौ न मध्ये नान्ते यत्सन्धौ वा यत्प्रकाशते ।\nअव्यपेतव्यपेतं तदस्थानयमकं विदुः ॥",
+     "nādau na madhye nānte yatsandhau vā yatprakāśate /\navyapetavyapetaṃ tadasthānayamakaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.64",
+     "पादे श्लोके च तत्प्रायः पादसन्धौ च बध्यते ।\nस्वभेदे चान्यभेदे च स्थूलं सूक्ष्मं च सूरिभिः ॥",
+     "pāde śloke ca tatprāyaḥ pādasandhau ca badhyate /\nsvabhede cānyabhede ca sthūlaṃ sūkṣmaṃ ca sūribhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.65",
+     "स्थानास्थानविभागोऽयमव्यपेतव्यपेतयोः ।\nक्रमेणोक्तस्तयोरेव पादभेदोऽथ कथ्यते ॥",
+     "sthānāsthānavibhāgo'yamavyapetavyapetayoḥ /\nkrameṇoktastayoreva pādabhedo'tha kathyate //",
+     "",
+     ""
+    ],
+    [
+     "2.66",
+     "अर्धाभ्यासः समुद्गः स्यात्तस्य भेदास्त्रयो मताः ।\nव्यपेतश्चाव्यपेतश्च उभयात्मा च सूरिभिः ॥",
+     "ardhābhyāsaḥ samudgaḥ syāttasya bhedāstrayo matāḥ /\nvyapetaścāvyapetaśca ubhayātmā ca sūribhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.67",
+     "एकाकारचतुष्पादं महायमकमुच्यते ।\nश्लोकाभ्यासश्च तत्राद्यं पुनरभ्यासमर्हति ॥",
+     "ekākāracatuṣpādaṃ mahāyamakamucyate /\nślokābhyāsaśca tatrādyaṃ punarabhyāsamarhati //",
+     "",
+     ""
+    ],
+    [
+     "2.68",
+     "एकरूपेण वाक्येन द्वयोर्भणनमर्थयोः ।\nतन्त्रेण यत्स शब्दज्ञैः श्लेष इत्यभिशब्दितः ॥",
+     "ekarūpeṇa vākyena dvayorbhaṇanamarthayoḥ /\ntantreṇa yatsa śabdajñaiḥ śleṣa ityabhiśabditaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.69",
+     "प्रकृतिप्रत्ययोत्थौ द्वौ विभक्तिवचनाश्रयौ ।\nपदभाषोद्भवौ चेति शब्दश्लेषा भवन्ति षट् ॥",
+     "prakṛtipratyayotthau dvau vibhaktivacanāśrayau /\npadabhāṣodbhavau ceti śabdaśleṣā bhavanti ṣaṭ //",
+     "",
+     ""
+    ],
+    [
+     "2.70",
+     "आवृत्तिर्या तु वर्णानां नातिदूरान्तरस्थिता ।\nअलङ्कारः स विद्वद्भिरनुप्रासः प्रदर्श्यते ॥",
+     "āvṛttiryā tu varṇānāṃ nātidūrāntarasthitā /\nalaṅkāraḥ sa vidvadbhiranuprāsaḥ pradarśyate //",
+     "",
+     ""
+    ],
+    [
+     "2.71",
+     "श्रुतिभिर्वृत्तिभिर्वर्णैः पदैर्नामद्विरुक्तिभिः ।\nलाटानामुक्तिभिश्चायं षट्प्रकारः प्रकाशते ॥",
+     "śrutibhirvṛttibhirvarṇaiḥ padairnāmadviruktibhiḥ /\nlāṭānāmuktibhiścāyaṃ ṣaṭprakāraḥ prakāśate //",
+     "",
+     ""
+    ],
+    [
+     "2.72",
+     "प्रायेण श्रुत्यनुप्रासस्तेष्वनुप्रासनायकः ।\nसनाथैव हि वैदर्भी भाति तेन विचित्रिता ॥",
+     "prāyeṇa śrutyanuprāsasteṣvanuprāsanāyakaḥ /\nsanāthaiva hi vaidarbhī bhāti tena vicitritā //",
+     "",
+     ""
+    ],
+    [
+     "2.73",
+     "निवेशयति वाग्देवी प्रतिभानवतः कवेः ।\nपुण्यैरमुमनुप्रासं ससमाधिनि चेतसि ॥",
+     "niveśayati vāgdevī pratibhānavataḥ kaveḥ /\npuṇyairamumanuprāsaṃ sasamādhini cetasi //",
+     "",
+     ""
+    ],
+    [
+     "2.74",
+     "एकत्वबुद्धिर्भेदेऽपि तत्त्वेऽप्येकत्वनिह्नवः ।\nयस्य वर्णस्य तं प्राहुरनुप्रासस्य जीवितम् ॥",
+     "ekatvabuddhirbhede'pi tattve'pyekatvanihnavaḥ /\nyasya varṇasya taṃ prāhuranuprāsasya jīvitam //",
+     "",
+     ""
+    ],
+    [
+     "2.75",
+     "डलयोरैक्यमित्यादिवाक्यैर्यस्यानुमीयते ।\nसमानश्रुतितान्योन्यं सोऽनुप्रासः प्रशस्यते ॥",
+     "ḍalayoraikyamityādivākyairyasyānumīyate /\nsamānaśrutitānyonyaṃ so'nuprāsaḥ praśasyate //",
+     "",
+     ""
+    ],
+    [
+     "2.76",
+     "यथा ज्योत्स्ना चन्द्रमसं यथा लावण्यमङ्गनाम् ।\nअनुप्रासस्तथा काव्यमलङ्कर्तुमयं क्षमः ॥",
+     "yathā jyotsnā candramasaṃ yathā lāvaṇyamaṅganām /\nanuprāsastathā kāvyamalaṅkartumayaṃ kṣamaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.77",
+     "अनुप्रासः कविगिरां पदवर्णमयोऽपि यः ।\nसोऽप्यनेन स्तबकितः श्रियं कामपि पुष्यति ॥",
+     "anuprāsaḥ kavigirāṃ padavarṇamayo'pi yaḥ /\nso'pyanena stabakitaḥ śriyaṃ kāmapi puṣyati //",
+     "",
+     ""
+    ],
+    [
+     "2.78",
+     "मुहुरावर्त्यमानेषु यः स्ववर्ग्येषु वर्तते ।\nकाव्यव्यापी स सन्दर्भो वृत्तिरित्यभिधीयते ॥",
+     "muhurāvartyamāneṣu yaḥ svavargyeṣu vartate /\nkāvyavyāpī sa sandarbho vṛttirityabhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "2.79",
+     "कार्णाटी कौन्तली कौङ्की कौङ्कणी बाणवासिका ।\nद्राविडी माथुरी मात्सी मागधी ताम्रलिप्तिका ॥",
+     "kārṇāṭī kauntalī kauṅkī kauṅkaṇī bāṇavāsikā /\ndrāviḍī māthurī mātsī māgadhī tāmraliptikā //",
+     "",
+     ""
+    ],
+    [
+     "2.80",
+     "औण्ड्री पौण्ड्रीति विद्वद्भिः सा द्वादशविधेष्यते ।\nअथ लक्षणमेतासां सोदाहरणमुच्यते ॥",
+     "auṇḍrī pauṇḍrīti vidvadbhiḥ sā dvādaśavidheṣyate /\natha lakṣaṇametāsāṃ sodāharaṇamucyate //",
+     "",
+     ""
+    ],
+    [
+     "2.81",
+     "अकठोराक्षरादानं नातिनिर्वहणैषिणः ।\nअशैथिल्यं च सत्कर्तुं वृत्त्यनुप्रासमीशते ॥",
+     "akaṭhorākṣarādānaṃ nātinirvahaṇaiṣiṇaḥ /\naśaithilyaṃ ca satkartuṃ vṛttyanuprāsamīśate //",
+     "",
+     ""
+    ],
+    [
+     "2.82",
+     "क्वचिदस्ति क्वचिन्नास्ति क्वचिदस्ति न चास्ति च ।\nवर्णानुप्रास एषा तु सर्वतोऽस्तीति भिद्यते ॥",
+     "kvacidasti kvacinnāsti kvacidasti na cāsti ca /\nvarṇānuprāsa eṣā tu sarvato'stīti bhidyate //",
+     "",
+     ""
+    ],
+    [
+     "2.83",
+     "स्पर्शादीनामसम्बन्धः सम्बन्धो वापि यो मिथः ।\nस्फुटादिबन्धसंसिध्द्यै सेह वृत्तिर्निगद्यते ॥",
+     "sparśādīnāmasambandhaḥ sambandho vāpi yo mithaḥ /\nsphuṭādibandhasaṃsidhdyai seha vṛttirnigadyate //",
+     "",
+     ""
+    ],
+    [
+     "2.84",
+     "काव्यव्यापी च सन्दर्भो वृत्तिरित्यभिधीयते ।\nसौकुमार्यमथ प्रौढिर्मध्यमत्वं च तद्गुणाः ॥",
+     "kāvyavyāpī ca sandarbho vṛttirityabhidhīyate /\nsaukumāryamatha prauḍhirmadhyamatvaṃ ca tadguṇāḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.85",
+     "गम्भीरौजस्विनी प्रौढा मधुरा निष्ठुरा श्लथा ।\nकठोरा कोमला मिश्रा परुषा ललितामिता ॥",
+     "gambhīraujasvinī prauḍhā madhurā niṣṭhurā ślathā /\nkaṭhorā komalā miśrā paruṣā lalitāmitā //",
+     "",
+     ""
+    ],
+    [
+     "2.86",
+     "इति द्वादशधा भिन्ना कविभिः परिपठ्यते ।\nकारणं पुनरुत्पत्तेस्त एवासां विजानते ॥",
+     "iti dvādaśadhā bhinnā kavibhiḥ paripaṭhyate /\nkāraṇaṃ punarutpattesta evāsāṃ vijānate //",
+     "",
+     ""
+    ],
+    [
+     "2.87",
+     "इति द्वादशधा वृत्तिः कैश्चिद्या कथितेह सा ।\nन गुणेभ्यो न वृत्तिभ्यः पृथक्त्वेनावभासते ॥",
+     "iti dvādaśadhā vṛttiḥ kaiścidyā kathiteha sā /\nna guṇebhyo na vṛttibhyaḥ pṛthaktvenāvabhāsate //",
+     "",
+     ""
+    ],
+    [
+     "2.88",
+     "श्रुत्यनुप्रासवर्णानुप्रासयोरपि दुष्कराः ।\nक्वचिद्भेदाः पृथक्कर्तुमस्यास्तेनेह नेष्यते ॥",
+     "śrutyanuprāsavarṇānuprāsayorapi duṣkarāḥ /\nkvacidbhedāḥ pṛthakkartumasyāsteneha neṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.89",
+     "यथाम्रातकपुष्पादिस्त्रगादेर्वर्ण उच्यते ।\nवर्णावृत्तिस्तथा वाचां वर्णानुप्रास उच्यते ॥",
+     "yathāmrātakapuṣpādistragādervarṇa ucyate /\nvarṇāvṛttistathā vācāṃ varṇānuprāsa ucyate //",
+     "",
+     ""
+    ],
+    [
+     "2.90",
+     "स तु स्तबकवान्स्थानी गर्भो विवृतसंवृतः ।\nगृहीतमुक्तः क्रमवान्विपर्यस्तोऽथ सम्पुटः ॥",
+     "sa tu stabakavānsthānī garbho vivṛtasaṃvṛtaḥ /\ngṛhītamuktaḥ kramavānviparyasto'tha sampuṭaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.91",
+     "मिथुनं वेणिका चित्रो विचित्रश्चेति वर्ण्यते ।\nवर्णावृत्तिप्रयोगेभ्यस्तेभ्यस्तेभ्यो मनीषिभिः ॥",
+     "mithunaṃ veṇikā citro vicitraśceti varṇyate /\nvarṇāvṛttiprayogebhyastebhyastebhyo manīṣibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.92",
+     "वर्णावृत्तिरनुप्रास इति यः कृतलक्षणः ।\nसोऽयं द्वादशधा भेदैः प्रविभज्य प्रदर्शितः ॥",
+     "varṇāvṛttiranuprāsa iti yaḥ kṛtalakṣaṇaḥ /\nso'yaṃ dvādaśadhā bhedaiḥ pravibhajya pradarśitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.93",
+     "समग्रमसमग्रं वा यस्मिन्नावर्तते पदम् ।\nपदाश्रयेण स प्रायः पदानुप्रास उच्यते ॥",
+     "samagramasamagraṃ vā yasminnāvartate padam /\npadāśrayeṇa sa prāyaḥ padānuprāsa ucyate //",
+     "",
+     ""
+    ],
+    [
+     "2.94",
+     "विसर्गबिन्दुसंयोगस्वरस्थानाविवक्षया ।\nअनिर्वाहाच्च स प्रायो यमकेभ्यो विभिद्यते ॥",
+     "visargabindusaṃyogasvarasthānāvivakṣayā /\nanirvāhācca sa prāyo yamakebhyo vibhidyate //",
+     "",
+     ""
+    ],
+    [
+     "2.95",
+     "मसृणो दन्तुरः श्लक्ष्णः सम्पुटं सम्पुटावली ।\nखिन्नः स्तबकवान्स्थानी मिथुनं मिथुनावली ॥",
+     "masṛṇo danturaḥ ślakṣṇaḥ sampuṭaṃ sampuṭāvalī /\nkhinnaḥ stabakavānsthānī mithunaṃ mithunāvalī //",
+     "",
+     ""
+    ],
+    [
+     "2.96",
+     "गृहीतमुक्तनामान्यस्ततोऽन्यः पुनरुक्तिमान् ।\nइति द्वादशभेदोऽयं मनीषिभिरिहेष्यते ॥",
+     "gṛhītamuktanāmānyastato'nyaḥ punaruktimān /\niti dvādaśabhedo'yaṃ manīṣibhiriheṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.97",
+     "वर्णावृत्तिरनुप्रासः पादेषु च पदेषु च ।\nपूर्वानुभवसंस्कारबोधिनी पद्यदूरता ॥",
+     "varṇāvṛttiranuprāsaḥ pādeṣu ca padeṣu ca /\npūrvānubhavasaṃskārabodhinī padyadūratā //",
+     "",
+     ""
+    ],
+    [
+     "2.98",
+     "लाटानुप्रासवर्गस्य यावद्वा लक्ष्यते गतिः ।\nपदानुप्रासवर्गेऽपि तावदेव प्रपञ्च्यते ॥",
+     "lāṭānuprāsavargasya yāvadvā lakṣyate gatiḥ /\npadānuprāsavarge'pi tāvadeva prapañcyate //",
+     "",
+     ""
+    ],
+    [
+     "2.99",
+     "स्वभावतश्च गौण्या च वीप्साभीक्ष्ण्यादिभिश्च सा ।\nनाम्ना द्विरुक्तिभिर्वाक्ये तदनुप्रास उच्यते ॥",
+     "svabhāvataśca gauṇyā ca vīpsābhīkṣṇyādibhiśca sā /\nnāmnā dviruktibhirvākye tadanuprāsa ucyate //",
+     "",
+     ""
+    ],
+    [
+     "2.100",
+     "क्रियासमभिहारश्च क्रियाभ्यासश्च यः पुरा ।\nयुक्तावुदाहृतः सोऽपि नामानुप्रास इष्यते ॥",
+     "kriyāsamabhihāraśca kriyābhyāsaśca yaḥ purā /\nyuktāvudāhṛtaḥ so'pi nāmānuprāsa iṣyate //",
+     "",
+     ""
+    ],
+    [
+     "2.101",
+     "जायते न च दोषाय काव्येऽलङ्करसङ्करः ।\nविभूषयति हारोऽपि स्तनौ ग्रीवां मृगीदृशाम् ॥",
+     "jāyate na ca doṣāya kāvye'laṅkarasaṅkaraḥ /\nvibhūṣayati hāro'pi stanau grīvāṃ mṛgīdṛśām //",
+     "",
+     ""
+    ],
+    [
+     "2.102",
+     "अर्थाभेदे पदावृत्तिः प्रवृत्त्या भिन्नयेह या ।\nस सूरिभिरनुप्रासो लाटीय इति गीयते ॥",
+     "arthābhede padāvṛttiḥ pravṛttyā bhinnayeha yā /\nsa sūribhiranuprāso lāṭīya iti gīyate //",
+     "",
+     ""
+    ],
+    [
+     "2.103",
+     "सा चाव्यवहितो व्यस्तः समस्त उभयः पुनः ।\nउभयं चक्रवालं च गर्भश्चैवाभिधीयते ॥",
+     "sā cāvyavahito vyastaḥ samasta ubhayaḥ punaḥ /\nubhayaṃ cakravālaṃ ca garbhaścaivābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "2.104",
+     "यस्तु व्यवहितो नाम नेयता तस्य शक्यते ।\nकर्तुमेकादिगणना पदवृत्त्यादिभङ्गिभिः ॥",
+     "yastu vyavahito nāma neyatā tasya śakyate /\nkartumekādigaṇanā padavṛttyādibhaṅgibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.105",
+     "यमकानां हि यावन्त्यो वर्ण्यन्ते भेदभक्तयः ।\nअनुप्रासस्य लाटानां भिदास्तावन्त्य एव हि ॥",
+     "yamakānāṃ hi yāvantyo varṇyante bhedabhaktayaḥ /\nanuprāsasya lāṭānāṃ bhidāstāvantya eva hi //",
+     "",
+     ""
+    ],
+    [
+     "2.106",
+     "उपमादिवियुक्तापि राजते काव्यपद्धतिः ।\nयद्यनुप्रासलेशोऽपि हन्त तत्र निवेश्यते ॥",
+     "upamādiviyuktāpi rājate kāvyapaddhatiḥ /\nyadyanuprāsaleśo'pi hanta tatra niveśyate //",
+     "",
+     ""
+    ],
+    [
+     "2.107",
+     "कुण्डलादिवियुक्तापि कान्ता किमपि शोभते ।\nकुङ्कुमेनाङ्गरागश्चेत्सर्वाङ्गीणः प्रयुज्यते ॥",
+     "kuṇḍalādiviyuktāpi kāntā kimapi śobhate /\nkuṅkumenāṅgarāgaścetsarvāṅgīṇaḥ prayujyate //",
+     "",
+     ""
+    ],
+    [
+     "2.108",
+     "श्रुतिवर्णानुप्रासावेकविधौ कुन्तलेषु गौडेषु ।\nपदयोर्निरनुप्रासो द्वधा त्रेधा च लाटेषु ॥",
+     "śrutivarṇānuprāsāvekavidhau kuntaleṣu gauḍeṣu /\npadayorniranuprāso dvadhā tredhā ca lāṭeṣu //",
+     "",
+     ""
+    ],
+    [
+     "2.109",
+     "`वर्णस्थानस्वराकारगतिबन्धान्प्रतीहयः ।\nनियमस्तद्बुधैः षोढा चित्रमित्यभिधीयते ॥",
+     "`varṇasthānasvarākāragatibandhānpratīhayaḥ /\nniyamastadbudhaiḥ ṣoḍhā citramityabhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "2.110",
+     "' ।\nआहुरर्धभ्रमं नाम श्लोकार्धभ्रमणं यदि ।\nतदिदं सर्वतोभद्रं सर्वतो भ्रमणं यदि ॥",
+     "' /\nāhurardhabhramaṃ nāma ślokārdhabhramaṇaṃ yadi /\ntadidaṃ sarvatobhadraṃ sarvato bhramaṇaṃ yadi //",
+     "",
+     ""
+    ],
+    [
+     "2.111",
+     "अष्टादशशिखरचरीं गोमूत्रिकया चतुष्पदीं पश्येत् ।\nयत्राद्यन्तैर्दृष्टां स ज्ञेयो व्योमबन्ध इति ॥",
+     "aṣṭādaśaśikharacarīṃ gomūtrikayā catuṣpadīṃ paśyet /\nyatrādyantairdṛṣṭāṃ sa jñeyo vyomabandha iti //",
+     "",
+     ""
+    ],
+    [
+     "2.112",
+     "अत्र पादचतुष्केऽपि क्रमशः परिलेखिते ।\nश्लोकपादक्रमेण स्याद्रेखासु मुरजत्रयी ॥",
+     "atra pādacatuṣke'pi kramaśaḥ parilekhite /\nślokapādakrameṇa syādrekhāsu murajatrayī //",
+     "",
+     ""
+    ],
+    [
+     "2.113",
+     "श्लोकस्यैतस्य पादेषु लिखितेषु चतुर्ष्वपि ।\nत्रिमृदङ्गकरीह स्याच्चतुरेकाक्षरावली ॥",
+     "ślokasyaitasya pādeṣu likhiteṣu caturṣvapi /\ntrimṛdaṅgakarīha syāccaturekākṣarāvalī //",
+     "",
+     ""
+    ],
+    [
+     "2.114",
+     "क्रमेणैवास्य पादेषु प्रसृतेषु चतुर्ष्वपि ।\nतुर्यान्मुरजमार्गेण श्लोकोऽयमुपजायते ॥",
+     "krameṇaivāsya pādeṣu prasṛteṣu caturṣvapi /\nturyānmurajamārgeṇa śloko'yamupajāyate //",
+     "",
+     ""
+    ],
+    [
+     "2.115",
+     "गतिरुच्चावचा यत्र मार्गे मूत्रस्य गोरिव ।\nगोमूत्रिकेति तत्प्राहुर्दुष्करं चित्रवेदिनः ॥",
+     "gatiruccāvacā yatra mārge mūtrasya goriva /\ngomūtriketi tatprāhurduṣkaraṃ citravedinaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.116",
+     "चतुर्णामपि पादानां क्रमेण व्युत्क्रमेण च ।\nइयं गोमूत्रिकाधेनुर्वैपरीत्यवशेन च ॥",
+     "caturṇāmapi pādānāṃ krameṇa vyutkrameṇa ca /\niyaṃ gomūtrikādhenurvaiparītyavaśena ca //",
+     "",
+     ""
+    ],
+    [
+     "2.117",
+     "यतिविच्छेदिनी ह्येषा श्लोकधेनुरनुत्तमा ।\nछन्दोभेदाच्छतमियं प्रसूते श्लोकतर्णकान् ॥",
+     "yativicchedinī hyeṣā ślokadhenuranuttamā /\nchandobhedācchatamiyaṃ prasūte ślokatarṇakān //",
+     "",
+     ""
+    ],
+    [
+     "2.118",
+     "पदविच्छेदिनी ह्येषा श्लोकधेनुरनुत्तमा ।\nछन्दोभेदाद्दशशतं प्रसूते श्लोकतर्णकान् ॥",
+     "padavicchedinī hyeṣā ślokadhenuranuttamā /\nchandobhedāddaśaśataṃ prasūte ślokatarṇakān //",
+     "",
+     ""
+    ],
+    [
+     "2.119",
+     "एषा तु पदविच्छेदिन्येव धेनुः क्रियापदैः ।\nसम्बोधनाग्रगैर्दृष्टास्माभिः श्लोकायुतप्रसूः ॥",
+     "eṣā tu padavicchedinyeva dhenuḥ kriyāpadaiḥ /\nsambodhanāgragairdṛṣṭāsmābhiḥ ślokāyutaprasūḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.120",
+     "सम्बोधनैरियं धेनुः क्लृप्ता सैकक्रियापदैः ।\nलक्षत्रयं सहस्त्राणि षष्टिश्लोकान्प्रसूयते ॥",
+     "sambodhanairiyaṃ dhenuḥ klṛptā saikakriyāpadaiḥ /\nlakṣatrayaṃ sahastrāṇi ṣaṣṭiślokānprasūyate //",
+     "",
+     ""
+    ],
+    [
+     "2.121",
+     "एषान्त्यपदभेदेन सम्भ्रमादिद्विरुक्तिभिः ।\nयावद्वोधं पुनः सूते प्रयतश्लोकतर्णकान् ॥",
+     "eṣāntyapadabhedena sambhramādidviruktibhiḥ /\nyāvadvodhaṃ punaḥ sūte prayataślokatarṇakān //",
+     "",
+     ""
+    ],
+    [
+     "2.122",
+     "सम्बोधनैर्द्वितीयान्तैः सप्तम्यन्तैः क्रियापदैः ।\nश्लोककोटिरियं तिस्त्रः सार्धा धेनुः प्रसूयते ॥",
+     "sambodhanairdvitīyāntaiḥ saptamyantaiḥ kriyāpadaiḥ /\nślokakoṭiriyaṃ tistraḥ sārdhā dhenuḥ prasūyate //",
+     "",
+     ""
+    ],
+    [
+     "2.123",
+     "यदा तु सम्भ्रमादिभ्यो भवन्त्यस्या द्विरुक्तयः ।\nस्थूलादिना तदा चैषा दशकोटीः प्रसूयते ॥",
+     "yadā tu sambhramādibhyo bhavantyasyā dviruktayaḥ /\nsthūlādinā tadā caiṣā daśakoṭīḥ prasūyate //",
+     "",
+     ""
+    ],
+    [
+     "2.124",
+     "पदग्राहाद्यथाकामं कामधेनुरियं तु नः ।\nपरार्धानां परार्धानि प्रसूते श्लोकतर्णकान् ॥",
+     "padagrāhādyathākāmaṃ kāmadhenuriyaṃ tu naḥ /\nparārdhānāṃ parārdhāni prasūte ślokatarṇakān //",
+     "",
+     ""
+    ],
+    [
+     "2.125",
+     "एकाक्षरादिच्छन्दोभिर्गतिबन्धादिभेदतः ।\nउक्तानुक्तानि चित्राणि सर्वाण्येषा प्रसूयते ॥",
+     "ekākṣarādicchandobhirgatibandhādibhedataḥ /\nuktānuktāni citrāṇi sarvāṇyeṣā prasūyate //",
+     "",
+     ""
+    ],
+    [
+     "2.126",
+     "सकृदुच्चारणे चास्या गच्छत्येका विनाडिका ।\nतत्षष्ट्या नाडिका ताभिः षष्ट्याहोरात्रमृच्छति ॥",
+     "sakṛduccāraṇe cāsyā gacchatyekā vināḍikā /\ntatṣaṣṭyā nāḍikā tābhiḥ ṣaṣṭyāhorātramṛcchati //",
+     "",
+     ""
+    ],
+    [
+     "2.127",
+     "प्रणवादिनमोन्तानि पदान्यस्या जपन्ति ये ।\nसर्वभाषासु वाक्तेषामविच्छिन्ना प्रवर्तते ॥",
+     "praṇavādinamontāni padānyasyā japanti ye /\nsarvabhāṣāsu vākteṣāmavicchinnā pravartate //",
+     "",
+     ""
+    ],
+    [
+     "2.128",
+     "सिद्धैर्मन्त्रपदैः सेयं शास्त्राण्यालोच्य निर्मिता ।\nजपतां जुह्वतां देवी सर्वान्कामान्प्रयच्छति ॥",
+     "siddhairmantrapadaiḥ seyaṃ śāstrāṇyālocya nirmitā /\njapatāṃ juhvatāṃ devī sarvānkāmānprayacchati //",
+     "",
+     ""
+    ],
+    [
+     "2.129",
+     "स्थितेनागन्तुकं इत्यादीप्सितेन विभाजयेत् ।\nतद्भेदास्ते भवन्त्येवमन्येष्वपि हि योजयेत् ॥",
+     "sthitenāgantukaṃ ityādīpsitena vibhājayet /\ntadbhedāste bhavantyevamanyeṣvapi hi yojayet //",
+     "",
+     ""
+    ],
+    [
+     "2.130",
+     "दुष्करत्वात्कठोरत्वाद्दुर्बोधत्वाद्विनावधेः ।\nदिङ्मात्रं दर्शितं चित्रे शेषमूह्यं महात्मभिः ॥",
+     "duṣkaratvātkaṭhoratvāddurbodhatvādvināvadheḥ /\ndiṅmātraṃ darśitaṃ citre śeṣamūhyaṃ mahātmabhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.131",
+     "उक्तिप्रत्युक्तिमद्वाक्यं वाकोवाक्यं विदुर्बुधाः ।\nद्वयोर्वक्रोस्तदिच्छन्ति बहूनामपि सङ्गमे ॥",
+     "uktipratyuktimadvākyaṃ vākovākyaṃ vidurbudhāḥ /\ndvayorvakrostadicchanti bahūnāmapi saṅgame //",
+     "",
+     ""
+    ],
+    [
+     "2.132",
+     "ऋजूक्तिरथ वक्रोक्तिर्वैयात्योक्तिस्तथैव च ।\nगूढं प्रश्नोत्तरोक्ती च चित्रोक्तिश्चेति तद्भिदा ॥",
+     "ṛjūktiratha vakroktirvaiyātyoktistathaiva ca /\ngūḍhaṃ praśnottaroktī ca citroktiśceti tadbhidā //",
+     "",
+     ""
+    ],
+    [
+     "2.133",
+     "प्रहेलिका सकृत्प्रश्नः सापि षोढा च्युताक्षरा ।\nदत्ताक्षरोभयं मुष्टिर्बिन्दुमत्यर्थवत्यपि ॥",
+     "prahelikā sakṛtpraśnaḥ sāpi ṣoḍhā cyutākṣarā /\ndattākṣarobhayaṃ muṣṭirbindumatyarthavatyapi //",
+     "",
+     ""
+    ],
+    [
+     "2.134",
+     "क्रीडागोष्ठीविनोदेषु तज्ज्ञैराकीर्णमन्त्रणे ।\nपरव्यामोहने चापि सोपयोगा प्रहेलिका ॥",
+     "krīḍāgoṣṭhīvinodeṣu tajjñairākīrṇamantraṇe /\nparavyāmohane cāpi sopayogā prahelikā //",
+     "",
+     ""
+    ],
+    [
+     "2.135",
+     "क्रियाकारकसम्बन्धे पदाभिप्रायवस्तुभिः ।\nगोपितैः षड्विधं प्राहुर्गूढं गूढार्थवेदिनः ॥",
+     "kriyākārakasambandhe padābhiprāyavastubhiḥ /\ngopitaiḥ ṣaḍvidhaṃ prāhurgūḍhaṃ gūḍhārthavedinaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.136",
+     "यस्तु पर्यनुयोगस्य निर्भेदः क्रियते पदैः ।\nविदग्धगोष्ठ्यां वाक्यैर्वा तं हि प्रश्नोत्तरं विदुः ॥",
+     "yastu paryanuyogasya nirbhedaḥ kriyate padaiḥ /\nvidagdhagoṣṭhyāṃ vākyairvā taṃ hi praśnottaraṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.137",
+     "अन्तः प्रश्नबहिः प्रश्नबहिरन्तः समाह्वयैः ।\nजातिपृष्टोत्तराभिख्यैः प्रश्नैस्तदपि षड्विधम् ॥",
+     "antaḥ praśnabahiḥ praśnabahirantaḥ samāhvayaiḥ /\njātipṛṣṭottarābhikhyaiḥ praśnaistadapi ṣaḍvidham //",
+     "",
+     ""
+    ],
+    [
+     "2.138",
+     "यद्विधौ च निषेधे च व्युत्पत्तेरेव कारणम् ।\nतदध्येयं विदुस्तेन लोकयात्रा प्रवर्तते ॥",
+     "yadvidhau ca niṣedhe ca vyutpattereva kāraṇam /\ntadadhyeyaṃ vidustena lokayātrā pravartate //",
+     "",
+     ""
+    ],
+    [
+     "2.139",
+     "काव्यं शास्त्रेतिहासौ च काव्यशास्त्रं तथैव च ।\nकाव्येतिहासः शास्त्रेतिहासस्तदपि षड्विधम् ॥",
+     "kāvyaṃ śāstretihāsau ca kāvyaśāstraṃ tathaiva ca /\nkāvyetihāsaḥ śāstretihāsastadapi ṣaḍvidham //",
+     "",
+     ""
+    ],
+    [
+     "2.140",
+     "श्रव्यं तत्काव्यमाहुर्यन्नेक्ष्यते नाभिधीयते ।\nश्रोत्रयोरेव सुखदं भवेत्तदपि षड्विधम् ॥",
+     "śravyaṃ tatkāvyamāhuryannekṣyate nābhidhīyate /\nśrotrayoreva sukhadaṃ bhavettadapi ṣaḍvidham //",
+     "",
+     ""
+    ],
+    [
+     "2.141",
+     "आशीर्नान्दी नमस्कारो वस्तुनिर्देश इत्यपि ।\nआक्षिप्तिका ध्रुवा चेति शेषो ध्येयं भविष्यति ॥",
+     "āśīrnāndī namaskāro vastunirdeśa ityapi /\nākṣiptikā dhruvā ceti śeṣo dhyeyaṃ bhaviṣyati //",
+     "",
+     ""
+    ],
+    [
+     "2.142",
+     "यदाङ्गिकैकनिर्वर्त्यमुज्झितं वाचिकादिभिः ।\nनर्तकैरभिधीयेत प्रेक्षणाक्ष्वेडिकादि तत् ॥",
+     "yadāṅgikaikanirvartyamujjhitaṃ vācikādibhiḥ /\nnartakairabhidhīyeta prekṣaṇākṣveḍikādi tat //",
+     "",
+     ""
+    ],
+    [
+     "2.143",
+     "तल्लास्यं ताण्डवं चैव छलिकं सम्पया सह ।\nहल्लीसकं च रासं च षट्प्रकारं प्रचक्षते ॥",
+     "tallāsyaṃ tāṇḍavaṃ caiva chalikaṃ sampayā saha /\nhallīsakaṃ ca rāsaṃ ca ṣaṭprakāraṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "2.144",
+     "मण्डलेन तु यत्स्त्रीणां नृत्यं हल्लीसकं तु तत् ।\nतत्र नेता भवेदेको गोपस्त्रीणां हरिर्यथा ॥",
+     "maṇḍalena tu yatstrīṇāṃ nṛtyaṃ hallīsakaṃ tu tat /\ntatra netā bhavedeko gopastrīṇāṃ hariryathā //",
+     "",
+     ""
+    ],
+    [
+     "2.145",
+     "अङ्गवाक्सत्वजाहार्यः सामान्यश्चित्र इत्यमी ।\nषट् चित्राभिनयास्तद्वदभिनेयं वचो विदुः ॥",
+     "aṅgavāksatvajāhāryaḥ sāmānyaścitra ityamī /\nṣaṭ citrābhinayāstadvadabhineyaṃ vaco viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.146",
+     "चतस्त्रो विंशतिश्चैताः शब्दालङ्कारजातयः ।\nशब्दसन्दर्भमात्रेण हृदयं हर्तुमीशते ॥",
+     "catastro viṃśatiścaitāḥ śabdālaṅkārajātayaḥ /\nśabdasandarbhamātreṇa hṛdayaṃ hartumīśate //",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Pariccheda 3 — Arthalankara: The Twenty-four Figures of Meaning",
+   "hi": "परिच्छेद 3 — अर्थालङ्कार: अर्थ के चौबीस अलङ्कार",
+   "dev": "तृतीयः परिच्छेदः — अर्थालङ्कारः",
+   "sumEn": "English summary — The figures able to adorn meaning are the twenty-four arthalankaras (3.1–3.3): jati, vibhavana, hetu, ahetu, sukshma, uttara, virodha, sambhava, anyonya, parivritti, nidarshana, bheda, samahita, bhranti, vitarka, milita, smriti, bhava, and the pramanas of Jaimini — pratyaksha, anumana, shabda, upamana, arthapatti and abhava. Jati is the form a thing takes in its many states from its own natures (3.4–3.8); vibhavana, hetu and ahetu treat cause set aside, cause and non-cause (3.9 onwards); then the subtle, the answer, contradiction, possibility, mutuality, exchange, illustration, difference, the composed, error, deliberation, the merged, memory and bhava; and the pariccheda ends with the six pramanas as figures, abhava last, in its six kinds from pragabhava (3.54), and the closing count of twenty-four (3.55). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — जो अर्थ को अलङ्कृत कर सकें वे चौबीस अर्थालङ्कार हैं (3.1–3.3): जाति, विभावना, हेतु, अहेतु, सूक्ष्म, उत्तर, विरोध, सम्भव, अन्योन्य, परिवृत्ति, निदर्शना, भेद, समाहित, भ्रान्ति, वितर्क, मीलित, स्मृति, भाव, और जैमिनि के प्रमाण — प्रत्यक्ष, अनुमान, शब्द, उपमान, अर्थापत्ति और अभाव। जाति वस्तु का वह रूप है जो वह अपने-अपने स्वभाव से अनेक अवस्थाओं में लेती है (3.4–3.8); विभावना, हेतु और अहेतु में हेतु का निरास, हेतु और अहेतु हैं (3.9 से); फिर सूक्ष्म, उत्तर, विरोध, सम्भव, अन्योन्य, परिवृत्ति, निदर्शना, भेद, समाहित, भ्रान्ति, वितर्क, मीलित, स्मृति और भाव; और परिच्छेद का अन्त छह प्रमाणों के अलङ्कार-रूप से होता है, अन्त में प्रागभाव आदि छह भेदों वाला अभाव (3.54) और चौबीस की समापन-गणना (3.55)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "3.1",
+     "अलमर्थमलङ्कर्तुं यद्व्युत्पत्त्यादिवर्त्मना ।\nज्ञेया जात्यादयः प्राज्ञैस्तेऽर्थालङ्कारसञ्ज्ञया ॥",
+     "alamarthamalaṅkartuṃ yadvyutpattyādivartmanā /\njñeyā jātyādayaḥ prājñaiste'rthālaṅkārasañjñayā //",
+     "",
+     ""
+    ],
+    [
+     "3.2",
+     "जातिर्विभावना हेतुरहेतुः सूक्ष्ममुत्तरम् ।\nविरोधः सम्भवोऽन्योन्यं परिवृत्तिर्निदर्शना ॥",
+     "jātirvibhāvanā heturahetuḥ sūkṣmamuttaram /\nvirodhaḥ sambhavo'nyonyaṃ parivṛttirnidarśanā //",
+     "",
+     ""
+    ],
+    [
+     "3.3",
+     "भेदः समाहितं भ्रान्तिर्वितर्को मीलितं स्मृतिः ।\nभावः प्रत्यक्षपूर्वाणि प्रमाणानि च जैमिनेः ॥",
+     "bhedaḥ samāhitaṃ bhrāntirvitarko mīlitaṃ smṛtiḥ /\nbhāvaḥ pratyakṣapūrvāṇi pramāṇāni ca jaimineḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.4",
+     "नानावस्थासु जायन्ते यानि रूपाणि वस्तुनः ।\nस्वेभ्यः स्वेभ्यो निसर्गेभ्यस्तानि जातिं प्रचक्षते ॥",
+     "nānāvasthāsu jāyante yāni rūpāṇi vastunaḥ /\nsvebhyaḥ svebhyo nisargebhyastāni jātiṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "3.5",
+     "अर्थव्यक्तेरियं भेदमियता प्रतिपद्यते ।\nजायमानप्रियं वक्ति रूपं सा सार्वकालिकम् ॥",
+     "arthavyakteriyaṃ bhedamiyatā pratipadyate /\njāyamānapriyaṃ vakti rūpaṃ sā sārvakālikam //",
+     "",
+     ""
+    ],
+    [
+     "3.6",
+     "स्वरूपमाश्रयो हेतुरिति तद्भेदहेतवः ।\nते संस्थानादयस्तेषु सा विशेषेण शोभते ॥",
+     "svarūpamāśrayo heturiti tadbhedahetavaḥ /\nte saṃsthānādayasteṣu sā viśeṣeṇa śobhate //",
+     "",
+     ""
+    ],
+    [
+     "3.7",
+     "तत्र स्वरूपं संस्थानमवस्थानं तथैव च ।\nवेषो व्यापार इत्याद्यैः प्रभेदैर्बहुधा स्थितम् ॥",
+     "tatra svarūpaṃ saṃsthānamavasthānaṃ tathaiva ca /\nveṣo vyāpāra ityādyaiḥ prabhedairbahudhā sthitam //",
+     "",
+     ""
+    ],
+    [
+     "3.8",
+     "मुग्धाङ्गनार्भकस्तिर्यङ्नीचपात्राणि चाश्रयः ।\nदेशः कालश्च शक्तिश्च साधनानि च हेतवः ॥",
+     "mugdhāṅganārbhakastiryaṅnīcapātrāṇi cāśrayaḥ /\ndeśaḥ kālaśca śaktiśca sādhanāni ca hetavaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.9",
+     "प्रसिद्धहेतुव्यावृत्त्या यत्किञ्चित्कारणान्तरम् ।\nयत्र स्वाभाविकं वापि विभाव्यं सा विभावना ॥",
+     "prasiddhahetuvyāvṛttyā yatkiñcitkāraṇāntaram /\nyatra svābhāvikaṃ vāpi vibhāvyaṃ sā vibhāvanā //",
+     "",
+     ""
+    ],
+    [
+     "3.10",
+     "शुद्धा चित्रा विचित्रा च विविधा सा निगद्यते ।\nशुद्धा यत्रैकमुद्दिश्य हेतुरेको निवर्तते ॥",
+     "śuddhā citrā vicitrā ca vividhā sā nigadyate /\nśuddhā yatraikamuddiśya hetureko nivartate //",
+     "",
+     ""
+    ],
+    [
+     "3.11",
+     "अनेको यत्र सा चित्रा विचित्रा यत्र तां प्रति ।\nतयान्यया वा गीर्भङ्ग्या विशेषः कश्चिदुच्यते ॥",
+     "aneko yatra sā citrā vicitrā yatra tāṃ prati /\ntayānyayā vā gīrbhaṅgyā viśeṣaḥ kaściducyate //",
+     "",
+     ""
+    ],
+    [
+     "3.12",
+     "क्रियायाः कारणं हेतुः कारको ज्ञापकश्च सः ।\nअभावश्चित्रहेतुश्च चतुर्विध इहेष्यते ॥",
+     "kriyāyāḥ kāraṇaṃ hetuḥ kārako jñāpakaśca saḥ /\nabhāvaścitrahetuśca caturvidha iheṣyate //",
+     "",
+     ""
+    ],
+    [
+     "3.13",
+     "यः प्रवृत्तिं निवृत्तिं च प्रयुक्तिं चान्तरा विशन् ।\nउदासीनोऽपि वा कुर्यात्कारकं तत्प्रचक्षते ॥",
+     "yaḥ pravṛttiṃ nivṛttiṃ ca prayuktiṃ cāntarā viśan /\nudāsīno'pi vā kuryātkārakaṃ tatpracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "3.14",
+     "द्वितीया च तृतीया च चतुर्थी सप्तमी च यम् ।\nक्रियानाविष्टमाचष्टे लक्षणं ज्ञापकश्च सः ॥",
+     "dvitīyā ca tṛtīyā ca caturthī saptamī ca yam /\nkriyānāviṣṭamācaṣṭe lakṣaṇaṃ jñāpakaśca saḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.15",
+     "अभावः प्रागभावादिभेदेनेह चतुर्विधः ।\nघटाभावादिभेदात्तु तस्य सङ्ख्या न विद्यते ॥",
+     "abhāvaḥ prāgabhāvādibhedeneha caturvidhaḥ /\nghaṭābhāvādibhedāttu tasya saṅkhyā na vidyate //",
+     "",
+     ""
+    ],
+    [
+     "3.16",
+     "विदूरकार्यः सहजः कार्यानन्तरजस्तथा ।\nयुक्तो न युक्त इत्येवमसङ्ख्याश्चित्रहेतवः ॥",
+     "vidūrakāryaḥ sahajaḥ kāryānantarajastathā /\nyukto na yukta ityevamasaṅkhyāścitrahetavaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.17",
+     "तेऽमी प्रयोगमार्गेषु गौणवृत्तिव्यपाश्रयाः ।\nकार्याः काव्येषु वैचित्र्यं तथा ते कर्तुमीशते ॥",
+     "te'mī prayogamārgeṣu gauṇavṛttivyapāśrayāḥ /\nkāryāḥ kāvyeṣu vaicitryaṃ tathā te kartumīśate //",
+     "",
+     ""
+    ],
+    [
+     "3.18",
+     "वस्तुनो वा स्वभावेन शक्तेर्वा हानिहेतुना ।\nअकृतात्मीयकार्यः स्यादहेतुर्व्याहतस्तु यः ॥",
+     "vastuno vā svabhāvena śaktervā hānihetunā /\nakṛtātmīyakāryaḥ syādaheturvyāhatastu yaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.19",
+     "यस्तु कारणमालेति हेतुसन्तान उच्यते ।\nपृथक्पृथगसामर्थ्यात्सोऽप्यहेतोर्न भिद्यते ॥",
+     "yastu kāraṇamāleti hetusantāna ucyate /\npṛthakpṛthagasāmarthyātso'pyahetorna bhidyate //",
+     "",
+     ""
+    ],
+    [
+     "3.20",
+     "एकोऽभिधीयमानेषु हेतुत्वेषु भवेत्तयोः ।\nप्रतीयमानेष्वपरः कारणत्वेषु जायते ॥",
+     "eko'bhidhīyamāneṣu hetutveṣu bhavettayoḥ /\npratīyamāneṣvaparaḥ kāraṇatveṣu jāyate //",
+     "",
+     ""
+    ],
+    [
+     "3.21",
+     "इङ्गिताकारलक्ष्योऽर्थः सूक्ष्मः सूक्ष्मगुणात्तु सः ।\nसूक्ष्मात्प्रत्यक्षतः सूक्ष्मोऽप्रत्यक्ष इति भिद्यते ॥",
+     "iṅgitākāralakṣyo'rthaḥ sūkṣmaḥ sūkṣmaguṇāttu saḥ /\nsūkṣmātpratyakṣataḥ sūkṣmo'pratyakṣa iti bhidyate //",
+     "",
+     ""
+    ],
+    [
+     "3.22",
+     "वाच्यः प्रतीयमानश्च सूक्ष्मोऽत्र द्विविधो मतः ।\nइङ्गिताकारलक्ष्यत्वं लक्ष्यसामान्यमेतयोः ॥",
+     "vācyaḥ pratīyamānaśca sūkṣmo'tra dvividho mataḥ /\niṅgitākāralakṣyatvaṃ lakṣyasāmānyametayoḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.23",
+     "पदार्थानां तु यः सारस्तदुत्तरमिहोच्यते ।\nस धर्मधर्मिरूपाभ्यां व्यतिरेकाच्च भिद्यते ॥",
+     "padārthānāṃ tu yaḥ sārastaduttaramihocyate /\nsa dharmadharmirūpābhyāṃ vyatirekācca bhidyate //",
+     "",
+     ""
+    ],
+    [
+     "3.24",
+     "विरोधस्तु पदार्थानां परस्परमसङ्गतिः ।\nअसङ्गतिः प्रत्यनीकमधिकं विषमश्च सः ॥",
+     "virodhastu padārthānāṃ parasparamasaṅgatiḥ /\nasaṅgatiḥ pratyanīkamadhikaṃ viṣamaśca saḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.25",
+     "प्रभूतकरणालोकात्स्यादेवमिति सम्भवः ।\nस विधौ वा निषेधे वा द्वये वा न द्वयेऽपि वा ॥",
+     "prabhūtakaraṇālokātsyādevamiti sambhavaḥ /\nsa vidhau vā niṣedhe vā dvaye vā na dvaye'pi vā //",
+     "",
+     ""
+    ],
+    [
+     "3.26",
+     "द्रोणस्य सम्भवः खार्यां शते पञ्चाशतो यथा ।\nतथान्ये सम्भवं प्राहुः सोऽनुमानान्न भिद्यते ॥",
+     "droṇasya sambhavaḥ khāryāṃ śate pañcāśato yathā /\ntathānye sambhavaṃ prāhuḥ so'numānānna bhidyate //",
+     "",
+     ""
+    ],
+    [
+     "3.27",
+     "अन्योन्यमुपकारो यस्तदन्योन्यं त्रिधा च तत् ।\nवाच्यं प्रतीयमानं च तृतीयमुभयात्मकम् ॥",
+     "anyonyamupakāro yastadanyonyaṃ tridhā ca tat /\nvācyaṃ pratīyamānaṃ ca tṛtīyamubhayātmakam //",
+     "",
+     ""
+    ],
+    [
+     "3.28",
+     "अन्योन्यचूलिकान्योन्यभ्रान्तिरन्योन्यमेकता ।\nअन्योन्यालङ्कृतेरन्तस्त्रयमेतदिहेष्यते ॥",
+     "anyonyacūlikānyonyabhrāntiranyonyamekatā /\nanyonyālaṅkṛterantastrayametadiheṣyate //",
+     "",
+     ""
+    ],
+    [
+     "3.29",
+     "व्यत्ययो वस्तुनो यस्तु यो वा विनिमयो मिथः ।\nपरिवृत्तिरिहोक्ता सा काव्यालङ्कारलक्षणे ॥",
+     "vyatyayo vastuno yastu yo vā vinimayo mithaḥ /\nparivṛttirihoktā sā kāvyālaṅkāralakṣaṇe //",
+     "",
+     ""
+    ],
+    [
+     "3.30",
+     "सा त्रिधा व्यत्ययवती तथा विनिमयात्मिका ।\nतृतीया चोभयवती निर्दिष्टा काव्यसूरिभिः ॥",
+     "sā tridhā vyatyayavatī tathā vinimayātmikā /\ntṛtīyā cobhayavatī nirdiṣṭā kāvyasūribhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.31",
+     "दृष्टान्तः प्रोक्तसिद्ध्यै यः सिद्धेऽर्थे तन्निदर्शनम् ।\nपूर्वोत्तरसमत्वे तदृजु वक्रं च कथ्यते ॥",
+     "dṛṣṭāntaḥ proktasiddhyai yaḥ siddhe'rthe tannidarśanam /\npūrvottarasamatve tadṛju vakraṃ ca kathyate //",
+     "",
+     ""
+    ],
+    [
+     "3.32",
+     "शब्दोपात्ते प्रतीते वा सादृश्ये वस्तुनोर्द्वयोः ।\nभेदाभिधानं भेदश्च व्यतिरेकश्च कथ्यते ॥",
+     "śabdopātte pratīte vā sādṛśye vastunordvayoḥ /\nbhedābhidhānaṃ bhedaśca vyatirekaśca kathyate //",
+     "",
+     ""
+    ],
+    [
+     "3.33",
+     "स्वजातिव्यक्त्युपाधिभ्यामेकोभयभिदा च सः ।\nसादृश्याद्वैसादृश्याच्च भिन्नः षोढाभिजायते ॥",
+     "svajātivyaktyupādhibhyāmekobhayabhidā ca saḥ /\nsādṛśyādvaisādṛśyācca bhinnaḥ ṣoḍhābhijāyate //",
+     "",
+     ""
+    ],
+    [
+     "3.34",
+     "कार्यारम्भे सहायाप्तिर्दैवादैवकृतेह या ।\nआकस्मिकी बुद्धिपूर्वोभयी वा तत्समाहितम् ॥",
+     "kāryārambhe sahāyāptirdaivādaivakṛteha yā /\nākasmikī buddhipūrvobhayī vā tatsamāhitam //",
+     "",
+     ""
+    ],
+    [
+     "3.35",
+     "भ्रान्तिर्विपर्ययज्ञानं द्विधा सापि प्रयुज्यते ।\nअतत्त्वे तत्त्वरूपा च तत्त्वे चातत्त्वरूपिणी ॥",
+     "bhrāntirviparyayajñānaṃ dvidhā sāpi prayujyate /\natattve tattvarūpā ca tattve cātattvarūpiṇī //",
+     "",
+     ""
+    ],
+    [
+     "3.36",
+     "अतत्त्वे तत्त्वरूपा या त्रिविधा सापि पठ्यते ।\nअबाधिता बाधिता च तथा कारणबाधिता ॥",
+     "atattve tattvarūpā yā trividhā sāpi paṭhyate /\nabādhitā bādhitā ca tathā kāraṇabādhitā //",
+     "",
+     ""
+    ],
+    [
+     "3.37",
+     "अतत्त्वरूपा तत्त्वे या सापि त्रैविध्यसिद्धये ।\nहानोपादानयोर्हेतुरुपेक्षायाश्च जायते ॥",
+     "atattvarūpā tattve yā sāpi traividhyasiddhaye /\nhānopādānayorheturupekṣāyāśca jāyate //",
+     "",
+     ""
+    ],
+    [
+     "3.38",
+     "भ्रान्तिमान्भ्रान्तिमाला च भ्रान्तेरतिशयश्च यः ।\nभ्रान्त्यनध्यवसायश्च भ्रान्तिरेवेति मे मतम् ॥",
+     "bhrāntimānbhrāntimālā ca bhrānteratiśayaśca yaḥ /\nbhrāntyanadhyavasāyaśca bhrāntireveti me matam //",
+     "",
+     ""
+    ],
+    [
+     "3.39",
+     "ऊहो वितर्कः सन्देहनिर्णयान्तरधिष्ठितः ।\nद्विधासौ निर्णयान्तश्चानिर्णयान्तश्च कीर्त्यते ॥",
+     "ūho vitarkaḥ sandehanirṇayāntaradhiṣṭhitaḥ /\ndvidhāsau nirṇayāntaścānirṇayāntaśca kīrtyate //",
+     "",
+     ""
+    ],
+    [
+     "3.40",
+     "तत्त्वानुपात्यतत्त्वानुपाती यश्चोभयात्मकः ।\nस निर्णयान्त इतरो मिथ्यामिथ्योभयात्मकः ॥",
+     "tattvānupātyatattvānupātī yaścobhayātmakaḥ /\nsa nirṇayānta itaro mithyāmithyobhayātmakaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.41",
+     "वस्त्वन्तरतिरस्कारो वस्तुना मीलितं स्मृतम् ।\nपिहितापिहिते चैव तद्गुणातद्गुणौ च तत् ॥",
+     "vastvantaratiraskāro vastunā mīlitaṃ smṛtam /\npihitāpihite caiva tadguṇātadguṇau ca tat //",
+     "",
+     ""
+    ],
+    [
+     "3.42",
+     "सदृशादृष्टचिन्तादेरनुभूतार्थवेदनम् ।\nस्मरणं प्रत्यभिज्ञानस्वप्नाद्यपि न तद्बहिः ॥",
+     "sadṛśādṛṣṭacintāderanubhūtārthavedanam /\nsmaraṇaṃ pratyabhijñānasvapnādyapi na tadbahiḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.43",
+     "अभिप्रायानुकूल्येन प्रवृत्तिर्भाव उच्यते ।\nसोद्भेदोऽथ निरुद्भेदश्चैकतश्चाभितश्च सः ॥",
+     "abhiprāyānukūlyena pravṛttirbhāva ucyate /\nsodbhedo'tha nirudbhedaścaikataścābhitaśca saḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.44",
+     "हृद्यं सूक्ष्मं च भिद्येत न हि भावात्कथञ्चन ।\nहृद्योदाहरणं तत्र तैरिदं प्रतिपाद्यते ॥",
+     "hṛdyaṃ sūkṣmaṃ ca bhidyeta na hi bhāvātkathañcana /\nhṛdyodāharaṇaṃ tatra tairidaṃ pratipādyate //",
+     "",
+     ""
+    ],
+    [
+     "3.45",
+     "निरुद्भेदस्तु यो भावः स सूक्ष्मस्तैर्निगद्यते ।\nइङ्गिताकारलक्ष्यात्स सूक्ष्मात्स्याद्भूमिकान्तरम् ॥",
+     "nirudbhedastu yo bhāvaḥ sa sūkṣmastairnigadyate /\niṅgitākāralakṣyātsa sūkṣmātsyādbhūmikāntaram //",
+     "",
+     ""
+    ],
+    [
+     "3.46",
+     "प्रत्यक्षमक्षजं ज्ञानं मानसं चाभिधीयते ।\nस्वानुभूतिभवं चैवमुपचारेण कथ्यते ॥",
+     "pratyakṣamakṣajaṃ jñānaṃ mānasaṃ cābhidhīyate /\nsvānubhūtibhavaṃ caivamupacāreṇa kathyate //",
+     "",
+     ""
+    ],
+    [
+     "3.47",
+     "लिङ्गाद्यल्लिङ्गिनो ज्ञानमनुमानं तदुच्यते ।\nपूर्ववच्छेषवच्चैव दृष्टं सामान्यतश्च यत् ॥",
+     "liṅgādyalliṅgino jñānamanumānaṃ taducyate /\npūrvavaccheṣavaccaiva dṛṣṭaṃ sāmānyataśca yat //",
+     "",
+     ""
+    ],
+    [
+     "3.48",
+     "फलसामग्र्यभेदेन द्विधैतद्भिद्यते पृथक् ।\nउदाहरणमेवैषां रूपव्यक्त्यै भविष्यति ॥",
+     "phalasāmagryabhedena dvidhaitadbhidyate pṛthak /\nudāharaṇamevaiṣāṃ rūpavyaktyai bhaviṣyati //",
+     "",
+     ""
+    ],
+    [
+     "3.49",
+     "यदाप्तवचनं तद्धि ज्ञेयमागमसञ्ज्ञया ।\nउत्तमं मध्यमं चाथ जघन्यं चेति तत्त्रिधा ॥",
+     "yadāptavacanaṃ taddhi jñeyamāgamasañjñayā /\nuttamaṃ madhyamaṃ cātha jaghanyaṃ ceti tattridhā //",
+     "",
+     ""
+    ],
+    [
+     "3.50",
+     "सदृशात्सदृशज्ञानमुपमानं द्विधेह तत् ।\nस्यादेकमनुभूतेऽर्थेऽननुभूते द्वितीयकम् ॥",
+     "sadṛśātsadṛśajñānamupamānaṃ dvidheha tat /\nsyādekamanubhūte'rthe'nanubhūte dvitīyakam //",
+     "",
+     ""
+    ],
+    [
+     "3.51",
+     "तदाभूतार्थविज्ञानकत्वेन हेतुना ।\nनास्मादभिनयालेख्यमुद्राबिम्बादयः पृथक् ॥",
+     "tadābhūtārthavijñānakatvena hetunā /\nnāsmādabhinayālekhyamudrābimbādayaḥ pṛthak //",
+     "",
+     ""
+    ],
+    [
+     "3.52",
+     "`प्रत्यक्षादिप्रतीतोऽर्थो यस्तथा नोपपद्यते ।\nअर्थान्तरं च गमयत्यर्थापत्तिं वदन्ति ताम् ॥",
+     "`pratyakṣādipratīto'rtho yastathā nopapadyate /\narthāntaraṃ ca gamayatyarthāpattiṃ vadanti tām //",
+     "",
+     ""
+    ],
+    [
+     "3.53",
+     "सर्वप्रमाणपूर्वत्वादेकशोऽनेकशश्च सा ।\nप्रत्यक्षपूर्विकेत्यादिभेदैः षोढा निगद्यते ॥",
+     "sarvapramāṇapūrvatvādekaśo'nekaśaśca sā /\npratyakṣapūrviketyādibhedaiḥ ṣoḍhā nigadyate //",
+     "",
+     ""
+    ],
+    [
+     "3.54",
+     "असत्ता या पदार्थानामभावः सोऽभिधीयते ।\nप्रागभावादिभेदेन स षड्विध इहेष्यते ॥",
+     "asattā yā padārthānāmabhāvaḥ so'bhidhīyate /\nprāgabhāvādibhedena sa ṣaḍvidha iheṣyate //",
+     "",
+     ""
+    ],
+    [
+     "3.55",
+     "अर्थालङ्कृतयोऽप्येताश्चतुर्विंशतिसङ्ख्यया ।\nकथिता काव्यविज्ञानां चित्तप्रह्लादहेतवे ॥",
+     "arthālaṅkṛtayo'pyetāścaturviṃśatisaṅkhyayā /\nkathitā kāvyavijñānāṃ cittaprahlādahetave //",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Pariccheda 4 — Ubhayalankara: The Twenty-four Figures of Sound and Meaning",
+   "hi": "परिच्छेद 4 — उभयालङ्कार: शब्द और अर्थ के चौबीस अलङ्कार",
+   "dev": "चतुर्थः परिच्छेदः — उभयालङ्कारविवेचनः",
+   "sumEn": "English summary — The distinct meaning apprehended from words and from things alike — upama and the rest — are the poets' beloved ubhayalankaras (4.1), twenty-four in number (4.2–4.4): upama, rupaka, samya, samshayokti, apahnuti, samadhyukti, samasokti, utpreksha, aprastutastuti, tulyayogita, ullekha, sahokti, samuchchaya, akshepa, arthantaranyasa, vishesha, parishkriti, dipaka, krama, paryaya, atishaya, shlesha, bhavika and samsrishti. Upama, the shared property of two things following common recognition, is divided by word, sentence and exposition, twenty-fourfold and again by compound and suffix (4.5 onwards); rupaka and samya follow; then samshaya, where the mind swings between two meanings (4.41–4.42 in the numbering here), apahnuti in its kinds, samadhi and samasokti, utpreksha and the rest in turn, until samsrishti, the mixture of figures — manifest like sesamum and rice, unmanifest like milk and water, and both like Narasimha (4.89–4.90) — and the closing count (4.91 in the source numbering, 4.93 here). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — शब्दों से और पदार्थों से समान रूप से प्रतीत होने वाला विशिष्ट अर्थ — उपमा आदि — कवियों के प्रिय उभयालङ्कार हैं (4.1), संख्या में चौबीस (4.2–4.4): उपमा, रूपक, साम्य, संशयोक्ति, अपह्नुति, समाध्युक्ति, समासोक्ति, उत्प्रेक्षा, अप्रस्तुतस्तुति, तुल्ययोगिता, उल्लेख, सहोक्ति, समुच्चय, आक्षेप, अर्थान्तरन्यास, विशेष, परिष्कृति, दीपक, क्रम, पर्याय, अतिशय, श्लेष, भाविक और संसृष्टि। उपमा, प्रसिद्धि के अनुरोध से दो अर्थों का परस्पर अवयव-सामान्य-योग, पद, वाक्य और प्रपञ्च से चौबीस प्रकार की और समास-प्रत्यय से फिर विभक्त है (4.5 से); फिर रूपक और साम्य; फिर संशय, जहाँ मन दो अर्थों के बीच डोलता है (यहाँ की गणना में 4.41–4.42), अपने भेदों सहित अपह्नुति, समाधि और समासोक्ति, उत्प्रेक्षा और शेष क्रम से, अन्त में संसृष्टि — अलङ्कारों का मिश्रण, तिल-तण्डुलवत् व्यक्त, क्षीर-जलवत् अव्यक्त और नरसिंहवत् व्यक्ताव्यक्त (4.89–4.90) — और समापन-गणना (मूल गणना में 4.91, यहाँ 4.93)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "4.1",
+     "शब्देभ्यो यः पदार्थेभ्य उपमादिः प्रतीयते ।\nविशिष्टोऽर्थः कवीनां ता उभयालङ्क्रियाः प्रियाः ॥",
+     "śabdebhyo yaḥ padārthebhya upamādiḥ pratīyate /\nviśiṣṭo'rthaḥ kavīnāṃ tā ubhayālaṅkriyāḥ priyāḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.2",
+     "उपमा रूपकं साम्यं संशयोक्तिरपह्नुतिः ।\nसमाध्युक्तिः समासोक्तिरुत्प्रेक्षाप्रस्तुतस्तुतिः ॥",
+     "upamā rūpakaṃ sāmyaṃ saṃśayoktirapahnutiḥ /\nsamādhyuktiḥ samāsoktirutprekṣāprastutastutiḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.3",
+     "सतुल्ययोगितोल्लेखः ससहोक्तिः समुच्चयः ।\nसाक्षेपोऽर्थान्तरन्यासः सविशेषा परिष्कृतिः ॥",
+     "satulyayogitollekhaḥ sasahoktiḥ samuccayaḥ /\nsākṣepo'rthāntaranyāsaḥ saviśeṣā pariṣkṛtiḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.4",
+     "दीपकक्रमपर्यायातिशयश्लेषभाविकाः ।\nसंसृष्टिरिति निर्दिष्टास्ताश्चतुर्विंशतिर्बुधैः ॥",
+     "dīpakakramaparyāyātiśayaśleṣabhāvikāḥ /\nsaṃsṛṣṭiriti nirdiṣṭāstāścaturviṃśatirbudhaiḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.5",
+     "प्रसिद्धेरनुरोधेन यः परस्परमर्थयोः ।\nभूयोऽवयवसामान्ययोगः सेहोपमा मता ॥",
+     "prasiddheranurodhena yaḥ parasparamarthayoḥ /\nbhūyo'vayavasāmānyayogaḥ sehopamā matā //",
+     "",
+     ""
+    ],
+    [
+     "4.6",
+     "एकाभिधीयमाने स्यात्तुल्ये धर्मे पदार्थयोः ।\nप्रतीयमानेऽप्यपरा द्विविधापि च सा त्रिधा ॥",
+     "ekābhidhīyamāne syāttulye dharme padārthayoḥ /\npratīyamāne'pyaparā dvividhāpi ca sā tridhā //",
+     "",
+     ""
+    ],
+    [
+     "4.7",
+     "पदवाक्यप्रपञ्चाख्यैर्विशेषैरुपपद्यते ।\nपृथगष्टविधत्वेन ताश्चतुर्विंशतिः पुनः ॥",
+     "padavākyaprapañcākhyairviśeṣairupapadyate /\npṛthagaṣṭavidhatvena tāścaturviṃśatiḥ punaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.8",
+     "समासात्प्रत्ययाच्चैव द्विविधा स्यात्पदोपमा ।\nया समासोपमा तत्र चतुर्धा साभिपद्यते ॥",
+     "samāsātpratyayāccaiva dvividhā syātpadopamā /\nyā samāsopamā tatra caturdhā sābhipadyate //",
+     "",
+     ""
+    ],
+    [
+     "4.9",
+     "इवार्थान्तर्गतेरेका सामान्यान्तर्गतेः परा ।\nअन्तर्भूतोभयार्थान्या सान्या सर्वसमासभाक् ॥",
+     "ivārthāntargaterekā sāmānyāntargateḥ parā /\nantarbhūtobhayārthānyā sānyā sarvasamāsabhāk //",
+     "",
+     ""
+    ],
+    [
+     "4.10",
+     "या प्रत्ययोपमेत्युक्ता काव्यविद्भिः पदोपमा ।\nचतुर्धा भिद्यते सापि प्रत्ययार्थप्रभेदतः ॥",
+     "yā pratyayopametyuktā kāvyavidbhiḥ padopamā /\ncaturdhā bhidyate sāpi pratyayārthaprabhedataḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.11",
+     "प्रत्ययो ह्युपमेये स्यादुपमानेऽपि कश्चन ।\nतत्सामान्ये भवेत्कश्चिदिवार्थे कश्चिदिष्यते ॥",
+     "pratyayo hyupameye syādupamāne'pi kaścana /\ntatsāmānye bhavetkaścidivārthe kaścidiṣyate //",
+     "",
+     ""
+    ],
+    [
+     "4.12",
+     "तेषां वशात्तदुपमा भवेत्तद्व्यपदेशभाक् ।\nउदाहरणमेवास्या रूपव्यक्त्यै निदर्श्यते ॥",
+     "teṣāṃ vaśāttadupamā bhavettadvyapadeśabhāk /\nudāharaṇamevāsyā rūpavyaktyai nidarśyate //",
+     "",
+     ""
+    ],
+    [
+     "4.13",
+     "वाक्योपमा तु या तत्र द्वैविध्यं सापि गच्छति ।\nएका पदार्थयोः साम्ये परा वाक्यार्थयोर्मिथः ॥",
+     "vākyopamā tu yā tatra dvaividhyaṃ sāpi gacchati /\nekā padārthayoḥ sāmye parā vākyārthayormithaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.14",
+     "आद्या पूर्णा च लुप्ता च लुप्तवर्णा तथैव च ।\nपूर्णलुप्तेति चाख्यता कविमुख्यैश्चतुर्विधा ॥",
+     "ādyā pūrṇā ca luptā ca luptavarṇā tathaiva ca /\npūrṇalupteti cākhyatā kavimukhyaiścaturvidhā //",
+     "",
+     ""
+    ],
+    [
+     "4.15",
+     "पूर्णा सामान्यधर्मस्य प्रयोगे द्योतकस्य च ।\nउपमानस्य च भवेदुपमेयस्य चैव हि ॥",
+     "pūrṇā sāmānyadharmasya prayoge dyotakasya ca /\nupamānasya ca bhavedupameyasya caiva hi //",
+     "",
+     ""
+    ],
+    [
+     "4.16",
+     "लोपे सामान्यधर्मस्य द्योतकस्यु च योपमा ।\nप्रतीयमानसादृश्ये द्वयोर्लुप्तेति तां विदुः ॥",
+     "lope sāmānyadharmasya dyotakasyu ca yopamā /\npratīyamānasādṛśye dvayorlupteti tāṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.17",
+     "लोपे सामान्यधर्मस्य लुप्तपूर्णेति गद्यते ।\nद्योतकस्य तु लोपे या पूर्णलुप्तेति सा स्मृता ॥",
+     "lope sāmānyadharmasya luptapūrṇeti gadyate /\ndyotakasya tu lope yā pūrṇalupteti sā smṛtā //",
+     "",
+     ""
+    ],
+    [
+     "4.18",
+     "या तु वाक्यार्थयोः सापि चतुर्धैकेवशब्दिका ।\nनैकेवशब्दिकेवादिशून्या वैधर्म्यवत्यपि ॥",
+     "yā tu vākyārthayoḥ sāpi caturdhaikevaśabdikā /\nnaikevaśabdikevādiśūnyā vaidharmyavatyapi //",
+     "",
+     ""
+    ],
+    [
+     "4.19",
+     "यत्रोक्तिभङ्ग्या वाक्यार्थे सादृश्यमवगम्यते ।\nवाक्यार्थयोर्विस्तरतः सा प्रपञ्चोपमेष्यते ॥",
+     "yatroktibhaṅgyā vākyārthe sādṛśyamavagamyate /\nvākyārthayorvistarataḥ sā prapañcopameṣyate //",
+     "",
+     ""
+    ],
+    [
+     "4.20",
+     "सा तु प्रकृतरूपा स्याद्रूपेण विकृता तथा ।\nतयोः प्रकृतरूपा सा विज्ञेया च चतुर्विधा ॥",
+     "sā tu prakṛtarūpā syādrūpeṇa vikṛtā tathā /\ntayoḥ prakṛtarūpā sā vijñeyā ca caturvidhā //",
+     "",
+     ""
+    ],
+    [
+     "4.21",
+     "स्यात्समस्तोपमा तद्वदेकदेशोपमा परा ।\nमालोपमा तृतीया स्याच्चतुर्थी रसनोपमा ॥",
+     "syātsamastopamā tadvadekadeśopamā parā /\nmālopamā tṛtīyā syāccaturthī rasanopamā //",
+     "",
+     ""
+    ],
+    [
+     "4.22",
+     "इतीमास्ताश्चतस्त्रोऽपि रूपेण प्रकृतेन याः ।\nउपमानां चतस्त्रोऽन्या विकृतेन प्रचक्ष्महे ॥",
+     "itīmāstāścatastro'pi rūpeṇa prakṛtena yāḥ /\nupamānāṃ catastro'nyā vikṛtena pracakṣmahe //",
+     "",
+     ""
+    ],
+    [
+     "4.23",
+     "विपर्यासोपमा तासु प्रथमाथोभयोपमा ।\nअथोत्पाद्योपमा नाम तुरीयानन्वयोपमा ॥",
+     "viparyāsopamā tāsu prathamāthobhayopamā /\nathotpādyopamā nāma turīyānanvayopamā //",
+     "",
+     ""
+    ],
+    [
+     "4.24",
+     "यदोपमानशब्दानां गौणवृत्तिव्यपाश्रयात् ।\nउपमेये भवेद्वृत्तिस्तदा तद्रूपकं विदुः ॥",
+     "yadopamānaśabdānāṃ gauṇavṛttivyapāśrayāt /\nupameye bhavedvṛttistadā tadrūpakaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.25",
+     "शब्दार्थोभयभूयिष्ठभेदात्त्रेधा तदुच्यते ।\nशब्दभूयिष्ठमेतेषु प्रकृतं विकृतं तथा ॥",
+     "śabdārthobhayabhūyiṣṭhabhedāttredhā taducyate /\nśabdabhūyiṣṭhameteṣu prakṛtaṃ vikṛtaṃ tathā //",
+     "",
+     ""
+    ],
+    [
+     "4.26",
+     "अर्थभूयिष्ठमप्याहुः प्राधान्येङ्ग्यङ्ग्योर्द्विधा ।\nद्विधैवोभयभूयिष्ठं शुद्धसङ्कीर्णभेदतः ॥",
+     "arthabhūyiṣṭhamapyāhuḥ prādhānyeṅgyaṅgyordvidhā /\ndvidhaivobhayabhūyiṣṭhaṃ śuddhasaṅkīrṇabhedataḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.27",
+     "चतुर्धा प्रकृतं तेषु शब्दभूयिष्ठमुच्यते ।\nसमस्तं व्यस्तमुभयं सविशेषणमित्यपि ॥",
+     "caturdhā prakṛtaṃ teṣu śabdabhūyiṣṭhamucyate /\nsamastaṃ vyastamubhayaṃ saviśeṣaṇamityapi //",
+     "",
+     ""
+    ],
+    [
+     "4.28",
+     "चतुरो विकृतस्यापि प्रभेदान्प्रतिजानते ।\nपरम्पराथ रशनामालारूपकरूपकम् ॥",
+     "caturo vikṛtasyāpi prabhedānpratijānate /\nparamparātha raśanāmālārūpakarūpakam //",
+     "",
+     ""
+    ],
+    [
+     "4.29",
+     "समस्तं चासमस्तं च युक्तं चायुक्तमेव च ।\nचतुर्धाङ्गि प्रधानं स्यादर्थभूयिष्ठरूपकम् ॥",
+     "samastaṃ cāsamastaṃ ca yuktaṃ cāyuktameva ca /\ncaturdhāṅgi pradhānaṃ syādarthabhūyiṣṭharūpakam //",
+     "",
+     ""
+    ],
+    [
+     "4.30",
+     "भेदानङ्गप्रधानस्य चतुरोऽवयवाश्रयान् ।\nसहजाहार्यतद्योगतद्वैषम्यैः प्रचक्षते ॥",
+     "bhedānaṅgapradhānasya caturo'vayavāśrayān /\nsahajāhāryatadyogatadvaiṣamyaiḥ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "4.31",
+     "आधारवन्निराधारं केवलं व्यतिरेकि च ।\nइति शब्दार्थभूयिष्ठं शुद्धमाहुश्चतुर्विधम् ॥",
+     "ādhāravannirādhāraṃ kevalaṃ vyatireki ca /\niti śabdārthabhūyiṣṭhaṃ śuddhamāhuścaturvidham //",
+     "",
+     ""
+    ],
+    [
+     "4.32",
+     "अथ सङ्कीर्णभेदानां चतुष्टयमिहोच्यते ।\nस्यात्सावयवसङ्कीर्णं तथानवयवाह्वयम् ॥",
+     "atha saṅkīrṇabhedānāṃ catuṣṭayamihocyate /\nsyātsāvayavasaṅkīrṇaṃ tathānavayavāhvayam //",
+     "",
+     ""
+    ],
+    [
+     "4.33",
+     "तथैवोभयसङ्कीर्णं शेलषोपहितमित्यपि ।\nसैषा रूपकभेदानां विंशतिश्चतुरुत्तरा ॥",
+     "tathaivobhayasaṅkīrṇaṃ śelaṣopahitamityapi /\nsaiṣā rūpakabhedānāṃ viṃśatiścaturuttarā //",
+     "",
+     ""
+    ],
+    [
+     "4.34",
+     "द्वयोर्यत्रोक्तिचातुर्यादौपम्यार्थोऽवगम्यते ।\nउपमारूपकान्यत्वे साम्यमित्यामनन्ति तत् ॥",
+     "dvayoryatrokticāturyādaupamyārtho'vagamyate /\nupamārūpakānyatve sāmyamityāmananti tat //",
+     "",
+     ""
+    ],
+    [
+     "4.35",
+     "तदानन्त्येन भेदानामसङ्ख्यं तस्य तूक्तयः ।\nदृष्टान्तोक्तिः प्रपञ्चोक्तिः प्रतिवस्तूक्तिरेव च ॥",
+     "tadānantyena bhedānāmasaṅkhyaṃ tasya tūktayaḥ /\ndṛṣṭāntoktiḥ prapañcoktiḥ prativastūktireva ca //",
+     "",
+     ""
+    ],
+    [
+     "4.36",
+     "तत्रेवादेः प्रयोगेण दृष्टान्तोक्तिं प्रचक्षते ।\nइवादेरप्रयोगेण प्रपञ्चोक्तिं मनीषिणः ॥",
+     "tatrevādeḥ prayogeṇa dṛṣṭāntoktiṃ pracakṣate /\nivāderaprayogeṇa prapañcoktiṃ manīṣiṇaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.37",
+     "वस्तु किञ्चिदुपन्यस्य न्यसनात्तत्सधर्मणः ।\nसाम्यप्रतीतिरस्तीति प्रतिवस्तूक्तिरुच्यते ॥",
+     "vastu kiñcidupanyasya nyasanāttatsadharmaṇaḥ /\nsāmyapratītirastīti prativastūktirucyate //",
+     "",
+     ""
+    ],
+    [
+     "4.38",
+     "तत्र क्रियाजातिगुणद्रव्ययोगादिहेतुके ।\nसाम्ये पूर्वादिभेदेन दृष्टान्तोक्तिर्विधीयते ॥",
+     "tatra kriyājātiguṇadravyayogādihetuke /\nsāmye pūrvādibhedena dṛṣṭāntoktirvidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "4.39",
+     "साम्योत्कर्षापकर्षोक्तेरुपमानोपमेययोः ।\nप्रकृता विकृता चेति प्रपञ्चोक्तिः प्रदर्श्यते ॥",
+     "sāmyotkarṣāpakarṣokterupamānopameyayoḥ /\nprakṛtā vikṛtā ceti prapañcoktiḥ pradarśyate //",
+     "",
+     ""
+    ],
+    [
+     "4.40",
+     "प्रतिवस्तूक्तिरप्यस्मिन्नृज्वी वक्रा च कथ्यते ।\nदृष्टान्तोक्तेश्च सा छायां प्रपञ्चोक्तेश्च गाहते ॥",
+     "prativastūktirapyasminnṛjvī vakrā ca kathyate /\ndṛṣṭāntokteśca sā chāyāṃ prapañcokteśca gāhate //",
+     "",
+     ""
+    ],
+    [
+     "4.41",
+     "अर्थयोरतिसादृश्याद्यत्र दोलायते मनः ।\nतमेकानेकविषयं कवयः संशयं विदुः ॥",
+     "arthayoratisādṛśyādyatra dolāyate manaḥ /\ntamekānekaviṣayaṃ kavayaḥ saṃśayaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.42",
+     "तत्रैकविषयोऽनेको यस्मिन्नेकत्र शङ्क्यते ।\nयस्मिन्नेकमनेकत्र सोऽनेकविषयः स्मृतः ॥",
+     "tatraikaviṣayo'neko yasminnekatra śaṅkyate /\nyasminnekamanekatra so'nekaviṣayaḥ smṛtaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.43",
+     "अपह्नुतिरपह्नुत्य किञ्चिदन्यार्थदर्शनम् ।\nऔपम्यवत्यनौपम्या येति सा द्विविधोच्यते ॥",
+     "apahnutirapahnutya kiñcidanyārthadarśanam /\naupamyavatyanaupamyā yeti sā dvividhocyate //",
+     "",
+     ""
+    ],
+    [
+     "4.44",
+     "वाच्ये प्रतीयमाने च सादृश्ये प्रथमा तयोः ।\nतथाभूते द्वितीया स्यादपह्नोतव्यवस्तुनि ॥",
+     "vācye pratīyamāne ca sādṛśye prathamā tayoḥ /\ntathābhūte dvitīyā syādapahnotavyavastuni //",
+     "",
+     ""
+    ],
+    [
+     "4.45",
+     "अनौपम्यवती भूयः पूर्वापूर्वा च कथ्यते ।\nतासामुदाहृतिष्वेव रूपमाविर्भविष्यति ॥",
+     "anaupamyavatī bhūyaḥ pūrvāpūrvā ca kathyate /\ntāsāmudāhṛtiṣveva rūpamāvirbhaviṣyati //",
+     "",
+     ""
+    ],
+    [
+     "4.46",
+     "समाधिमन्यधर्माणामन्यत्रारोपणं विदुः ।\nनिरुद्भेदोऽथ सोद्भेदः स द्विधा परिपठ्यते ॥",
+     "samādhimanyadharmāṇāmanyatrāropaṇaṃ viduḥ /\nnirudbhedo'tha sodbhedaḥ sa dvidhā paripaṭhyate //",
+     "",
+     ""
+    ],
+    [
+     "4.47",
+     "समाधिमेव मन्यन्ते मे (मी) लितं तदपि द्विधा ।\nधर्माणामेव चाध्यासे धर्मिणां वान्यवस्तुनि ॥",
+     "samādhimeva manyante me (mī) litaṃ tadapi dvidhā /\ndharmāṇāmeva cādhyāse dharmiṇāṃ vānyavastuni //",
+     "",
+     ""
+    ],
+    [
+     "4.48",
+     "यत्रोपमानादेवैतदुपमेयं प्रतीयते ।\nअतिप्रसिद्धेस्तामाहुः समासोक्तिं मनीषिणः ॥",
+     "yatropamānādevaitadupameyaṃ pratīyate /\natiprasiddhestāmāhuḥ samāsoktiṃ manīṣiṇaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.49",
+     "प्रतीयमाने वाच्ये वा सादृश्ये सोपजायते ।\nश्लाघां गर्हामुभे नोभे तदुपाधीन्प्रचक्षते ॥",
+     "pratīyamāne vācye vā sādṛśye sopajāyate /\nślāghāṃ garhāmubhe nobhe tadupādhīnpracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "4.50",
+     "विशेष्यमात्रभिन्नापि तुल्याकारविशेषणा ।\nअस्त्यसावपराप्यस्ति तुल्यातुल्यविशेषणा ॥",
+     "viśeṣyamātrabhinnāpi tulyākāraviśeṣaṇā /\nastyasāvaparāpyasti tulyātulyaviśeṣaṇā //",
+     "",
+     ""
+    ],
+    [
+     "4.51",
+     "सङ्क्षेपेणोच्यते यस्मात्समासोक्तिरियं ततः ।\nसैवान्योक्तिरनन्योक्तिरुभयोक्तिश्च कथ्यते ॥",
+     "saṅkṣepeṇocyate yasmātsamāsoktiriyaṃ tataḥ /\nsaivānyoktirananyoktirubhayoktiśca kathyate //",
+     "",
+     ""
+    ],
+    [
+     "4.52",
+     "अन्यथावस्थितं वस्तु यस्यामुत्प्रेक्ष्यतेऽन्यथा ।\nद्रव्यं गुणः क्रिया चापि तामुत्प्रेक्षां प्रचक्षते ॥",
+     "anyathāvasthitaṃ vastu yasyāmutprekṣyate'nyathā /\ndravyaṃ guṇaḥ kriyā cāpi tāmutprekṣāṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "4.53",
+     "उत्प्रेक्षावयवो यश्च या चोत्प्रेक्षोपमा मता ।\nमतं चेति न भिद्यन्ते तान्युत्प्रेक्षास्वरूपतः ॥",
+     "utprekṣāvayavo yaśca yā cotprekṣopamā matā /\nmataṃ ceti na bhidyante tānyutprekṣāsvarūpataḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.54",
+     "अप्रस्तुतप्रशंसा स्यादस्तोतव्यस्य या स्तुतिः ।\nकुतोऽपि हेतोर्वाच्या च प्रत्येतव्या च सोच्यते ॥",
+     "aprastutapraśaṃsā syādastotavyasya yā stutiḥ /\nkuto'pi hetorvācyā ca pratyetavyā ca socyate //",
+     "",
+     ""
+    ],
+    [
+     "4.55",
+     "सा तु धर्मार्थकामानां प्रायोऽन्यतमबाधया ।\nस्वाभिप्रायप्रसिद्ध्या च जायमानेह दृश्यते ॥",
+     "sā tu dharmārthakāmānāṃ prāyo'nyatamabādhayā /\nsvābhiprāyaprasiddhyā ca jāyamāneha dṛśyate //",
+     "",
+     ""
+    ],
+    [
+     "4.56",
+     "विवक्षितगुणोत्कृष्टैर्यत्समीकृत्य कस्यचित् ।\nकीर्तनं स्तुतिनिन्दार्थं सा मता तुल्ययोगिता ॥",
+     "vivakṣitaguṇotkṛṣṭairyatsamīkṛtya kasyacit /\nkīrtanaṃ stutinindārthaṃ sā matā tulyayogitā //",
+     "",
+     ""
+    ],
+    [
+     "4.57",
+     "अन्ये सुखनिमित्ते च दुः खहेतौ च वस्तुनि ।\nस्तुतिनिन्दार्थमेवाहुस्तुल्यत्वे तुल्ययोगिताम् ॥",
+     "anye sukhanimitte ca duḥ khahetau ca vastuni /\nstutinindārthamevāhustulyatve tulyayogitām //",
+     "",
+     ""
+    ],
+    [
+     "4.58",
+     "दोषस्य यो गुणीभावो दोषीभावो गुणस्य यः ।\nस लेशः स्यात्ततो नान्या व्याजस्तुतिरपीष्यते ॥",
+     "doṣasya yo guṇībhāvo doṣībhāvo guṇasya yaḥ /\nsa leśaḥ syāttato nānyā vyājastutirapīṣyate //",
+     "",
+     ""
+    ],
+    [
+     "4.59",
+     "कर्त्रादीनां समावेशः सहान्यैर्यः क्रियादिषु ।\nविविक्तश्चाविविक्तश्च सहोक्तिः सा निगद्यते ॥",
+     "kartrādīnāṃ samāveśaḥ sahānyairyaḥ kriyādiṣu /\nviviktaścāviviktaśca sahoktiḥ sā nigadyate //",
+     "",
+     ""
+    ],
+    [
+     "4.60",
+     "वैसादृश्यवती चेयमुच्यमाना मनीषिभिः ।\nसहेवादिप्रयोगेषु ससादृश्या च दृश्यते ॥",
+     "vaisādṛśyavatī ceyamucyamānā manīṣibhiḥ /\nsahevādiprayogeṣu sasādṛśyā ca dṛśyate //",
+     "",
+     ""
+    ],
+    [
+     "4.61",
+     "यत्रानेकोऽपि कर्त्रादिः प्रविविक्तैः क्रियादिभिः ।\nविविक्तभावं लभते विविक्ता सापि कथ्यते ॥",
+     "yatrāneko'pi kartrādiḥ praviviktaiḥ kriyādibhiḥ /\nviviktabhāvaṃ labhate viviktā sāpi kathyate //",
+     "",
+     ""
+    ],
+    [
+     "4.62",
+     "द्रव्यक्रियागुणादीनां क्रियाद्रव्यगुणादिषु ।\nनिवेशनमनेकेषामेकतः स्यात्समुच्चयः ॥",
+     "dravyakriyāguṇādīnāṃ kriyādravyaguṇādiṣu /\nniveśanamanekeṣāmekataḥ syātsamuccayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.63",
+     "इतरेतरयोगो यः समाहारो य उच्यते ।\nअन्वाचय इहान्यो यः सोऽपि नान्यः समुच्चयात् ॥",
+     "itaretarayogo yaḥ samāhāro ya ucyate /\nanvācaya ihānyo yaḥ so'pi nānyaḥ samuccayāt //",
+     "",
+     ""
+    ],
+    [
+     "4.64",
+     "द्विपदाश्रयश्चापि स स्यात्स स्याद्बहुपदाश्रयः ।\nउभयाश्रयश्च स स्यात्स स्यादनुभयाश्रयः ॥",
+     "dvipadāśrayaścāpi sa syātsa syādbahupadāśrayaḥ /\nubhayāśrayaśca sa syātsa syādanubhayāśrayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.65",
+     "त्रयः प्रतिपदं वा स्युर्द्योतकैरुत्तरत्र वा ।\nपदैः शुद्धाश्च मिश्राश्च तुरीयो द्योतकं विना ॥",
+     "trayaḥ pratipadaṃ vā syurdyotakairuttaratra vā /\npadaiḥ śuddhāśca miśrāśca turīyo dyotakaṃ vinā //",
+     "",
+     ""
+    ],
+    [
+     "4.66",
+     "विधिनाथ निषेधेन प्रतिषेधोक्तिरत्र या ।\nशुद्धा मिश्रा च साक्षेपो रोधो नाक्षेपतः पृथक् ॥",
+     "vidhinātha niṣedhena pratiṣedhoktiratra yā /\nśuddhā miśrā ca sākṣepo rodho nākṣepataḥ pṛthak //",
+     "",
+     ""
+    ],
+    [
+     "4.67",
+     "क्रियासूत्तिष्ठमानस्य वारणं कारणेन यत् ।\nउक्त्या युक्त्या च रोधो य आक्षेपः सोऽयमुच्यते ॥",
+     "kriyāsūttiṣṭhamānasya vāraṇaṃ kāraṇena yat /\nuktyā yuktyā ca rodho ya ākṣepaḥ so'yamucyate //",
+     "",
+     ""
+    ],
+    [
+     "4.68",
+     "प्रतिकूलोऽनुकूलश्च विधौ रोधोऽभिधीयते ।\nनिषेधेऽप्युक्तियुक्तिभ्यां द्विप्रकारः स कथ्यते ॥",
+     "pratikūlo'nukūlaśca vidhau rodho'bhidhīyate /\nniṣedhe'pyuktiyuktibhyāṃ dviprakāraḥ sa kathyate //",
+     "",
+     ""
+    ],
+    [
+     "4.69",
+     "ज्ञेयः सोऽर्थान्तरन्यासो वस्तु प्रस्तुत्य किञ्चन ।\nतत्साधनसमर्थस्य न्यासो योऽन्यस्य वस्तुनः ॥",
+     "jñeyaḥ so'rthāntaranyāso vastu prastutya kiñcana /\ntatsādhanasamarthasya nyāso yo'nyasya vastunaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.70",
+     "स उपन्यस्तवस्तूनां साधर्म्येण च कथ्यते ।\nवैधर्म्येण च विद्वद्भिर्वैपरीत्येन कुत्रचित् ॥",
+     "sa upanyastavastūnāṃ sādharmyeṇa ca kathyate /\nvaidharmyeṇa ca vidvadbhirvaiparītyena kutracit //",
+     "",
+     ""
+    ],
+    [
+     "4.71",
+     "प्रोक्तो यस्तूभयन्यासोऽर्थान्तरन्यास एव सः ।\nस प्रत्यनीकन्यासश्च प्रतीकन्यास एव च ॥",
+     "prokto yastūbhayanyāso'rthāntaranyāsa eva saḥ /\nsa pratyanīkanyāsaśca pratīkanyāsa eva ca //",
+     "",
+     ""
+    ],
+    [
+     "4.72",
+     "गुणजातिक्रियादीनां यत्र वैकल्यदर्शनम् ।\nविशेषदर्शनायैव सा विशेषोक्तिरिष्यते ॥",
+     "guṇajātikriyādīnāṃ yatra vaikalyadarśanam /\nviśeṣadarśanāyaiva sā viśeṣoktiriṣyate //",
+     "",
+     ""
+    ],
+    [
+     "4.73",
+     "प्रत्येतव्येऽभिधेये च सा विशेषस्य कारणे ।\nवैकल्यादर्शनेनापि क्वचिदप्युपपद्यते ॥",
+     "pratyetavye'bhidheye ca sā viśeṣasya kāraṇe /\nvaikalyādarśanenāpi kvacidapyupapadyate //",
+     "",
+     ""
+    ],
+    [
+     "4.74",
+     "क्रियाकारसम्बन्धिसाध्यदृष्टान्तवस्तुषु ।\nक्रियापदाद्युपस्कारमाहुः परिकरं बुधाः ॥",
+     "kriyākārasambandhisādhyadṛṣṭāntavastuṣu /\nkriyāpadādyupaskāramāhuḥ parikaraṃ budhāḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.75",
+     "क्रिया यथा समासेन तथा कृत्तिद्धितादिभिः ।\nविशेष्यते तदाहुस्तं क्रियापरिकरं परम् ॥",
+     "kriyā yathā samāsena tathā kṛttiddhitādibhiḥ /\nviśeṣyate tadāhustaṃ kriyāparikaraṃ param //",
+     "",
+     ""
+    ],
+    [
+     "4.76",
+     "क्रियाविशेषणं कैश्चित्सम्बोधनमपीष्यते ।\nसम्बन्धिभिः पदैरेव लक्ष्यन्ते लक्षणादयः ॥",
+     "kriyāviśeṣaṇaṃ kaiścitsambodhanamapīṣyate /\nsambandhibhiḥ padaireva lakṣyante lakṣaṇādayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.77",
+     "उपमारूपकादीनां शब्दार्थोभयभङ्गिभिः ।\nसाधर्म्योत्पादनं यत्तन्मन्ये परिकरं विदुः ॥",
+     "upamārūpakādīnāṃ śabdārthobhayabhaṅgibhiḥ /\nsādharmyotpādanaṃ yattanmanye parikaraṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.78",
+     "एकावलीति या सापि भिन्ना परिकरान्न हि ।\nत्रिधा सापि समुद्दिष्टा शब्दार्थोभयभेदतः ॥",
+     "ekāvalīti yā sāpi bhinnā parikarānna hi /\ntridhā sāpi samuddiṣṭā śabdārthobhayabhedataḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.79",
+     "क्रियाजातिगुणद्रव्यवाचिनैकत्रवर्तिना ।\nसर्ववाक्योपकारश्चेद्दीषकं तन्निगद्यते ॥",
+     "kriyājātiguṇadravyavācinaikatravartinā /\nsarvavākyopakāraśceddīṣakaṃ tannigadyate //",
+     "",
+     ""
+    ],
+    [
+     "4.80",
+     "अर्थावृत्तिः पदावृत्तिरुभयावृत्तिरावली ।\nसम्पुटं रसना माला चक्रवालं च तद्भिदाः ॥",
+     "arthāvṛttiḥ padāvṛttirubhayāvṛttirāvalī /\nsampuṭaṃ rasanā mālā cakravālaṃ ca tadbhidāḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.81",
+     "शब्दस्य यदि वार्थस्य द्वयोरप्यनयोरथ ।\nभणनं परिपाट्या यत् क्रमः स परिकीर्तितः ॥",
+     "śabdasya yadi vārthasya dvayorapyanayoratha /\nbhaṇanaṃ paripāṭyā yat kramaḥ sa parikīrtitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.82",
+     "मिषं यदुक्तिभङ्गिर्यावसरो यः स सूरिभिः ।\nनिराकाङ्क्षोऽथ साकाङ्क्षः पर्याय इति गीयते ॥",
+     "miṣaṃ yaduktibhaṅgiryāvasaro yaḥ sa sūribhiḥ /\nnirākāṅkṣo'tha sākāṅkṣaḥ paryāya iti gīyate //",
+     "",
+     ""
+    ],
+    [
+     "4.83",
+     "विवक्षया विशेषस्य लोकसीमातिवर्तिनी ।\nअसावतिशयोक्तिः स्यादलङ्कारोत्तमा च सा ॥",
+     "vivakṣayā viśeṣasya lokasīmātivartinī /\nasāvatiśayoktiḥ syādalaṅkārottamā ca sā //",
+     "",
+     ""
+    ],
+    [
+     "4.84",
+     "सा च प्रायो गुणानां च क्रियाणां चोपकल्प्यते ।\nनहि द्रव्यस्य जातेर्वा भवत्यतिशयः क्वचित् ॥",
+     "sā ca prāyo guṇānāṃ ca kriyāṇāṃ copakalpyate /\nnahi dravyasya jātervā bhavatyatiśayaḥ kvacit //",
+     "",
+     ""
+    ],
+    [
+     "4.85",
+     "प्रभावातिशयो यश्च यश्चानुभवनात्मकः ।\nअन्योन्यातिशयो यश्च तेऽपि नातिशयात्पृथक् ॥",
+     "prabhāvātiśayo yaśca yaścānubhavanātmakaḥ /\nanyonyātiśayo yaśca te'pi nātiśayātpṛthak //",
+     "",
+     ""
+    ],
+    [
+     "4.86",
+     "अलङ्कारान्तराणामप्येकमाहुः परायणम् ।\nवागीशमहितामुक्तिमिमामतिशयाह्वयाम् ॥",
+     "alaṅkārāntarāṇāmapyekamāhuḥ parāyaṇam /\nvāgīśamahitāmuktimimāmatiśayāhvayām //",
+     "",
+     ""
+    ],
+    [
+     "4.87",
+     "श्लेषोऽनेकार्थकथनं पदेनैकेन कथ्यते ।\nपदक्रियाकारकैः स्याद्भिन्नाभिन्नैः स षड्विधः ॥",
+     "śleṣo'nekārthakathanaṃ padenaikena kathyate /\npadakriyākārakaiḥ syādbhinnābhinnaiḥ sa ṣaḍvidhaḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.88",
+     "स्वाभिप्रायस्य कथनं यदि वाप्यन्यभावना ।\nअन्यापदेशो वा यस्तु त्रिविधं भाविकं विदुः ॥",
+     "svābhiprāyasya kathanaṃ yadi vāpyanyabhāvanā /\nanyāpadeśo vā yastu trividhaṃ bhāvikaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "4.89",
+     "मते चास्माकमुद्भेदो विद्यते नैव भाविकात् ।\nव्यक्ताव्यक्तोभयाख्याभिस्त्रिविधः सोऽपि कथ्यते ॥",
+     "mate cāsmākamudbhedo vidyate naiva bhāvikāt /\nvyaktāvyaktobhayākhyābhistrividhaḥ so'pi kathyate //",
+     "",
+     ""
+    ],
+    [
+     "4.90",
+     "संसृष्टिरिति विज्ञेया नानालङ्कारसङ्करः ।\nसा तु व्यक्ता तथाव्यक्ता व्यक्ताव्यक्तेति च त्रिधा ॥",
+     "saṃsṛṣṭiriti vijñeyā nānālaṅkārasaṅkaraḥ /\nsā tu vyaktā tathāvyaktā vyaktāvyakteti ca tridhā //",
+     "",
+     ""
+    ],
+    [
+     "4.91",
+     "तिलतण्डुलवद्व्यक्ता छायादर्शवदेव च ।\nअव्यक्ता क्षीरजलवत्पांसुपानीयवच्च सा ॥",
+     "tilataṇḍulavadvyaktā chāyādarśavadeva ca /\navyaktā kṣīrajalavatpāṃsupānīyavacca sā //",
+     "",
+     ""
+    ],
+    [
+     "4.92",
+     "व्यक्ताव्यक्ता च संसृष्टिर्नरसिंहवदिष्यते ।\nचित्रवर्णवदन्यस्मिन्नानलङ्कारसङ्करे ॥",
+     "vyaktāvyaktā ca saṃsṛṣṭirnarasiṃhavadiṣyate /\ncitravarṇavadanyasminnānalaṅkārasaṅkare //",
+     "",
+     ""
+    ],
+    [
+     "4.93",
+     "चतुर्विंशतिरित्येताः क्रमेणोभयसंश्रयाः ।\nकाव्यालङ्कृतयः प्रोक्ता यथावदुपमादयः ॥",
+     "caturviṃśatirityetāḥ krameṇobhayasaṃśrayāḥ /\nkāvyālaṅkṛtayaḥ proktā yathāvadupamādayaḥ //",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Pariccheda 5 — Rasa: Shringara, Bhava and the Life of Poetry",
+   "hi": "परिच्छेद 5 — रस: शृङ्गार, भाव और काव्य का प्राण",
+   "dev": "पञ्चमः परिच्छेदः — रसविवेचनम्",
+   "sumEn": "English summary — Rasa is abhimana, ahankara, called shringara, by whose presence poetry attains loveliness (5.1); if the poet is shringari the world of the poem is full of rasa, if not, wholly without it (5.3). Twenty-four manifestations of rasa are counted (5.9–5.12) — bhava, janma, anubandha, nishpatti, pushti, sankara, hasa, abhasa, shama, shesha, vishesha, parisheha, vipralambha, sambhoga and the rest. The eight sthayibhavas, eight sattvikas and thirty-three vyabhicharins are listed and defined (5.13–5.44), with the lila, vilasa, vichchhitti and other graces of women; vipralambha in its four kinds — purvanuraga, mana, pravasa, karuna — and sambhoga, which is not nourished without vipralambha (5.45–5.52); the nayika and nayaka, their qualities and the kinds of love; and the long closing discussion of how rasa is manifested, with preyas, rasavat, urjasvi and utpreksha and the words that convey it — manye, shanke, dhruvam, prayah, nunam and iva (5.172–5.179). Summary prepared in the Gurukul, not a translation.",
+   "sumHi": "हिन्दी सार — रस अभिमान है, अहङ्कार है, शृङ्गार कहा जाता है, जिसके अन्वय से काव्य कमनीयत्व पाता है (5.1); कवि शृङ्गारी हो तो काव्य में जगत् रसमय हो जाता है, अशृङ्गारी हो तो सर्वथा नीरस (5.3)। रस की चौबीस विभूतियाँ गिनी गई हैं (5.9–5.12) — भाव, जन्म, अनुबन्ध, निष्पत्ति, पुष्टि, संकर, हास, आभास, शम, शेष, विशेष, परिशेष, विप्रलम्भ, सम्भोग आदि। आठ स्थायिभाव, आठ सात्त्विक और तैंतीस व्यभिचारी गिनाकर लक्षण किए गए हैं (5.13–5.44), स्त्रियों की लीला, विलास, विच्छित्ति आदि चेष्टाओं सहित; विप्रलम्भ अपने चार भेदों में — पूर्वानुराग, मान, प्रवास, करुण — और सम्भोग, जो विप्रलम्भ के बिना पुष्ट नहीं होता (5.45–5.52); नायिका-नायक, उनके गुण और प्रेम के प्रकार; और अन्त में रस-प्रतीति की लम्बी चर्चा, प्रेयस्, रसवत्, ऊर्जस्वी और उत्प्रेक्षा तथा उसे व्यक्त करने वाले शब्दों — मन्ये, शङ्के, ध्रुवं, प्रायः, नूनं और इव — सहित (5.172–5.179)। सार गुरुकुल में तैयार किया गया है, अनुवाद नहीं।",
+   "mantras": [
+    [
+     "5.1",
+     "रसोऽभिमानोऽहङ्कारः शृङ्गार इति गीयते ।\nयोऽर्थस्तस्यान्वयात्काव्यं कमनीयत्वमश्रुते ॥",
+     "raso'bhimāno'haṅkāraḥ śṛṅgāra iti gīyate /\nyo'rthastasyānvayātkāvyaṃ kamanīyatvamaśrute //",
+     "",
+     ""
+    ],
+    [
+     "5.2",
+     "विशिष्टादृष्टजन्मायं जन्मिनामन्तरात्मसु ।\nआत्मसम्यग्गुणोद्भूतेरेको हेतुः प्रकाशते ॥",
+     "viśiṣṭādṛṣṭajanmāyaṃ janmināmantarātmasu /\nātmasamyagguṇodbhūtereko hetuḥ prakāśate //",
+     "",
+     ""
+    ],
+    [
+     "5.3",
+     "शृङ्गारी चेत्कविः काव्ये जातं रसमयं जगत् ।\nस एव चेदश्रृङ्गारी नीरसं सर्वमेव तत् ॥",
+     "śṛṅgārī cetkaviḥ kāvye jātaṃ rasamayaṃ jagat /\nsa eva cedaśrṛṅgārī nīrasaṃ sarvameva tat //",
+     "",
+     ""
+    ],
+    [
+     "5.4",
+     "पश्यति स्त्रीति वाक्ये हि न रसः प्रतिभासते ।\nविलोकयति कान्तेति व्यक्तमेव प्रतीयते ॥",
+     "paśyati strīti vākye hi na rasaḥ pratibhāsate /\nvilokayati kānteti vyaktameva pratīyate //",
+     "",
+     ""
+    ],
+    [
+     "5.5",
+     "कन्ये कामयमानं मां त्वं न कामयसे कथम् ।\nइति ग्राम्योऽयमर्थात्मा वैरस्यायैव कल्पते ॥",
+     "kanye kāmayamānaṃ māṃ tvaṃ na kāmayase katham /\niti grāmyo'yamarthātmā vairasyāyaiva kalpate //",
+     "",
+     ""
+    ],
+    [
+     "5.6",
+     "कामं कन्दर्पचाण्डालो मयि वामाक्षि निर्दयः ।\nत्वयि निर्मत्सरो दिष्ट्येत्यग्राम्योऽर्थो रसावहः ॥",
+     "kāmaṃ kandarpacāṇḍālo mayi vāmākṣi nirdayaḥ /\ntvayi nirmatsaro diṣṭyetyagrāmyo'rtho rasāvahaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.7",
+     "नवोऽर्थः सूक्तिरग्राम्या श्रव्यो बन्धः स्फुटा श्रुतिः ।\nअलौकिकार्था युक्तिश्च रसमाहर्तुमीशते ॥",
+     "navo'rthaḥ sūktiragrāmyā śravyo bandhaḥ sphuṭā śrutiḥ /\nalaukikārthā yuktiśca rasamāhartumīśate //",
+     "",
+     ""
+    ],
+    [
+     "5.8",
+     "वक्रोक्तिश्च रसोक्तिश्च स्वभावोक्तिश्च वाङ्भयम् ।\nसर्वासु ग्राहिणीं तासु रसोक्तिं प्रतिजानते ॥",
+     "vakroktiśca rasoktiśca svabhāvoktiśca vāṅbhayam /\nsarvāsu grāhiṇīṃ tāsu rasoktiṃ pratijānate //",
+     "",
+     ""
+    ],
+    [
+     "5.9",
+     "भावो जन्मानुबन्धोऽथ निष्पत्तिः पुष्टिसङ्करौ ।\nहासाभासौ शमः शेषो विशेषः परिशेषवान् ॥",
+     "bhāvo janmānubandho'tha niṣpattiḥ puṣṭisaṅkarau /\nhāsābhāsau śamaḥ śeṣo viśeṣaḥ pariśeṣavān //",
+     "",
+     ""
+    ],
+    [
+     "5.10",
+     "विप्रलम्भोऽथ सम्भोगस्तच्चेष्टास्तत्परीष्टयः ।\nनिरुक्तयः प्रकीर्णानि प्रेमाणः प्रेमपुष्टयः ॥",
+     "vipralambho'tha sambhogastacceṣṭāstatparīṣṭayaḥ /\nniruktayaḥ prakīrṇāni premāṇaḥ premapuṣṭayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.11",
+     "नायिकानायकगुणाः पाकाद्याः प्रेमभक्तयः ।\nनानालङ्कारसंसृष्टेः प्रकाराश्च रसोक्तयः ॥",
+     "nāyikānāyakaguṇāḥ pākādyāḥ premabhaktayaḥ /\nnānālaṅkārasaṃsṛṣṭeḥ prakārāśca rasoktayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.12",
+     "चतुर्विंशतिरित्युक्ता रसान्वयविभूतयः ।\nस्वरूपमासां यो वेद स काव्यं कर्तुमर्हति ॥",
+     "caturviṃśatirityuktā rasānvayavibhūtayaḥ /\nsvarūpamāsāṃ yo veda sa kāvyaṃ kartumarhati //",
+     "",
+     ""
+    ],
+    [
+     "5.13",
+     "आलम्बनविभावेभ्यः स्वेभ्यः स्वेभ्यः समुन्मिषन् ।\nरसो रत्यादिरूपेण भाव इत्यभिधीयते ॥",
+     "ālambanavibhāvebhyaḥ svebhyaḥ svebhyaḥ samunmiṣan /\nraso ratyādirūpeṇa bhāva ityabhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "5.14",
+     "रतिर्हासश्च शोकश्च क्रोधोत्साहौ भयं तथा ।\nजुगुप्सा विस्मयश्चाष्टौ स्थायिभावाः प्रकीर्तिताः ॥",
+     "ratirhāsaśca śokaśca krodhotsāhau bhayaṃ tathā /\njugupsā vismayaścāṣṭau sthāyibhāvāḥ prakīrtitāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.15",
+     "स्तम्भस्तनूरुहोद्भेदो गद्गदः स्वेदवेपथू ।\nवैवर्ण्यमश्रुप्रलय इत्यष्टौ सात्त्विकाः स्मृताः ॥",
+     "stambhastanūruhodbhedo gadgadaḥ svedavepathū /\nvaivarṇyamaśrupralaya ityaṣṭau sāttvikāḥ smṛtāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.16",
+     "स्मृतिर्वितर्क उत्कण्ठा चिन्ता चपलता मतिः ।\nगर्वः स्नेहो धृतिर्व्रीडावहित्थं मूढता मदः ॥",
+     "smṛtirvitarka utkaṇṭhā cintā capalatā matiḥ /\ngarvaḥ sneho dhṛtirvrīḍāvahitthaṃ mūḍhatā madaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.17",
+     "हर्षामर्षावसूयेर्ष्या विषादो दैन्यमुग्रता ।\nत्रासः शङ्का गदो ग्लानिरुन्मादः सम्भ्रमः श्रमः ॥",
+     "harṣāmarṣāvasūyerṣyā viṣādo dainyamugratā /\ntrāsaḥ śaṅkā gado glānirunmādaḥ sambhramaḥ śramaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.18",
+     "निर्वेदो जाड्यमालस्यं निद्रा सुप्तं प्रबुद्धता ।\nइति भावास्त्रयस्त्रिंशद्विज्ञेया व्यभिचारिणः ॥",
+     "nirvedo jāḍyamālasyaṃ nidrā suptaṃ prabuddhatā /\niti bhāvāstrayastriṃśadvijñeyā vyabhicāriṇaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.19",
+     "चिरं चित्तेऽवतिष्ठन्ते सम्बध्यन्तेऽनुबन्धिभिः ।\nरसत्वं प्रतिपद्यन्ते प्रबुद्धाः स्थायिनोऽत्र ते ॥",
+     "ciraṃ citte'vatiṣṭhante sambadhyante'nubandhibhiḥ /\nrasatvaṃ pratipadyante prabuddhāḥ sthāyino'tra te //",
+     "",
+     ""
+    ],
+    [
+     "5.20",
+     "रजस्तमोभ्यामस्पृष्टं मनः सत्त्वमिहोच्यते ।\nनिर्वृत्तयेऽस्य तद्योगात्प्रभवन्तीति सात्त्विकाः ॥",
+     "rajastamobhyāmaspṛṣṭaṃ manaḥ sattvamihocyate /\nnirvṛttaye'sya tadyogātprabhavantīti sāttvikāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.21",
+     "विशेषेणाभितः काये स्थायिनं चारयन्ति ये ।\nअनुभावादिहेतूंस्तान्वदन्ति व्यभिचारिणः ॥",
+     "viśeṣeṇābhitaḥ kāye sthāyinaṃ cārayanti ye /\nanubhāvādihetūṃstānvadanti vyabhicāriṇaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.22",
+     "जनित्वा ये न जायन्ते तेऽथवा व्यभिचारिणः ।\nस्मृत्यादयो हि प्रेमादौ भवन्ति न भवन्ति च ॥",
+     "janitvā ye na jāyante te'thavā vyabhicāriṇaḥ /\nsmṛtyādayo hi premādau bhavanti na bhavanti ca //",
+     "",
+     ""
+    ],
+    [
+     "5.23",
+     "रतौ सञ्चारिणः सर्वान् गर्वस्नेहौ धृतिं मतिम् ।\nस्थास्नूनेवोद्धतप्रेयः शान्तोदात्तेषु जानते ॥",
+     "ratau sañcāriṇaḥ sarvān garvasnehau dhṛtiṃ matim /\nsthāsnūnevoddhatapreyaḥ śāntodātteṣu jānate //",
+     "",
+     ""
+    ],
+    [
+     "5.24",
+     "संस्कारपाटवादिभ्योऽनुभावं वा निजाश्रये ।\nसञ्चारिणं वा जनयन् सात्त्विकं वा स जायते ॥",
+     "saṃskārapāṭavādibhyo'nubhāvaṃ vā nijāśraye /\nsañcāriṇaṃ vā janayan sāttvikaṃ vā sa jāyate //",
+     "",
+     ""
+    ],
+    [
+     "5.25",
+     "उद्दीपनविभावेभ्यः स्मृतिहेतौ पटीयसि ।\nअनुबन्धोऽनुभावादेरनुबन्धोऽस्य कथ्यते ॥",
+     "uddīpanavibhāvebhyaḥ smṛtihetau paṭīyasi /\nanubandho'nubhāvāderanubandho'sya kathyate //",
+     "",
+     ""
+    ],
+    [
+     "5.26",
+     "विभावस्यानुभावस्य सात्त्विकव्यभिचारिणोः ।\nसंयोगे तस्य निष्पत्तिमात्रं निष्पत्तिरुच्यते ॥",
+     "vibhāvasyānubhāvasya sāttvikavyabhicāriṇoḥ /\nsaṃyoge tasya niṣpattimātraṃ niṣpattirucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.27",
+     "विषयाश्रयसंस्कारगुणप्रकृतिपाटवैः ।\nदीपनातिशयैश्चास्य प्रकर्षः पुष्टिरुच्यते ॥",
+     "viṣayāśrayasaṃskāraguṇaprakṛtipāṭavaiḥ /\ndīpanātiśayaiścāsya prakarṣaḥ puṣṭirucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.28",
+     "तुल्यकालबलोत्पत्तिहेतौ भावान्तरोदये ।\nसंसर्गस्तस्य यस्तेन सङ्करः स निगद्यते ॥",
+     "tulyakālabalotpattihetau bhāvāntarodaye /\nsaṃsargastasya yastena saṅkaraḥ sa nigadyate //",
+     "",
+     ""
+    ],
+    [
+     "5.29",
+     "रसान्तरतिरस्कारादन्यद्रागाच्च तस्य यः ।\nभवत्यपचयो वृद्धेस्तद्ध्रासं तं प्रचक्षते ॥",
+     "rasāntaratiraskārādanyadrāgācca tasya yaḥ /\nbhavatyapacayo vṛddhestaddhrāsaṃ taṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "5.30",
+     "हीनपात्रेषु तिर्यक्षु नायकप्रतियोगिषु ।\nगौणेष्वेव पदार्थेषु तमाभासं विजानते ॥",
+     "hīnapātreṣu tiryakṣu nāyakapratiyogiṣu /\ngauṇeṣveva padārtheṣu tamābhāsaṃ vijānate //",
+     "",
+     ""
+    ],
+    [
+     "5.31",
+     "बलवत्सूपजातेषु प्रतिकूलेषु हेतुषु ।\nसर्वात्मना समुच्छेदः प्रशमस्तस्य वर्ण्यते ॥",
+     "balavatsūpajāteṣu pratikūleṣu hetuṣu /\nsarvātmanā samucchedaḥ praśamastasya varṇyate //",
+     "",
+     ""
+    ],
+    [
+     "5.32",
+     "आश्रयात्प्रकृतेर्वापि संस्कारस्थैर्यतोऽपि वा ।\nयोऽस्यात्यन्तमनुच्छेदः स शेष इति शब्द्यते ॥",
+     "āśrayātprakṛtervāpi saṃskārasthairyato'pi vā /\nyo'syātyantamanucchedaḥ sa śeṣa iti śabdyate //",
+     "",
+     ""
+    ],
+    [
+     "5.33",
+     "शृङ्गाराद्या रसा ये च ये च शान्तोद्धतादयः ।\nये च रत्यादिभेदास्तान्विशेषानस्य मन्वते ॥",
+     "śṛṅgārādyā rasā ye ca ye ca śāntoddhatādayaḥ /\nye ca ratyādibhedāstānviśeṣānasya manvate //",
+     "",
+     ""
+    ],
+    [
+     "5.34",
+     "विभावश्चानुभावश्च सञ्चारी चाश्रयश्च यः ।\nये च लीलादयो यूनां परिशेषः स कीर्त्यते ॥",
+     "vibhāvaścānubhāvaśca sañcārī cāśrayaśca yaḥ /\nye ca līlādayo yūnāṃ pariśeṣaḥ sa kīrtyate //",
+     "",
+     ""
+    ],
+    [
+     "5.35",
+     "आश्रयो यस्य रत्यादिः प्रेमादेरुपजायते ।\nविषयो यत्र योषादौ सोऽस्य जन्माधिगच्छति ॥",
+     "āśrayo yasya ratyādiḥ premāderupajāyate /\nviṣayo yatra yoṣādau so'sya janmādhigacchati //",
+     "",
+     ""
+    ],
+    [
+     "5.36",
+     "आलम्बनविभावः स ज्ञानकारणमुच्यते ।\nतेनादरादिरूपेण संस्कारस्तस्य जायते ॥",
+     "ālambanavibhāvaḥ sa jñānakāraṇamucyate /\ntenādarādirūpeṇa saṃskārastasya jāyate //",
+     "",
+     ""
+    ],
+    [
+     "5.37",
+     "आदृतः पटुरभ्यस्त आश्रयादेर्गुणेन सः ।\nतत्प्रबोधाय माल्यर्तुचन्दनेन्दूदयादयः ॥",
+     "ādṛtaḥ paṭurabhyasta āśrayāderguṇena saḥ /\ntatprabodhāya mālyartucandanendūdayādayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.38",
+     "उद्दीपनविभावास्ते स तैः स्मरति वाञ्छति ।\nद्वेष्टि प्रयततेऽवैति मन्यते वक्ति चेष्टते ॥",
+     "uddīpanavibhāvāste sa taiḥ smarati vāñchati /\ndveṣṭi prayatate'vaiti manyate vakti ceṣṭate //",
+     "",
+     ""
+    ],
+    [
+     "5.39",
+     "तेऽनुभावास्तदा ये स्युः स्वेदरोमोद्गमादयः ।\nहर्षामर्षादयो ये च ज्ञेयाः सञ्चारिणोऽत्र ते ॥",
+     "te'nubhāvāstadā ye syuḥ svedaromodgamādayaḥ /\nharṣāmarṣādayo ye ca jñeyāḥ sañcāriṇo'tra te //",
+     "",
+     ""
+    ],
+    [
+     "5.40",
+     "स्मृतीच्छायत्नजन्मानो मनोवाक्कायसंश्रयाः ।\nविलासा ये वरस्त्रीणां ज्ञेया लीलादयस्तु ते ॥",
+     "smṛtīcchāyatnajanmāno manovākkāyasaṃśrayāḥ /\nvilāsā ye varastrīṇāṃ jñeyā līlādayastu te //",
+     "",
+     ""
+    ],
+    [
+     "5.41",
+     "लीला विलासो विच्छित्तिर्विभ्रमः किलकिञ्चितम् ।\nमोट्टायितं कुट्टमितं विव्वोको ललितं तथा ॥",
+     "līlā vilāso vicchittirvibhramaḥ kilakiñcitam /\nmoṭṭāyitaṃ kuṭṭamitaṃ vivvoko lalitaṃ tathā //",
+     "",
+     ""
+    ],
+    [
+     "5.42",
+     "विहृतं क्रीडितं केलिरिति स्त्रीणां स्वभावजाः ।\nहेलाहावादयश्चान्ये ज्ञेयाः स्त्रीपुंसयोरपि ॥",
+     "vihṛtaṃ krīḍitaṃ keliriti strīṇāṃ svabhāvajāḥ /\nhelāhāvādayaścānye jñeyāḥ strīpuṃsayorapi //",
+     "",
+     ""
+    ],
+    [
+     "5.43",
+     "उपसङ्ख्यानमेतेषामनुभावेषु मन्वते ।\nपश्चाद्भावानुभूतिभ्यां स्मरणाद्यनुभाववत् ॥",
+     "upasaṅkhyānameteṣāmanubhāveṣu manvate /\npaścādbhāvānubhūtibhyāṃ smaraṇādyanubhāvavat //",
+     "",
+     ""
+    ],
+    [
+     "5.44",
+     "स्मृत्यादयोऽनुभावाश्च भावाः सञ्चारिणश्च ये ।\nनाट्येषु क्रियमाणास्ते नटैरभिनयाः स्मृताः ॥",
+     "smṛtyādayo'nubhāvāśca bhāvāḥ sañcāriṇaśca ye /\nnāṭyeṣu kriyamāṇāste naṭairabhinayāḥ smṛtāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.45",
+     "भावो यदा रतिर्नाम प्रकर्षमधिगच्छति ।\nनाधिगच्छति चाभीष्टं विप्रलम्भस्तदोच्यते ॥",
+     "bhāvo yadā ratirnāma prakarṣamadhigacchati /\nnādhigacchati cābhīṣṭaṃ vipralambhastadocyate //",
+     "",
+     ""
+    ],
+    [
+     "5.46",
+     "पूर्वानुरागो मानश्च प्रवासः करुणश्च सः ।\nपुरुषस्त्रीप्रकाण्डेषु चतुः काण्डः प्रकाशते ॥",
+     "pūrvānurāgo mānaśca pravāsaḥ karuṇaśca saḥ /\npuruṣastrīprakāṇḍeṣu catuḥ kāṇḍaḥ prakāśate //",
+     "",
+     ""
+    ],
+    [
+     "5.47",
+     "प्रागसङ्गतयोर्यूनोरभिलाषः प्रवर्तते ।\nसङ्कल्परमणीयोऽनुरागः स प्राच्य उच्यते ॥",
+     "prāgasaṅgatayoryūnorabhilāṣaḥ pravartate /\nsaṅkalparamaṇīyo'nurāgaḥ sa prācya ucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.48",
+     "अहेरिव गतिः प्रेम्णः स्वभावकुटिलेति सः ।\nअहेतोर्मेति नेत्युक्तेर्हेतोर्वा मान उच्यते ॥",
+     "aheriva gatiḥ premṇaḥ svabhāvakuṭileti saḥ /\nahetormeti netyukterhetorvā māna ucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.49",
+     "देशान्तरादिभिर्यूनोर्व्यवधानं चिराय यत् ।\nनवेऽनुरागे प्रौढे वा प्रवासः सोऽभिधीयते ॥",
+     "deśāntarādibhiryūnorvyavadhānaṃ cirāya yat /\nnave'nurāge prauḍhe vā pravāsaḥ so'bhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "5.50",
+     "लोकान्तरगते यूनि वल्लभे वल्लभा यदा ।\nभृशं दुः खायते दीनो करुणः स तदोच्यते ॥",
+     "lokāntaragate yūni vallabhe vallabhā yadā /\nbhṛśaṃ duḥ khāyate dīno karuṇaḥ sa tadocyate //",
+     "",
+     ""
+    ],
+    [
+     "5.51",
+     "रतिरेवेष्टसम्प्राप्तौ पुष्टः सम्भोग उच्यते ।\nसोऽपि पूर्वानुरागादेरानन्तर्याच्चतुर्विधः ॥",
+     "ratireveṣṭasamprāptau puṣṭaḥ sambhoga ucyate /\nso'pi pūrvānurāgāderānantaryāccaturvidhaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.52",
+     "न विना विप्रलम्भेन सम्भोगः पुष्टिमश्नुते ।\nकषायिते हि वस्त्रादौ भूयान्नागोऽनुषज्यते ॥",
+     "na vinā vipralambhena sambhogaḥ puṣṭimaśnute /\nkaṣāyite hi vastrādau bhūyānnāgo'nuṣajyate //",
+     "",
+     ""
+    ],
+    [
+     "5.53",
+     "स्त्रीपुंसयोर्विप्रलम्भे वैचित्त्याकल्पनादयः ।\nचेष्टाविशेषाः सम्भोगे चुम्बनालिङ्गनादयः ॥",
+     "strīpuṃsayorvipralambhe vaicittyākalpanādayaḥ /\nceṣṭāviśeṣāḥ sambhoge cumbanāliṅganādayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.54",
+     "विप्रलम्भेऽभियोगाद्यैः सम्भोगे साध्वसादिभिः ।\nमिथः परीक्षा याः प्रेम्णो निर्दिष्टास्ताः परीष्टयः ॥",
+     "vipralambhe'bhiyogādyaiḥ sambhoge sādhvasādibhiḥ /\nmithaḥ parīkṣā yāḥ premṇo nirdiṣṭāstāḥ parīṣṭayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.55",
+     "विप्रलम्भादिशब्दानां लोकसिद्धेषु वस्तुषु ।\nप्रकृत्यादिविभागेन विनिवेशा निरुक्तयः ॥",
+     "vipralambhādiśabdānāṃ lokasiddheṣu vastuṣu /\nprakṛtyādivibhāgena viniveśā niruktayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.56",
+     "संश्रुत्य विप्रलम्भार्थान्गृधिवञ्चयोः प्रलम्भने ।\nइत्यादिज्ञापकाज्ज्ञेयः प्रपूर्वो वञ्चने लभिः ॥",
+     "saṃśrutya vipralambhārthāngṛdhivañcayoḥ pralambhane /\nityādijñāpakājjñeyaḥ prapūrvo vañcane labhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.57",
+     "आदानं च प्रतिश्रुत्य विसंवादनमेव च ।\nकालस्य हरणं चाहुः प्रत्यादानं च वञ्चनम् ॥",
+     "ādānaṃ ca pratiśrutya visaṃvādanameva ca /\nkālasya haraṇaṃ cāhuḥ pratyādānaṃ ca vañcanam //",
+     "",
+     ""
+    ],
+    [
+     "5.58",
+     "पूर्वानुरागपूर्वेषु विप्रलम्भेषु तत्क्रमात् ।\nविशेषद्योतकेनेह व्युपसर्गेण सूच्यते ॥",
+     "pūrvānurāgapūrveṣu vipralambheṣu tatkramāt /\nviśeṣadyotakeneha vyupasargeṇa sūcyate //",
+     "",
+     ""
+    ],
+    [
+     "5.59",
+     "प्रतिश्रवो हि पूर्वानुरागे वक्रेक्षितादिभिः ।\nअभीष्टालिङ्गनादीनामदानं ह्रीभयादिभिः ॥",
+     "pratiśravo hi pūrvānurāge vakrekṣitādibhiḥ /\nabhīṣṭāliṅganādīnāmadānaṃ hrībhayādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.60",
+     "माने निवारणं तेषां विसंवादनमुच्यते ।\nअयथावत्प्रदानं वा व्यलीकस्मरणादिभिः ॥",
+     "māne nivāraṇaṃ teṣāṃ visaṃvādanamucyate /\nayathāvatpradānaṃ vā vyalīkasmaraṇādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.61",
+     "प्रावसे कालहरणं व्यक्तमेषां प्रतीयते ।\nप्रोष्यागतेष्विहैतानि कान्ताः कान्तेषु युञ्जते ॥",
+     "prāvase kālaharaṇaṃ vyaktameṣāṃ pratīyate /\nproṣyāgateṣvihaitāni kāntāḥ kānteṣu yuñjate //",
+     "",
+     ""
+    ],
+    [
+     "5.62",
+     "प्रत्यादानं पुनस्तेषां करुणे को न मन्यते ।\nस्वयं दत्तानि हि विधिस्तानि तत्रापकर्षति ॥",
+     "pratyādānaṃ punasteṣāṃ karuṇe ko na manyate /\nsvayaṃ dattāni hi vidhistāni tatrāpakarṣati //",
+     "",
+     ""
+    ],
+    [
+     "5.63",
+     "प्रलम्भेत्यत्र यदि वा वञ्चनामात्रवाचिनि ।\nविना समासे चतुराश्चतुरोऽर्थान्नियुञ्जते ॥",
+     "pralambhetyatra yadi vā vañcanāmātravācini /\nvinā samāse caturāścaturo'rthānniyuñjate //",
+     "",
+     ""
+    ],
+    [
+     "5.64",
+     "विविधश्च विरुद्धश्च व्याविद्धश्च क्रमेण सः ।\nविनिषिद्धश्च पूर्वानुरागादिषु विषज्यते ॥",
+     "vividhaśca viruddhaśca vyāviddhaśca krameṇa saḥ /\nviniṣiddhaśca pūrvānurāgādiṣu viṣajyate //",
+     "",
+     ""
+    ],
+    [
+     "5.65",
+     "पूर्वानुरागे विविधं वञ्चनं व्रीडितादिभिः ।\nमाने विरुद्धं तत्प्राहुः पुनरीर्ष्यायितादिभिः ॥",
+     "pūrvānurāge vividhaṃ vañcanaṃ vrīḍitādibhiḥ /\nmāne viruddhaṃ tatprāhuḥ punarīrṣyāyitādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.66",
+     "व्याविद्धं दीर्घकालत्वात्प्रवासे तत्प्रतीयते ।\nविनिषिद्धं तु करुणे करुणत्वेन गीयते ॥",
+     "vyāviddhaṃ dīrghakālatvātpravāse tatpratīyate /\nviniṣiddhaṃ tu karuṇe karuṇatvena gīyate //",
+     "",
+     ""
+    ],
+    [
+     "5.67",
+     "रागोऽनु सह पश्चाद्वानुरूपोऽनुगतोऽपि वा ।\nयूनोरपूर्वः पूर्वानुरागशब्देन शब्द्यते ॥",
+     "rāgo'nu saha paścādvānurūpo'nugato'pi vā /\nyūnorapūrvaḥ pūrvānurāgaśabdena śabdyate //",
+     "",
+     ""
+    ],
+    [
+     "5.68",
+     "राजते रञ्जतेर्वापि रागः करणभावयोः ।\nघञान्यत्कारके भावे नलोपेन नियम्यते ॥",
+     "rājate rañjatervāpi rāgaḥ karaṇabhāvayoḥ /\nghañānyatkārake bhāve nalopena niyamyate //",
+     "",
+     ""
+    ],
+    [
+     "5.69",
+     "मान्यते प्रेयसा येन यं प्रियत्वेन मन्यते ।\nमनुते वा मिमीते वा प्रेममानः स कथ्यते ॥",
+     "mānyate preyasā yena yaṃ priyatvena manyate /\nmanute vā mimīte vā premamānaḥ sa kathyate //",
+     "",
+     ""
+    ],
+    [
+     "5.70",
+     "महाभाष्यकृतः कोऽसावनुमान इति स्मृतेः ।\nल्युडन्तोऽपि न पुंलिङ्गो मानशब्दः प्रदुष्यति ॥",
+     "mahābhāṣyakṛtaḥ ko'sāvanumāna iti smṛteḥ /\nlyuḍanto'pi na puṃliṅgo mānaśabdaḥ praduṣyati //",
+     "",
+     ""
+    ],
+    [
+     "5.71",
+     "यत्राङ्गना युवानश्च वसते न वसन्ति च ।\nस प्रवासः प्रशब्देन प्रतीपार्थेन कथ्यते ॥",
+     "yatrāṅganā yuvānaśca vasate na vasanti ca /\nsa pravāsaḥ praśabdena pratīpārthena kathyate //",
+     "",
+     ""
+    ],
+    [
+     "5.72",
+     "चित्तोत्कण्ठादिभिश्चेतो भृशं वासयतीह यः ।\nप्रवासयति वा यूनः स प्रवासो निरुच्यते ॥",
+     "cittotkaṇṭhādibhiśceto bhṛśaṃ vāsayatīha yaḥ /\npravāsayati vā yūnaḥ sa pravāso nirucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.73",
+     "प्रपूर्वको वसिर्ज्ञेयः कारितान्तः प्रमापणे ।\nतूष्णीं प्रवासयेदेनमिति वृद्धानुशासनात् ॥",
+     "prapūrvako vasirjñeyaḥ kāritāntaḥ pramāpaṇe /\ntūṣṇīṃ pravāsayedenamiti vṛddhānuśāsanāt //",
+     "",
+     ""
+    ],
+    [
+     "5.74",
+     "अभूतोत्पादनायां कृञ् दृष्टः कुरु घटं यथा ।\nदृष्टश्चोच्चारणे चौरङ्कारमाक्रोशतीतिवत् ॥",
+     "abhūtotpādanāyāṃ kṛñ dṛṣṭaḥ kuru ghaṭaṃ yathā /\ndṛṣṭaścoccāraṇe cauraṅkāramākrośatītivat //",
+     "",
+     ""
+    ],
+    [
+     "5.75",
+     "दृष्टोऽवस्थापनेऽश्मानमितः कुरु यथोच्यते ।\nअभ्यञ्जनेऽपि च यथा पादौ मे सर्पिषा कुरु ॥",
+     "dṛṣṭo'vasthāpane'śmānamitaḥ kuru yathocyate /\nabhyañjane'pi ca yathā pādau me sarpiṣā kuru //",
+     "",
+     ""
+    ],
+    [
+     "5.76",
+     "मूर्च्छाविलापौ कुरुते कुरुते साहसे मनः ।\nकरोति चित्तं दुः खेन योऽसौ करुण उच्यते ॥",
+     "mūrcchāvilāpau kurute kurute sāhase manaḥ /\nkaroti cittaṃ duḥ khena yo'sau karuṇa ucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.77",
+     "भुजिः पालनकौटिल्याभ्यवहारानुभूतिषु ।\nभुनक्ति भुग्नो भुङ्क्तेऽन्नं भुङ्क्ते सुखमितीष्यते ॥",
+     "bhujiḥ pālanakauṭilyābhyavahārānubhūtiṣu /\nbhunakti bhugno bhuṅkte'nnaṃ bhuṅkte sukhamitīṣyate //",
+     "",
+     ""
+    ],
+    [
+     "5.78",
+     "समीचीनार्थसम्पूर्वात्ततो घञ्प्रत्यये सति ।\nभावे वा कारके वापि रूपं सम्भोग इष्यते ॥",
+     "samīcīnārthasampūrvāttato ghañpratyaye sati /\nbhāve vā kārake vāpi rūpaṃ sambhoga iṣyate //",
+     "",
+     ""
+    ],
+    [
+     "5.79",
+     "स पालनार्थः पूर्वानुरागानन्तर उच्यते ।\nउत्पन्ना हि रतिस्तस्मिन्नानुकूल्येन पाल्यते ॥",
+     "sa pālanārthaḥ pūrvānurāgānantara ucyate /\nutpannā hi ratistasminnānukūlyena pālyate //",
+     "",
+     ""
+    ],
+    [
+     "5.80",
+     "स मानानन्तरं प्राप्तः कौटिल्यार्थं विगाहते ।\nस्वतोऽपि कुटिलं प्रेम किं नु मानान्वये सति ॥",
+     "sa mānānantaraṃ prāptaḥ kauṭilyārthaṃ vigāhate /\nsvato'pi kuṭilaṃ prema kiṃ nu mānānvaye sati //",
+     "",
+     ""
+    ],
+    [
+     "5.81",
+     "प्रवासानन्तरे तस्याभ्यवहारार्थतेष्यते ।\nतत्र ह्युपोषितैरन्नमिव निर्विश्यते रतिः ॥",
+     "pravāsānantare tasyābhyavahārārthateṣyate /\ntatra hyupoṣitairannamiva nirviśyate ratiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.82",
+     "करुणानन्तरगतोऽनुभवार्थः स कथ्यते ।\nविस्त्रम्भवद्भिरस्मिन्हि सुखमेवानुभूयते ॥",
+     "karuṇānantaragato'nubhavārthaḥ sa kathyate /\nvistrambhavadbhirasminhi sukhamevānubhūyate //",
+     "",
+     ""
+    ],
+    [
+     "5.83",
+     "यदि वा भोग इत्यस्य सम्प्रयोगार्थवाचिनः ।\nसमा समासे चत्वारो विशेषास्तमुपासते ॥",
+     "yadi vā bhoga ityasya samprayogārthavācinaḥ /\nsamā samāse catvāro viśeṣāstamupāsate //",
+     "",
+     ""
+    ],
+    [
+     "5.84",
+     "स सङ्क्षिप्तोऽथ सङ्कीर्णः सम्पूर्णः सम्यगृद्धिमान् ।\nअनन्तरोपदिष्टेषु सम्भोगेषूपपद्यते ॥",
+     "sa saṅkṣipto'tha saṅkīrṇaḥ sampūrṇaḥ samyagṛddhimān /\nanantaropadiṣṭeṣu sambhogeṣūpapadyate //",
+     "",
+     ""
+    ],
+    [
+     "5.85",
+     "नवे हि सङ्गमे प्रायो युवानः साध्वसादिभिः ।\nसङ्क्षिपितानेव रत्यर्थमुपचारान्प्रयुञ्जते ॥",
+     "nave hi saṅgame prāyo yuvānaḥ sādhvasādibhiḥ /\nsaṅkṣipitāneva ratyarthamupacārānprayuñjate //",
+     "",
+     ""
+    ],
+    [
+     "5.86",
+     "मानस्यानन्तरे तेषां व्यलीकस्मरणादिभिः ।\nरोषशेषानुसन्धानात्सङ्करः केन वार्यते ॥",
+     "mānasyānantare teṣāṃ vyalīkasmaraṇādibhiḥ /\nroṣaśeṣānusandhānātsaṅkaraḥ kena vāryate //",
+     "",
+     ""
+    ],
+    [
+     "5.87",
+     "सम्पूर्णः पूर्णकामानां कामिनां प्रोष्यसङ्गमे ।\nउत्कण्ठितानां भूयिष्ठमुपयोगः प्रवर्तते ॥",
+     "sampūrṇaḥ pūrṇakāmānāṃ kāmināṃ proṣyasaṅgame /\nutkaṇṭhitānāṃ bhūyiṣṭhamupayogaḥ pravartate //",
+     "",
+     ""
+    ],
+    [
+     "5.88",
+     "प्रत्यागतेऽपि यत्रैषा रतिपुष्टिः प्रिये जने ।\nसा किमावर्ण्यते यूनां तत्रैव मृतजीविते ॥",
+     "pratyāgate'pi yatraiṣā ratipuṣṭiḥ priye jane /\nsā kimāvarṇyate yūnāṃ tatraiva mṛtajīvite //",
+     "",
+     ""
+    ],
+    [
+     "5.89",
+     "पूर्वानुरागः पूर्वाणां व्युत्पत्तिभिरुदाहृतः ।\nअनन्तराणां सर्वेषां तत्समासे निरुक्तयः ॥",
+     "pūrvānurāgaḥ pūrvāṇāṃ vyutpattibhirudāhṛtaḥ /\nanantarāṇāṃ sarveṣāṃ tatsamāse niruktayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.90",
+     "वृत्तिस्तत्राजहत्स्वार्था जहत्स्वार्थापि वर्तताम् ।\nप्रधानमनुपस्कृत्य न तदर्थो निवर्तते ॥",
+     "vṛttistatrājahatsvārthā jahatsvārthāpi vartatām /\npradhānamanupaskṛtya na tadartho nivartate //",
+     "",
+     ""
+    ],
+    [
+     "5.91",
+     "प्रथमानन्तरे वृत्तेरजहत्स्वार्थतेष्यते ।\nनात्यन्तमजहत्स्वार्थां तां मानानन्तरे विदुः ॥",
+     "prathamānantare vṛtterajahatsvārthateṣyate /\nnātyantamajahatsvārthāṃ tāṃ mānānantare viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.92",
+     "प्रवासानन्तरे त्वीषदजहत्स्वार्थतेष्यते ।\nकरुणार्थस्य गन्धोऽपि नास्त्येव तदनन्तरे ॥",
+     "pravāsānantare tvīṣadajahatsvārthateṣyate /\nkaruṇārthasya gandho'pi nāstyeva tadanantare //",
+     "",
+     ""
+    ],
+    [
+     "5.93",
+     "अष्टमीचन्द्रकः कुन्दचतुर्थी सुवसन्तकः ।\nआन्दोलनचतुर्थ्येकशाल्मली मदनोत्सवः ॥",
+     "aṣṭamīcandrakaḥ kundacaturthī suvasantakaḥ /\nāndolanacaturthyekaśālmalī madanotsavaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.94",
+     "उदकक्ष्वेडिकाशोकोत्तंसिका चूतभञ्जिका ।\nपुष्पावचायिका चूतलतिका भूतमातृका ॥",
+     "udakakṣveḍikāśokottaṃsikā cūtabhañjikā /\npuṣpāvacāyikā cūtalatikā bhūtamātṛkā //",
+     "",
+     ""
+    ],
+    [
+     "5.95",
+     "कदम्बयुद्धानि नवपत्रिका बिसखादिका ।\nशक्रार्चा कौमुदी यक्षरात्रिरभ्यूषखादिका ॥",
+     "kadambayuddhāni navapatrikā bisakhādikā /\nśakrārcā kaumudī yakṣarātrirabhyūṣakhādikā //",
+     "",
+     ""
+    ],
+    [
+     "5.96",
+     "नवेक्षुभक्षिका तोयक्रीडा प्रेक्षादिदर्शनम् ।\nद्यूतानि मधुपानं च प्रकीर्णानीति जानते ॥",
+     "navekṣubhakṣikā toyakrīḍā prekṣādidarśanam /\ndyūtāni madhupānaṃ ca prakīrṇānīti jānate //",
+     "",
+     ""
+    ],
+    [
+     "5.97",
+     "नित्यो नैमित्तिकश्चान्यः सामान्योऽन्यो विशेषवान् ।\nप्रच्छन्नोऽन्यः प्रकाशोऽन्यः कृत्रिमाकृत्रिमावुभौ ॥",
+     "nityo naimittikaścānyaḥ sāmānyo'nyo viśeṣavān /\npracchanno'nyaḥ prakāśo'nyaḥ kṛtrimākṛtrimāvubhau //",
+     "",
+     ""
+    ],
+    [
+     "5.98",
+     "सहजाहार्यनामानौ परौ यौवनजोऽपरः ।\nविस्त्रम्भजश्च प्रेमाणो द्वादशैते महर्द्धयः ॥",
+     "sahajāhāryanāmānau parau yauvanajo'paraḥ /\nvistrambhajaśca premāṇo dvādaśaite maharddhayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.99",
+     "चक्षुः प्रीतिर्मनः सङ्गः सङ्कल्पोत्पत्तिसन्ततिः ।\nप्रलापो जागरः कार्श्यमरतिर्विषयान्तरे ॥",
+     "cakṣuḥ prītirmanaḥ saṅgaḥ saṅkalpotpattisantatiḥ /\npralāpo jāgaraḥ kārśyamaratirviṣayāntare //",
+     "",
+     ""
+    ],
+    [
+     "5.100",
+     "लज्जाविसर्जनं व्याधिरुन्मादो मूर्च्छनं मुहुः ।\nमरणं चेति विज्ञेयाः क्रमेण प्रेमपुष्टयः ॥",
+     "lajjāvisarjanaṃ vyādhirunmādo mūrcchanaṃ muhuḥ /\nmaraṇaṃ ceti vijñeyāḥ krameṇa premapuṣṭayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.101",
+     "नायकः प्रतिपूर्वोऽसावुपपूर्वोऽनुनायकः ।\nनायिका प्रतिपूर्वासावुपपूर्वानुनायिका ॥",
+     "nāyakaḥ pratipūrvo'sāvupapūrvo'nunāyakaḥ /\nnāyikā pratipūrvāsāvupapūrvānunāyikā //",
+     "",
+     ""
+    ],
+    [
+     "5.102",
+     "नायिकानायकाभासावुभयाभास इत्यपि ।\nतिर्यक्षु च तदाभास इति द्वादश नायकाः ॥",
+     "nāyikānāyakābhāsāvubhayābhāsa ityapi /\ntiryakṣu ca tadābhāsa iti dvādaśa nāyakāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.103",
+     "तेषु सर्वगुणोपेतः कथाव्यापि च नायकः ।\nअन्यायवांस्तदुच्छेद्य उद्धतः प्रतिनायकः ॥",
+     "teṣu sarvaguṇopetaḥ kathāvyāpi ca nāyakaḥ /\nanyāyavāṃstaducchedya uddhataḥ pratināyakaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.104",
+     "ततः कैश्चिद्गुणैर्हीनः पूज्यश्चैवोपनायकः ।\nसमो न्यूनोऽपि वा तस्य कनीयाननुनायकः ॥",
+     "tataḥ kaiścidguṇairhīnaḥ pūjyaścaivopanāyakaḥ /\nsamo nyūno'pi vā tasya kanīyānanunāyakaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.105",
+     "स्यात्कथाव्यापिनी सर्वगुणयुक्ता च नायिका ।\nहेतुरीर्ष्यायितादीनां सपत्नी प्रतिनायिका ॥",
+     "syātkathāvyāpinī sarvaguṇayuktā ca nāyikā /\nheturīrṣyāyitādīnāṃ sapatnī pratināyikā //",
+     "",
+     ""
+    ],
+    [
+     "5.106",
+     "ततः कैश्चिद्गुणैर्हीना पूज्या चैवोपनायिका ।\nसमा न्यूनापि वा किञ्चित्कनीयस्यनुनायिका ॥",
+     "tataḥ kaiścidguṇairhīnā pūjyā caivopanāyikā /\nsamā nyūnāpi vā kiñcitkanīyasyanunāyikā //",
+     "",
+     ""
+    ],
+    [
+     "5.107",
+     "तदाभासास्तथैव स्युर्भेदाश्चैषां गुणादिभिः ।\nनायकस्तत्र गुणत उत्तमो मध्यमोऽधमः ॥",
+     "tadābhāsāstathaiva syurbhedāścaiṣāṃ guṇādibhiḥ /\nnāyakastatra guṇata uttamo madhyamo'dhamaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.108",
+     "प्रकृतेः सात्त्विकः स स्याद्राजसस्तामसस्तथा ।\nसाधारणोऽनन्यजातिः स विज्ञेयः परिग्रहात् ॥",
+     "prakṛteḥ sāttvikaḥ sa syādrājasastāmasastathā /\nsādhāraṇo'nanyajātiḥ sa vijñeyaḥ parigrahāt //",
+     "",
+     ""
+    ],
+    [
+     "5.109",
+     "उद्धतो ललितः शान्त उदात्तो धैर्यवृत्तितः ।\nशठो धृष्टोऽनुकूलश्च दक्षिणश्च प्रवृत्तितः ॥",
+     "uddhato lalitaḥ śānta udātto dhairyavṛttitaḥ /\nśaṭho dhṛṣṭo'nukūlaśca dakṣiṇaśca pravṛttitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.110",
+     "गुणतो नायिकापि स्यादुत्तमा मध्यमाधमा ।\nमुग्धा मध्या प्रगल्भा च वयसा कौशलेन वा ॥",
+     "guṇato nāyikāpi syāduttamā madhyamādhamā /\nmugdhā madhyā pragalbhā ca vayasā kauśalena vā //",
+     "",
+     ""
+    ],
+    [
+     "5.111",
+     "धीराधीरा च धैर्येण स्वान्यदीयापरिग्रहात् ।\nऊढानूढोपयमनात्क्रमाज्ज्येष्ठा कनीयसी ॥",
+     "dhīrādhīrā ca dhairyeṇa svānyadīyāparigrahāt /\nūḍhānūḍhopayamanātkramājjyeṣṭhā kanīyasī //",
+     "",
+     ""
+    ],
+    [
+     "5.112",
+     "मानर्द्धेरुद्धतोदात्ता शान्ता च ललिता च सा ।\nसामान्या च पुनर्भूश्च स्वैरिणी चेति वृत्तितः ॥",
+     "mānarddheruddhatodāttā śāntā ca lalitā ca sā /\nsāmānyā ca punarbhūśca svairiṇī ceti vṛttitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.113",
+     "आजीवतस्तु गणिका रूपाजीवा विलासिनी ।\nअवस्थातोऽपराश्चाष्टौ विज्ञेयाः खण्डितादयः ॥",
+     "ājīvatastu gaṇikā rūpājīvā vilāsinī /\navasthāto'parāścāṣṭau vijñeyāḥ khaṇḍitādayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.114",
+     "निद्राकुलितताम्राक्षो नारीनखविभूषितः ।\nप्रातरेति प्रियो यस्याः कुतश्चित्सेह खण्डिता ॥",
+     "nidrākulitatāmrākṣo nārīnakhavibhūṣitaḥ /\nprātareti priyo yasyāḥ kutaścitseha khaṇḍitā //",
+     "",
+     ""
+    ],
+    [
+     "5.115",
+     "चाटुकारमपि प्राणनाथं कोपादपास्य या ।\nपश्चात्तापमवाप्नोति कलहान्तरिता तु सा ॥",
+     "cāṭukāramapi prāṇanāthaṃ kopādapāsya yā /\npaścāttāpamavāpnoti kalahāntaritā tu sā //",
+     "",
+     ""
+    ],
+    [
+     "5.116",
+     "दूतीमहरहः प्रेष्य कृत्वा सङ्केतकं क्वचित् ।\nयस्या न मिलितः प्रेयान्विप्रलब्धेति तां विदुः ॥",
+     "dūtīmaharahaḥ preṣya kṛtvā saṅketakaṃ kvacit /\nyasyā na militaḥ preyānvipralabdheti tāṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.117",
+     "सा तु वासकसज्जा स्यात्सज्जिते वासवेश्मनि ।\nप्रियमास्तीर्णपर्यङ्का भूषिता या प्रतीक्षते ॥",
+     "sā tu vāsakasajjā syātsajjite vāsaveśmani /\npriyamāstīrṇaparyaṅkā bhūṣitā yā pratīkṣate //",
+     "",
+     ""
+    ],
+    [
+     "5.118",
+     "स्वाधीनपतिका सा तु यस्याः पार्श्वं न मुञ्चति ।\nप्रियश्चित्ररतक्रीडासुखास्वादनलोलुपः ॥",
+     "svādhīnapatikā sā tu yasyāḥ pārśvaṃ na muñcati /\npriyaścitraratakrīḍāsukhāsvādanalolupaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.119",
+     "पुष्पेषुपीडिता कान्तं याति या साभिसारिका ।\nप्रियो देशान्तरे यस्याः सा तु प्रोषितभर्तृका ॥",
+     "puṣpeṣupīḍitā kāntaṃ yāti yā sābhisārikā /\npriyo deśāntare yasyāḥ sā tu proṣitabhartṛkā //",
+     "",
+     ""
+    ],
+    [
+     "5.120",
+     "यस्याः समुचितेऽप्यह्नि प्रवासी नैति वल्लभः ।\nविरहोत्कण्ठिता सा तु द्वात्रिंशदिति नायिकाः ॥",
+     "yasyāḥ samucite'pyahni pravāsī naiti vallabhaḥ /\nvirahotkaṇṭhitā sā tu dvātriṃśaditi nāyikāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.121",
+     "हीनपात्राणि शेषाणि पीठमर्दो विदूषकः ।\nविटचेटौ पताकाश्च सख्यश्चैषां परिग्रहः ॥",
+     "hīnapātrāṇi śeṣāṇi pīṭhamardo vidūṣakaḥ /\nviṭaceṭau patākāśca sakhyaścaiṣāṃ parigrahaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.122",
+     "महाकुलीनतौदार्ये महाभाग्यं कृतज्ञता ।\nरूपयौवनवैदग्ध्यशीलंसौभाग्यसम्पदः ॥",
+     "mahākulīnataudārye mahābhāgyaṃ kṛtajñatā /\nrūpayauvanavaidagdhyaśīlaṃsaubhāgyasampadaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.123",
+     "मानितोदारवाक्यत्वमदरिद्रानुरागिता ।\nद्वादशेति गुणानाहुर्नायकेष्वाभिगामिकान् ॥",
+     "mānitodāravākyatvamadaridrānurāgitā /\ndvādaśeti guṇānāhurnāyakeṣvābhigāmikān //",
+     "",
+     ""
+    ],
+    [
+     "5.124",
+     "मृद्वीकानालिकेराम्रपाकाद्याः पाकभक्तयः ।\nनीलीकुसुम्भमञ्जिष्ठारागाद्या रागभक्तयः ॥",
+     "mṛdvīkānālikerāmrapākādyāḥ pākabhaktayaḥ /\nnīlīkusumbhamañjiṣṭhārāgādyā rāgabhaktayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.125",
+     "अन्तर्व्याजबहिर्व्याजनिर्व्याजा व्याजभक्तयः ।\nधर्मार्थकामोदर्कश्च प्रेमसूदर्कभक्तयः ॥",
+     "antarvyājabahirvyājanirvyājā vyājabhaktayaḥ /\ndharmārthakāmodarkaśca premasūdarkabhaktayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.126",
+     "वाक्यवच्च प्रबन्धेषु रसालङ्कारसङ्करान् ।\nनिवेशयन्त्यनौचित्यपरीहारेण सूरयः ॥",
+     "vākyavacca prabandheṣu rasālaṅkārasaṅkarān /\nniveśayantyanaucityaparīhāreṇa sūrayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.127",
+     "चतुर्वृत्त्यङ्गसम्पन्नं चतुरोदात्तनायकम् ।\nचतुर्वर्गफलं को न प्रबन्धं बान्धवीयति ॥",
+     "caturvṛttyaṅgasampannaṃ caturodāttanāyakam /\ncaturvargaphalaṃ ko na prabandhaṃ bāndhavīyati //",
+     "",
+     ""
+    ],
+    [
+     "5.128",
+     "मुखं प्रतिमुखं गर्भोऽवमर्शश्च मनीषिभिः ।\nस्मृतानिर्वहणं चेति प्रबन्धे पञ्च सन्धयः ॥",
+     "mukhaṃ pratimukhaṃ garbho'vamarśaśca manīṣibhiḥ /\nsmṛtānirvahaṇaṃ ceti prabandhe pañca sandhayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.129",
+     "अविस्तृतमसङ्क्षिप्तं श्रव्यवृत्तं सुगन्धि च ।\nभिन्नसर्गान्तवृत्तं च काव्यं लोकोऽभिनन्दति ॥",
+     "avistṛtamasaṅkṣiptaṃ śravyavṛttaṃ sugandhi ca /\nbhinnasargāntavṛttaṃ ca kāvyaṃ loko'bhinandati //",
+     "",
+     ""
+    ],
+    [
+     "5.130",
+     "पुरोपवनराष्ट्रादिसमुद्राश्रमवर्णनैः ।\nदेशसम्पत्प्रबन्धस्य रसोत्कर्षाय कल्पते ॥",
+     "puropavanarāṣṭrādisamudrāśramavarṇanaiḥ /\ndeśasampatprabandhasya rasotkarṣāya kalpate //",
+     "",
+     ""
+    ],
+    [
+     "5.131",
+     "ऋतुरात्रिन्दिवार्केन्दूदयास्तमयकीर्तनैः ।\nकालः काव्येषु सम्पन्नो रसपुष्टिं नियच्छति ॥",
+     "ṛturātrindivārkendūdayāstamayakīrtanaiḥ /\nkālaḥ kāvyeṣu sampanno rasapuṣṭiṃ niyacchati //",
+     "",
+     ""
+    ],
+    [
+     "5.132",
+     "राजकन्याकुमारस्त्रीसेनासेनाङ्गभङ्गिभिः ।\nपात्राणां वर्णनं काव्ये रसस्त्रोतोऽधितिष्ठति ॥",
+     "rājakanyākumārastrīsenāsenāṅgabhaṅgibhiḥ /\npātrāṇāṃ varṇanaṃ kāvye rasastroto'dhitiṣṭhati //",
+     "",
+     ""
+    ],
+    [
+     "5.133",
+     "उद्यानसलिलक्रीडामधुपानरतोत्सवाः ।\nविप्रलम्भा विवाहाश्च चेष्टाः काव्ये रसावहाः ॥",
+     "udyānasalilakrīḍāmadhupānaratotsavāḥ /\nvipralambhā vivāhāśca ceṣṭāḥ kāvye rasāvahāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.134",
+     "मन्त्रदूतप्रयाणाजिनायकाभ्युदयादिभिः ।\nपुष्टिः पुरुषकारस्य रसं काव्येषु वर्षति ॥",
+     "mantradūtaprayāṇājināyakābhyudayādibhiḥ /\npuṣṭiḥ puruṣakārasya rasaṃ kāvyeṣu varṣati //",
+     "",
+     ""
+    ],
+    [
+     "5.135",
+     "नावर्णनं नगर्यादेर्दोषाय विदुषां मतम् ।\nयदि शैलर्तुरात्र्यादेर्वर्णनेनैव तुष्यति ॥",
+     "nāvarṇanaṃ nagaryāderdoṣāya viduṣāṃ matam /\nyadi śailarturātryādervarṇanenaiva tuṣyati //",
+     "",
+     ""
+    ],
+    [
+     "5.136",
+     "गुणतः प्रागुपन्यस्य नायकं तेन विद्विषाम् ।\nनिराकरणमित्येष मार्गः प्रकृतिसुन्दरः ॥",
+     "guṇataḥ prāgupanyasya nāyakaṃ tena vidviṣām /\nnirākaraṇamityeṣa mārgaḥ prakṛtisundaraḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.137",
+     "वंशवीर्यश्रुतादीनि वर्णयित्वा रिपोरपि ।\nतज्जयान्नायकोत्कर्षकथनं च धिनोति नः ॥",
+     "vaṃśavīryaśrutādīni varṇayitvā riporapi /\ntajjayānnāyakotkarṣakathanaṃ ca dhinoti naḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.138",
+     "मनोनुकूलेष्वर्थेषु सुखसंवेदनं रतिः ।\nअसम्प्रयोगविषया सैव प्रीतिर्निगद्यते ॥",
+     "manonukūleṣvartheṣu sukhasaṃvedanaṃ ratiḥ /\nasamprayogaviṣayā saiva prītirnigadyate //",
+     "",
+     ""
+    ],
+    [
+     "5.139",
+     "न्यङ्गव्रीडादिभिश्चेतोविकारो हास उच्यते ।\nशोकश्चित्तस्य वैधुर्यमभीष्टविरहादिभिः ॥",
+     "nyaṅgavrīḍādibhiścetovikāro hāsa ucyate /\nśokaścittasya vaidhuryamabhīṣṭavirahādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.140",
+     "प्रतिकूलेषु तैक्ष्ण्यस्य प्रबोधः क्रोध उच्यते ।\nकार्यारम्भेषु संरम्भः स्थेयानुत्साह इष्यते ॥",
+     "pratikūleṣu taikṣṇyasya prabodhaḥ krodha ucyate /\nkāryārambheṣu saṃrambhaḥ stheyānutsāha iṣyate //",
+     "",
+     ""
+    ],
+    [
+     "5.141",
+     "भयं चित्तस्य वैक्लव्यं रौद्रादिजनितं विदुः ।\nजुगुप्सा गर्हणार्थानां दोषसन्दर्शनादिभिः ॥",
+     "bhayaṃ cittasya vaiklavyaṃ raudrādijanitaṃ viduḥ /\njugupsā garhaṇārthānāṃ doṣasandarśanādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.142",
+     "विस्मयश्चित्तविस्तारः पदार्थातिशयादिभिः ।\nस्तम्भश्चेष्टाप्रतीघातो भयरागामयादिभिः ॥",
+     "vismayaścittavistāraḥ padārthātiśayādibhiḥ /\nstambhaśceṣṭāpratīghāto bhayarāgāmayādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.143",
+     "हर्षाद्भुतभयादिभ्यो रोमाञ्चो रोमविक्रिया ।\nमदप्रमदपीडादेर्वैस्वर्यं गद्गदं विदुः ।\nवपुर्जलोद्गमः स्वेदो रतिघर्मश्रमादिभिः ॥",
+     "harṣādbhutabhayādibhyo romāñco romavikriyā /\nmadapramadapīḍādervaisvaryaṃ gadgadaṃ viduḥ /\nvapurjalodgamaḥ svedo ratigharmaśramādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.144",
+     "रागरोषभयादिभ्यः कम्पो गात्रस्य वेपथुः ।\nविषादमदरोषादेर्वर्णान्यत्वं विवर्णता ॥",
+     "rāgaroṣabhayādibhyaḥ kampo gātrasya vepathuḥ /\nviṣādamadaroṣādervarṇānyatvaṃ vivarṇatā //",
+     "",
+     ""
+    ],
+    [
+     "5.145",
+     "अश्रु नेत्रोद्गतं वारि दुः खशोकप्रहर्षजम् ।\nप्रलयस्तीव्रदुः खादेरिन्द्रियास्तमयो मतः ॥",
+     "aśru netrodgataṃ vāri duḥ khaśokapraharṣajam /\npralayastīvraduḥ khāderindriyāstamayo mataḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.146",
+     "स्मृतिः पूर्वानुभूतार्थविषयं ज्ञानमुच्यते ॥",
+     "smṛtiḥ pūrvānubhūtārthaviṣayaṃ jñānamucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.147",
+     "ऊहो वितर्क इत्युक्तः पदार्थेषु यथामति ।\nउत्कण्ठेष्टानवाप्तौ योऽभिलाषः स्यात्तदाप्तये ॥",
+     "ūho vitarka ityuktaḥ padārtheṣu yathāmati /\nutkaṇṭheṣṭānavāptau yo'bhilāṣaḥ syāttadāptaye //",
+     "",
+     ""
+    ],
+    [
+     "5.148",
+     "प्रयत्नपूर्विकार्थेषु स्मृतिश्चिन्तेति चोच्यते ॥",
+     "prayatnapūrvikārtheṣu smṛtiścinteti cocyate //",
+     "",
+     ""
+    ],
+    [
+     "5.149",
+     "आत्मप्रकाशनपरा चेष्टा चपलतोच्यते ॥",
+     "ātmaprakāśanaparā ceṣṭā capalatocyate //",
+     "",
+     ""
+    ],
+    [
+     "5.150",
+     "गर्वोऽन्येषामवज्ञानमात्मसम्भावनादिभिः ॥",
+     "garvo'nyeṣāmavajñānamātmasambhāvanādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.151",
+     "अहेतुरनिवर्ती च स्नेहश्चित्तार्द्रता मता ।\nअभीष्टार्थस्य सम्प्राप्तौ स्पृहापर्याप्तता धृतिः ।\nचेतोनिमीलनं व्रीडान्यङ्गरागस्तवादिभिः ॥",
+     "aheturanivartī ca snehaścittārdratā matā /\nabhīṣṭārthasya samprāptau spṛhāparyāptatā dhṛtiḥ /\ncetonimīlanaṃ vrīḍānyaṅgarāgastavādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.152",
+     "अवहित्थं तु लज्जादेर्हर्षाद्याकारगोपनम् ॥",
+     "avahitthaṃ tu lajjāderharṣādyākāragopanam //",
+     "",
+     ""
+    ],
+    [
+     "5.153",
+     "सुखदुः खादिजनितो मोहश्चित्तस्य मूढता ।\nसंमोहानन्दसम्भेदो मदिरादिकृतो मदः ॥",
+     "sukhaduḥ khādijanito mohaścittasya mūḍhatā /\nsaṃmohānandasambhedo madirādikṛto madaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.154",
+     "मनः प्रसादो हर्षः स्यादिष्टावाप्तिस्तवादिभिः ।\nक्रोधः कृतापराधेषु स्थिरोऽमर्षत्वमश्नुते ॥",
+     "manaḥ prasādo harṣaḥ syādiṣṭāvāptistavādibhiḥ /\nkrodhaḥ kṛtāparādheṣu sthiro'marṣatvamaśnute //",
+     "",
+     ""
+    ],
+    [
+     "5.155",
+     "असूयान्यगुणर्द्धीनामौद्धत्यादसहिष्णुता ।\nईर्षामाहुः समानेषु मानदानाद्यमर्षणम् ॥",
+     "asūyānyaguṇarddhīnāmauddhatyādasahiṣṇutā /\nīrṣāmāhuḥ samāneṣu mānadānādyamarṣaṇam //",
+     "",
+     ""
+    ],
+    [
+     "5.156",
+     "विषादश्चेतसो ग्लानिरुपायाभावनाशयोः ।\nसत्त्वत्यागादनुत्कर्षो वाक्यादेर्दैन्यमुच्यते ॥",
+     "viṣādaścetaso glānirupāyābhāvanāśayoḥ /\nsattvatyāgādanutkarṣo vākyāderdainyamucyate //",
+     "",
+     ""
+    ],
+    [
+     "5.157",
+     "विदुर्वागदण्डपारुष्यमुग्रतामपकारिषु ।\nत्रासश्चित्तचमत्कार आकस्मिकभयादिभिः ॥",
+     "vidurvāgadaṇḍapāruṣyamugratāmapakāriṣu /\ntrāsaścittacamatkāra ākasmikabhayādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.158",
+     "अनिष्टाभ्यागमोत्प्रेक्षां शङ्कामाचक्षते बुधाः ।\nविरहादेर्मनस्तपः शरीरातङ्कदो गदः ॥",
+     "aniṣṭābhyāgamotprekṣāṃ śaṅkāmācakṣate budhāḥ /\nvirahādermanastapaḥ śarīrātaṅkado gadaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.159",
+     "बलस्यापचयो ग्लानिराधिव्याधिप्रकर्षभूः ।\nउत्कण्ठाहर्षशोकादेरुन्मादश्चित्तविप्लवः ॥",
+     "balasyāpacayo glānirādhivyādhiprakarṣabhūḥ /\nutkaṇṭhāharṣaśokāderunmādaścittaviplavaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.160",
+     "आदरातिशयाच्चेतस्यावेगः सम्भ्रमो मतः ।\nमनः शरीरयोः खेदः क्रियातिशयतः श्रमः ॥",
+     "ādarātiśayāccetasyāvegaḥ sambhramo mataḥ /\nmanaḥ śarīrayoḥ khedaḥ kriyātiśayataḥ śramaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.161",
+     "चित्तस्य खेदो निर्वेदस्तत्त्वज्ञानोदयादिभिः ।\nक्रियास्वपाटवं जाड्यं चिन्तोत्कण्ठाभयादिभिः ।\nक्रियाविद्वेष आलस्यं सुखसंविन्मदादिभिः ॥",
+     "cittasya khedo nirvedastattvajñānodayādibhiḥ /\nkriyāsvapāṭavaṃ jāḍyaṃ cintotkaṇṭhābhayādibhiḥ /\nkriyāvidveṣa ālasyaṃ sukhasaṃvinmadādibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.162",
+     "निद्रा व्यापारवैमुख्यमिन्द्रियाणां श्रमादिभिः ।\nनिद्रादिजनितं सुप्तमिन्द्रियादिनिमीलनम् ॥",
+     "nidrā vyāpāravaimukhyamindriyāṇāṃ śramādibhiḥ /\nnidrādijanitaṃ suptamindriyādinimīlanam //",
+     "",
+     ""
+    ],
+    [
+     "5.163",
+     "उक्ता भावादिभेदेन तेऽमी रत्यादयो रसाः ।\nअथैतेष्वेव केषाञ्चिद्विशेषानभिदध्महे ॥",
+     "uktā bhāvādibhedena te'mī ratyādayo rasāḥ /\nathaiteṣveva keṣāñcidviśeṣānabhidadhmahe //",
+     "",
+     ""
+    ],
+    [
+     "5.164",
+     "शृङ्गारवीरकरुणरौद्राद्भुतभयानकाः ।\nबीभत्सहास्यप्रेयांसः शान्तदान्तोद्धतारसाः ॥",
+     "śṛṅgāravīrakaruṇaraudrādbhutabhayānakāḥ /\nbībhatsahāsyapreyāṃsaḥ śāntadāntoddhatārasāḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.165",
+     "रतिर्निसर्गसंसर्गौपम्याध्यात्माभियोगजा ।\nसम्प्रयोगाभिमानोत्था विषयोत्था च कथ्यते ॥",
+     "ratirnisargasaṃsargaupamyādhyātmābhiyogajā /\nsamprayogābhimānotthā viṣayotthā ca kathyate //",
+     "",
+     ""
+    ],
+    [
+     "5.166",
+     "प्रीतिरप्येवमेव स्यान्न त्वस्यां साम्प्रयोगिकी ।\nआभ्यासिकी तु तत्स्थाने तदुदाहृतयो यथा ॥",
+     "prītirapyevameva syānna tvasyāṃ sāmprayogikī /\nābhyāsikī tu tatsthāne tadudāhṛtayo yathā //",
+     "",
+     ""
+    ],
+    [
+     "5.167",
+     "एवमन्येऽपि विज्ञेया रसभावादिसंश्रयाः ।\nविशेषाः प्राप्तकालोऽथ परिशेषो निदर्श्यते ॥",
+     "evamanye'pi vijñeyā rasabhāvādisaṃśrayāḥ /\nviśeṣāḥ prāptakālo'tha pariśeṣo nidarśyate //",
+     "",
+     ""
+    ],
+    [
+     "5.168",
+     "हेला हावश्च भावश्च व्याजो विस्त्रम्भभाषणम् ।\nचाटु प्रेमाभिसन्धानं परिहासः कुतूहलम् ॥",
+     "helā hāvaśca bhāvaśca vyājo vistrambhabhāṣaṇam /\ncāṭu premābhisandhānaṃ parihāsaḥ kutūhalam //",
+     "",
+     ""
+    ],
+    [
+     "5.169",
+     "चकितं चेति निर्दिष्टाश्चेष्टाः काश्चिद्विलासिनाम् ।\nशेषाणां विप्रलम्भादौ रूपमाविर्भविष्यति ॥",
+     "cakitaṃ ceti nirdiṣṭāśceṣṭāḥ kāścidvilāsinām /\nśeṣāṇāṃ vipralambhādau rūpamāvirbhaviṣyati //",
+     "",
+     ""
+    ],
+    [
+     "5.170",
+     "वैहासिकः क्रीडनको विश्वास्यश्च विदूषकः ।\nमान्यः कलत्रवान्भुक्तविभवो गुणवान्विटः ॥",
+     "vaihāsikaḥ krīḍanako viśvāsyaśca vidūṣakaḥ /\nmānyaḥ kalatravānbhuktavibhavo guṇavānviṭaḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.171",
+     "स्वात्मोपयोगिन्यन्योपयोगिन्यनुपयोगिनी ।\nपताकेत्यापताकेति प्रकरीति प्रकीर्त्यते ॥",
+     "svātmopayoginyanyopayoginyanupayoginī /\npatāketyāpatāketi prakarīti prakīrtyate //",
+     "",
+     ""
+    ],
+    [
+     "5.172",
+     "प्रेयः प्रियतराख्यानं रसवद् रसपेशलम् ।\nऊर्जस्वि रूढाहङ्कारं युक्तोत्कर्षं च तत्त्रयम् ॥",
+     "preyaḥ priyatarākhyānaṃ rasavad rasapeśalam /\nūrjasvi rūḍhāhaṅkāraṃ yuktotkarṣaṃ ca tattrayam //",
+     "",
+     ""
+    ],
+    [
+     "5.173",
+     "रसवन्ति हि वस्तूनि सालङ्काराणि कानिचित् ।\nएकेनैव प्रयत्नेन निर्वर्त्यन्ते महाकवेः ॥",
+     "rasavanti hi vastūni sālaṅkārāṇi kānicit /\nekenaiva prayatnena nirvartyante mahākaveḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.174",
+     "रसाक्षिप्ततया यस्य बन्धः शक्यक्रियो भवेत् ।\nअपृथग्यत्ननिर्वर्त्यः सोऽलङ्कारः प्रकृष्यते ॥",
+     "rasākṣiptatayā yasya bandhaḥ śakyakriyo bhavet /\napṛthagyatnanirvartyaḥ so'laṅkāraḥ prakṛṣyate //",
+     "",
+     ""
+    ],
+    [
+     "5.175",
+     "रसाभावादिविषयविवक्षाविरहे सति ।\nअलङ्कारनिबन्धो यः स कविभ्यो न रोचते ॥",
+     "rasābhāvādiviṣayavivakṣāvirahe sati /\nalaṅkāranibandho yaḥ sa kavibhyo na rocate //",
+     "",
+     ""
+    ],
+    [
+     "5.176",
+     "अङ्गाङ्गिभावावस्थानं सर्वेषां समकक्षता ।\nइत्यलङ्कारसंसृष्टेर्लक्षणीया द्वयी गतिः ॥",
+     "aṅgāṅgibhāvāvasthānaṃ sarveṣāṃ samakakṣatā /\nityalaṅkārasaṃsṛṣṭerlakṣaṇīyā dvayī gatiḥ //",
+     "",
+     ""
+    ],
+    [
+     "5.177",
+     "यथेन्दुरिव ते वक्रमिति कान्तिः प्रतीयते ।\nन तथा लिम्पतेर्लेपादन्यदत्र प्रतीयते ॥",
+     "yathenduriva te vakramiti kāntiḥ pratīyate /\nna tathā limpaterlepādanyadatra pratīyate //",
+     "",
+     ""
+    ],
+    [
+     "5.178",
+     "तदुपश्लेषणार्थोऽयं लिम्पतिर्ध्वान्तकर्तृकः ।\nवर्षणार्थश्च विद्वद्भिरुत्प्रेक्ष्यत इतीक्ष्यताम् ॥",
+     "tadupaśleṣaṇārtho'yaṃ limpatirdhvāntakartṛkaḥ /\nvarṣaṇārthaśca vidvadbhirutprekṣyata itīkṣyatām //",
+     "",
+     ""
+    ],
+    [
+     "5.179",
+     "मन्ये-शङ्के-ध्रुवं-प्रायो-नूनमित्येवमादिभिः ।\nउत्प्रेक्षा व्यज्यते शब्दैरिवशब्दोऽपि तादृशः ॥",
+     "manye-śaṅke-dhruvaṃ-prāyo-nūnamityevamādibhiḥ /\nutprekṣā vyajyate śabdairivaśabdo'pi tādṛśaḥ //",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
