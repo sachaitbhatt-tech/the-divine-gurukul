@@ -478,7 +478,7 @@ button.card:hover{transform:translateY(-3px)}
 .herbIntro{max-width:920px;color:var(--muted);line-height:1.75;font-size:1.02rem}
 .herbDisclaimer{background:linear-gradient(135deg,#d88a3222,#c5a15a18);border:1px solid #d88a3277;border-radius:16px;padding:16px 18px;line-height:1.7;margin:18px 0}
 .herbDisclaimer strong{color:var(--saffron)}
-.herbTools{display:grid;grid-template-columns:minmax(240px,2fr) repeat(3,minmax(150px,1fr)) auto;gap:10px;align-items:end;margin:20px 0 12px}
+.herbTools{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(162px,1.2fr) repeat(4,minmax(124px,1fr)) auto;gap:10px;align-items:end;margin:20px 0 12px}
 .herbTools label{display:grid;gap:6px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
 .herbTools .lightSearch{margin:0}
 .herbSelect{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;color:var(--ink);min-height:44px}
@@ -509,9 +509,11 @@ button.card:hover{transform:translateY(-3px)}
 .herbNames b,.propGrid b{line-height:1.5}
 .propGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 20px}
 .herbWarnBox{background:#8f1d1d;color:#fff;border-radius:16px;padding:16px 18px;line-height:1.7;margin:18px 0;font-weight:700}
+.herbSafetyBox{background:var(--card);border:1px solid var(--gold);border-left:5px solid var(--saffron);border-radius:16px;padding:15px 18px;line-height:1.7;margin:10px 0 18px;color:var(--ink)}
 .herbEvidence{background:#173d2c10;border:1px solid #173d2c2b;border-radius:16px;padding:15px 18px;line-height:1.7}
 @media(prefers-color-scheme:dark){.herbEvidence{background:#ffffff0d;border-color:#c5a15a44}}
 .herbRefs{color:var(--muted);line-height:1.7}
+@media(max-width:1200px){.herbTools{grid-template-columns:repeat(3,1fr)}.herbTools .herbSearchWrap{grid-column:1/-1}}
 @media(max-width:900px){.herbTools{grid-template-columns:1fr 1fr}.herbTools .herbSearchWrap{grid-column:1/-1}}
 @media(max-width:560px){.herbTools{grid-template-columns:1fr}.herbGrid{grid-template-columns:1fr}.herbDetailHead{flex-direction:column}.herbAlpha button{min-width:38px}}
 @media print{.herbTools,.herbAlpha,.herbClear{display:none!important}}
@@ -1030,6 +1032,29 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
  header .dgAuthBtn{padding:9px 11px;font-size:.85rem}
 }
 </style>
+<style id="dgDay4Nav">
+/* Day 4: mobile/app header must fit 360-430px — Sachait's phone screenshot
+   showed Login cut off at the right edge. Desktop (>=1024) untouched. */
+@media(max-width:860px){
+ header{gap:5px;padding:8px}
+ header .brand{flex:0 1 auto;min-width:0;gap:6px}
+ header .brand svg{width:30px;height:30px}
+ header .brand b{font-size:.8rem;letter-spacing:.02em;white-space:nowrap}
+ header .brand small{display:none}
+ header .searchBtn{flex:none;min-width:40px;width:40px;height:40px;min-height:40px;padding:0;justify-content:center}
+ header .searchBtn span,header .searchBtn kbd{display:none}
+ header .lang{flex:none;margin-left:auto;padding:2px 3px;min-height:40px}
+ header .lang>span{display:none}
+ header .lang select{width:52px;max-width:52px;font-size:.84rem}
+ header .dgAuthBtn{flex:none;white-space:nowrap;padding:8px 10px;font-size:.84rem;min-height:40px}
+ header .burger{flex:none;width:40px;height:40px;min-height:40px}
+}
+@media(max-width:380px){
+ header .brand b{font-size:.74rem}
+ header .lang select{width:46px;max-width:46px}
+ header .dgAuthBtn{padding:8px 8px}
+}
+</style>
 </head><body>
 <div id="dgSplash" aria-hidden="true"><div class="dgSplashIn"><img src="/assets/img/ff90cafe6d39a5bc61da.png" alt="" width="96" height="96"><div class="dgSplashName">The Divine Gurukul</div><div class="dgSplashTag">ज्ञानं परमं बलम्</div><div class="dgSplashBar"><i></i></div></div></div>
 <script>setTimeout(function(){var s=document.getElementById("dgSplash");if(s&&!document.documentElement.classList.contains("appReady")){s.classList.add("done");setTimeout(function(){if(s.parentNode)s.remove()},520)}},12000)</script>
@@ -1129,6 +1154,8 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <label><span data-i18n="herbCatLabel">Category</span><select class="herbSelect" id="herbCat"></select></label>
 <label><span data-i18n="herbDoshaLabel">Dosha traditionally pacified</span><select class="herbSelect" id="herbDosha"></select></label>
 <label><span data-i18n="herbPartLabel">Part traditionally used</span><select class="herbSelect" id="herbPart"></select></label>
+<label><span data-i18n="herbViryaLabel">Virya</span><select class="herbSelect" id="herbVirya"></select></label>
+<label><span data-i18n="herbRasaLabel">Rasa</span><select class="herbSelect" id="herbRasa"></select></label>
 <button class="herbClear" id="herbClear" type="button" data-i18n="herbClear">Clear filters</button>
 </div>
 <div class="herbAlpha" id="herbAlpha" aria-label="Alphabetical index"></div>
@@ -1466,16 +1493,21 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Lecture reader"><div class="sheet" id="sheet"></div><div class="readTools sheetTools" role="group" aria-label="Reading text size"><button type="button" data-font="-1" aria-label="Smaller text">A−</button><button type="button" data-font="0" aria-label="Default text size">A</button><button type="button" data-font="1" aria-label="Larger text">A+</button></div></div>
 <div class="reader" id="herbReader" role="dialog" aria-modal="true" aria-label="Aushadhi entry"><div class="sheet herbSheet" id="herbSheet"></div></div>
 <div class="herbLightbox" id="herbLightbox" role="dialog" aria-modal="true" aria-label="Aushadhi photograph"><div class="herbLbIn" id="herbLbIn"></div></div>
-<script defer src="/assets/app/part-01.js?v=20261215f"></script>
+<!-- Day 4: part-01 defines $/lang/I used by the sync chunks below; it must
+     NOT be deferred or their first render dies ($ is not defined) and
+     Lectures/Library/Ayurveda/Courses sections stay empty. -->
+<script src="/assets/app/part-01.js?v=20261215l"></script>
 <!-- Baked UI translations for languages beyond English/Hindi load lazily from assets/lang-ui.js when such a language is chosen. -->
 <script src="assets/chunk-01.js?v=20261215f"></script>
-<script defer src="/assets/app/part-02.js?v=20261215f"></script>
+<!-- Day 4: part-02 defines CHAPTERS/HERBS/VEDAS/LIBRARY used by chunk-04;
+     deferring it left Scriptures/Library/Aushadhi empty. -->
+<script src="/assets/app/part-02.js?v=20261215l"></script>
 <script src="assets/chunk-02.js?v=20261215f"></script>
 <script src="assets/chunk-03.js?v=20261215f"></script>
 
-<script src="assets/chunk-04.js?v=20261215f"></script>
+<script src="assets/chunk-04.js?v=20261215l"></script>
 <script defer src="/assets/app/part-03.js?v=20261215i"></script>
-<script src="assets/chunk-05.js?v=20261215k"></script>
+<script src="assets/chunk-05.js?v=20261215m"></script>
 <script src="assets/chunk-06.js?v=20261215f"></script>
 <script src="assets/chunk-07.js?v=20261215f"></script>
 <script>
@@ -1613,7 +1645,7 @@ if(location.hash==='#photo-credits'){var pc=document.getElementById('photoCredit
 @media(prefers-reduced-motion:reduce){.dg68BreathCircle{transition:none}}
 </style>
 
-<script src="assets/chunk-09.js?v=20261215f"></script><script src="assets/chunk-10.js?v=20261215f"></script><script src="assets/chunk-11.js?v=20261215f"></script>
+<script src="assets/chunk-09.js?v=20261215f"></script><script src="assets/chunk-10.js?v=20261215f"></script><script src="assets/chunk-11.js?v=20261215l"></script>
 
 <style>
 
@@ -2395,4 +2427,36 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
 <div id="dgOfflinePill" role="status"></div>
 <div id="dgAppHome"></div>
 <script src="assets/chunk-30.js?v=20261215f"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){var t=document.body.innerText;});</script></body></html>
+<script>document.addEventListener("DOMContentLoaded",function(){var t=document.body.innerText;});</script>
+<script>
+/* Day 4 navigation: compact mobile header labels, distinct Scripture-tab
+   menu entries, install prompt never covering the footer. */
+(function(){
+  var brandB=document.querySelector('header .brand b');
+  var langSel=document.getElementById('langSel');
+  var enOpt=langSel?langSel.querySelector('option[value="en"]'):null;
+  function compactHeader(){
+    var mobile=window.innerWidth<=860;
+    if(brandB)brandB.textContent=mobile?'Divine Gurukul':'The Divine Gurukul';
+    if(enOpt)enOpt.textContent=mobile?'Eng':'English';
+  }
+  compactHeader();
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(compactHeader,120)});
+
+  /* Mobile-menu Scripture entries already deep-link their tabs
+     (part-06 data-dg911-tab -> setTab); verified Day 4, no change needed. */
+
+  /* Install prompt: reserve space so it never covers footer links. */
+  var banner=document.getElementById('dgInstall');
+  var footer=document.querySelector('footer');
+  if(banner&&footer&&window.MutationObserver){
+    var basePad=parseInt(getComputedStyle(footer).paddingBottom,10)||44;
+    function fitFooter(){
+      var shown=banner.classList.contains('show')&&!banner.hidden;
+      footer.style.paddingBottom=shown?(basePad+banner.offsetHeight+26)+'px':'';
+    }
+    new MutationObserver(fitFooter).observe(banner,{attributes:true,attributeFilter:['class','hidden']});
+    fitFooter();
+  }
+})();
+</script></body></html>
