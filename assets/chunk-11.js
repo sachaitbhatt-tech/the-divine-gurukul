@@ -698,6 +698,35 @@ var HERB_ALIASES={
  "Snuhi":"thuhar sehund","Bhallataka":"bhilava"
 };
 var herbFavOnly=false,herbToxicOnly=false;
+var herbVirya="all",herbRasa="all";
+var HERB_VIRYA_OPTS=[["Sheeta","शीत"],["Ushna","उष्ण"]];
+var HERB_RASA_OPTS=[["Madhura","मधुर"],["Amla","अम्ल"],["Lavana","लवण"],["Katu","कटु"],["Tikta","तिक्त"],["Kashaya","कषाय"]];
+function herbViryaTokens(h){return String((h&&h.virya)||"").split(/[^A-Za-z]+/).filter(Boolean)}
+function herbViryaMatch(h,v){return !v||v==="all"||herbViryaTokens(h).indexOf(v)>-1}
+function herbRasaTokens(h){return String((h&&h.rasa)||"").split(",").map(function(s){return s.trim()}).filter(Boolean)}
+function herbRasaMatch(h,v){return !v||v==="all"||herbRasaTokens(h).indexOf(v)>-1}
+function dgHerbViryaRasaControls(){
+ var vSel=$("#herbVirya"),rSel=$("#herbRasa");
+ if(vSel){
+  vSel.innerHTML='<option value="all">'+esc(hu("all"))+" ("+HERBS.length+")</option>"+HERB_VIRYA_OPTS.map(function(o){
+   var n=HERBS.filter(function(h){return herbViryaMatch(h,o[0])}).length;
+   return '<option value="'+o[0]+'">'+esc(T(o[0],o[1]))+" ("+n+")</option>"}).join("");
+  vSel.value=herbVirya;
+ }
+ if(rSel){
+  rSel.innerHTML='<option value="all">'+esc(hu("all"))+" ("+HERBS.length+")</option>"+HERB_RASA_OPTS.map(function(o){
+   var n=HERBS.filter(function(h){return herbRasaMatch(h,o[0])}).length;
+   return '<option value="'+o[0]+'">'+esc(T(o[0],o[1]))+" ("+n+")</option>"}).join("");
+  rSel.value=herbRasa;
+ }
+}
+(function(){
+ var vSel=$("#herbVirya"),rSel=$("#herbRasa");
+ if(vSel&&!vSel.dataset.dgBound){vSel.dataset.dgBound="1";vSel.addEventListener("change",function(){herbVirya=this.value;herbLimit=24;renderHerbs()})}
+ if(rSel&&!rSel.dataset.dgBound){rSel.dataset.dgBound="1";rSel.addEventListener("change",function(){herbRasa=this.value;herbLimit=24;renderHerbs()})}
+ var clr=$("#herbClear");
+ if(clr&&!clr.dataset.dgBound){clr.dataset.dgBound="1";clr.addEventListener("click",function(){herbVirya="all";herbRasa="all";var v=$("#herbVirya"),r=$("#herbRasa");if(v)v.value="all";if(r)r.value="all";if(typeof clearHerbFilters==="function")clearHerbFilters()})}
+})();
 function herbScore(h,q){
  var tokens=fold(q).split(" ").filter(Boolean);
  if(!tokens.length)return 0;
@@ -728,6 +757,7 @@ if(typeof herbHay==="function"){
 if(typeof renderHerbs==="function"){
  renderHerbs=function(){
   renderHerbControls();
+  dgHerbViryaRasaControls();
   var q=($("#herbSearch").value||"").trim();
   var scored=[];
   herbSorted().forEach(function(x){
@@ -735,6 +765,8 @@ if(typeof renderHerbs==="function"){
    if(herbCat!=="all"&&h.cat!==herbCat)return;
    if(herbDosha!=="all"&&h.dosha.indexOf(herbDosha)<0)return;
    if(herbPart!=="all"&&h.parts.indexOf(herbPart)<0)return;
+   if(!herbViryaMatch(h,herbVirya))return;
+   if(!herbRasaMatch(h,herbRasa))return;
    if(herbLetter!=="all"&&h.n.charAt(0).toUpperCase()!==herbLetter)return;
    if(herbFavOnly&&!(typeof favHerbs!=="undefined"&&favHerbs[x.i]))return;
    if(herbToxicOnly&&!h.toxic)return;
@@ -760,6 +792,7 @@ if(typeof renderHerbs==="function"){
     +'<p class="herbMeta"><b>'+esc(h.hi)+"</b> · "+esc(h.en)+" · "+esc(h.fam)+"</p>"
     +"<p>"+esc(L(h.u))+"</p>"
     +'<p class="herbMeta"><b>'+esc(hu("part"))+":</b> "+esc(herbPartsText(h))+"<br><b>"+esc(hu("doshaPac"))+":</b> "+esc(herbDoshaText(h))+"</p>"
+    +'<p class="herbMeta"><b>'+esc(T("Virya","वीर्य"))+":</b> "+esc(h.virya)+" · <b>"+esc(T("Rasa","रस"))+":</b> "+esc(h.rasa)+"</p>"
     +'<span class="herbOpen">'+esc(hu("open"))+"</span></button>";
   }).join(""):"<p>"+t("noResults")+"</p>";
   dg68HerbChips();
@@ -780,7 +813,7 @@ function dg68HerbChips(){
      return '<button type="button" class="dg68Chip" onclick="dg68HerbSearch(\''+n+'\')" aria-label="'+esc(T("Search for ","खोजें: ")+n)+'">'+esc(n)+"</button>";
    }).join("");
 }
-if(typeof clearHerbFilters==="function"){var _clearHerbFilters=clearHerbFilters;clearHerbFilters=function(){herbFavOnly=false;herbToxicOnly=false;_clearHerbFilters()}}
+if(typeof clearHerbFilters==="function"){var _clearHerbFilters=clearHerbFilters;clearHerbFilters=function(){herbFavOnly=false;herbToxicOnly=false;herbVirya="all";herbRasa="all";var _v=$("#herbVirya"),_r=$("#herbRasa");if(_v)_v.value="all";if(_r)_r.value="all";_clearHerbFilters()}}
 window.dg68HerbFav=function(){herbFavOnly=!herbFavOnly;herbLimit=24;renderHerbs()};
 window.dg68HerbToxic=function(){herbToxicOnly=!herbToxicOnly;herbLimit=24;renderHerbs()};
 window.dg68HerbSearch=function(n){var i=$("#herbSearch");if(i)i.value=n;herbLimit=24;renderHerbs()};
