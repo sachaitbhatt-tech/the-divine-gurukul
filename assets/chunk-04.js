@@ -345,11 +345,13 @@ if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined){
 
 
 var EG={
- en:{fav:'♡ Save for this visit',faved:'♥ Saved for this visit',copy:'⧉ Copy text',copied:'Copied ✓',related:'Read or listen next',visit:'Your Gurukul visit',visitNote:'Small steps, daily. Progress here is for this visit only.',lecturesDone:'lectures completed',herbsSeen:'aushadhis explored',booksOpened:'granthas opened',quizResult:'⧉ Copy my quiz result',continueNext:'Continue your journey'},
- hi:{fav:'♡ इस यात्रा के लिए सहेजें',faved:'♥ इस यात्रा के लिए सहेजा गया',copy:'⧉ पाठ कॉपी करें',copied:'कॉपी हो गया ✓',related:'इसके बाद यह पढ़ें / सुनें',visit:'आपकी गुरुकुल यात्रा',visitNote:'छोटे कदम, रोज़। यह प्रगति केवल इस यात्रा के लिए है।',lecturesDone:'व्याख्यान पूर्ण',herbsSeen:'औषधियाँ देखीं',booksOpened:'ग्रंथ खोले',quizResult:'⧉ मेरा प्रश्नोत्तरी परिणाम कॉपी करें',continueNext:'अपनी यात्रा जारी रखें'}
+ en:{fav:'♡ Save',faved:'♥ Saved',copy:'⧉ Copy text',copied:'Copied ✓',related:'Read or listen next',visit:'Your Gurukul visit',visitNote:'Small steps, daily. Progress here is for this visit only.',lecturesDone:'lectures completed',herbsSeen:'aushadhis explored',booksOpened:'granthas opened',quizResult:'⧉ Copy my quiz result',continueNext:'Continue your journey'},
+ hi:{fav:'♡ सहेजें',faved:'♥ सहेजा गया',copy:'⧉ पाठ कॉपी करें',copied:'कॉपी हो गया ✓',related:'इसके बाद यह पढ़ें / सुनें',visit:'आपकी गुरुकुल यात्रा',visitNote:'छोटे कदम, रोज़। यह प्रगति केवल इस यात्रा के लिए है।',lecturesDone:'व्याख्यान पूर्ण',herbsSeen:'औषधियाँ देखीं',booksOpened:'ग्रंथ खोले',quizResult:'⧉ मेरा प्रश्नोत्तरी परिणाम कॉपी करें',continueNext:'अपनी यात्रा जारी रखें'}
 };
 function eg(k){var u=dgUIT(EG.en[k]);if(u)return u;var d=EG[lang]||EG.en;return d[k]||EG.en[k]||k}
-var favBooks={},favHerbs={},visitHerbs={},visitBooks={};
+var favBooks=(window.__dgSavedFavs&&typeof window.__dgSavedFavs==='object')?Object.assign({},window.__dgSavedFavs):{},favHerbs={},visitHerbs={},visitBooks={};
+/* Restore opened-book marks from saved reading progress. */
+if(typeof bookVisitOrder!=='undefined')bookVisitOrder.forEach(function(id){visitBooks[id]=1});
 function copyText(txt,btn){
  function doneCopy(){if(btn){var old=btn.textContent;btn.textContent=eg('copied');setTimeout(function(){btn.textContent=old},1800)}}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(doneCopy).catch(function(){fallbackCopy(txt);doneCopy()})}
@@ -365,7 +367,7 @@ function copyHerb(i,btn){var h=HERBS[i];if(!h)return;
  copyText(h.n+' · '+h.sa+' ('+h.s+')\n'+L(h.u)+'\n— The Divine Gurukul · Aushadhi Encyclopedia (educational only, not medical advice)',btn)}
 function copyBook(id,btn){var b=BOOKS.filter(function(x){return x.id===id})[0];if(!b)return;
  copyText(L(b.t)+' · '+b.dev+'\n'+L(b.about)+'\n— The Divine Gurukul',btn)}
-function toggleFavBook(id){favBooks[id]=!favBooks[id];renderBooks();if(curBook&&curBook.id===id)renderBookReader()}
+function toggleFavBook(id){favBooks[id]=!favBooks[id];if(typeof dgSaveReading==='function')dgSaveReading();renderBooks();if(curBook&&curBook.id===id)renderBookReader()}
 function toggleFavHerb(i){favHerbs[i]=!favHerbs[i];renderHerbDetail()}
 function relatedLecturesHTML(l){
  var rel=LECTURES.filter(function(x){return x.id!==l.id&&x.cat===l.cat}).slice(0,3);

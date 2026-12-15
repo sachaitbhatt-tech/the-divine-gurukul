@@ -2,7 +2,7 @@
 
 function bk(id,cat,glyph,color,en,hi,dev,aEn,aHi,ch,full){return{id:id,cat:cat,glyph:glyph,color:color,t:{en:en,hi:hi},dev:dev,about:{en:aEn,hi:aHi},ch:ch,full:!!full}}
 /* About this grantha — original editorial introductions for the
-   ten most-read granthas (2026-12-15 content-quality stage).
+   most-read granthas (2026-12-15 content-quality stages; batch 3 added Samaveda, Yajurveda, Atharvaveda, Brihadaranyaka, Chandogya, Markandeya, Garuda, Sushruta, Devi Mahatmyam, Vishnu Sahasranamam).
    Written for this Gurukul; no copied text. Other books keep
    their existing about line through the same block. */
 var GRANTHA_INTROS={
@@ -126,6 +126,66 @@ en:["The Hanuman Chalisa is forty chaupais that India carries in its pocket and 
 hi:["हनुमान चालीसा चालीस चौपाइयाँ हैं जिन्हें भारत अपनी जेब और स्मृति में रखता है। रामचरितमानस के कवि तुलसीदास हनुमान की स्तुति पहले बल के लिए नहीं, उनके गुणों के क्रम के लिए करते हैं: ज्ञान के सागर, राम के दूत, वह सेवक जिसकी शक्ति पूर्णतः दूसरे के लिए है। इसीलिए यह स्तोत्र भक्ति जितना भय और कठिनाई में भी पढ़ा जाता है — यह उस सत्ता का स्मरण है जिसके लिए कोई बाधा अंतिम नहीं थी, क्योंकि कोई कार्य उसका अपना नहीं था।",
 "यहाँ संपूर्ण पारंपरिक पाठ लिप्यंतरण और सार-अर्थ सहित है, दैनिक पाठ हेतु विभाजित। पूरे को दौड़कर पढ़ने के बजाय सप्ताह में कुछ चौपाइयाँ सीखें; दूसरे माह तक स्तोत्र आपका हो जाएगा। जिन हनुमान की ये पंक्तियाँ स्तुति करती हैं, उनसे मिलने हेतु साथ में सुन्दरकाण्ड पढ़ें।"],
 src:{en:"Source note: complete traditional text, two opening dohas and forty chaupais, in the commonly recited version; regional variants in wording exist. Meaning is given as a summary.",hi:"स्रोत-टिप्पणी: संपूर्ण पारंपरिक पाठ, दो आरंभिक दोहे और चालीस चौपाइयाँ, प्रचलित पाठ में; शब्दों में क्षेत्रीय भिन्नता मिलती है। अर्थ सार-रूप में दिया है।"}},
+'samaveda':{rel:['rigveda','up-chandogya','yajurveda'],
+en:["The Samaveda is the Veda that sings. Most of its verses come from the Rigveda, but here they are no longer only words to be recited — they are melodies to be carried on the breath, stretched, turned and ornamented by the udgata priest at the sacrifice. Tradition calls it the root of Indian music, and the claim is easy to hear: before raga and tala had names, this book was already teaching India that sound, held with discipline, becomes prayer.",
+"This Gurukul presents a guided selection, honestly labelled, rather than the complete Samhita. Read these hymns aloud if you can, slowly, and let the Chandogya Upanishad — the Samaveda's own Upanishad, kept here complete — explain what the chanters believed they were doing when they sang Om."],
+hi:["सामवेद वह वेद है जो गाता है। इसके अधिकांश मंत्र ऋग्वेद से आए हैं, पर यहाँ वे केवल पाठ किए जाने वाले शब्द नहीं — यज्ञ में उद्गाता द्वारा श्वास पर वहन की जाने वाली, खींची, मोड़ी और अलंकृत की जाने वाली धुनें हैं। परंपरा इसे भारतीय संगीत की जड़ कहती है, और यह दावा सुनना सरल है: राग और ताल के नाम पड़ने से पहले ही यह ग्रंथ भारत को सिखा रहा था कि अनुशासन से धारण किया गया नाद प्रार्थना बन जाता है।",
+"यह गुरुकुल संपूर्ण संहिता के स्थान पर मार्गदर्शित चयन प्रस्तुत करता है, स्पष्ट रूप से चिह्नित। हो सके तो इन सूक्तों को सस्वर, धीरे पढ़ें, और छान्दोग्य उपनिषद को — सामवेद के अपने उपनिषद को, जो यहाँ संपूर्ण है — समझाने दें कि गायक ॐ गाते समय स्वयं को क्या करता मानते थे।"],
+src:{en:"Source note: guided selection, not yet the complete Samaveda Samhita. Selected hymns follow the received text; translation and explanation are study renderings prepared for this Gurukul.",hi:"स्रोत-टिप्पणी: मार्गदर्शित चयन, अभी संपूर्ण सामवेद संहिता नहीं। चुने सूक्त प्रचलित पाठ के अनुसार हैं; अनुवाद और व्याख्या इस गुरुकुल के लिए तैयार अध्ययन-अर्थ हैं।"}},
+'yajurveda':{rel:['rigveda','up-isha','up-brihadaranyaka'],
+en:["If the Rigveda praises and the Samaveda sings, the Yajurveda acts. It is the Veda of the yajna itself — the formulas spoken as the offering is made, joining hand, fire and intention into one precise gesture. Its prose is terse and practical, yet inside it India placed some of its most inward prayers: may my mind be of auspicious resolve; may we hear and see what is auspicious; and, in the fortieth chapter of the Shukla recension, the Isha Upanishad's vision that all this is enveloped by the Divine.",
+"This Gurukul presents a guided selection, honestly labelled, from a text that survives in two great recensions, Shukla and Krishna. Read it beside the Isha and Brihadaranyaka Upanishads kept here complete — both grow from this Veda's soil, and show ritual ripening into contemplation."],
+hi:["यदि ऋग्वेद स्तुति करता है और सामवेद गाता है, तो यजुर्वेद कर्म करता है। यह स्वयं यज्ञ का वेद है — आहुति देते समय बोले जाने वाले मंत्र, जो हाथ, अग्नि और संकल्प को एक सटीक भाव में जोड़ते हैं। इसका गद्य संक्षिप्त और व्यावहारिक है, फिर भी भारत ने इसमें अपनी कुछ अंतर्मुखी प्रार्थनाएँ रखीं: मेरा मन शुभ संकल्प वाला हो; हम शुभ सुनें और देखें; और शुक्ल शाखा के चालीसवें अध्याय में ईश उपनिषद की वह दृष्टि कि यह सब ईश्वर से व्याप्त है।",
+"यह गुरुकुल मार्गदर्शित चयन प्रस्तुत करता है, स्पष्ट रूप से चिह्नित, उस पाठ से जो दो महान शाखाओं, शुक्ल और कृष्ण, में जीवित है। इसे यहाँ संपूर्ण रखे ईश और बृहदारण्यक उपनिषदों के साथ पढ़ें — दोनों इसी वेद की भूमि से उगते हैं, और कर्मकाण्ड को चिंतन में पकता दिखाते हैं।"],
+src:{en:"Source note: guided selection, not yet the complete Yajurveda in either recension. Selected passages follow the received text; translation and explanation are study renderings prepared for this Gurukul.",hi:"स्रोत-टिप्पणी: मार्गदर्शित चयन, अभी किसी भी शाखा में संपूर्ण यजुर्वेद नहीं। चुने अंश प्रचलित पाठ के अनुसार हैं; अनुवाद और व्याख्या इस गुरुकुल के लिए तैयार अध्ययन-अर्थ हैं।"}},
+'atharvaveda':{rel:['rigveda','charaka','up-mundaka'],
+en:["The Atharvaveda is the Veda that comes home. Where the other three serve the great sacrifice, this fourth speaks to the household: healing herbs and protection from harm, harmony between spouses, the safety of cattle and crops, and — in the Prithvi Sukta — one of the oldest hymns of reverence for the earth as mother. It preserves the prayers of ordinary life, and with them early seeds of Ayurveda, which would later grow into the Charaka and Sushruta Samhitas kept in this Gurukul.",
+"This Gurukul presents a guided selection, honestly labelled, rather than the complete text of twenty kandas. Read it historically: its healing hymns are traditional knowledge to be understood, not remedies to be applied, and health decisions belong with qualified practitioners."],
+hi:["अथर्ववेद वह वेद है जो घर आता है। जहाँ अन्य तीन महान यज्ञ की सेवा करते हैं, यह चौथा गृहस्थ से बोलता है: औषधीय वनस्पतियाँ और हानि से रक्षा, दंपति के बीच सामंजस्य, पशु और फसल की सुरक्षा, और — पृथ्वी सूक्त में — पृथ्वी को माता मानने वाले प्राचीनतम गीतों में एक। यह सामान्य जीवन की प्रार्थनाएँ सुरक्षित रखता है, और उनके साथ आयुर्वेद के प्रारंभिक बीज, जो बाद में इस गुरुकुल में रखी चरक और सुश्रुत संहिताओं में विकसित हुए।",
+"यह गुरुकुल बीस काण्डों के संपूर्ण पाठ के स्थान पर मार्गदर्शित चयन प्रस्तुत करता है, स्पष्ट रूप से चिह्नित। इसे ऐतिहासिक दृष्टि से पढ़ें: इसके उपचार-सूक्त समझने के लिए पारंपरिक ज्ञान हैं, प्रयोग करने के उपचार नहीं, और स्वास्थ्य-निर्णय योग्य चिकित्सकों के पास रहने चाहिए।"],
+src:{en:"Source note: guided selection, not yet the complete Atharvaveda. Selected hymns follow the received text; translation and explanation are study renderings, and healing passages are presented for study only, not as medical advice.",hi:"स्रोत-टिप्पणी: मार्गदर्शित चयन, अभी संपूर्ण अथर्ववेद नहीं। चुने सूक्त प्रचलित पाठ के अनुसार हैं; अनुवाद और व्याख्या अध्ययन-अर्थ हैं, और उपचार-अंश केवल अध्ययन हेतु हैं, चिकित्सा सलाह नहीं।"}},
+'up-brihadaranyaka':{rel:['up-chandogya','up-isha','yajurveda'],
+en:["The Brihadaranyaka is the largest of the Upanishads and, for many readers, the greatest: a forest of dialogues in which the teaching is won by questioning. Yajnavalkya instructs his wife Maitreyi that the Self alone is dear for its own sake; Gargi, a woman philosopher, presses him in open assembly until he must ask her to pause; King Janaka learns what light a person walks by when sun, moon and fire have set. Through it runs the famous negation — neti neti, not this, not this — and the great affirmation aham brahmasmi, I am Brahman.",
+"Here the complete text stands in six adhyayas, mantra by mantra. It is long, and should be read as it was composed: one dialogue at a sitting, with time to argue. Come to it after the Isha and Katha; it will deepen everything they began."],
+hi:["बृहदारण्यक उपनिषदों में सबसे बड़ा है और, अनेक पाठकों के लिए, सबसे महान भी: संवादों का वन, जिसमें शिक्षा प्रश्न करके जीती जाती है। याज्ञवल्क्य अपनी पत्नी मैत्रेयी को सिखाते हैं कि आत्मा ही अपने लिए प्रिय है; गार्गी, एक विदुषी, खुली सभा में उनसे इतना प्रश्न करती हैं कि उन्हें रुकने को कहना पड़ता है; राजा जनक सीखते हैं कि सूर्य, चंद्र और अग्नि के अस्त होने पर मनुष्य किस ज्योति से चलता है। इसमें प्रसिद्ध निषेध चलता है — नेति नेति, यह नहीं, यह नहीं — और महान घोषणा अहं ब्रह्मास्मि, मैं ब्रह्म हूँ।",
+"यहाँ संपूर्ण पाठ छह अध्यायों में, मंत्र-दर-मंत्र है। यह लंबा है, और जैसे रचा गया वैसे पढ़ा जाना चाहिए: एक बैठक में एक संवाद, तर्क के समय सहित। ईश और कठ के बाद इस पर आएँ; उन्होंने जो आरंभ किया, यह उसे गहरा करेगा।"],
+src:{en:"Source note: complete text, 6 adhyayas and 442 mantras, from the Shukla Yajurveda. Sanskrit follows the received text; meaning adapted from a public-domain translation (Sacred Books of the East, 1884), with a 1921 public-domain translation where the earlier one omitted a passage.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, शुक्ल यजुर्वेद के 6 अध्याय और 442 मंत्र। संस्कृत प्रचलित पाठ के अनुसार है; अर्थ सार्वजनिक-डोमेन अनुवाद (Sacred Books of the East, 1884) से अनुकूलित है, जहाँ उसने अंश छोड़ा वहाँ 1921 का सार्वजनिक-डोमेन अनुवाद लिया गया है।"}},
+'up-chandogya':{rel:['samaveda','up-brihadaranyaka','up-isha'],
+en:["The Chandogya Upanishad belongs to the Samaveda, the Veda of song, and it begins where song begins: with Om, the udgitha, the high chant. From that syllable the text widens — the five fires through which beings travel, Shandilya's doctrine that the Self within the heart is greater than earth and sky, Satyakama's honesty rewarded, Narada learning that even all the Vedas are only a name until the Self is known. At its centre stands Uddalaka teaching his son Shvetaketu, again and again, the sentence India has never stopped repeating: tat tvam asi, that thou art.",
+"Here the complete text stands in eight prapathakas, mantra by mantra. Read the sixth prapathaka slowly first if you wish, then return to the beginning and let the chant carry the philosophy, as it was meant to."],
+hi:["छान्दोग्य उपनिषद सामवेद, गान के वेद, का है, और वहाँ से आरंभ होता है जहाँ गान आरंभ होता है: ॐ से, उद्गीथ से, उच्च गान से। उस अक्षर से पाठ फैलता है — पंचाग्नि जिनसे होकर प्राणी यात्रा करते हैं, शांडिल्य विद्या कि हृदय के भीतर आत्मा पृथ्वी और आकाश से बड़ा है, सत्यकाम की ईमानदारी का फल, नारद का यह सीखना कि आत्मा को जाने बिना सभी वेद केवल नाम हैं। इसके केंद्र में उद्दालक अपने पुत्र श्वेतकेतु को बार-बार वह वाक्य सिखाते हैं जिसे भारत ने दोहराना कभी नहीं छोड़ा: तत्त्वमसि, वह तुम हो।",
+"यहाँ संपूर्ण पाठ आठ प्रपाठकों में, मंत्र-दर-मंत्र है। चाहें तो पहले छठा प्रपाठक धीरे पढ़ें, फिर आरंभ पर लौटें और गान को दर्शन वहन करने दें, जैसा उसका अभिप्राय था।"],
+src:{en:"Source note: complete text, 8 prapathakas, 154 khandas and 631 mantras, from the Samaveda. Sanskrit follows the received text; meaning adapted from a public-domain translation (Sacred Books of the East, 1879), with a 1921 public-domain translation where the earlier one omitted a passage.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, सामवेद के 8 प्रपाठक, 154 खण्ड और 631 मंत्र। संस्कृत प्रचलित पाठ के अनुसार है; अर्थ सार्वजनिक-डोमेन अनुवाद (Sacred Books of the East, 1879) से अनुकूलित है, जहाँ उसने अंश छोड़ा वहाँ 1921 का सार्वजनिक-डोमेन अनुवाद लिया गया है।"}},
+'markandeya-purana':{rel:['devi-mahatmyam','devi-bhagavata','mahabharata'],
+en:["The Markandeya Purana opens with a debt to the Mahabharata: Jaimini has four questions the epic left him, and the birds of the Vindhya — who remember being sages — answer them. From that frame the Purana unfolds some of India's most loved stories: Harishchandra, who would not lie though it cost him kingdom, wife and son; Queen Madalasa teaching her sons freedom, and Alarka learning to rule; the creation and the fourteen manvantaras. And at its heart, adhyayas 81 to 93, stands the Devi Mahatmyam, the Durga Saptashati, in its original place.",
+"Here the complete text stands in 137 adhyayas, Sanskrit and transliteration verse by verse, meaning as a clearly labelled summary of each adhyaya. Read the frame first, then let the Saptashati be read in Navaratri as it has been for centuries."],
+hi:["मार्कण्डेय पुराण महाभारत के ऋण से खुलता है: जैमिनि के पास चार प्रश्न हैं जो महाकाव्य ने छोड़ दिए, और विन्ध्य के पक्षी — जिन्हें ऋषि होना स्मरण है — उनका उत्तर देते हैं। उस ढाँचे से पुराण भारत की कुछ प्रियतम कथाएँ खोलता है: हरिश्चन्द्र, जो राज्य, पत्नी और पुत्र खोकर भी झूठ नहीं बोले; रानी मदालसा अपने पुत्रों को मुक्ति सिखाती हुई, और अलर्क राज्य करना सीखता हुआ; सृष्टि और चौदह मन्वन्तर। और इसके हृदय में, अध्याय 81 से 93, देवीमाहात्म्य, दुर्गा सप्तशती, अपने मूल स्थान पर स्थित है।",
+"यहाँ संपूर्ण पाठ 137 अध्यायों में है, संस्कृत और लिप्यंतरण श्लोक-दर-श्लोक, अर्थ प्रत्येक अध्याय के स्पष्ट चिह्नित सार-रूप में। पहले ढाँचा पढ़ें, फिर सप्तशती को नवरात्रि में पढ़ें, जैसे शताब्दियों से पढ़ी जाती रही है।"],
+src:{en:"Source note: complete text, 137 adhyayas and 6,312 numbered verses in the numbering used here; the Purana's own reckoning and the traditional count differ, as the book's source note explains. Meaning is an adhyaya summary, not verse-by-verse translation.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 137 अध्याय और 6,312 क्रमांकित श्लोक; पुराण की अपनी गणना और पारंपरिक गणना भिन्न हैं, जैसा ग्रंथ की स्रोत-टिप्पणी समझाती है। अर्थ अध्याय-सार है, श्लोक-दर-श्लोक अनुवाद नहीं।"}},
+'garuda-purana':{rel:['vishnu-purana','bhagavata','vishnu-sahasranamam'],
+en:["The Garuda Purana is a whole library carried on Garuda's wings. Its Achara-kanda ranges over creation, worship, mantra, vastu, astrology, gems, pilgrimage places, law, medicine and yoga; its Brahma-kanda turns to philosophy. Most readers, though, know it for the Preta-kanda, where Krishna answers Garuda's questions about death, the journey after it, and the rites — shraddha, dana, remembrance — by which the living honour the dead. Read with respect, it is less a book of fear than a culture's long attempt to make death speakable and duty clear.",
+"Here the complete text stands in its three kandas, Sanskrit and transliteration verse by verse, meaning as a labelled summary of each adhyaya. Its statements about the afterlife are traditional teaching to be understood within that tradition, not claims this Gurukul asks you to accept."],
+hi:["गरुड पुराण गरुड के पंखों पर वहन किया गया पूरा ग्रन्थागार है। इसका आचारकाण्ड सृष्टि, पूजा, मंत्र, वास्तु, ज्योतिष, रत्न, तीर्थ, धर्म, चिकित्सा और योग तक फैला है; ब्रह्मकाण्ड दर्शन की ओर मुड़ता है। अधिकांश पाठक, तथापि, इसे प्रेतकाण्ड के लिए जानते हैं, जहाँ कृष्ण मृत्यु, उसके बाद की यात्रा, और उन संस्कारों — श्राद्ध, दान, स्मरण — पर गरुड के प्रश्नों का उत्तर देते हैं जिनसे जीवित मृतकों का सम्मान करते हैं। श्रद्धा से पढ़ने पर यह भय की पुस्तक से अधिक, मृत्यु को कथनीय और कर्तव्य को स्पष्ट बनाने का एक संस्कृति का दीर्घ प्रयास है।",
+"यहाँ संपूर्ण पाठ अपने तीन काण्डों में है, संस्कृत और लिप्यंतरण श्लोक-दर-श्लोक, अर्थ प्रत्येक अध्याय के चिह्नित सार-रूप में। परलोक संबंधी इसके कथन उस परंपरा के भीतर समझने के लिए पारंपरिक शिक्षा हैं, ऐसे दावे नहीं जिन्हें यह गुरुकुल आपसे स्वीकार करने को कहता है।"],
+src:{en:"Source note: complete text, 3 kandas, 318 adhyayas and 12,002 verses in the numbering used here. Meaning is an adhyaya summary, not verse-by-verse translation; Puranic recensions vary.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 3 काण्ड, 318 अध्याय और 12,002 श्लोक। अर्थ अध्याय-सार है, श्लोक-दर-श्लोक अनुवाद नहीं; पुराण-पाठ-परंपराएँ भिन्न हैं।"}},
+'sushruta':{rel:['charaka','ashtanga-hridaya','atharvaveda'],
+en:["The Sushruta Samhita is Ayurveda's great text of surgery, traditionally ascribed to Sushruta, who is said to have learned from Dhanvantari himself. Its definition of health is still quoted — balanced dosha, digestion and tissues, and a contented self, senses and mind. Around that centre it builds an exacting discipline: students practising on gourds and leather before touching a patient, over a hundred instruments described, anatomy, wound care, and equal attention to cleanliness, diet and aftercare. Read historically, it shows how seriously ancient India took trained hands.",
+"Here the complete text stands in six sthanas for study and cultural understanding. It is traditional knowledge, not medical advice: nothing here should be used to diagnose or treat illness, and health decisions belong with qualified practitioners."],
+hi:["सुश्रुत संहिता शल्यचिकित्सा का आयुर्वेद का महान ग्रंथ है, परंपरागत रूप से सुश्रुत को आरोपित, जिनके विषय में कहा जाता है कि उन्होंने स्वयं धन्वन्तरि से सीखा। इसकी स्वास्थ्य-परिभाषा आज भी उद्धृत होती है — संतुलित दोष, अग्नि और धातु, और प्रसन्न आत्मा, इंद्रिय व मन। उस केंद्र के चारों ओर यह कठोर अनुशासन बनाता है: रोगी को छूने से पहले लौकी और चमड़े पर अभ्यास करते विद्यार्थी, सौ से अधिक वर्णित यंत्र, शरीर-रचना, व्रण-परिचर्या, और स्वच्छता, आहार व पश्चात्-परिचर्या पर समान ध्यान। ऐतिहासिक रूप से पढ़ने पर यह दिखाता है कि प्राचीन भारत प्रशिक्षित हाथों को कितनी गंभीरता से लेता था।",
+"यहाँ संपूर्ण पाठ छह स्थानों में अध्ययन और सांस्कृतिक समझ हेतु है। यह पारंपरिक ज्ञान है, चिकित्सा सलाह नहीं: यहाँ का कुछ भी रोग-निदान या उपचार हेतु प्रयोग न करें, और स्वास्थ्य-निर्णय योग्य चिकित्सकों के पास रहने चाहिए।"],
+src:{en:"Source note: complete text, 6 sthanas and 186 adhyayas in the numbering used here. Presented for study only, not as medical advice; meanings are study renderings.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 6 स्थान और 186 अध्याय। केवल अध्ययन हेतु प्रस्तुत, चिकित्सा सलाह नहीं; अर्थ अध्ययन-अर्थ हैं।"}},
+'devi-mahatmyam':{rel:['markandeya-purana','devi-bhagavata','shiva-purana'],
+en:["The Devi Mahatmyam — the Durga Saptashati, the seven hundred verses to the Goddess — is thirteen chapters inside the Markandeya Purana that outgrew their home and became a scripture of their own. A king who has lost his kingdom and a merchant betrayed by his family ask the sage Medhas why the mind clings even to what wounds it; his answer is the Goddess: how she slew Madhu and Kaitabha, how the gods' combined radiance became Durga against Mahishasura, and how Kali and the Matrikas met Shumbha and Nishumbha. Its hymns, above all Ya Devi Sarvabhuteshu, are among the most recited in India.",
+"Here the complete Saptashati stands as a standalone grantha, its thirteen mula adhyayas in three charitas, with Kavacham, Argala, Kilaka and the Rahasyas labelled as angas. Navaratri is its season; read one charita a day, aloud if you can."],
+hi:["देवीमाहात्म्य — दुर्गा सप्तशती, देवी को सात सौ श्लोक — मार्कण्डेय पुराण के भीतर के तेरह अध्याय हैं जो अपने घर से बढ़कर स्वयं शास्त्र बन गए। राज्य खोया राजा और परिवार से छला वैश्य ऋषि मेधा से पूछते हैं कि मन उससे भी क्यों चिपकता है जो उसे चोट पहुँचाता है; उनका उत्तर देवी हैं: उन्होंने मधु-कैटभ का वध कैसे किया, देवताओं का संयुक्त तेज महिषासुर के विरुद्ध दुर्गा कैसे बना, और काली व मातृकाएँ शुम्भ-निशुम्भ से कैसे मिलीं। इसके स्तोत्र, सबसे बढ़कर या देवी सर्वभूतेषु, भारत में सर्वाधिक पढ़े जाने वालों में हैं।",
+"यहाँ संपूर्ण सप्तशती स्वतंत्र ग्रन्थ रूप में है, तेरह मूल अध्याय तीन चरितों में, कवच, अर्गला, कीलक और रहस्य अङ्ग रूप में चिह्नित। नवरात्रि इसका ऋतु है; रोज़ एक चरित पढ़ें, हो सके तो सस्वर।"],
+src:{en:"Source note: complete Durga Saptashati, 13 mula adhyayas (Markandeya Purana 81–93, 588 verses) with angas, 780 verses in all. Sanskrit and transliteration are complete verse by verse; Hindi and English meaning is given as a summary of each section.",hi:"स्रोत-टिप्पणी: संपूर्ण दुर्गा सप्तशती, 13 मूल अध्याय (मार्कण्डेय पुराण 81–93, 588 श्लोक) अङ्गों सहित, कुल 780 श्लोक। संस्कृत और लिप्यंतरण श्लोक-दर-श्लोक संपूर्ण है; हिन्दी और अंग्रेज़ी अर्थ प्रत्येक खण्ड के सार-रूप में है।"}},
+'vishnu-sahasranamam':{rel:['mahabharata','bhagavata','gita'],
+en:["The Vishnu Sahasranamam is a thousand names spoken on a battlefield's edge. Yudhishthira, victorious and grieving, asks Bhishma — lying on his bed of arrows — who is the one God, the supreme refuge, the highest dharma of all dharmas. Bhishma answers not with an argument but with a garland: name after name of Vishnu, each one a door — the undecaying, the lotus-eyed, the witness, the seed, the one who is and is not. Recited daily in homes and temples, it is theology you can hold in the mouth and the memory.",
+"Here the complete traditional text stands with opening salutations and concluding phalashruti. Learn it a few verses a day rather than racing the thousand; the names reward slowness, and the Mahabharata around them gives their setting."],
+hi:["विष्णु सहस्रनाम युद्धक्षेत्र के किनारे बोले गए हज़ार नाम हैं। विजयी और शोकाकुल युधिष्ठिर शरशय्या पर लेटे भीष्म से पूछते हैं कि एक देव कौन है, परम आश्रय कौन, सभी धर्मों में श्रेष्ठ धर्म कौन। भीष्म तर्क से नहीं, माला से उत्तर देते हैं: विष्णु का नाम-दर-नाम, प्रत्येक एक द्वार — अक्षर, पुण्डरीकाक्ष, साक्षी, बीज, सत् और असत्। घरों और मंदिरों में रोज़ पढ़ा जाने वाला यह वह धर्मशास्त्र है जिसे मुँह और स्मृति में धारण किया जा सकता है।",
+"यहाँ संपूर्ण पारंपरिक पाठ आरंभिक वंदना और समापन फलश्रुति सहित है। हज़ार को दौड़कर पढ़ने के बजाय रोज़ कुछ श्लोक सीखें; नाम धीमेपन को फल देते हैं, और उनके चारों ओर का महाभारत उनका प्रसंग देता है।"],
+src:{en:"Source note: complete traditional text from the Mahabharata's Anushasana Parva, 170 verses with opening salutations and phalashruti, in the commonly recited version; regional variants in wording exist. Meaning is given as a summary with transliteration.",hi:"स्रोत-टिप्पणी: महाभारत के अनुशासन पर्व का संपूर्ण पारंपरिक पाठ, आरंभिक वंदना और फलश्रुति सहित 170 श्लोक, प्रचलित पाठ में; शब्दों में क्षेत्रीय भिन्नता मिलती है। लिप्यंतरण सहित अर्थ सार-रूप में है।"}}
 };
 function granthaIntroHTML(b){
  var g=GRANTHA_INTROS[b.id];
@@ -962,7 +1022,7 @@ function upToolsHTML(b){
   +'<label style="font-weight:600">'+t('jumpTo')+'</label><select id="upJumpS" onchange="upJumpSecChange(this.value)" aria-label="Section">'+sOpts+'</select>'
   +'<select id="upJumpM" aria-label="Mantra reference">'+mOpts+'</select>'
   +'<button class="cta" onclick="upJump()">'+t('goWord')+'</button>'
-   +'<button class="tab" aria-pressed="'+!!(typeof favBooks!=='undefined'&&favBooks[b.id])+'" onclick="toggleFavBook(\''+b.id+'\')">'+((typeof favBooks!=='undefined'&&favBooks[b.id])?'♥ '+(lang==='hi'?'इस यात्रा के लिए सहेजा गया':'Saved for this visit'):'♡ '+(lang==='hi'?'इस यात्रा के लिए सहेजें':'Save for this visit'))+'</button></div><div class="searchRes" id="upResults"></div>';
+   +'<button class="tab" aria-pressed="'+!!(typeof favBooks!=='undefined'&&favBooks[b.id])+'" onclick="toggleFavBook(\''+b.id+'\')">'+((typeof favBooks!=='undefined'&&favBooks[b.id])?'♥ '+(lang==='hi'?'सहेजा गया':'Saved'):'♡ '+(lang==='hi'?'सहेजें':'Save'))+'</button></div><div class="searchRes" id="upResults"></div>';
 }
 function upCurRef(b){var ms=UP_DATA[b.id].sections[upSec].mantras;return ms[Math.min(upMantra,ms.length)-1][0]}
 function upJumpSecChange(sec){
@@ -1051,6 +1111,41 @@ function renderUpReader(){
 var BOOK_CATS=['All','Gita','Veda','Upanishad','Itihasa & Purana','Yoga & Darshana','Ayurveda','Language & Arts','Bhakti & Stotra'];
 var bookFilter='All',curBook=null,curPage=-1,readPages={};
 var bookSort='featured',bookLastPage={},bookVisitOrder=[];
+/* Reading progress + bookmarks persist on this device only
+   (dgReadingV1): per book last chapter, chapters read, order.
+   Website and installed app share the same store; Privacy page
+   states this. Favourites are restored in chunk-04. */
+var DG_READING_KEY='dgReadingV1';
+function dgLoadReading(){
+ try{
+  var d=JSON.parse(localStorage.getItem(DG_READING_KEY)||'null');
+  if(!d||typeof d!=='object')return;
+  if(d.books)Object.keys(d.books).forEach(function(id){
+   var r=d.books[id]||{};
+   if(typeof r.page==='number'&&r.page>=0)bookLastPage[id]=r.page;
+   if(Array.isArray(r.read)&&r.read.length){readPages[id]={};r.read.forEach(function(n){if(typeof n==='number'&&n>=0)readPages[id][n]=true})}
+  });
+  if(Array.isArray(d.order))bookVisitOrder=d.order.filter(function(id){return typeof id==='string'});
+  window.__dgSavedFavs=(d.favs&&typeof d.favs==='object')?d.favs:{};
+ }catch(e){}
+}
+function dgSaveReading(){
+ try{
+  var books={};
+  Object.keys(bookLastPage).forEach(function(id){books[id]=books[id]||{};books[id].page=bookLastPage[id]});
+  Object.keys(readPages).forEach(function(id){
+   var read=Object.keys(readPages[id]||{}).map(Number).filter(function(n){return n>=0});
+   if(read.length){books[id]=books[id]||{};books[id].read=read}
+  });
+  var favs={};
+  if(typeof favBooks!=='undefined')Object.keys(favBooks).forEach(function(id){if(favBooks[id])favs[id]=1});
+  else if(window.__dgSavedFavs)favs=window.__dgSavedFavs;
+  localStorage.setItem(DG_READING_KEY,JSON.stringify({books:books,order:bookVisitOrder.slice(-30),favs:favs}));
+ }catch(e){}
+}
+dgLoadReading();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')dgSaveReading()});
+window.addEventListener('beforeunload',dgSaveReading);
 function bookChapters(b){
  if(!UP_DATA[b.id]&&LAZY_BOOK_SECTIONS[b.id])return new Array(LAZY_BOOK_SECTIONS[b.id]).fill(['','','','','',null,null]);
  if(UP_DATA[b.id])return UP_DATA[b.id].sections.map(function(x){return[lang==='hi'?x.hi:x.en,x.dev,'','','',null,null]});
@@ -1063,16 +1158,16 @@ function coverHTML(b,foot){
 }
 var DG2={
  en:{sort:'Sort',featured:'Shelf order',title:'Title A–Z',complete:'Complete texts first',category:'By category',
-  continueShelf:'Reading paused in this visit',myBooks:'Bookmarks in this visit',visitNote:'For this visit only — nothing is stored.',
+  continueShelf:'Continue Reading',myBooks:'Your bookmarks',visitNote:'Saved on this device.',
   open:'Open',continueBtn:'Continue',download:'Download',share:'Share',save:'Save',saved:'Saved',
-  results:'granthas',result:'grantha',clear:'Clear search',opened:'Opened in this visit',read:'read',
+  results:'granthas',result:'grantha',clear:'Clear search',opened:'Opened',read:'read',
   transcript:'Found in the transcript',continueWatching:'Paused in this visit',myListShelf:'Saved for this visit',
   resume:'Resume',completedWord:'Completed',shareLecture:'Copy lecture text',downloadTranscript:'Download transcript',
   lectureResults:'lectures',lectureResult:'lecture'},
  hi:{sort:'क्रम',featured:'शेल्फ़ क्रम',title:'शीर्षक अ–ज्ञ',complete:'संपूर्ण पाठ पहले',category:'श्रेणी अनुसार',
-  continueShelf:'इस यात्रा में रुका पठन',myBooks:'इस यात्रा के बुकमार्क',visitNote:'केवल इस यात्रा के लिए — कुछ संग्रहित नहीं होता।',
+  continueShelf:'पढ़ना जारी रखें',myBooks:'आपके बुकमार्क',visitNote:'इस डिवाइस पर सहेजा गया।',
   open:'खोलें',continueBtn:'जारी रखें',download:'डाउनलोड',share:'साझा करें',save:'सहेजें',saved:'सहेजा गया',
-  results:'ग्रन्थ',result:'ग्रन्थ',clear:'खोज साफ़ करें',opened:'इस यात्रा में खोला गया',read:'पढ़ा',
+  results:'ग्रन्थ',result:'ग्रन्थ',clear:'खोज साफ़ करें',opened:'खोला गया',read:'पढ़ा',
   transcript:'पाठ (ट्रांसक्रिप्ट) में मिला',continueWatching:'इस यात्रा में रुके व्याख्यान',myListShelf:'इस यात्रा के लिए सहेजा',
   resume:'वहीं से जारी करें',completedWord:'पूर्ण',shareLecture:'व्याख्यान साझा करें',downloadTranscript:'पाठ डाउनलोड करें',
   lectureResults:'व्याख्यान',lectureResult:'व्याख्यान'}
@@ -1166,7 +1261,7 @@ function renderBooks(){
 function setBookCat(c){bookFilter=c;renderBooks()}
 function openBook(id,page){
  ensureVerseBook(id);
- curBook=BOOKS.filter(function(b){return b.id===id})[0];if(!curBook)return;visitBooks[id]=1;bookVisitOrder=bookVisitOrder.filter(function(x){return x!==id});bookVisitOrder.push(id);if(typeof page==='number'&&page>=0)bookLastPage[id]=page;
+ curBook=BOOKS.filter(function(b){return b.id===id})[0];if(!curBook)return;visitBooks[id]=1;bookVisitOrder=bookVisitOrder.filter(function(x){return x!==id});bookVisitOrder.push(id);if(typeof page==='number'&&page>=0)bookLastPage[id]=page;dgSaveReading();
  curPage=(typeof page==='number')?page:-1;
  if(id==='gita'&&curPage>=0){gitaCh=curPage;gitaVerse=1;markVerse(curPage+1,1)}
  if(id==='yoga-sutras'&&curPage>=0){yogaPada=curPage;yogaSutra=1;markYogaSutra(curPage+1,1)}
@@ -1178,8 +1273,8 @@ function openBook(id,page){
  renderBookReader();
  $('#bookReader').classList.add('open');document.body.style.overflow='hidden';
 }
-function closeBook(){if(curBook){var bid=curBook.id;if(typeof UP_DATA!=='undefined'&&UP_DATA[bid]&&typeof upSec==='number')bookLastPage[bid]=upSec;else if(bid==='gita'&&typeof gitaCh==='number')bookLastPage[bid]=gitaCh;else if(bid==='yoga-sutras'&&typeof yogaPada==='number')bookLastPage[bid]=yogaPada;else if(bid==='hatha-pradipika'&&typeof hathaUp==='number')bookLastPage[bid]=hathaUp;else if(bid==='brahma-sutras'&&typeof brahmaPada==='number')bookLastPage[bid]=brahmaPada;else if(bid==='ashtadhyayi'&&typeof ashtaPada==='number')bookLastPage[bid]=ashtaPada;else if(curPage>=0)bookLastPage[bid]=curPage}$('#bookReader').classList.remove('open');document.body.style.overflow='';curBook=null;renderBooks()}
-function goPage(n){curPage=n;if(curBook&&n>=0)bookLastPage[curBook.id]=n;renderBookReader()}
+function closeBook(){if(curBook){var bid=curBook.id;if(curPage<0){/* cover only: keep saved place */}else if(typeof UP_DATA!=='undefined'&&UP_DATA[bid]&&typeof upSec==='number')bookLastPage[bid]=upSec;else if(bid==='gita'&&typeof gitaCh==='number')bookLastPage[bid]=gitaCh;else if(bid==='yoga-sutras'&&typeof yogaPada==='number')bookLastPage[bid]=yogaPada;else if(bid==='hatha-pradipika'&&typeof hathaUp==='number')bookLastPage[bid]=hathaUp;else if(bid==='brahma-sutras'&&typeof brahmaPada==='number')bookLastPage[bid]=brahmaPada;else if(bid==='ashtadhyayi'&&typeof ashtaPada==='number')bookLastPage[bid]=ashtaPada;else if(curPage>=0)bookLastPage[bid]=curPage;dgSaveReading()}$('#bookReader').classList.remove('open');document.body.style.overflow='';curBook=null;renderBooks()}
+function goPage(n){curPage=n;if(curBook&&n>=0)bookLastPage[curBook.id]=n;renderBookReader();dgSaveReading()}
 
 var INLINE_BOOKS={gita:function(v){GITA_VERSES=v},'yoga-sutras':function(v){YOGA_SUTRAS=v},'hatha-pradipika':function(v){HATHA_VERSES=v},'brahma-sutras':function(v){BRAHMA_SUTRAS=v},ashtadhyayi:function(v){ASHTA_RAW=v;ASHTA_CACHE=null}};
 var inlineBookState={};

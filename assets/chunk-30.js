@@ -9,11 +9,12 @@
 
   /* ---------- on-device app state (this device only) ---------- */
   var KEY="dgAppStateV1";
-  var state={book:null,lecture:null,favs:{},downloads:{},scroll:{}};
+  var state={book:null,books:{},lecture:null,favs:{},downloads:{},scroll:{}};
   try{
     var saved=JSON.parse(localStorage.getItem(KEY)||"null");
     if(saved&&typeof saved==="object"){
       state.book=saved.book||null;
+      state.books=(saved.books&&typeof saved.books==='object')?saved.books:{};
       state.lecture=saved.lecture||null;
       state.favs=saved.favs||{};
       state.downloads=saved.downloads||{};
@@ -455,10 +456,21 @@
     var b=bookById(id);
     if(!b)return;
     var page=-1;
-    if(typeof bookLastPage!=="undefined"&&typeof bookLastPage[id]==="number")page=bookLastPage[id];
-    else if(typeof curPage!=="undefined"&&typeof curPage==="number")page=curPage;
+    if(typeof curBook!=="undefined"&&curBook&&curBook.id===id&&typeof curPage==="number"&&curPage>=0){
+      if(typeof UP_DATA!=="undefined"&&UP_DATA[id]&&typeof upSec==="number")page=upSec;
+      else if(id==="gita"&&typeof gitaCh==="number")page=gitaCh;
+      else if(id==="yoga-sutras"&&typeof yogaPada==="number")page=yogaPada;
+      else if(id==="hatha-pradipika"&&typeof hathaUp==="number")page=hathaUp;
+      else if(id==="brahma-sutras"&&typeof brahmaPada==="number")page=brahmaPada;
+      else if(id==="ashtadhyayi"&&typeof ashtaPada==="number")page=ashtaPada;
+      else if(typeof curPage==="number")page=curPage;
+    }
+    if(page<0&&typeof bookLastPage!=="undefined"&&typeof bookLastPage[id]==="number")page=bookLastPage[id];
+    if(page>=0&&typeof bookLastPage!=="undefined")bookLastPage[id]=page;
     var wasOffline=!!(state.book&&state.book.id===id&&state.book.offline);
     state.book={id:id,title:titleOf(b),page:page,ts:Date.now(),offline:wasOffline};
+    state.books[id]={page:page,ts:Date.now()};
+    if(typeof dgSaveReading==="function")dgSaveReading();
     save();
     markBookOffline(id);
   }
@@ -552,6 +564,17 @@
       save();
     }
   });
+
+  /* Per-book progress saved on this device: restore last chapter
+     and chapters read for every book, not only the latest one. */
+  Object.keys(state.books).forEach(function(id){
+    var r=state.books[id]||{};
+    if(typeof r.page==="number"&&r.page>=0&&typeof bookLastPage!=="undefined"
+       &&typeof bookLastPage[id]!=="number")bookLastPage[id]=r.page;
+  });
+  if(state.book&&typeof state.book.page==="number"&&state.book.page>=0
+     &&typeof bookLastPage!=="undefined"&&typeof bookLastPage[state.book.id]!=="number")
+    bookLastPage[state.book.id]=state.book.page;
 
   /* Bookmarks saved on this device. */
   if(typeof favBooks!=="undefined"){
