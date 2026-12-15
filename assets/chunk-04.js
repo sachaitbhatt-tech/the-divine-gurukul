@@ -706,6 +706,21 @@ function openBookDownload(id){
   },250);
   return;
  }
+ if(typeof INLINE_BOOKS!=="undefined"&&INLINE_BOOKS[id]&&!inlineBookReady(id)){
+  ensureInlineBook(id);
+  dlModalEl().innerHTML='<div class="qpSheet"><button type="button" class="closeX" onclick="closeBookDownload()" aria-label="'+esc(dlT('close'))+'">✕</button>'
+   +'<h3 class="qpTitle">'+esc(dlT('title'))+'</h3><p class="qpBook">'+esc(L(b.t))+'</p>'
+   +'<p class="qpNote" role="status">'+esc(dlT('preparing'))+'</p><div class="progress"><i style="width:35%"></i></div></div>';
+  dlModalEl().classList.add('open');
+  var waitInline=setInterval(function(){
+   if(inlineBookReady(id)){clearInterval(waitInline);if(document.getElementById('dlModal').classList.contains('open'))openBookDownload(id)}
+   else if(inlineBookState[id]==='error'){clearInterval(waitInline);
+    dlModalEl().innerHTML='<div class="qpSheet"><button type="button" class="closeX" onclick="closeBookDownload()" aria-label="'+esc(dlT('close'))+'">✕</button>'
+     +'<h3 class="qpTitle">'+esc(dlT('title'))+'</h3><p class="qpNote">'+(lang==='hi'?'यह ग्रन्थ अभी लोड नहीं हो सका। अपना इंटरनेट जाँचकर पुनः प्रयास करें।':'This book could not be loaded just now. Check your connection and try again.')+'</p>'
+     +'<div class="btnRow"><button type="button" class="cta" onclick="delete inlineBookState[\''+id+'\'];openBookDownload(\''+id+'\')">'+(lang==='hi'?'पुनः प्रयास करें':'Try again')+'</button></div></div>'}
+  },250);
+  return;
+ }
  var data=bookExportData(b),parts=bookParts(data);
  dlState={book:b,data:data,parts:parts,busy:false};
  var partHTML='';
