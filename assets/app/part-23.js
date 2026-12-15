@@ -276,6 +276,18 @@ function dgCleanSpeechText(text,code){
  t=t.replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g," "); /* emoji */
  t=t.replace(/[•·▪◦●○◆◇■□★☆✓✔✕✖→←↑↓↔⇒\uFE0F]/g," ");
  t=t.replace(/ॐ/g,deva?"ओम्":"Om");
+ /* IAST diacritics (Rāma, Gītā, Kṛṣṇa) are mangled or skipped by most
+    device voices; speak them as plain letters with long vowels kept:
+    Rāma -> Raama, Gītā -> Geetaa, Kṛṣṇa -> Krishna, Śiva -> Shiva.
+    Devanagari text is untouched (different codepoints). */
+ var iast={"ā":"aa","ī":"ee","ū":"oo","ṛ":"ri","ṝ":"ree","ḷ":"li",
+  "ṅ":"n","ñ":"n","ṭ":"t","ḍ":"d","ṇ":"n","ś":"sh","ṣ":"sh",
+  "ḥ":"h","ṃ":"m","Ā":"Aa","Ī":"Ee","Ū":"Oo","Ṛ":"Ri","Ṝ":"Ree",
+  "Ḷ":"Li","Ṅ":"N","Ñ":"N","Ṭ":"T","Ḍ":"D","Ṇ":"N","Ś":"Sh",
+  "Ṣ":"Sh","Ḥ":"H","Ṃ":"M","é":"e","è":"e","ê":"e","á":"a",
+  "à":"a","í":"i","ó":"o","ú":"u"};
+ t=t.replace(/[āīūṛṝḷṅñṭḍṇśṣḥṃĀĪŪṚṜḶṄÑṬḌṆŚṢḤṂéèêáàíóú]/g,
+  function(c){return iast[c]||c});
  /* common abbreviations, expanded so they are spoken as words */
  t=t.replace(/\be\.g\./gi,"for example").replace(/\bi\.e\./gi,"that is")
   .replace(/\betc\./gi,"and so on").replace(/\bvs\./gi,"versus")

@@ -240,6 +240,11 @@
   function applyReading() {
     document.documentElement.style.setProperty("--readScale", settings.readScale);
     document.documentElement.style.setProperty("--readLineHeight", settings.lineHeight);
+    document.querySelectorAll(".readTools button").forEach(function (b) {
+      var d = +b.getAttribute("data-font");
+      b.classList.toggle("on", (d === 0 && settings.readScale === 1) ||
+        (d < 0 && settings.readScale < 1) || (d > 0 && settings.readScale > 1));
+    });
   }
   applyReading();
 

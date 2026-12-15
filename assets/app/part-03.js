@@ -66,9 +66,10 @@ if(burger&&menu){
 
 
 var scales=[.92,1,1.12,1.26],scaleIdx=1;
-function setScale(i){
+function setScale(i,persist){
  scaleIdx=Math.max(0,Math.min(scales.length-1,i));
  document.documentElement.style.setProperty("--readScale",scales[scaleIdx]);
+ if(persist){try{var st=JSON.parse(localStorage.getItem("dgSettingsV1")||"{}")||{};st.readScale=scales[scaleIdx];localStorage.setItem("dgSettingsV1",JSON.stringify(st))}catch(e){}}
  $$(".readTools button").forEach(function(b){
   var d=+b.getAttribute("data-font");
   b.classList.toggle("on",(d===0&&scaleIdx===1)||(d<0&&scaleIdx<1)||(d>0&&scaleIdx>1));
@@ -77,10 +78,10 @@ function setScale(i){
 $$(".readTools button").forEach(function(b){
  b.addEventListener("click",function(){
   var d=+b.getAttribute("data-font");
-  setScale(d===0?1:scaleIdx+d);
+  setScale(d===0?1:scaleIdx+d,true);
  });
 });
-setScale(1);
+(function(){var idx=1;try{var v=parseFloat((JSON.parse(localStorage.getItem("dgSettingsV1")||"{}")||{}).readScale);if(v>0){var best=1e9;scales.forEach(function(x,i){if(Math.abs(x-v)<best){best=Math.abs(x-v);idx=i}})}}catch(e){}setScale(idx)})();
 
 
 function crumbHTML(parts){

@@ -14,8 +14,8 @@ var PAGES={
 };
 var SEC2PAGE={};Object.keys(PAGES).forEach(function(p){PAGES[p].secs.forEach(function(id){SEC2PAGE[id]=p})});
 var LBL={
- en:{home:"Home",books:"Books",lectures:"Lectures",pathshala:"Pathshala",store:"Store",sab:"Everything",ayurveda:"Ayurveda & Aushadhi",yoga:"Yoga & Daily Life",about:"About",open:"Open",searchBig:"Search granth, lecture, aushadhi…",searchTry:"try “Gita”, “Tulsi” or 2.47",paths:"Learning Paths & Quiz",kalas:"64 Kalas",gurukulLife:"Gurukul Life",credits:"Photo credits",cart:"Cart",today:"Today at the Gurukul",shlokaDay:"Shloka of the day",practice:"Today’s practice",openWisdom:"Open Daily Wisdom",continueReading:"Continue Reading",beginReading:"Begin reading"},
- hi:{home:"मुख्य",books:"किताबें",lectures:"व्याख्यान",pathshala:"पाठशाला",store:"स्टोर",sab:"सब कुछ",ayurveda:"आयुर्वेद व औषधि",yoga:"योग व दैनिक जीवन",about:"परिचय",open:"खोलें",searchBig:"ग्रन्थ, व्याख्यान, औषधि खोजें…",searchTry:"“गीता”, “तुलसी” या 2.47 आज़माएँ",paths:"अध्ययन मार्ग व प्रश्नोत्तरी",kalas:"64 कलाएँ",gurukulLife:"गुरुकुल जीवन",credits:"तस्वीर श्रेय",cart:"कार्ट",today:"आज गुरुकुल में",shlokaDay:"आज का श्लोक",practice:"आज का अभ्यास",openWisdom:"दैनिक ज्ञान खोलें",continueReading:"पढ़ना जारी रखें",beginReading:"पढ़ना शुरू करें"}
+ en:{home:"Home",books:"Books",lectures:"Lectures",pathshala:"Pathshala",store:"Store",sab:"Everything",ayurveda:"Ayurveda & Aushadhi",yoga:"Yoga & Daily Life",about:"About",open:"Open",searchBig:"Search granth, lecture, aushadhi…",searchTry:"try “Gita”, “Tulsi” or 2.47",paths:"Learning Paths & Quiz",kalas:"64 Kalas",gurukulLife:"Gurukul Life",credits:"Photo credits",cart:"Cart",today:"Today at the Gurukul",shlokaDay:"Shloka of the day",practice:"Today’s practice",openWisdom:"Open Daily Wisdom",continueReading:"Continue Reading",beginReading:"Begin reading",explore:"Explore Knowledge",exploreSub:"Lectures, books and scriptures — choose your path."},
+ hi:{home:"मुख्य",books:"किताबें",lectures:"व्याख्यान",pathshala:"पाठशाला",store:"स्टोर",sab:"सब कुछ",ayurveda:"आयुर्वेद व औषधि",yoga:"योग व दैनिक जीवन",about:"परिचय",open:"खोलें",searchBig:"ग्रन्थ, व्याख्यान, औषधि खोजें…",searchTry:"“गीता”, “तुलसी” या 2.47 आज़माएँ",paths:"अध्ययन मार्ग व प्रश्नोत्तरी",kalas:"64 कलाएँ",gurukulLife:"गुरुकुल जीवन",credits:"तस्वीर श्रेय",cart:"कार्ट",today:"आज गुरुकुल में",shlokaDay:"आज का श्लोक",practice:"आज का अभ्यास",openWisdom:"दैनिक ज्ञान खोलें",continueReading:"पढ़ना जारी रखें",beginReading:"पढ़ना शुरू करें",explore:"ज्ञान खोजें",exploreSub:"व्याख्यान, पुस्तकें व शास्त्र — अपना मार्ग चुनें।"}
 };
 var IKEY={books:"navBooks",lectures:"navLectures",store:"navStore",ayurveda:"navAyurveda",yoga:"navYoga",about:"navAbout"};
 function lb(k){
@@ -32,18 +32,21 @@ var CATS=[
  {page:"lectures",href:"#lectures",img:"/assets/img/670f4ee734048e50f0e8.webp",alt:"A great banyan tree at dawn",
   en:"Guided lectures — watch as video or read, episode by episode.",
   hi:"निर्देशित व्याख्यान — वीडियो देखें या पढ़ें, एक-एक एपिसोड।"},
- {page:"pathshala",href:"#adhyayan",img:"/assets/img/c47e8d476803d1eb48b4.webp",alt:"Excavated ruins of Nalanda University, Bihar",
-  en:"Annual batches, courses, live classes, study material and tests.",
-  hi:"वार्षिक बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।"},
  {page:"ayurveda",href:"#ayurveda",img:"/assets/img/bc6cb92a054dba929d66.webp",alt:"Ayurvedic herb garden with rows of medicinal plants",
   en:"Aushadhi plants with photos, dosha and the classical texts.",
   hi:"तस्वीरों सहित औषधि पौधे, दोष व शास्त्रीय ग्रन्थ।"},
  {page:"yoga",href:"#wisdom",img:"/assets/img/c40a04286208dc572b5b.webp",alt:"Sunrise over the Ganga at the ghats of Varanasi",
   en:"Daily wisdom, meditation timer, pranayama and the 64 Kalas.",
   hi:"दैनिक ज्ञान, ध्यान टाइमर, प्राणायाम व 64 कलाएँ।"},
+ {page:"pathshala",href:"#adhyayan",img:"/assets/img/c47e8d476803d1eb48b4.webp",alt:"Excavated ruins of Nalanda University, Bihar",
+  en:"Annual batches, courses, live classes, study material and tests.",
+  hi:"वार्षिक बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।"},
  {page:"store",href:"#store",img:"/assets/img/f673b74105947a74391e.webp",alt:"A lit brass diya",
   en:"Printed granth, living plants, yoga and puja essentials.",
-  hi:"मुद्रित ग्रन्थ, जीवित पौधे, योग व पूजा आवश्यक वस्तुएँ।"}
+  hi:"मुद्रित ग्रन्थ, जीवित पौधे, योग व पूजा आवश्यक वस्तुएँ।"},
+ {page:"about",href:"#about",img:"/assets/media-007.webp",alt:"Palm-leaf manuscript library with brass lamp",
+  en:"A living library of Bharatiya knowledge — our purpose and people.",
+  hi:"भारतीय ज्ञान का जीवंत ग्रंथालय — हमारा उद्देश्य व लोग।"},
 ];
 var SUBS={
  books:[["books","navBooks"],["scriptures","navScriptures"],["library","navLibrary"]],
@@ -129,7 +132,11 @@ function renderHome(){
  }).join("");
  homeLayer.innerHTML='<button type="button" class="homeSearch" id="homeSearchBtn" aria-haspopup="dialog">'
   +'<span class="hsIco" aria-hidden="true">⌕</span><span><b>'+lb("searchBig")+'</b> '+lb("searchTry")+'</span><kbd>/</kbd></button>'
-  +'<div id="homeQuickSlot"></div>'+todayStripHTML()+'<div class="catGrid">'+cards+'</div><div id="homeStatsSlot"></div>';
+  +'<div id="homeQuickSlot"></div>'
+  +'<div class="homeSecHead"><span class="kicker">01 · '+lb("explore")+'</span><h2>'+lb("explore")+'</h2><p>'+lb("exploreSub")+'</p></div>'
+  +'<div class="catGrid">'+cards+'</div>'
+  +'<div class="homeSecHead"><span class="kicker">02 · '+lb("today")+'</span></div>'
+  +todayStripHTML()+'<div id="homeStatsSlot"></div>';
  if(quickNode)homeLayer.querySelector("#homeQuickSlot").appendChild(quickNode);
  if(statsNode){
   var nums=statsNode.querySelectorAll("b");
