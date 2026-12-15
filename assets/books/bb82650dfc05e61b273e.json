@@ -1,0 +1,4792 @@
+{
+ "veda": "Bhasa (attributed) · Sanskrit Nataka",
+ "extentEn": "6 ankas · 154 verses · 675 entries with prose & Prakrit dialogue · complete",
+ "extentHi": "6 अंक · 154 श्लोक · गद्य व प्राकृत संवाद सहित 675 प्रविष्टियाँ · संपूर्ण",
+ "nounEn": "Anka",
+ "nounHi": "अंक",
+ "nounSEn": "Ankas",
+ "nounSHi": "अंक",
+ "noteEn": "Complete text: six ankas, 675 reader entries (108 + 92 + 144 + 121 + 83 + 127) comprising 154 numbered verses (26 + 26 + 27 + 23 + 17 + 35, gapless within each anka) and 521 prose, dialogue and stage-direction segments (referenced 1.P1, 1.P2, ... within each anka). 37 entries carry the labelled Sanskrit chaya after Prakrit speech (Tara, Bilamukha, Sita, the pratihari, the vanaras and Shuka-Sarana's captors among them); anka 6 is wholly Sanskrit. Base readings follow Matthias Ahlborn's Bhasa Index e-text of the play (Bhasa Projekt, Universitat Wurzburg, 2004-07), which presents the full text word by word with speaker, stage-direction, Sanskrit, Prakrit and chaya markup; only the ancient Sanskrit/Prakrit text and its traditional chaya are reproduced, none of Ahlborn's translation or annotation. Cross-checked against S. Rangachar's edition (Samskrita Sahitya Sadana, Bangalore, with introduction, translation and notes; nothing of his editorial material reproduced) and the Bhasa Natak Chakram edition (ed. Ram Ji Upadhyay, Varanasi, 1986) as numbering, sense and variant witnesses; both number the verses 26, 26, 27, 23, 17 and 35 by anka, agreeing with the count here, though their digitised OCR is too corrupt for letter-by-letter collation, so this is not presented as a critical edition. No GRETIL e-text of this play was found. Numbering variance, stated plainly: the e-text misnumbers the last verse of anka 2 (parabhrtaganajustam) as 25, repeating 2.25, and the bharatavakya as 34, repeating 6.34; both printed witnesses number them 2.26 and 6.35, and so they stand here. Verses 6.1 and 6.5 are shared among the three Vidyadharas and all together, one pada each, so each stands as one entry with the speaker named per line. The sthapana marker of anka 1 and the nishkambhaka/vishkambhaka markers closing the interludes of ankas 2, 4, 5 and 6 stand where the e-text gives them. Two empty sentence markers in the e-text (anka 2 after 'jayatu devah' and anka 4 before verse 12) carry no words and are omitted. Editorial handling: word links, compound hyphens and sandhi markers are joined into reading text, sentence references removed, prose sentences joined with dandas supplied editorially, long Prakrit speeches split at chaya boundaries so each Prakrit passage stands with its own chaya, the speaker rubric stands at the head of every verse entry except the bharatavakya so a verse found by search carries its speaker, entrance and exit directions are their own entries, small stage directions stand inline, and verses 3.14, 3.16, 3.25 and 6.3 are lineated in four padas as the printed editions give them. Obvious e-text slips corrected and disclosed: the speaker rubrics shankurakarnah, nilah, ravanah and rama read shankukarnah, nilah, ravanah and ramah with their proper sounds and visarga; vanara kanchukiyah joined as vanarakanchukiyah and vibhishanah, caturyo and shashtho ankah read vibhishanah, caturtho and shashtho 'nkah; esha esha u bhagavan without the stray u; kanakamaya'mala and nava'mala without the stray avagraha; raksasau, preksitum, naveksitam and brndaparigrahesu read rakshasau, prekshitum, navekshitam and vrndaparigrahesu; dharmyagram read ramyagram, kim krishye read kim karishye, karanikarair with plain r, the chaya jnapto 'si read shapto 'si as the printed editions give Sita's curse, mahyamisham read mahyamishan, pravishyanyo read pravishya anyo, dhariganaparivaro read hariganaparivaro, maharajah with long a, candradivakau read candradivakarau, hy arya aryasya read hy arya aryasya, ajnapayaty arya with visarga, ahotukhalu and konukhalv read aho nu khalu and ko nu khalv, kukubhah read kakubhah in the chaya, jav read java, drastum read drashtum, and the split compound vimalavikrtadamstram joined. Devanagari is generated deterministically from the transliteration, Prakrit ai/au read as a+i / a+u as spoken and Prakrit l written with the retroflex lateral. The play is named for its three consecrations — Sugriva's ordered at the end of anka 1, Vibhishana's by Rama's word in anka 4, and Rama's own by Dasharatha's word in anka 6. The attribution of the play to Bhasa is traditional, from Ganapati Sastri's 1912 publication of the thirteen Trivandrum plays; scholars still debate it, and the manuscripts themselves name no author. The cast as the witnesses give it includes Rama, Lakshmana, Sugriva, Vali, Tara, Angada, Hanuman, Nila, Kakubha, Bilamukha, Sita, Ravana, Vibhishana, Shankukarna, the pratihari Vijaya, Vidyujjihva, Shuka and Sarana, Varuna, Agni and the three Vidyadharas. Hindi and English anka summaries are labelled summaries, not translations. No commentary is reproduced.",
+ "noteHi": "संपूर्ण पाठ: छह अंक, 675 पाठक-प्रविष्टियाँ (108 + 92 + 144 + 121 + 83 + 127), जिनमें 154 संख्यांकित श्लोक (26 + 26 + 27 + 23 + 17 + 35, प्रत्येक अंक में बिना अन्तर के) और 521 गद्य, संवाद व रंग-निर्देश खण्ड (प्रत्येक अंक में 1.P1, 1.P2 ...) हैं। 37 प्रविष्टियों में प्राकृत वचन के बाद चिह्नित संस्कृत छाया है (तारा, बिलमुख, सीता, प्रतिहारी, वानर आदि); छठा अंक पूर्णतः संस्कृत है। मूल पाठ Matthias Ahlborn के Bhasa Index ई-पाठ के अनुसार है (Bhasa Projekt, Universitat Wurzburg, 2004-07), जो सम्पूर्ण पाठ को शब्दशः वक्ता, रंग-निर्देश, संस्कृत, प्राकृत व छाया चिह्नों सहित देता है; केवल प्राचीन संस्कृत/प्राकृत पाठ और उसकी पारम्परिक छाया उद्धृत है, Ahlborn का अनुवाद या टीका नहीं। मिलान S. Rangachar के संस्करण (Samskrita Sahitya Sadana, Bangalore; उनकी सम्पादकीय सामग्री उद्धृत नहीं) और Bhasa Natak Chakram संस्करण (सम्पा. Ram Ji Upadhyay, Varanasi, 1986) से संख्या, अर्थ व पाठान्तर के साक्षी रूप में किया गया; दोनों अंकशः 26, 26, 27, 23, 17 और 35 श्लोक गिनते हैं, जो यहाँ की संख्या से मिलता है, यद्यपि उनका डिजिटल OCR अक्षरशः मिलान के लिए अत्यन्त भ्रष्ट है, इसलिए यह समालोचनात्मक संस्करण के रूप में प्रस्तुत नहीं है। इस नाटक का कोई GRETIL ई-पाठ नहीं मिला। संख्या-भेद स्पष्ट है: ई-पाठ द्वितीय अंक के अन्तिम श्लोक (परभृतगणजुष्टं) को 2.25 दोहराकर 25 और भरतवाक्य को 6.34 दोहराकर 34 गिनता है; दोनों मुद्रित साक्षी उन्हें 2.26 और 6.35 गिनते हैं, और यहाँ वैसे ही हैं। श्लोक 6.1 और 6.5 तीनों विद्याधरों और सबके मिलकर पाद-पाद करके कहे गए हैं, इसलिए प्रत्येक एक प्रविष्टि है और पंक्ति अनुसार वक्ता दिया है। प्रथम अंक का स्थापना-चिह्न और अंक 2, 4, 5, 6 के विष्कम्भक/निष्कम्भक चिह्न वहीं हैं जहाँ ई-पाठ देता है। ई-पाठ के दो रिक्त वाक्य-चिह्न (द्वितीय अंक में 'जयतु देवः' के बाद और चतुर्थ अंक में श्लोक 12 से पूर्व) शब्दरहित हैं और छोड़े गए हैं। सम्पादकीय व्यवस्था: शब्द-सम्बन्ध, समास-चिह्न व सन्धि-चिह्न पठन-पाठ में जोड़े गए हैं, वाक्य-सन्दर्भ हटाए गए हैं, गद्य-वाक्य सम्पादकीय दण्डों से जोड़े गए हैं, लम्बे प्राकृत संवाद छाया-सीमाओं पर बाँटे गए हैं, भरतवाक्य छोड़कर प्रत्येक श्लोक-प्रविष्टि के आरम्भ में वक्ता-चिह्न है, प्रवेश-निर्गम निर्देश अपनी प्रविष्टियाँ हैं, छोटे रंग-निर्देश पंक्ति में हैं, और श्लोक 3.14, 3.16, 3.25 व 6.3 मुद्रित संस्करणों के अनुसार चार पादों में हैं। स्पष्ट ई-पाठ त्रुटियाँ सुधारकर घोषित हैं — वक्ता-चिह्न, विभीषण/चतुर्थ/षष्ठ वर्तनी, रम्याग्रम्, करिष्ये, शप्तोऽसि छाया, हरिगणपरिवारो, चन्द्रदिवाकरौ, अहो नु खलु, को नु खलु आदि, जिनका विवरण अङ्ग्रेज़ी टिप्पणी में है। देवनागरी लिप्यन्तरण से निश्चित विधि से बनाई गई है, प्राकृत ऐ/औ बोले जाने के अनुसार अ+इ / अ+उ और प्राकृत ळ उसी अक्षर से लिखा गया है। नाटक का नाम उसके तीन अभिषेकों से है — प्रथम अंक के अन्त में आज्ञापित सुग्रीव का, चतुर्थ अंक में रामवचन से विभीषण का, और षष्ठ अंक में दशरथवचन से स्वयं राम का। नाटक का भास को आरोप पारम्परिक है, Ganapati Sastri के 1912 में तेरह त्रिवेन्द्रम नाटकों के प्रकाशन से; विद्वानों में इस पर अब भी चर्चा है और पाण्डुलिपियाँ किसी लेखक का नाम नहीं देतीं। विषय-सूची का हिन्दी सार और English summary गुरुकुल के अपने हैं, सार के रूप में स्पष्ट चिह्नित, नाटक का अनुवाद नहीं। कोई टीका उद्धृत नहीं है।",
+ "sections": [
+  {
+   "en": "Anka 1 — Vali Falls, Sugriva to be Consecrated",
+   "hi": "अंक 1 — वाली का पतन, सुग्रीव का अभिषेक",
+   "dev": "प्रथमोऽङ्कः",
+   "sumHi": "Hindi summary — नान्दी राम को विश्वामित्र के यज्ञ, विराध, खर-दूषण, कबन्ध और वाली के हन्ता के रूप में वन्दन करती है (1.1), और स्थापना में सूत्रधार बताता है कि सीताहरण से सन्तप्त राम और दाराभिमर्शन से निर्विषय सुग्रीव परस्पर उपकार की प्रतिज्ञा करके हेममाली वाली को मारने चले हैं (1.2–1.3)। राम सुग्रीव को आश्वासन देते हैं (1.4); सुग्रीव सात सालवृक्षों को भेदकर लौटे बाण का स्मरण करता है (1.5) और किष्किन्धा के सामने चुनौती देता है (1.7–1.8)। तारा वाली को रोकती है, पर वह प्राकृत में उसकी बात काटकर युद्ध को जाता है (1.9–1.12)। सुग्रीव गिरता है, हनुमान राम को प्रतिज्ञा याद दिलाता है (1.15), और राम का बाण वाली को गिराता है। शर पर नामाक्षर पढ़कर वाली छिपकर मारने का आरोप लगाता है (1.17–1.18); राम मृग-वध और भ्रातृदाराभिमर्शन का धर्म बताते हैं (1.19–1.21)। अङ्गद आता है (1.23–1.25), वाली कुलप्रवाल अङ्गद को सौंपने और हेममाला देने को कहकर स्वर्ग जाता है (1.26), और राम लक्ष्मण को सुग्रीव के अभिषेक की आज्ञा देते हैं — नाटक के तीन अभिषेकों में पहला।",
+   "sumEn": "English summary — The nandi salutes Rama as the slayer of the demons at Vishvamitra's sacrifice, of Viradha, Khara and Dushana, of Kabandha and of Vali (1.1), and in the sthapana the sutradhara tells how Rama, tormented by Sita's abduction, and Sugriva, dispossessed by the violation of his wife, have pledged mutual help and set out to kill the gold-garlanded Vali (1.2-1.3). Rama reassures Sugriva (1.4); Sugriva recalls the arrow that pierced seven sala trees and returned (1.5) and roars his challenge before Kishkindha (1.7-1.8). Tara tries to hold Vali back, speaking Prakrit, but he brushes her aside and goes to fight (1.9-1.12). Sugriva falls, Hanuman reminds Rama of his pledge (1.15), and Rama's arrow brings Vali down. Reading the name on the shaft, Vali reproaches Rama for striking from hiding (1.17-1.18); Rama answers with the dharma of the hunt and of a brother's wife violated (1.19-1.21). Angada comes (1.23-1.25), Vali entrusts the scion of his house and gives the gold garland, then departs to heaven (1.26), and Rama orders Lakshmana to prepare Sugriva's consecration — the first of the play's three abhishekas.",
+   "mantras": [
+    [
+     "1.P1",
+     "(अभिषेकनाटकम्) (नान्द्यन्ते ततः प्रविशति सूत्रधारः)",
+     "(abhiṣekanāṭakam) (nāndyante tataḥ praviśati sūtradhāraḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.1",
+     "सूत्रधारः — \nयो गाधिपुत्रमखविघ्नकराभिहन्ता\nयुद्धे विराधखरदूषणवीर्यहन्ता\nदर्पोद्यतोल्बण कबन्धकपीन्द्रहन्ता\nपायात् स वो निशिचरेन्द्रकुलाभिहन्ता ॥ १ ॥",
+     "sūtradhāraḥ — \nyo gādhiputramakhavighnakarābhihantā\nyuddhe virādhakharadūṣaṇavīryahantā\ndarpodyatolbaṇa kabandhakapīndrahantā\npāyāt sa vo niśicarendrakulābhihantā ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P2",
+     "सूत्रधारः — एवम् आर्यमिश्रान् विज्ञापयामि। (परिक्रम्यावलोक्य) अये किन् नु खलु मयि विज्ञापनव्यग्रे शब्द इव श्रूयते। अङ्ग पश्यामि।",
+     "sūtradhāraḥ — evam āryamiśrān vijñāpayāmi। (parikramyāvalokya) aye kin nu khalu mayi vijñāpanavyagre śabda iva śrūyate। aṅga paśyāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P3",
+     "नेपथ्ये — सुग्रीव इत इतः।",
+     "nepathye — sugrīva ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P4",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "1.P5",
+     "पारिपार्श्विकः — भाव।",
+     "pāripārśvikaḥ — bhāva।",
+     "",
+     ""
+    ],
+    [
+     "1.2",
+     "पारिपार्श्विकः — \nकुतो नु खल्व् एष समुत्थितो ध्वनिः\nप्रवर्तते श्रोत्रविदारणो महान्\nप्रचण्डवातोद्धतभीमगामिनां\nबलाहकानाम् इव खे ऽभिगर्जताम् ॥ २ ॥",
+     "pāripārśvikaḥ — \nkuto nu khalv eṣa samutthito dhvaniḥ\npravartate śrotravidāraṇo mahān\npracaṇḍavātoddhatabhīmagāmināṃ\nbalāhakānām iva khe 'bhigarjatām ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P6",
+     "सूत्रधारः — मार्ष किं नावगच्छसि। एष खलु सीतापहरणजनितसन्तापस्य रघुकुलप्रदीपस्य सर्वलोकनयनाभिरामस्य रामस्य च दाराभिमर्शननिर्विषयीकृतस्य सर्वहर्यृक्षराजस्य सुविपुलमहाग्रीवस्य सुग्रीवस्य च परस्परोपकारकृतप्रतिज्ञयोः सर्ववानराधिपतिं हेममालिनं वालिनं हन्तुं समुद्योगः प्रवर्तते। तत एतौ हि।",
+     "sūtradhāraḥ — mārṣa kiṃ nāvagacchasi। eṣa khalu sītāpaharaṇajanitasantāpasya raghukulapradīpasya sarvalokanayanābhirāmasya rāmasya ca dārābhimarśananirviṣayīkṛtasya sarvaharyṛkṣarājasya suvipulamahāgrīvasya sugrīvasya ca parasparopakārakṛtapratijñayoḥ sarvavānarādhipatiṃ hemamālinaṃ vālinaṃ hantuṃ samudyogaḥ pravartate। tata etau hi।",
+     "",
+     ""
+    ],
+    [
+     "1.3",
+     "सूत्रधारः — \nइदानीं राज्यविभ्रष्टं सुग्रीवं रामलक्ष्मणौ\nपुनः स्थापयितुं प्राप्ताव् इन्द्रं हरिहराव् इव ॥ ३ ॥",
+     "sūtradhāraḥ — \nidānīṃ rājyavibhraṣṭaṃ sugrīvaṃ rāmalakṣmaṇau\npunaḥ sthāpayituṃ prāptāv indraṃ hariharāv iva ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P7",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "1.P8",
+     "(स्थापना)",
+     "(sthāpanā)",
+     "",
+     ""
+    ],
+    [
+     "1.P9",
+     "(ततः प्रविशति रामो लक्ष्मणसुग्रीवौ हनुमांश् च)",
+     "(tataḥ praviśati rāmo lakṣmaṇasugrīvau hanumāṃś ca)",
+     "",
+     ""
+    ],
+    [
+     "1.P10",
+     "रामः — सुग्रीव इत इतः।",
+     "rāmaḥ — sugrīva ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.4",
+     "रामः — \nमत्सायकान् निहितभिन्नविकीर्णदेहं\nशत्रुं तवाद्य सहसा भुवि पातयामि\nराजन् भयं त्यज ममापि समीपवर्त्ती\nदृष्टस् त्वया च समरे निहतः स वाली ॥ ४ ॥",
+     "rāmaḥ — \nmatsāyakān nihitabhinnavikīrṇadehaṃ\nśatruṃ tavādya sahasā bhuvi pātayāmi\nrājan bhayaṃ tyaja mamāpi samīpavarttī\ndṛṣṭas tvayā ca samare nihataḥ sa vālī ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P11",
+     "सुग्रीवः — देव अहं खल्व् आर्यस्य प्रसादाद् देवानाम् अपि राज्यम् आशाङ्के किं पुनर् वानराणाम्। कुतः।",
+     "sugrīvaḥ — deva ahaṃ khalv āryasya prasādād devānām api rājyam āśāṅke kiṃ punar vānarāṇām। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.5",
+     "सुग्रीवः — \nमुक्तो देव तवाद्य वालिहृदयं भेत्तुं न मे संशयः\nसालान् सप्त महावने हिमगिरेः शृङ्गोपमाञ् छ्रीधर\nभित्त्वा वेगवशात् प्रविश्य धरणीं गत्वा च नागालयं\nमज्जन् वीर पयोनिधौ पुनर् अयं सम्प्राप्तवान् सायकः ॥ ५ ॥",
+     "sugrīvaḥ — \nmukto deva tavādya vālihṛdayaṃ bhettuṃ na me saṃśayaḥ\nsālān sapta mahāvane himagireḥ śṛṅgopamāñ chrīdhara\nbhittvā vegavaśāt praviśya dharaṇīṃ gatvā ca nāgālayaṃ\nmajjan vīra payonidhau punar ayaṃ samprāptavān sāyakaḥ ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.6",
+     "हनूमान् — \nतव नृप मुखनिःसृतैर् वचोभिर्\nविगतभया हि वयं विनष्टशोकाः\nरघुवर हरये जयं प्रदातुं\nगिरिम् अभिगच्छ सनीरनीरदाभम् ॥ ६ ॥",
+     "hanūmān — \ntava nṛpa mukhaniḥsṛtair vacobhir\nvigatabhayā hi vayaṃ vinaṣṭaśokāḥ\nraghuvara haraye jayaṃ pradātuṃ\ngirim abhigaccha sanīranīradābham ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P12",
+     "लक्ष्मणः — आर्य सोपस्नेहतया वनान्तरस्याभितः खलु किष्किन्धया भवितव्यम्।",
+     "lakṣmaṇaḥ — ārya sopasnehatayā vanāntarasyābhitaḥ khalu kiṣkindhayā bhavitavyam।",
+     "",
+     ""
+    ],
+    [
+     "1.P13",
+     "सुग्रीवः — सम्यग् आह कुमारः।",
+     "sugrīvaḥ — samyag āha kumāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.7",
+     "सुग्रीवः — \nसम्प्राप्ता हरिवरबाहुसम्प्रगुप्ता\nकिष्किन्धा तव नृप बाहुसम्प्रगुप्ता\nतिष्ठ त्वं नृवर करोम्य् अहं विसंज्ञं\nनादेन प्रचलमहीधरं नृलोकम् ॥ ७ ॥",
+     "sugrīvaḥ — \nsamprāptā harivarabāhusampraguptā\nkiṣkindhā tava nṛpa bāhusampraguptā\ntiṣṭha tvaṃ nṛvara karomy ahaṃ visaṃjñaṃ\nnādena pracalamahīdharaṃ nṛlokam ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P14",
+     "रामः — भवतु गच्छ।",
+     "rāmaḥ — bhavatu gaccha।",
+     "",
+     ""
+    ],
+    [
+     "1.P15",
+     "सुग्रीवः — यद् आज्ञापयति देवः। (परिक्रम्य) भोः।",
+     "sugrīvaḥ — yad ājñāpayati devaḥ। (parikramya) bhoḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.8",
+     "सुग्रीवः — \nअपराधम् अनुद्दिश्य परित्यक्तस् त्वया विभो\nयुद्धे त्वत्पादशुश्रूषां सुग्रीवः कर्तुम् इच्छति ॥ ८ ॥",
+     "sugrīvaḥ — \naparādham anuddiśya parityaktas tvayā vibho\nyuddhe tvatpādaśuśrūṣāṃ sugrīvaḥ kartum icchati ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P16",
+     "नेपथ्ये — कथं कथं सुग्रीव इति।",
+     "nepathye — kathaṃ kathaṃ sugrīva iti।",
+     "",
+     ""
+    ],
+    [
+     "1.P17",
+     "(ततः प्रविशति वाली गृहिता वस्त्रया तारया सह)",
+     "(tataḥ praviśati vālī gṛhitā vastrayā tārayā saha)",
+     "",
+     ""
+    ],
+    [
+     "1.P18",
+     "वाली — कथं कथं सुग्रीव इति।",
+     "vālī — kathaṃ kathaṃ sugrīva iti।",
+     "",
+     ""
+    ],
+    [
+     "1.9",
+     "वाली — \nतारे विमुञ्च मम वस्त्रम् अनिन्दिताङ्गि\nप्रस्रस्तवक्त्रनयने किम् असि प्रवृत्ता\nसुग्रीवम् अद्य समरे विनिपात्यमानं\nतं पश्य शोणितपरिप्लुतसर्वगात्रम् ॥ ९ ॥",
+     "vālī — \ntāre vimuñca mama vastram aninditāṅgi\nprasrastavaktranayane kim asi pravṛttā\nsugrīvam adya samare vinipātyamānaṃ\ntaṃ paśya śoṇitapariplutasarvagātram ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P19",
+     "तारा — पसीअउ पसीअउ महाराओ। अप्पेण कारणेण ण आगमिस्सइ सुग्गीओ। ता अमच्चवग्गेण सह सम्मन्तिअ गन्तव्वं।\n\nसंस्कृतच्छाया — प्रसीदतु प्रसीदतु महाराजः। अल्पेन कारनेण नागमिष्यति सुग्रीवः। तद् अमात्यवर्गेण सह संमन्त्र्य गन्तव्यम्।",
+     "tārā — pasīau pasīau mahārāo। appeṇa kāraṇeṇa ṇa āgamissai suggīo। tā amaccavaggeṇa saha sammantia gantavvaṃ।\n\nsaṃskṛtacchāyā — prasīdatu prasīdatu mahārājaḥ। alpena kāraneṇa nāgamiṣyati sugrīvaḥ। tad amātyavargeṇa saha saṃmantrya gantavyam।",
+     "",
+     ""
+    ],
+    [
+     "1.P20",
+     "वाली — आः।",
+     "vālī — āḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.10",
+     "वाली — \nशक्रो वा भवतु गतिः शशाङ्कवक्त्रे\nशत्रोर् मे निशितपरश्वथः शिवो वा\nनालं माम् अभिमुखम् एत्य सम्प्रहर्तुं\nविष्णुर् वा विकसितपुण्डरीकनेत्रः ॥ १० ॥",
+     "vālī — \nśakro vā bhavatu gatiḥ śaśāṅkavaktre\nśatror me niśitaparaśvathaḥ śivo vā\nnālaṃ mām abhimukham etya samprahartuṃ\nviṣṇur vā vikasitapuṇḍarīkanetraḥ ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P21",
+     "तारा — पसीअउ पसीअउ महाराओ। इमस्स जणस्स अणुग्गहं दाव करेउं अर्हदि महाराओ।\n\nसंस्कृतच्छाया — प्रसीदतु प्रसीदतु महाराजः। अस्य जनस्यानुग्रहं तावत् कर्तुम् अर्हसि महाराजः।",
+     "tārā — pasīau pasīau mahārāo। imassa jaṇassa aṇuggahaṃ dāva kareuṃ arhadi mahārāo।\n\nsaṃskṛtacchāyā — prasīdatu prasīdatu mahārājaḥ। asya janasyānugrahaṃ tāvat kartum arhasi mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P22",
+     "वाली — श्रूयतां मत्पराक्रमः।",
+     "vālī — śrūyatāṃ matparākramaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.11",
+     "वाली — \nतारे मया खलु पुरामृतमन्थने ऽपि\nगत्वा प्रहस्य सुरदानवदैत्यसङ्घान्\nउत्फुल्लनेत्रम् उरगेन्द्रम् उदग्ररूपम्\nआकृष्यमाणम् अवलोक्य सुविस्मितास् ते ॥ ११ ॥",
+     "vālī — \ntāre mayā khalu purāmṛtamanthane 'pi\ngatvā prahasya suradānavadaityasaṅghān\nutphullanetram uragendram udagrarūpam\nākṛṣyamāṇam avalokya suvismitās te ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P23",
+     "तारा — पसीअउ पसीअउ महाराओ।\n\nसंस्कृतच्छाया — प्रसीदतु प्रसीदतु महाराजः।",
+     "tārā — pasīau pasīau mahārāo।\n\nsaṃskṛtacchāyā — prasīdatu prasīdatu mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P24",
+     "वाली — आः मम वशानुवर्तिनी भव। प्रविश त्वम् अभ्यन्तरम्।",
+     "vālī — āḥ mama vaśānuvartinī bhava। praviśa tvam abhyantaram।",
+     "",
+     ""
+    ],
+    [
+     "1.P25",
+     "तारा — एसा गच्छामि मन्दभाआ।\n\nसंस्कृतच्छाया — एषा गच्छामि मन्दभागा।",
+     "tārā — esā gacchāmi mandabhāā।\n\nsaṃskṛtacchāyā — eṣā gacchāmi mandabhāgā।",
+     "",
+     ""
+    ],
+    [
+     "1.P26",
+     "(निष्क्रान्ता)",
+     "(niṣkrāntā)",
+     "",
+     ""
+    ],
+    [
+     "1.P27",
+     "वाली — हन्त प्रविष्टा तारा। यावद् अहं सुग्रीवं भग्नग्रीवं करोमि। (द्रुतम् उपगम्य) सुग्रीव तिष्ठ तिष्ठ।",
+     "vālī — hanta praviṣṭā tārā। yāvad ahaṃ sugrīvaṃ bhagnagrīvaṃ karomi। (drutam upagamya) sugrīva tiṣṭha tiṣṭha।",
+     "",
+     ""
+    ],
+    [
+     "1.12",
+     "वाली — \nइन्द्रो वा शरणं ते ऽस्तु प्रभुर् वा मधुसूदनः\nमच्चक्षुष्पथम् आसाद्य सजीवो नैव यास्यसि ॥ १२ ॥",
+     "vālī — \nindro vā śaraṇaṃ te 'stu prabhur vā madhusūdanaḥ\nmaccakṣuṣpatham āsādya sajīvo naiva yāsyasi ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P28",
+     "वाली — इत इतः।",
+     "vālī — ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P29",
+     "सुग्रीवः — यद् आज्ञापयति महाराजः। (उभौ नियुद्धं कुरुतः)",
+     "sugrīvaḥ — yad ājñāpayati mahārājaḥ। (ubhau niyuddhaṃ kurutaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P30",
+     "रामः — एष एष वाली।",
+     "rāmaḥ — eṣa eṣa vālī।",
+     "",
+     ""
+    ],
+    [
+     "1.13",
+     "रामः — \nसन्दष्टोष्ठश् चण्डसंरक्तनेत्रो\nमुष्टिं कृत्वा गाढम् उद्वृत्तदंष्ट्रः\nगर्जन् भीमं वानरो भाति युद्धे\nसंवर्ताग्निः सन्दिधक्षुर् यथैव ॥ १३ ॥",
+     "rāmaḥ — \nsandaṣṭoṣṭhaś caṇḍasaṃraktanetro\nmuṣṭiṃ kṛtvā gāḍham udvṛttadaṃṣṭraḥ\ngarjan bhīmaṃ vānaro bhāti yuddhe\nsaṃvartāgniḥ sandidhakṣur yathaiva ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P31",
+     "लक्ष्मणः — सुग्रीवम् अपि पश्यत्व् आर्यः।",
+     "lakṣmaṇaḥ — sugrīvam api paśyatv āryaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.14",
+     "लक्ष्मणः — \nविकसितशतपत्ररक्तनेत्रः\nकनकमयाङ्गदनद्धपीनबाहुः\nहरिवरम् उपयाति वानरत्वाद्\nगुरुम् अभिभूय सतां विहाय वृत्तम् ॥ १४ ॥",
+     "lakṣmaṇaḥ — \nvikasitaśatapatraraktanetraḥ\nkanakamayāṅgadanaddhapīnabāhuḥ\nharivaram upayāti vānaratvād\ngurum abhibhūya satāṃ vihāya vṛttam ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P32",
+     "लक्ष्मणः — वालिना ताडितः पतितः सुग्रीवः।",
+     "lakṣmaṇaḥ — vālinā tāḍitaḥ patitaḥ sugrīvaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P33",
+     "हनूमान् — हा धिक्। (ससम्भ्रमं रामम् उपगम्य) जयतु देवः। अस्यैषावस्था।",
+     "hanūmān — hā dhik। (sasambhramaṃ rāmam upagamya) jayatu devaḥ। asyaiṣāvasthā।",
+     "",
+     ""
+    ],
+    [
+     "1.15",
+     "हनूमान् — \nबलवान् वानरेन्द्रस् तु दुर्बलश् च पतिर् मम\nअवस्था शपथश् चैव सर्वम् आर्येण चिन्त्यताम् ॥ १५ ॥",
+     "hanūmān — \nbalavān vānarendras tu durbalaś ca patir mama\navasthā śapathaś caiva sarvam āryeṇa cintyatām ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P34",
+     "रामः — हनूमन् अलम् अलं सम्भ्रमेण। एतद् अनुष्ठीयते। (शरं मुक्त्वा) हन्त पतितो वाली।",
+     "rāmaḥ — hanūman alam alaṃ sambhrameṇa। etad anuṣṭhīyate। (śaraṃ muktvā) hanta patito vālī।",
+     "",
+     ""
+    ],
+    [
+     "1.P35",
+     "लक्ष्मणः — एष एष वाली।",
+     "lakṣmaṇaḥ — eṣa eṣa vālī।",
+     "",
+     ""
+    ],
+    [
+     "1.16",
+     "लक्ष्मणः — \nरुधिरकलितगात्रः स्रस्तसंरक्तनेत्रः\nकठिनविपुलबाहुः काललोकं विविक्षुः\nअभिपतति कथञ्चिद् धीरम् आकर्षमाणः\nशरवरपरिवीतं शान्तवेगं शरीरम् ॥ १६ ॥",
+     "lakṣmaṇaḥ — \nrudhirakalitagātraḥ srastasaṃraktanetraḥ\nkaṭhinavipulabāhuḥ kālalokaṃ vivikṣuḥ\nabhipatati kathañcid dhīram ākarṣamāṇaḥ\nśaravaraparivītaṃ śāntavegaṃ śarīram ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P36",
+     "(मोहम् उपगम्य पुनः समाश्वस्य शरे नामाक्षराणि वाचयित्वा रामम् उद्दिश्य)",
+     "(moham upagamya punaḥ samāśvasya śare nāmākṣarāṇi vācayitvā rāmam uddiśya)",
+     "",
+     ""
+    ],
+    [
+     "1.17",
+     "वाली — \nयुक्तं भो नरपतिधर्मम् आस्थितेन\nयुद्धे मां छलयितुम् अक्रमेण राम\nवीरेण व्यपगतधर्मसंशयेन\nलोकानां छलम् अपनेतुम् उद्यतेन ॥ १७ ॥",
+     "vālī — \nyuktaṃ bho narapatidharmam āsthitena\nyuddhe māṃ chalayitum akrameṇa rāma\nvīreṇa vyapagatadharmasaṃśayena\nlokānāṃ chalam apanetum udyatena ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P37",
+     "वाली — हन्त भोः।",
+     "vālī — hanta bhoḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.18",
+     "वाली — \nभवता सौम्यरूपेण यशसो भाजनेन च\nछलेन मां प्रहरता प्ररूढम् अयशः कृतम् ॥ १८ ॥",
+     "vālī — \nbhavatā saumyarūpeṇa yaśaso bhājanena ca\nchalena māṃ praharatā prarūḍham ayaśaḥ kṛtam ॥ 18 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P38",
+     "वाली — भो राघव चीरवल्कलधारिणा वेषविपर्यस्तचित्तेन मम भ्रात्रा सह युद्धव्यग्रस्याऽधर्म्यः खलु प्रच्छन्नो वधः।",
+     "vālī — bho rāghava cīravalkaladhāriṇā veṣaviparyastacittena mama bhrātrā saha yuddhavyagrasyā'dharmyaḥ khalu pracchanno vadhaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P39",
+     "रामः — कथम् अधर्म्यः खलु प्रच्छन्नो वध इति।",
+     "rāmaḥ — katham adharmyaḥ khalu pracchanno vadha iti।",
+     "",
+     ""
+    ],
+    [
+     "1.P40",
+     "वाली — कः संशयः।",
+     "vālī — kaḥ saṃśayaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P41",
+     "रामः — न खल्व् एतत्। पश्य।",
+     "rāmaḥ — na khalv etat। paśya।",
+     "",
+     ""
+    ],
+    [
+     "1.19",
+     "रामः — \nवागुराच्छन्नम् आश्रित्य मृगाणाम् इष्यते वधः\nवध्यत्वाच् च मृगत्वाच् च भवाञ् छन्नेन दण्डितः ॥ १९ ॥",
+     "rāmaḥ — \nvāgurācchannam āśritya mṛgāṇām iṣyate vadhaḥ\nvadhyatvāc ca mṛgatvāc ca bhavāñ channena daṇḍitaḥ ॥ 19 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P42",
+     "वाली — दण्ड्य इति मां भवान् मन्यते।",
+     "vālī — daṇḍya iti māṃ bhavān manyate।",
+     "",
+     ""
+    ],
+    [
+     "1.P43",
+     "रामः — कः संशयः।",
+     "rāmaḥ — kaḥ saṃśayaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P44",
+     "वाली — केन कारणेन।",
+     "vālī — kena kāraṇena।",
+     "",
+     ""
+    ],
+    [
+     "1.P45",
+     "रामः — अगम्यागमनेन।",
+     "rāmaḥ — agamyāgamanena।",
+     "",
+     ""
+    ],
+    [
+     "1.P46",
+     "वाली — अगम्यागमनेनेति। एषो ऽस्माकं धर्मः।",
+     "vālī — agamyāgamaneneti। eṣo 'smākaṃ dharmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P47",
+     "रामः — ननु युक्तं भोः।",
+     "rāmaḥ — nanu yuktaṃ bhoḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.20",
+     "रामः — \nभवता वानरेन्द्रेण धर्माऽधर्मौ विजानता\nआत्मानं मृगम् उद्दिश्य भ्रातृदाराभिमर्शनम् ॥ २० ॥",
+     "rāmaḥ — \nbhavatā vānarendreṇa dharmā'dharmau vijānatā\nātmānaṃ mṛgam uddiśya bhrātṛdārābhimarśanam ॥ 20 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P48",
+     "वाली — भ्रातृदाराभिमर्शनेन तुल्यदोषयोर् अहम् एव दण्डितो न सुग्रीवः।",
+     "vālī — bhrātṛdārābhimarśanena tulyadoṣayor aham eva daṇḍito na sugrīvaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P49",
+     "रामः — दण्डितस् त्वं हि दण्ड्यत्वाद् अदण्ड्यो नैव दण्ड्यते।",
+     "rāmaḥ — daṇḍitas tvaṃ hi daṇḍyatvād adaṇḍyo naiva daṇḍyate।",
+     "",
+     ""
+    ],
+    [
+     "1.21",
+     "वाली — \nसुग्रीवेणाभिमृष्टाभूद् धर्मपत्नी गुरोर् मम\nतस्य दाराभिमर्शेन कथं दण्ड्यो ऽस्मि राघव ॥ २१ ॥",
+     "vālī — \nsugrīveṇābhimṛṣṭābhūd dharmapatnī guror mama\ntasya dārābhimarśena kathaṃ daṇḍyo 'smi rāghava ॥ 21 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P50",
+     "रामः — न त्व् एव हि कदाचिज् ज्येष्ठस्य यवीयसो दाराभिमर्शनम्।",
+     "rāmaḥ — na tv eva hi kadācij jyeṣṭhasya yavīyaso dārābhimarśanam।",
+     "",
+     ""
+    ],
+    [
+     "1.P51",
+     "वाली — हन्त अनुत्तरा वयम्। भवता दण्डितत्वाद् विगतपापो ऽहं ननु।",
+     "vālī — hanta anuttarā vayam। bhavatā daṇḍitatvād vigatapāpo 'haṃ nanu।",
+     "",
+     ""
+    ],
+    [
+     "1.P52",
+     "रामः — एवम् अस्तु।",
+     "rāmaḥ — evam astu।",
+     "",
+     ""
+    ],
+    [
+     "1.P53",
+     "सुग्रीवः — हा धिक्।",
+     "sugrīvaḥ — hā dhik।",
+     "",
+     ""
+    ],
+    [
+     "1.22",
+     "सुग्रीवः — \nकरिकरसदृशौ गजेन्द्रगामिंस्\nतव रिपुशस्त्रपरिक्षताङ्गदौ च\nअवनितलगतौ समीक्ष्य बाहू\nहरिवर हा पततीव मे ऽद्य चित्तम् ॥ २२ ॥",
+     "sugrīvaḥ — \nkarikarasadṛśau gajendragāmiṃs\ntava ripuśastraparikṣatāṅgadau ca\navanitalagatau samīkṣya bāhū\nharivara hā patatīva me 'dya cittam ॥ 22 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P54",
+     "वाली — सुग्रीव अलम् अलं विषादेन। ईदृशो लोकधर्मः।",
+     "vālī — sugrīva alam alaṃ viṣādena। īdṛśo lokadharmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P55",
+     "नेपथ्ये — हा हा महाराओ।\n\nसंस्कृतच्छाया — हा हा महाराजः।",
+     "nepathye — hā hā mahārāo।\n\nsaṃskṛtacchāyā — hā hā mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P56",
+     "वाली — सुग्रीव संवार्यतां संवार्यतां स्त्रीजनः। एवंगतं नार्हति मां द्रष्टुम्।",
+     "vālī — sugrīva saṃvāryatāṃ saṃvāryatāṃ strījanaḥ। evaṃgataṃ nārhati māṃ draṣṭum।",
+     "",
+     ""
+    ],
+    [
+     "1.P57",
+     "सुग्रीवः — यद् आज्ञापयति महाराजः। हनूमन् एवं क्रियताम्।",
+     "sugrīvaḥ — yad ājñāpayati mahārājaḥ। hanūman evaṃ kriyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.P58",
+     "हनूमान् — यद् आज्ञापयति कुमारः।",
+     "hanūmān — yad ājñāpayati kumāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P59",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P60",
+     "(ततः प्रविशत्य् अङ्गदो हनूमांश् च)",
+     "(tataḥ praviśaty aṅgado hanūmāṃś ca)",
+     "",
+     ""
+    ],
+    [
+     "1.P61",
+     "हनूमान् — अङ्गद इत इतः।",
+     "hanūmān — aṅgada ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.23",
+     "अङ्गदः — \nश्रुत्वा कालवशं यान्तं हरिम् ऋक्षगणेश्वरम्\nसमापतितसन्तापः प्रयामि शिथिलक्रमः ॥ २३ ॥",
+     "aṅgadaḥ — \nśrutvā kālavaśaṃ yāntaṃ harim ṛkṣagaṇeśvaram\nsamāpatitasantāpaḥ prayāmi śithilakramaḥ ॥ 23 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P62",
+     "अङ्गदः — हनूमन् कुत्र महाराजः।",
+     "aṅgadaḥ — hanūman kutra mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P63",
+     "हनूमान् — एष महाराजः।",
+     "hanūmān — eṣa mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.24",
+     "हनूमान् — \nशरनिर्भिन्नहृदयो विभाति धरणीतले\nगुहशक्तिसमाक्रान्तो यथा क्रौञ्चाचलोत्तमः ॥ २४ ॥",
+     "hanūmān — \nśaranirbhinnahṛdayo vibhāti dharaṇītale\nguhaśaktisamākrānto yathā krauñcācalottamaḥ ॥ 24 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P64",
+     "अङ्गदः — (उपसृत्य) हा महाराज।",
+     "aṅgadaḥ — (upasṛtya) hā mahārāja।",
+     "",
+     ""
+    ],
+    [
+     "1.25",
+     "अङ्गदः — \nअतिबलसुखशायी पूर्वमासीर् हरीन्द्रः\nक्षितितलपरिवर्ती क्षीणसर्वाङ्गचेष्टः\nशरवरपरिवीतं व्यक्तम् उत्सृज्य देहं\nकिम् अभिलषसि वीरस्वर्गम् अद्याभिगन्तुम् ॥ २५ ॥",
+     "aṅgadaḥ — \natibalasukhaśāyī pūrvamāsīr harīndraḥ\nkṣititalaparivartī kṣīṇasarvāṅgaceṣṭaḥ\nśaravaraparivītaṃ vyaktam utsṛjya dehaṃ\nkim abhilaṣasi vīrasvargam adyābhigantum ॥ 25 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P65",
+     "(इति भूमौ पतितः)",
+     "(iti bhūmau patitaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P66",
+     "वाली — अङ्गद अलम् अलं विषादेन। भोः सुग्रीव।",
+     "vālī — aṅgada alam alaṃ viṣādena। bhoḥ sugrīva।",
+     "",
+     ""
+    ],
+    [
+     "1.26",
+     "वाली — \nमया कृतं दोषम् अपास्य बुद्ध्या\nत्वया हरीणाम् अधिपेन सम्यक्\nविमुच्य रोषं परिगृह्य धर्मं\nकुलप्रवालं परिगृह्यतां नः ॥ २६ ॥",
+     "vālī — \nmayā kṛtaṃ doṣam apāsya buddhyā\ntvayā harīṇām adhipena samyak\nvimucya roṣaṃ parigṛhya dharmaṃ\nkulapravālaṃ parigṛhyatāṃ naḥ ॥ 26 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P67",
+     "सुग्रीवः — यद् आज्ञापयति महाराजः।",
+     "sugrīvaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P68",
+     "वाली — भो राघव यस्मिन् कस्मिन् वापराधे ऽनयोर् वानरचापलं क्षन्तुम् अर्हसि।",
+     "vālī — bho rāghava yasmin kasmin vāparādhe 'nayor vānaracāpalaṃ kṣantum arhasi।",
+     "",
+     ""
+    ],
+    [
+     "1.P69",
+     "रामः — बाढम्।",
+     "rāmaḥ — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "1.P70",
+     "वाली — सुग्रीव प्रतिगृह्यताम् अस्मत्कुलधनं हेममाला।",
+     "vālī — sugrīva pratigṛhyatām asmatkuladhanaṃ hemamālā।",
+     "",
+     ""
+    ],
+    [
+     "1.P71",
+     "सुग्रीवः — अनुगृहीतो ऽस्मि। (प्रतिगृह्णाति)",
+     "sugrīvaḥ — anugṛhīto 'smi। (pratigṛhṇāti)",
+     "",
+     ""
+    ],
+    [
+     "1.P72",
+     "वाली — हनूमन् आपस् तावत्।",
+     "vālī — hanūman āpas tāvat।",
+     "",
+     ""
+    ],
+    [
+     "1.P73",
+     "हनूमान् — यद् आज्ञापयति महाराजः। (निष्क्रम्य प्रविश्य) इमा आपः।",
+     "hanūmān — yad ājñāpayati mahārājaḥ। (niṣkramya praviśya) imā āpaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P74",
+     "वाली — (आचम्य) परित्यजन्तीव मां प्राणाः। इमा गङ्गाप्रभृतयो महानद्य एता उर्वश्यादयो ऽप्सरसो माम् अभिगताः। एष सहस्रहंसप्रयुक्तो वीरवाही विमानः कालेन प्रेषितो मां नेतुम् आगतः। भवतु। अयम् अयम् आगच्छामि।",
+     "vālī — (ācamya) parityajantīva māṃ prāṇāḥ। imā gaṅgāprabhṛtayo mahānadya etā urvaśyādayo 'psaraso mām abhigatāḥ। eṣa sahasrahaṃsaprayukto vīravāhī vimānaḥ kālena preṣito māṃ netum āgataḥ। bhavatu। ayam ayam āgacchāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P75",
+     "(स्वर् यातः)",
+     "(svar yātaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P76",
+     "सर्वे — हा हा महाराज।",
+     "sarve — hā hā mahārāja।",
+     "",
+     ""
+    ],
+    [
+     "1.P77",
+     "रामः — हन्त स्वर्गं गतो वाली। सुग्रीव क्रियताम् अस्य संस्कारः।",
+     "rāmaḥ — hanta svargaṃ gato vālī। sugrīva kriyatām asya saṃskāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P78",
+     "सुग्रीवः — यद् आज्ञपयति देवः।",
+     "sugrīvaḥ — yad ājñapayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P79",
+     "रामः — लक्ष्मण सुग्रीवस्याभिषेकः कल्प्यताम्।",
+     "rāmaḥ — lakṣmaṇa sugrīvasyābhiṣekaḥ kalpyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.P80",
+     "लक्ष्मणः — यद् आज्ञापयत्य् आर्यःः।",
+     "lakṣmaṇaḥ — yad ājñāpayaty āryaḥḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P81",
+     "(निष्क्रान्ताः सर्वे)",
+     "(niṣkrāntāḥ sarve)",
+     "",
+     ""
+    ],
+    [
+     "1.P82",
+     "(प्रथमो ऽङ्कः)",
+     "(prathamo 'ṅkaḥ)",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Anka 2 — Hanuman Finds Sita in Lanka",
+   "hi": "अंक 2 — हनुमान को लङ्का में सीता मिली",
+   "dev": "द्वितीयोऽङ्कः",
+   "sumHi": "Hindi summary — विष्कम्भक में ककुभ और बिलमुख बताते हैं कि हनुमान सीता का वृत्तान्त पाकर महेन्द्र से समुद्र लाँघ गए हैं (2.1)। अशोकवनिका में सीता प्राकृत में अपने दुःख और हृदय के किसी प्रसाद की बात करती है। अङ्गुलीयक हाथ में लिए हनुमान लङ्का की शोभा (2.2), रावण की विमार्ग-प्रवृत्ति (2.3) और घर-घर खोजकर भी सीता न मिलने (2.4) का वर्णन करता है, फिर प्रमदवन में राक्षसियों से घिरी सीता को पहचानता है (2.5–2.8)। रावण आकर सीता को मनाता है (2.10–2.14); सीता प्राकृत में कहती है — 'शप्तोऽसि' — और रावण तीन अक्षरों से मोह को प्राप्त होता है (2.18)। रावण के जाने पर हनुमान राम का सन्देश देता है (2.19–2.23): वाली-वध, सुग्रीव का राज्य, सब दिशाओं में खोज और राम का शीघ्र आगमन। सीता अपना वृत्तान्त इस प्रकार कहने को कहती है कि राम शोकपरवश न हों, और हनुमान अपने आगमन की सूचना देने के लिए कानन को चूर्णकर राक्षसेश का दर्प हरने का निश्चय करता है (2.26)।",
+   "sumEn": "English summary — In the interlude Kakubha and Bilamukha report that Hanuman, having learned Sita's whereabouts, has leapt the ocean from Mahendra (2.1). In the Ashoka grove Sita speaks in Prakrit of her sorrow and of a strange gladness in her heart. Hanuman, ring in hand, describes Lanka's splendour (2.2), Ravana's perverse course (2.3) and his fruitless search of every house (2.4), then recognises Sita among the rakshasis in the pleasure grove (2.5-2.8). Ravana comes to woo her (2.10-2.14); Sita answers in Prakrit, 'shapto'si' — you are cursed — and Ravana is undone by three syllables (2.18). When Ravana has gone, Hanuman delivers Rama's message (2.19-2.23): Vali slain, Sugriva enthroned, the search in every direction, and Rama's coming. Sita asks that her story be told so Rama is not overcome by grief, and Hanuman resolves to announce his arrival by crushing the grove and humbling the rakshasa king's pride (2.26).",
+   "mantras": [
+    [
+     "2.P1",
+     "(अथ द्वितीयो ऽङ्कः) (ततः प्रविशति ककुभः)",
+     "(atha dvitīyo 'ṅkaḥ) (tataḥ praviśati kakubhaḥ)",
+     "",
+     ""
+    ],
+    [
+     "2.P2",
+     "ककुभः — निष्ठितप्रायत्वात् कार्यस्याहारव्यापृताः सर्वे वानरयूथपाः। तस्माद् अहम् अपि किञ्चिद् आहारजातं सम्भावयामि। (तथा करोति)",
+     "kakubhaḥ — niṣṭhitaprāyatvāt kāryasyāhāravyāpṛtāḥ sarve vānarayūthapāḥ। tasmād aham api kiñcid āhārajātaṃ sambhāvayāmi। (tathā karoti)",
+     "",
+     ""
+    ],
+    [
+     "2.P3",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "2.P4",
+     "बिलमुखः — पेसिओ ऽह्मि महाळाएण सुग्गीवेण अय्यरामस्स किदोवआरप्पच्चुवआरणिमित्तं सव्वासु दिसासु सीदाविअअणे पेसिआ सव्वे वाणरा आअदा। तेसं दक्खिणापहमुहस्स कुमारस्स अङ्गदस्स पवुत्तिं जाणिअ सिग्घं आअच्छ त्ति। ता कहिंणुहु गओ कुमारो।\n\nसंस्कृतच्छाया — प्रेषितो ऽस्मि महाराजेन सुग्रीवेण आर्यरामस्य कृतोपकारप्रत्युपकारनिमित्तं सर्वासु दिशासु सीताविचयने प्रेषिताः सर्वे वानरा आगताः। तेषां दक्षिणापथमुखस्य कुमारस्याङ्गदस्य प्रवृत्तिं ज्ञात्वा शीघ्रम् आगच्छेति। तत् क्वनुखलु गतः कुमारः।",
+     "bilamukhaḥ — pesio 'hmi mahāḷāeṇa suggīveṇa ayyarāmassa kidovaārappaccuvaāraṇimittaṃ savvāsu disāsu sīdāviaaṇe pesiā savve vāṇarā āadā। tesaṃ dakkhiṇāpahamuhassa kumārassa aṅgadassa pavuttiṃ jāṇia sigghaṃ āaccha tti। tā kahiṃṇuhu gao kumāro।\n\nsaṃskṛtacchāyā — preṣito 'smi mahārājena sugrīveṇa āryarāmasya kṛtopakārapratyupakāranimittaṃ sarvāsu diśāsu sītāvicayane preṣitāḥ sarve vānarā āgatāḥ। teṣāṃ dakṣiṇāpathamukhasya kumārasyāṅgadasya pravṛttiṃ jñātvā śīghram āgaccheti। tat kvanukhalu gataḥ kumāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.P5",
+     "बिलमुखः — (परिक्रम्याग्रतो विलोक्य) एसो अय्यकउहो। जाव णं पुच्छामि।\n\nसंस्कृतच्छाया — एष आर्यककुभः। यावद् एनं पृच्छामि।",
+     "bilamukhaḥ — (parikramyāgrato vilokya) eso ayyakauho। jāva ṇaṃ pucchāmi।\n\nsaṃskṛtacchāyā — eṣa āryakakubhaḥ। yāvad enaṃ pṛcchāmi।",
+     "",
+     ""
+    ],
+    [
+     "2.P6",
+     "बिलमुखः — (उपसृत्य) सुहं अय्यस्स।\n\nसंस्कृतच्छाया — सुखं आर्यस्य।",
+     "bilamukhaḥ — (upasṛtya) suhaṃ ayyassa।\n\nsaṃskṛtacchāyā — sukhaṃ āryasya।",
+     "",
+     ""
+    ],
+    [
+     "2.P7",
+     "ककुभः — अये बिलमुखः। कुतो भवान्।",
+     "kakubhaḥ — aye bilamukhaḥ। kuto bhavān।",
+     "",
+     ""
+    ],
+    [
+     "2.P8",
+     "बिलमुखः — अय्य महाळाअस्स सासणेण कुमारं अङ्गदं पेक्खिदुं आअदो ऽह्मि।\n\nसंस्कृतच्छाया — आर्य महाराजस्य शासनेन कुमारम् अङ्गदं प्रेक्षितुम् आगतो ऽस्मि।",
+     "bilamukhaḥ — ayya mahāḷāassa sāsaṇeṇa kumāraṃ aṅgadaṃ pekkhiduṃ āado 'hmi।\n\nsaṃskṛtacchāyā — ārya mahārājasya śāsanena kumāram aṅgadaṃ prekṣitum āgato 'smi।",
+     "",
+     ""
+    ],
+    [
+     "2.P9",
+     "ककुभः — अपि कुशली आर्यरामो महाराजश् च।",
+     "kakubhaḥ — api kuśalī āryarāmo mahārājaś ca।",
+     "",
+     ""
+    ],
+    [
+     "2.P10",
+     "बिलमुखः — आम।\n\nसंस्कृतच्छाया — आम।",
+     "bilamukhaḥ — āma।\n\nsaṃskṛtacchāyā — āma।",
+     "",
+     ""
+    ],
+    [
+     "2.P11",
+     "ककुभः — को ऽभिप्रायो महाराजस्य।",
+     "kakubhaḥ — ko 'bhiprāyo mahārājasya।",
+     "",
+     ""
+    ],
+    [
+     "2.P12",
+     "बिलमुखः — पेसिओ ऽह्मि।\n\nसंस्कृतच्छाया — प्रेषितो ऽस्मि।",
+     "bilamukhaḥ — pesio 'hmi।\n\nsaṃskṛtacchāyā — preṣito 'smi।",
+     "",
+     ""
+    ],
+    [
+     "2.P13",
+     "बिलमुखः — (इति पूर्ववत् पठति)",
+     "bilamukhaḥ — (iti pūrvavat paṭhati)",
+     "",
+     ""
+    ],
+    [
+     "2.P14",
+     "ककुभः — किं न जानीषे निष्ठितम् अर्धं कार्यस्य।",
+     "kakubhaḥ — kiṃ na jānīṣe niṣṭhitam ardhaṃ kāryasya।",
+     "",
+     ""
+    ],
+    [
+     "2.P15",
+     "बिलमुखः — किं किम्।\n\nसंस्कृतच्छाया — किं किं।",
+     "bilamukhaḥ — kiṃ kim।\n\nsaṃskṛtacchāyā — kiṃ kiṃ।",
+     "",
+     ""
+    ],
+    [
+     "2.P16",
+     "ककुभः — श्रूयतां।",
+     "kakubhaḥ — śrūyatāṃ।",
+     "",
+     ""
+    ],
+    [
+     "2.1",
+     "ककुभः — \nलब्ध्वा वृत्तान्तं रामपत्न्याः खगेन्द्राद्\nआरुह्यागेन्द्रं सद्विपेन्द्रं महेन्द्रम्\nलङ्काम् अभ्येतुं वायुपुत्रेण शीघ्रं\nवीर्यप्राबल्याल् लङ्घितः सागरो ऽद्य ॥ १ ॥",
+     "kakubhaḥ — \nlabdhvā vṛttāntaṃ rāmapatnyāḥ khagendrād\nāruhyāgendraṃ sadvipendraṃ mahendram\nlaṅkām abhyetuṃ vāyuputreṇa śīghraṃ\nvīryaprābalyāl laṅghitaḥ sāgaro 'dya ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P17",
+     "ककुभः — तस्माद् आगच्छ कुमारपादमूलम् एव संश्रयावः।",
+     "kakubhaḥ — tasmād āgaccha kumārapādamūlam eva saṃśrayāvaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.P18",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "2.P19",
+     "(निष्कम्भकः)",
+     "(niṣkambhakaḥ)",
+     "",
+     ""
+    ],
+    [
+     "2.P20",
+     "(ततः प्रविशति राक्षसीगणपरिवृता सीता)",
+     "(tataḥ praviśati rākṣasīgaṇaparivṛtā sītā)",
+     "",
+     ""
+    ],
+    [
+     "2.P21",
+     "सीता — ह द्धि अदिधीरा खु ह्मि मन्दभाआ। जा अय्यउत्तविरहिदा रक्खसराअभवणं आणीदा अणिट्ठाणि अणरिहाणि जहमणोरहप्पवुत्ताणि वअणाणि साविअमाणा जीवामि मन्दभाआ। आदु अय्यउत्तसाअअप्पच्चएण कहं वि अत्ताणं पय्यवत्थावेमि। किंणुखु अज्ज पज्जाळिअमाणे कम्मआरऽग्गिमण्डळे उदअप्पसेओ विअ किञ्चि हिअअप्पसादो समुप्पण्णो। किंणुखु मं अन्तरेण पसण्णहिअओ अय्यउत्तो भवे।\n\nसंस्कृतच्छाया — हा धिग् अतिधीरा खल्व् अस्मि मन्दभागा। या आर्यपुत्रविरहिता राक्षसराजभवनम् आनीतानिष्टान्य् अनर्हाणि यथामनोरथप्रवृत्तानि वचनानि श्राव्यमाणा जीवामि मन्दभागा। अथवा आर्यपुत्रसायकप्रत्ययेन कथम् अप्य् आत्मानं पर्यवस्थापयामि। किन्नुखल्व् अद्य प्रज्वाल्यमाने कर्मकाराग्निमण्डले उदकप्रसेक इव किञ्चिद् हृदयप्रसादः समुत्पन्नः। किन्नुखलु माम् अन्तरेण प्रसन्नहृदय आर्यपुत्रो भवेत्।",
+     "sītā — ha ddhi adidhīrā khu hmi mandabhāā। jā ayyauttavirahidā rakkhasarāabhavaṇaṃ āṇīdā aṇiṭṭhāṇi aṇarihāṇi jahamaṇorahappavuttāṇi vaaṇāṇi sāviamāṇā jīvāmi mandabhāā। ādu ayyauttasāaappaccaeṇa kahaṃ vi attāṇaṃ payyavatthāvemi। kiṃṇukhu ajja pajjāḷiamāṇe kammaāra'ggimaṇḍaḷe udaappaseo via kiñci hiaappasādo samuppaṇṇo। kiṃṇukhu maṃ antareṇa pasaṇṇahiao ayyautto bhave।\n\nsaṃskṛtacchāyā — hā dhig atidhīrā khalv asmi mandabhāgā। yā āryaputravirahitā rākṣasarājabhavanam ānītāniṣṭāny anarhāṇi yathāmanorathapravṛttāni vacanāni śrāvyamāṇā jīvāmi mandabhāgā। athavā āryaputrasāyakapratyayena katham apy ātmānaṃ paryavasthāpayāmi। kinnukhalv adya prajvālyamāne karmakārāgnimaṇḍale udakapraseka iva kiñcid hṛdayaprasādaḥ samutpannaḥ। kinnukhalu mām antareṇa prasannahṛdaya āryaputro bhavet।",
+     "",
+     ""
+    ],
+    [
+     "2.P22",
+     "(ततः प्रविशति हनूमान् अङ्गुलीयकहस्तः)",
+     "(tataḥ praviśati hanūmān aṅgulīyakahastaḥ)",
+     "",
+     ""
+    ],
+    [
+     "2.P23",
+     "हनूमान् — (लङ्कां प्रविश्य) अहो रावणभवनस्य विन्यासः।",
+     "hanūmān — (laṅkāṃ praviśya) aho rāvaṇabhavanasya vinyāsaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.2",
+     "हनूमान् — \nकनकरचितचित्रतोरणाढ्या\nमणिवरविद्रुमशोभितप्रदेशा\nविमलविकृतसञ्चितैर् विमानैर्\nवियति महेन्द्रपुरीव भाति लङ्का ॥ २ ॥",
+     "hanūmān — \nkanakaracitacitratoraṇāḍhyā\nmaṇivaravidrumaśobhitapradeśā\nvimalavikṛtasañcitair vimānair\nviyati mahendrapurīva bhāti laṅkā ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P24",
+     "हनूमान् — अहो नु खलु।",
+     "hanūmān — aho nu khalu।",
+     "",
+     ""
+    ],
+    [
+     "2.3",
+     "हनूमान् — \nएतां प्राप्य दशग्रीवो राजलक्ष्मीम् अनुत्तमाम्\nविमार्गप्रतिपन्नत्वाद् व्यापादयितुम् उद्यतः ॥ ३ ॥",
+     "hanūmān — \netāṃ prāpya daśagrīvo rājalakṣmīm anuttamām\nvimārgapratipannatvād vyāpādayitum udyataḥ ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P25",
+     "हनूमान् — (सर्वतो गत्वा) विचरितप्राया मया लङ्का।",
+     "hanūmān — (sarvato gatvā) vicaritaprāyā mayā laṅkā।",
+     "",
+     ""
+    ],
+    [
+     "2.4",
+     "हनूमान् — \nगर्भागारविनिष्कुटेषु बहुशः शालाविमानादिषु\nस्नानागारनिशाचरेन्द्रभवनप्रासादहर्म्येषु च\nपानागारनिशान्तदेशविवरेष्व् आक्रान्तवान् अस्म्य् अहं\nसर्वं भो विचितं न चैव नृपतेः पत्नी मया दृश्यते ॥ ४ ॥",
+     "hanūmān — \ngarbhāgāraviniṣkuṭeṣu bahuśaḥ śālāvimānādiṣu\nsnānāgāraniśācarendrabhavanaprāsādaharmyeṣu ca\npānāgāraniśāntadeśavivareṣv ākrāntavān asmy ahaṃ\nsarvaṃ bho vicitaṃ na caiva nṛpateḥ patnī mayā dṛśyate ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P26",
+     "हनूमान् — अहो व्यर्थो मे परिश्रमः। भवतु एतद् रम्याग्रम् आरुह्यावलोकयामि। (तथा कृत्वा) अये अयं प्रमदवनराशिः। इमं प्रविश्य परीक्षिष्ये। (प्रविश्यावलोक्य) अहो प्रमदवनसमृद्धिः। इह हि।",
+     "hanūmān — aho vyartho me pariśramaḥ। bhavatu etad ramyāgram āruhyāvalokayāmi। (tathā kṛtvā) aye ayaṃ pramadavanarāśiḥ। imaṃ praviśya parīkṣiṣye। (praviśyāvalokya) aho pramadavanasamṛddhiḥ। iha hi।",
+     "",
+     ""
+    ],
+    [
+     "2.5",
+     "हनूमान् — \nकनकरचितविद्रुमेन्द्रनीलैर्\nविकृतमहाद्रुमपङ्क्तिचित्रदेशा\nरुचिरतरनगा विभाति शुभ्रा\nनभसि सुरेन्द्रविहारभूमिकल्पा ॥ ५ ॥",
+     "hanūmān — \nkanakaracitavidrumendranīlair\nvikṛtamahādrumapaṅkticitradeśā\nrucirataranagā vibhāti śubhrā\nnabhasi surendravihārabhūmikalpā ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P27",
+     "हनूमान् — अपि च।",
+     "hanūmān — api ca।",
+     "",
+     ""
+    ],
+    [
+     "2.6",
+     "हनूमान् — \nचित्रप्रस्रुतहेमधातुरुचिराः शैलाश् च दृष्टा मया\nनानावारिचराण्डजैर् विरचिता दृष्टा मया दीर्घिकाः\nनित्यं पुष्पफलाढ्यपादपयुता देशाश् च दृष्टा मया\nसर्वं दृष्टम् इदं हि रावणगृहे सीता न दृष्टा मया ॥ ६ ॥",
+     "hanūmān — \ncitraprasrutahemadhāturucirāḥ śailāś ca dṛṣṭā mayā\nnānāvāricarāṇḍajair viracitā dṛṣṭā mayā dīrghikāḥ\nnityaṃ puṣpaphalāḍhyapādapayutā deśāś ca dṛṣṭā mayā\nsarvaṃ dṛṣṭam idaṃ hi rāvaṇagṛhe sītā na dṛṣṭā mayā ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P28",
+     "हनूमान् — को नु खल्व् एतस्मिन् प्रदेशे सप्रभ इव दृश्यते। तत्र तावद् अवलोकयामि। (तथा कृत्वा) अये का नु खल्व् इयम्।",
+     "hanūmān — ko nu khalv etasmin pradeśe saprabha iva dṛśyate। tatra tāvad avalokayāmi। (tathā kṛtvā) aye kā nu khalv iyam।",
+     "",
+     ""
+    ],
+    [
+     "2.7",
+     "हनूमान् — \nराक्षसीभिः परिवृता विकृताभिः सुमध्यमा\nनीलजीमूतमध्यस्था विद्युल्लेखेव शोभते ॥ ७ ॥",
+     "hanūmān — \nrākṣasībhiḥ parivṛtā vikṛtābhiḥ sumadhyamā\nnīlajīmūtamadhyasthā vidyullekheva śobhate ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P29",
+     "हनूमान् — यैषा।",
+     "hanūmān — yaiṣā।",
+     "",
+     ""
+    ],
+    [
+     "2.8",
+     "हनूमान् — \nअसितभुजगकल्पां धारयन्त्य् एकवेणीं\nकरपरिमितमध्या कान्तसंसक्तचित्ता\nअनशनकृशदेहा बाष्पसंसिक्तवक्त्रा\nसरसिजवनमालेवातपे विप्रविद्धा ॥ ८ ॥",
+     "hanūmān — \nasitabhujagakalpāṃ dhārayanty ekaveṇīṃ\nkaraparimitamadhyā kāntasaṃsaktacittā\nanaśanakṛśadehā bāṣpasaṃsiktavaktrā\nsarasijavanamālevātape vipraviddhā ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P30",
+     "हनूमान् — अये कथं दीपिकावलोकः। (विलोक्य) अये रावणः।",
+     "hanūmān — aye kathaṃ dīpikāvalokaḥ। (vilokya) aye rāvaṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.9",
+     "हनूमान् — \nमणिविरचितमौलिश् चारुताम्रायताक्षो\nमदसललितगामी मत्तमातङ्गलीलः\nयुवतिजननिकाये भात्य् असौ राक्षसेशो\nहरिर् इव हरिणीनाम् अन्तरे चेष्टमानः ॥ ९ ॥",
+     "hanūmān — \nmaṇiviracitamauliś cārutāmrāyatākṣo\nmadasalalitagāmī mattamātaṅgalīlaḥ\nyuvatijananikāye bhāty asau rākṣaseśo\nharir iva hariṇīnām antare ceṣṭamānaḥ ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P31",
+     "हनूमान् — किम् इदानीं क्रिष्ये। भवतु दृष्टम्। एनम् अशोकपादपम् आरुह्य कोटरान्तरितो भूत्वा दृढं वृत्तान्तं ज्ञास्यामि। (तथा करोति)",
+     "hanūmān — kim idānīṃ kriṣye। bhavatu dṛṣṭam। enam aśokapādapam āruhya koṭarāntarito bhūtvā dṛḍhaṃ vṛttāntaṃ jñāsyāmi। (tathā karoti)",
+     "",
+     ""
+    ],
+    [
+     "2.P32",
+     "(ततः प्रविशति रावणः सपरिवारः)",
+     "(tataḥ praviśati rāvaṇaḥ saparivāraḥ)",
+     "",
+     ""
+    ],
+    [
+     "2.10",
+     "रावणः — \nदिव्यास्त्रैः सुरदैत्यदानवचमूविद्रावणं रावणं\nयुद्धे क्रुद्धसुरेभदन्तकुलिशव्यालीढवक्षस्स्थलम्\nसीता माम् अविवेकिनी न रमते सक्ता च मुग्धेक्षणा\nक्षुद्रे क्षत्रियतापसे ध्रुवम् अहो दैवस्य विघ्नक्रिया ॥ १० ॥",
+     "rāvaṇaḥ — \ndivyāstraiḥ suradaityadānavacamūvidrāvaṇaṃ rāvaṇaṃ\nyuddhe kruddhasurebhadantakuliśavyālīḍhavakṣassthalam\nsītā mām avivekinī na ramate saktā ca mugdhekṣaṇā\nkṣudre kṣatriyatāpase dhruvam aho daivasya vighnakriyā ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P33",
+     "रावणः — (ऊर्ध्वम् अवलोक्य) एष एष चन्द्रमाः।",
+     "rāvaṇaḥ — (ūrdhvam avalokya) eṣa eṣa candramāḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.11",
+     "रावणः — \nरजतरचितदर्पणप्रकाशः\nकरनिकरैर् हृदयं ममाभिपीड्य\nउदयति गगने विजृम्भमाणः\nकुमुदवनप्रियबान्धवः शशाङ्कः ॥ ११ ॥",
+     "rāvaṇaḥ — \nrajataracitadarpaṇaprakāśaḥ\nkaranikarair hṛdayaṃ mamābhipīḍya\nudayati gagane vijṛmbhamāṇaḥ\nkumudavanapriyabāndhavaḥ śaśāṅkaḥ ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P34",
+     "रावणः — (परिक्रम्य) एषा सीता पादपमूलम् आश्रित्य ध्यानसंवीतहृदयानशनक्षामवदना स्वदेहम् इव प्रवेष्टुकामा सङ्गूढस्तनोदरी दुर्दिनान्तर्गता चन्द्रलेखेव राक्षसीगणपरिवृतोपविष्टा। यैषा।",
+     "rāvaṇaḥ — (parikramya) eṣā sītā pādapamūlam āśritya dhyānasaṃvītahṛdayānaśanakṣāmavadanā svadeham iva praveṣṭukāmā saṅgūḍhastanodarī durdināntargatā candralekheva rākṣasīgaṇaparivṛtopaviṣṭā। yaiṣā।",
+     "",
+     ""
+    ],
+    [
+     "2.12",
+     "रावणः — \nअपास्य भोगान् मां चैव श्रियं च महतीम् इमाम्\nमानुषे न्यस्तहृदया नैव वश्यत्वम् आगता ॥ १२ ॥",
+     "rāvaṇaḥ — \napāsya bhogān māṃ caiva śriyaṃ ca mahatīm imām\nmānuṣe nyastahṛdayā naiva vaśyatvam āgatā ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P35",
+     "हनूमान् — हन्त सुविज्ञातम्।",
+     "hanūmān — hanta suvijñātam।",
+     "",
+     ""
+    ],
+    [
+     "2.13",
+     "हनूमान् — \nइयं सा राजतनया पत्नी रामस्य मैथिली\nसिंहदर्शनवित्रस्ता मृगीव परितप्यते ॥ १३ ॥",
+     "hanūmān — \niyaṃ sā rājatanayā patnī rāmasya maithilī\nsiṃhadarśanavitrastā mṛgīva paritapyate ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P36",
+     "(उपेत्य)",
+     "(upetya)",
+     "",
+     ""
+    ],
+    [
+     "2.14",
+     "रावणः — \nसीते त्यज त्वं व्रतम् उग्रचर्यं\nभजस्व मां भामिनि सर्वगात्रैः\nअपास्य तं मानुषम् अद्य भद्रे\nगतायुषं कामपथान् निवृत्तम् ॥ १४ ॥",
+     "rāvaṇaḥ — \nsīte tyaja tvaṃ vratam ugracaryaṃ\nbhajasva māṃ bhāmini sarvagātraiḥ\napāsya taṃ mānuṣam adya bhadre\ngatāyuṣaṃ kāmapathān nivṛttam ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P37",
+     "सीता — हस्सो खु रावणओ जो वअणगदसिद्धिं वि ण जाणादि।\n\nसंस्कृतच्छाया — हास्यः खलु रावणकः यो वचनगतसिद्धिम् अपि न जानाति।",
+     "sītā — hasso khu rāvaṇao jo vaaṇagadasiddhiṃ vi ṇa jāṇādi।\n\nsaṃskṛtacchāyā — hāsyaḥ khalu rāvaṇakaḥ yo vacanagatasiddhim api na jānāti।",
+     "",
+     ""
+    ],
+    [
+     "2.P38",
+     "हनूमान् — (सक्रोधम्) अहो रावणस्यावलेपः।",
+     "hanūmān — (sakrodham) aho rāvaṇasyāvalepaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.15",
+     "हनूमान् — \nतौ च बाहू न विज्ञाय तच् चापि सुमहद् धनुः\nसायकं चापि रामस्य गतायुर् इति भाषते ॥ १५ ॥",
+     "hanūmān — \ntau ca bāhū na vijñāya tac cāpi sumahad dhanuḥ\nsāyakaṃ cāpi rāmasya gatāyur iti bhāṣate ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P39",
+     "हनूमान् — न शक्नोमि रोषं धारयितुम्। भवतु अहम् एवार्यरामस्य कार्यं साधयामि। अथवा।",
+     "hanūmān — na śaknomi roṣaṃ dhārayitum। bhavatu aham evāryarāmasya kāryaṃ sādhayāmi। athavā।",
+     "",
+     ""
+    ],
+    [
+     "2.16",
+     "हनूमान् — \nअद्याहं रावणं हन्मि कार्यसिद्धिर् भविष्यति\nयदि मां प्रहरेद् रक्षो महत् कार्यं विपद्यते ॥ १६ ॥",
+     "hanūmān — \nadyāhaṃ rāvaṇaṃ hanmi kāryasiddhir bhaviṣyati\nyadi māṃ prahared rakṣo mahat kāryaṃ vipadyate ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.17",
+     "रावणः — \nवरतनु तनुगात्रि कान्तनेत्रे\nकुवलयदामनिभां विमुच्य वेणीम्\nबहुविधमणिरत्नभूषिताङ्गं\nदशशिरसं मनसा भजस्व देवि ॥ १७ ॥",
+     "rāvaṇaḥ — \nvaratanu tanugātri kāntanetre\nkuvalayadāmanibhāṃ vimucya veṇīm\nbahuvidhamaṇiratnabhūṣitāṅgaṃ\ndaśaśirasaṃ manasā bhajasva devi ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P40",
+     "सीता — हं विपरीओ खु धम्मो जं जीवदि खु अअं पापरक्खसो।\n\nसंस्कृतच्छाया — हं विपरीतः खलु धर्मः यद् जीवति खल्व् अयं पापराक्षसः।",
+     "sītā — haṃ viparīo khu dhammo jaṃ jīvadi khu aaṃ pāparakkhaso।\n\nsaṃskṛtacchāyā — haṃ viparītaḥ khalu dharmaḥ yad jīvati khalv ayaṃ pāparākṣasaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.P41",
+     "रावणः — ननु देवि।",
+     "rāvaṇaḥ — nanu devi।",
+     "",
+     ""
+    ],
+    [
+     "2.P42",
+     "सीता — सत्तो ऽसि।\n\nसंस्कृतच्छाया — शप्तो ऽसि।",
+     "sītā — satto 'si।\n\nsaṃskṛtacchāyā — śapto 'si।",
+     "",
+     ""
+    ],
+    [
+     "2.P43",
+     "रावणः — हहह अहो पतिव्रतायास् तेजः।",
+     "rāvaṇaḥ — hahaha aho pativratāyās tejaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.18",
+     "रावणः — \nदेवाः सेन्द्रादयो भग्ना दानवाश् च मया रणे\nसो ऽहं मोहं गतो ऽस्म्य् अद्य सीतायास् त्रिभिर् अक्षरैः ॥ १८ ॥",
+     "rāvaṇaḥ — \ndevāḥ sendrādayo bhagnā dānavāś ca mayā raṇe\nso 'haṃ mohaṃ gato 'smy adya sītāyās tribhir akṣaraiḥ ॥ 18 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P44",
+     "नेपथ्ये — जयतु देवः। जयतु लङ्केश्वर। जयतु स्वामी। जयतु महाराजः। दश नाडिकाः पूर्णाः। अतिक्रामति स्नानवेला। इत इतो महाराजः।",
+     "nepathye — jayatu devaḥ। jayatu laṅkeśvara। jayatu svāmī। jayatu mahārājaḥ। daśa nāḍikāḥ pūrṇāḥ। atikrāmati snānavelā। ita ito mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.P45",
+     "(निष्क्रान्तः सपरिवारो रावणः)",
+     "(niṣkrāntaḥ saparivāro rāvaṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "2.P46",
+     "हनूमान् — हन्त निर्गतो रावणः सुप्ताश् च राक्षसस्त्रियः। अयं कालो देवीम् उपसर्पितुम्। (कोटराद् अवरुह्य) जयत्व् अविधवा।",
+     "hanūmān — hanta nirgato rāvaṇaḥ suptāś ca rākṣasastriyaḥ। ayaṃ kālo devīm upasarpitum। (koṭarād avaruhya) jayatv avidhavā।",
+     "",
+     ""
+    ],
+    [
+     "2.19",
+     "हनूमान् — \nप्रेषितो ऽहं नरेन्द्रेण रामेण विदितात्मना\nत्वद्गतस्नेहसन्तापविक्लबीकृतचेतसा ॥ १९ ॥",
+     "hanūmān — \npreṣito 'haṃ narendreṇa rāmeṇa viditātmanā\ntvadgatasnehasantāpaviklabīkṛtacetasā ॥ 19 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P47",
+     "सीता — (आत्मगतम्) कोणुखु अअं पापरक्खसो अय्यउत्तकेरओ त्ति अत्ताणं ववदिसिअ वाणररूवेण मं वञ्चिदुकामो भवे। भोदु तुह्णिआ भविस्सं।\n\nसंस्कृतच्छाया — को नु खल्व् अयं पापराक्षस आर्यपुत्रसंबन्धीत्य् आत्मानं व्यपदिष्य वानररूपेण मां वञ्चयितुकामो भवेत्। भवतु तूष्णीका भविष्यामि।",
+     "sītā — (ātmagatam) koṇukhu aaṃ pāparakkhaso ayyauttakerao tti attāṇaṃ vavadisia vāṇararūveṇa maṃ vañcidukāmo bhave। bhodu tuhṇiā bhavissaṃ।\n\nsaṃskṛtacchāyā — ko nu khalv ayaṃ pāparākṣasa āryaputrasaṃbandhīty ātmānaṃ vyapadiṣya vānararūpeṇa māṃ vañcayitukāmo bhavet। bhavatu tūṣṇīkā bhaviṣyāmi।",
+     "",
+     ""
+    ],
+    [
+     "2.P48",
+     "हनूमान् — कथं न प्रत्येति भवती। अलम् अन्यशङ्कया। श्रोतुम् अर्हति भवती।",
+     "hanūmān — kathaṃ na pratyeti bhavatī। alam anyaśaṅkayā। śrotum arhati bhavatī।",
+     "",
+     ""
+    ],
+    [
+     "2.20",
+     "हनूमान् — \nइक्ष्वाकुकुलदीपेन सन्धाय हरिणा त्व् अहम्\nप्रेषितस् त्वद्विचित्य् अर्थं हनूमान् नाम वानरः ॥ २० ॥",
+     "hanūmān — \nikṣvākukuladīpena sandhāya hariṇā tv aham\npreṣitas tvadvicity arthaṃ hanūmān nāma vānaraḥ ॥ 20 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P49",
+     "सीता — (आत्मगतम्) जो वा को वा भोदु। अय्यउत्तणामसङ्कित्तणेण अहं एदेण अभिभासिस्सं।\n\nसंस्कृतच्छाया — यो वा को वा भवतु। आर्यपुत्रनामसंकीर्तनेनाहम् एतेनाभिभाषिष्ये।",
+     "sītā — (ātmagatam) jo vā ko vā bhodu। ayyauttaṇāmasaṅkittaṇeṇa ahaṃ edeṇa abhibhāsissaṃ।\n\nsaṃskṛtacchāyā — yo vā ko vā bhavatu। āryaputranāmasaṃkīrtanenāham etenābhibhāṣiṣye।",
+     "",
+     ""
+    ],
+    [
+     "2.P50",
+     "सीता — (प्रकाशम्) भद्द को वुत्तन्तो अय्यउत्तस्स।\n\nसंस्कृतच्छाया — भद्र को वृत्तान्त आर्यपुत्रस्य।",
+     "sītā — (prakāśam) bhadda ko vuttanto ayyauttassa।\n\nsaṃskṛtacchāyā — bhadra ko vṛttānta āryaputrasya।",
+     "",
+     ""
+    ],
+    [
+     "2.P51",
+     "हनूमान् — भवति श्रूयताम्।",
+     "hanūmān — bhavati śrūyatām।",
+     "",
+     ""
+    ],
+    [
+     "2.21",
+     "हनूमान् — \nअनशनपरितप्तं पाण्डु स क्षामवक्त्रं\nतव वरगुणचिन्तावीतलावण्यलीलम्\nवहति विगतधैर्यं हीयमानं शरीरं\nमनसिजशरदग्धं बाष्पपर्याकुलाक्षम् ॥ २१ ॥",
+     "hanūmān — \nanaśanaparitaptaṃ pāṇḍu sa kṣāmavaktraṃ\ntava varaguṇacintāvītalāvaṇyalīlam\nvahati vigatadhairyaṃ hīyamānaṃ śarīraṃ\nmanasijaśaradagdhaṃ bāṣpaparyākulākṣam ॥ 21 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P52",
+     "सीता — (आत्मगतम्) हद् धि वीळिआ खु ह्मि मन्दभाआ एवं सोअन्तं अय्यउत्तं सुणिअ। अय्यउत्तस्स विरहपरिस्समो वि मे सफळो संवुत्तो त्ति पेक्खामि जदि खु अअं वाणरो सच्चं मन्तेदि। अय्यउत्तस्स इमस्सिं जणे अणुक्कोसं परिस्समं च सुणिअ सुहस्स दुक्खस्स अ अन्तरे डोळाअदि विअ मे हिअअं।\n\nसंस्कृतच्छाया — हा धिग् व्रीडिता खल्व् अस्मि मन्दभागा एवं शोचन्तम् आर्यपुत्रं श्रुत्वा। आर्यपुत्रस्य विरहपरिश्रमो ऽपि मे सफलः संवृत्त इति पश्यामि यदि खल्व् अयं वानरः सत्यं मन्त्रयते। आर्यपुत्रस्यास्मिन् जने ऽनुक्रोशं परिश्रमं च श्रुत्वा सुखस्य दुःखस्य चान्तरे दोलायत इव मे हृदयं।",
+     "sītā — (ātmagatam) had dhi vīḷiā khu hmi mandabhāā evaṃ soantaṃ ayyauttaṃ suṇia। ayyauttassa virahaparissamo vi me saphaḷo saṃvutto tti pekkhāmi jadi khu aaṃ vāṇaro saccaṃ mantedi। ayyauttassa imassiṃ jaṇe aṇukkosaṃ parissamaṃ ca suṇia suhassa dukkhassa a antare ḍoḷāadi via me hiaaṃ।\n\nsaṃskṛtacchāyā — hā dhig vrīḍitā khalv asmi mandabhāgā evaṃ śocantam āryaputraṃ śrutvā। āryaputrasya virahapariśramo 'pi me saphalaḥ saṃvṛtta iti paśyāmi yadi khalv ayaṃ vānaraḥ satyaṃ mantrayate। āryaputrasyāsmin jane 'nukrośaṃ pariśramaṃ ca śrutvā sukhasya duḥkhasya cāntare dolāyata iva me hṛdayaṃ।",
+     "",
+     ""
+    ],
+    [
+     "2.P53",
+     "सीता — (प्रकाशम्) भद्द कहं तुह्मेहि अय्यउत्तस्स सङ्गमो जादो।\n\nसंस्कृतच्छाया — भद्र कथं युष्माभिर् आर्यपुत्रस्य संगमो जातः।",
+     "sītā — (prakāśam) bhadda kahaṃ tuhmehi ayyauttassa saṅgamo jādo।\n\nsaṃskṛtacchāyā — bhadra kathaṃ yuṣmābhir āryaputrasya saṃgamo jātaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.P54",
+     "हनूमान् — भवति श्रूयतां।",
+     "hanūmān — bhavati śrūyatāṃ।",
+     "",
+     ""
+    ],
+    [
+     "2.22",
+     "हनूमान् — \nहत्वा वालिनम् आहवे कपिवरं त्वत्कारणाद् अग्रजं\nसुग्रीवस्य कृतं नरेन्द्रतनये राज्यं हरीणां ततः\nराज्ञा त्वद्विचयाय चापि हरयः सर्वा दिशः प्रेषितास्\nतेषाम् अस्म्य् अहम् अद्य गृध्रवचनात् त्वाम् देवि सम्प्राप्तवान् ॥ २२ ॥",
+     "hanūmān — \nhatvā vālinam āhave kapivaraṃ tvatkāraṇād agrajaṃ\nsugrīvasya kṛtaṃ narendratanaye rājyaṃ harīṇāṃ tataḥ\nrājñā tvadvicayāya cāpi harayaḥ sarvā diśaḥ preṣitās\nteṣām asmy aham adya gṛdhravacanāt tvām devi samprāptavān ॥ 22 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P55",
+     "हनूमान् — अपि च ईदृशम् इव।",
+     "hanūmān — api ca īdṛśam iva।",
+     "",
+     ""
+    ],
+    [
+     "2.P56",
+     "सीता — अहो अअरुणा क्खु इस्सरा एव्वं सोअन्तं अय्यउत्तं करअन्तो।\n\nसंस्कृतच्छाया — अहो अकरुणाः खल्व् ईश्वरा एवं शोचन्तं आर्यपुत्रं कुर्वन्तः।",
+     "sītā — aho aaruṇā kkhu issarā evvaṃ soantaṃ ayyauttaṃ karaanto।\n\nsaṃskṛtacchāyā — aho akaruṇāḥ khalv īśvarā evaṃ śocantaṃ āryaputraṃ kurvantaḥ।",
+     "",
+     ""
+    ],
+    [
+     "2.P57",
+     "हनूमान् — भवति मा विषादेन। रामो हि।",
+     "hanūmān — bhavati mā viṣādena। rāmo hi।",
+     "",
+     ""
+    ],
+    [
+     "2.23",
+     "हनूमान् — \nप्रगृहीतमहाचापो वृतो वानरसेनया\nसमुद्धर्तुं दशग्रीवं लङ्काम् एवाभियास्यति ॥ २३ ॥",
+     "hanūmān — \npragṛhītamahācāpo vṛto vānarasenayā\nsamuddhartuṃ daśagrīvaṃ laṅkām evābhiyāsyati ॥ 23 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P58",
+     "सीता — किण्णुखु सिविणो मए दिट्ठो। भद्द अवि सच्चं। ण आणामि।\n\nसंस्कृतच्छाया — किन्नुखलु स्वप्नो मया दृष्टः। भद्र अपि सत्यम्। न जानामि।",
+     "sītā — kiṇṇukhu siviṇo mae diṭṭho। bhadda avi saccaṃ। ṇa āṇāmi।\n\nsaṃskṛtacchāyā — kinnukhalu svapno mayā dṛṣṭaḥ। bhadra api satyam। na jānāmi।",
+     "",
+     ""
+    ],
+    [
+     "2.P59",
+     "हनूमान् — (स्वगतम्) भोः कष्टम्।",
+     "hanūmān — (svagatam) bhoḥ kaṣṭam।",
+     "",
+     ""
+    ],
+    [
+     "2.24",
+     "हनूमान् — \nएवं गाढं परिज्ञाय भर्तारं भर्तृवत्सला\nन प्रत्यायति शोकार्ता यथा देहान्तरं गता ॥ २४ ॥",
+     "hanūmān — \nevaṃ gāḍhaṃ parijñāya bhartāraṃ bhartṛvatsalā\nna pratyāyati śokārtā yathā dehāntaraṃ gatā ॥ 24 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P60",
+     "हनूमान् — (प्रकाशम्) भवति अयम् इदानीं।",
+     "hanūmān — (prakāśam) bhavati ayam idānīṃ।",
+     "",
+     ""
+    ],
+    [
+     "2.25",
+     "हनूमान् — \nसमुदितवरचापबाणपाणिं\nपतिम् इह राजसुते तवानयामि\nभव हि विगतसंशया मयि त्वं\nनरवरपार्श्वगता विनीतशोका ॥ २५ ॥",
+     "hanūmān — \nsamuditavaracāpabāṇapāṇiṃ\npatim iha rājasute tavānayāmi\nbhava hi vigatasaṃśayā mayi tvaṃ\nnaravarapārśvagatā vinītaśokā ॥ 25 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P61",
+     "सीता — भद्द एदं मे अवत्थं सुणिअ अय्यउत्तो जह सोअपरवसो ण होइ तह मे उत्तन्तं भणेहि।\n\nसंस्कृतच्छाया — भद्र एतां मे ऽवस्थां श्रुत्वार्यपुतो यथा शोकपरवशो न भवति तथा मे वृत्तान्तं भण।",
+     "sītā — bhadda edaṃ me avatthaṃ suṇia ayyautto jaha soaparavaso ṇa hoi taha me uttantaṃ bhaṇehi।\n\nsaṃskṛtacchāyā — bhadra etāṃ me 'vasthāṃ śrutvāryaputo yathā śokaparavaśo na bhavati tathā me vṛttāntaṃ bhaṇa।",
+     "",
+     ""
+    ],
+    [
+     "2.P62",
+     "हनूमान् — यद् आज्ञापयति भवती।",
+     "hanūmān — yad ājñāpayati bhavatī।",
+     "",
+     ""
+    ],
+    [
+     "2.P63",
+     "सीता — गच्छ कय्यसिद्धी होदु।\n\nसंस्कृतच्छाया — गच्छ कार्यसिद्धिर् भवतु।",
+     "sītā — gaccha kayyasiddhī hodu।\n\nsaṃskṛtacchāyā — gaccha kāryasiddhir bhavatu।",
+     "",
+     ""
+    ],
+    [
+     "2.P64",
+     "हनूमान् — अनुगृहीतो ऽस्मि। (परिक्रम्य) कथम् इदानीं ममागमनं रावणाय निवेदयामि। भवतु दृष्टम्।",
+     "hanūmān — anugṛhīto 'smi। (parikramya) katham idānīṃ mamāgamanaṃ rāvaṇāya nivedayāmi। bhavatu dṛṣṭam।",
+     "",
+     ""
+    ],
+    [
+     "2.26",
+     "हनूमान् — \nपरभृतगणजुष्टं पद्मषण्डाभिरामं\nसुरुचिरतरुषण्डं तोयदाभं त्रिकूटम्\nकरचरणविमर्दैः काननं चूर्णयित्वा\nविगतविषयदर्पं राक्षसेशं करोमि ॥ २६ ॥",
+     "hanūmān — \nparabhṛtagaṇajuṣṭaṃ padmaṣaṇḍābhirāmaṃ\nsurucirataruṣaṇḍaṃ toyadābhaṃ trikūṭam\nkaracaraṇavimardaiḥ kānanaṃ cūrṇayitvā\nvigataviṣayadarpaṃ rākṣaseśaṃ karomi ॥ 26 ॥",
+     "",
+     ""
+    ],
+    [
+     "2.P65",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "2.P66",
+     "(द्वितीयो ऽङ्कः)",
+     "(dvitīyo 'ṅkaḥ)",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Anka 3 — Hanuman Bound, Vibhishana Cast Out",
+   "hi": "अंक 3 — हनुमान बँधा, विभीषण निष्कासित",
+   "dev": "तृतीयोऽङ्कः",
+   "sumHi": "Hindi summary — शङ्कुकर्ण रावण को अशोकवनिका के भग्न होने की सूचना देता है — वही वनिका जहाँ मन्दोदरी भी स्नेह से पल्लव नहीं तोड़ती थी (3.1)। रावण पहले किङ्करों को, फिर कुमार अक्ष को भेजता है; पाँच सेनापति और अक्ष मारे जाते हैं (3.5–3.7), और इन्द्रजित् हनुमान को पाश से बाँध लाता है (3.10)। विभीषण आता है (3.13)। बँधा हनुमान रावण से निर्भय बोलता है, अपना परिचय देता है (3.15) और राम का शासन सुनाता है — शङ्कर की शरण या रसातल, कहीं भी जाओ, राम के बाण से नहीं बचोगे (3.16)। विभीषण राम की धर्मपत्नी लौटाने का हितवचन कहता है (3.18–3.19); रावण हनुमान की पूँछ जलाकर छोड़ने की आज्ञा देता है। फिर विभीषण सीताहरण को अधर्म और बलवद्विग्रह कहता है, रावण उसे निकाल देता है (3.24–3.25), और विभीषण राम की शरण जाकर नष्ट निशाचरकुल के उद्धार का संकल्प करता है (3.26–3.27)।",
+   "sumEn": "English summary — Shankukarna reports to Ravana that the Ashoka grove is broken — the grove where even Mandodari would not pluck a leaf for love (3.1). Ravana sends first the kinkaras, then Prince Aksha; five generals and Aksha are killed (3.5-3.7), and Indrajit brings Hanuman bound in a noose (3.10). Vibhishana enters (3.13). The bound Hanuman speaks fearlessly, names himself (3.15) and delivers Rama's command — take refuge with Shankara or enter Rasatala, Rama's arrows will still reach you (3.16). Vibhishana counsels returning Rama's lawful wife (3.18-3.19); Ravana orders Hanuman's tail set alight and the monkey released. Then Vibhishana calls the abduction adharma and a quarrel with the stronger, Ravana casts him out (3.24-3.25), and Vibhishana resolves to take refuge with Rama and raise up his ruined rakshasa house (3.26-3.27).",
+   "mantras": [
+    [
+     "3.P1",
+     "(अथ तृतीयो ऽङ्कः) (ततः प्रविशति शङ्कुकर्णः)",
+     "(atha tṛtīyo 'ṅkaḥ) (tataḥ praviśati śaṅkukarṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P2",
+     "शङ्कुकर्णः — क इह भोः काञ्चनतोरणद्वारम् अशून्यं कुरुते।",
+     "śaṅkukarṇaḥ — ka iha bhoḥ kāñcanatoraṇadvāram aśūnyaṃ kurute।",
+     "",
+     ""
+    ],
+    [
+     "3.P3",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "3.P4",
+     "प्रतिहारी — अय्य अहं विजआ। किं करीअदु।\n\nसंस्कृतच्छाया — आर्य अहं विजया। किं क्रियतां।",
+     "pratihārī — ayya ahaṃ vijaā। kiṃ karīadu।\n\nsaṃskṛtacchāyā — ārya ahaṃ vijayā। kiṃ kriyatāṃ।",
+     "",
+     ""
+    ],
+    [
+     "3.P5",
+     "शङ्कुकर्णः — विजये निवेद्यतां निवेद्यतां महाराजाय लङ्केश्वराय भग्नप्रायाशोकवनिकेति। कुतः।",
+     "śaṅkukarṇaḥ — vijaye nivedyatāṃ nivedyatāṃ mahārājāya laṅkeśvarāya bhagnaprāyāśokavaniketi। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.1",
+     "शङ्कुकर्णः — \nयस्यां न प्रियमण्डनापि महिषी देवस्य मण्डोदरी\nस्नेहाल् लुम्पति पल्लवान् न च पुनर् वीजन्ति यस्यां भयात्\nवीजन्तो मलयानिला अपि करैर् अस्पृष्टबालद्रुमा\nसेयं शक्ररिपोर् अशोकवनिका भग्नेति विज्ञाप्यताम् ॥ १ ॥",
+     "śaṅkukarṇaḥ — \nyasyāṃ na priyamaṇḍanāpi mahiṣī devasya maṇḍodarī\nsnehāl lumpati pallavān na ca punar vījanti yasyāṃ bhayāt\nvījanto malayānilā api karair aspṛṣṭabāladrumā\nseyaṃ śakraripor aśokavanikā bhagneti vijñāpyatām ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P6",
+     "प्रतिहारी — अय्य णिच्चं भट्टिपादमूले वत्तमाणस्स जणस्स अदिट्ठपुरुवो अअं सम्भमो। किं एदं।\n\nसंस्कृतच्छाया — आर्य नित्यं भर्तृपादमूले वर्तमानस्य जनस्याऽदृष्टपूर्वो ऽयं संभ्रमः। किम् एतद्।",
+     "pratihārī — ayya ṇiccaṃ bhaṭṭipādamūle vattamāṇassa jaṇassa adiṭṭhapuruvo aaṃ sambhamo। kiṃ edaṃ।\n\nsaṃskṛtacchāyā — ārya nityaṃ bhartṛpādamūle vartamānasya janasyā'dṛṣṭapūrvo 'yaṃ saṃbhramaḥ। kim etad।",
+     "",
+     ""
+    ],
+    [
+     "3.P7",
+     "शङ्कुकर्णः — भवति अतिपाति कार्यम् इदम् शीघ्रं निवेद्यतां निवेद्यताम्।",
+     "śaṅkukarṇaḥ — bhavati atipāti kāryam idam śīghraṃ nivedyatāṃ nivedyatām।",
+     "",
+     ""
+    ],
+    [
+     "3.P8",
+     "प्रतिहारी — अय्य इयं णिवेदेमि।\n\nसंस्कृतच्छाया — आर्य इयं निवेदयामि।",
+     "pratihārī — ayya iyaṃ ṇivedemi।\n\nsaṃskṛtacchāyā — ārya iyaṃ nivedayāmi।",
+     "",
+     ""
+    ],
+    [
+     "3.P9",
+     "(निष्क्रान्ता)",
+     "(niṣkrāntā)",
+     "",
+     ""
+    ],
+    [
+     "3.P10",
+     "शङ्कुकर्णः — (पुरतो विलोक्य) अये अयं महाराजो लङ्केश्वर इत एवाभिवर्तते। य एषः।",
+     "śaṅkukarṇaḥ — (purato vilokya) aye ayaṃ mahārājo laṅkeśvara ita evābhivartate। ya eṣaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.2",
+     "शङ्कुकर्णः — \nअमलकमलसन्निभोग्रनेत्रः\nकनकमयोज्ज्वलदीपिकत्पुरोगः\nत्वरितम् अभिपतत्य् असौ सरोषो\nयुगपरिणामसमुद्यतो यथार्कः ॥ २ ॥",
+     "śaṅkukarṇaḥ — \namalakamalasannibhogranetraḥ\nkanakamayojjvaladīpikatpurogaḥ\ntvaritam abhipataty asau saroṣo\nyugapariṇāmasamudyato yathārkaḥ ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P11",
+     "(ततः प्रविशति यथा निर्दिष्टो रावणः)",
+     "(tataḥ praviśati yathā nirdiṣṭo rāvaṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.3",
+     "रावणः — \nकथं कथं भो नववाक्यवादिञ्\nछृणोमि शीघ्रं वद केन चाद्य\nमुमूर्षणा मुक्तभयेन धृष्टं\nवनाभिमर्दात् परिधर्षितो ऽहम् ॥ ३ ॥",
+     "rāvaṇaḥ — \nkathaṃ kathaṃ bho navavākyavādiñ\nchṛṇomi śīghraṃ vada kena cādya\nmumūrṣaṇā muktabhayena dhṛṣṭaṃ\nvanābhimardāt paridharṣito 'ham ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P12",
+     "शङ्कुकर्णः — (उपसृत्य) जयतु महाराजः। अविदितागमनेन केनचिद् वानरेण ससंरम्भम् अभिमृदिताशोकवनिका।",
+     "śaṅkukarṇaḥ — (upasṛtya) jayatu mahārājaḥ। aviditāgamanena kenacid vānareṇa sasaṃrambham abhimṛditāśokavanikā।",
+     "",
+     ""
+    ],
+    [
+     "3.P13",
+     "रावणः — (सावज्ञम्) कथं वानरेणेति। गच्छ शीघ्रं निगृह्यानय।",
+     "rāvaṇaḥ — (sāvajñam) kathaṃ vānareṇeti। gaccha śīghraṃ nigṛhyānaya।",
+     "",
+     ""
+    ],
+    [
+     "3.P14",
+     "शङ्कुकर्णः — यद् आज्ञापयति महाराजः।",
+     "śaṅkukarṇaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P15",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P16",
+     "रावणः — भवतु भवतु।",
+     "rāvaṇaḥ — bhavatu bhavatu।",
+     "",
+     ""
+    ],
+    [
+     "3.4",
+     "रावणः — \nयुधि जगत्त्रयभीतिकृतो ऽपि मे\nयदि कृतं त्रिदशैर् इदम् अप्रियम्\nअनुभवन्त्व् अचिराद् अमृताशिनः\nफलम् अतो निजशाठ्यसमुद्भवम् ॥ ४ ॥",
+     "rāvaṇaḥ — \nyudhi jagattrayabhītikṛto 'pi me\nyadi kṛtaṃ tridaśair idam apriyam\nanubhavantv acirād amṛtāśinaḥ\nphalam ato nijaśāṭhyasamudbhavam ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P17",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "3.P18",
+     "शङ्कुकर्णः — जयतु महाराजः। महाराज महाबलः खलु स वानरः। तेन खलु मृणालवद् उत्पाटिताः सालवृक्षाः मुष्टिना भग्नो दारुपर्वतकः पाणितलाभ्याम् अभिमृदितानि लतागृहाणि नादेनैव विसंज्ञीकृताः प्रमदवनपालाः। तस्य ग्रहणसमर्थं बलम् आज्ञापयितुम् अर्हति महाराजः।",
+     "śaṅkukarṇaḥ — jayatu mahārājaḥ। mahārāja mahābalaḥ khalu sa vānaraḥ। tena khalu mṛṇālavad utpāṭitāḥ sālavṛkṣāḥ muṣṭinā bhagno dāruparvatakaḥ pāṇitalābhyām abhimṛditāni latāgṛhāṇi nādenaiva visaṃjñīkṛtāḥ pramadavanapālāḥ। tasya grahaṇasamarthaṃ balam ājñāpayitum arhati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P19",
+     "रावणः — तेन हि किङ्कराणां सहस्रं बलम् आज्ञापय वानरग्रहणाय।",
+     "rāvaṇaḥ — tena hi kiṅkarāṇāṃ sahasraṃ balam ājñāpaya vānaragrahaṇāya।",
+     "",
+     ""
+    ],
+    [
+     "3.P20",
+     "शङ्कुकर्णः — यद् आज्ञापयति महाराजः। (निष्क्रम्य प्रविश्य) जयतु महाराजः।",
+     "śaṅkukarṇaḥ — yad ājñāpayati mahārājaḥ। (niṣkramya praviśya) jayatu mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.5",
+     "शङ्कुकर्णः — \nअस्मदीयैर् महावृक्षैर् अस्मदीया महाबलाः\nक्षिप्रम् एव हतास् तेन किङ्करा द्रुमयोधिना ॥ ५ ॥",
+     "śaṅkukarṇaḥ — \nasmadīyair mahāvṛkṣair asmadīyā mahābalāḥ\nkṣipram eva hatās tena kiṅkarā drumayodhinā ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P21",
+     "रावणः — कथं हता इति। तेन हि कुमारम् अक्षम् आज्ञापय वानरग्रहणाय।",
+     "rāvaṇaḥ — kathaṃ hatā iti। tena hi kumāram akṣam ājñāpaya vānaragrahaṇāya।",
+     "",
+     ""
+    ],
+    [
+     "3.P22",
+     "शङ्कुकर्णः — यद् आज्ञापयति महाराजः।",
+     "śaṅkukarṇaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P23",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P24",
+     "(विचिन्त्य)",
+     "(vicintya)",
+     "",
+     ""
+    ],
+    [
+     "3.6",
+     "रावणः — \nकुमारो हि कृतास्त्रश् च शूरश् च बलवान् अपि\nप्रसह्य चापि गृह्णीयाद् धन्याद् वा तं वनौकसम् ॥ ६ ॥",
+     "rāvaṇaḥ — \nkumāro hi kṛtāstraś ca śūraś ca balavān api\nprasahya cāpi gṛhṇīyād dhanyād vā taṃ vanaukasam ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P25",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "3.P26",
+     "शङ्कुकर्णः — अनन्तरीयं बलम् आज्ञापयितुम् अर्हति महाराजः।",
+     "śaṅkukarṇaḥ — anantarīyaṃ balam ājñāpayitum arhati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P27",
+     "रावणः — किम् अर्थम्।",
+     "rāvaṇaḥ — kim artham।",
+     "",
+     ""
+    ],
+    [
+     "3.P28",
+     "शङ्कुकर्णः — श्रोतुम् अर्हति महाराजः। कुमारं वानरम् अभिगच्छन्तं दृष्ट्वा महाराजेनानाज्ञापिता अप्य् अनुगताः पञ्च सेनापतयः।",
+     "śaṅkukarṇaḥ — śrotum arhati mahārājaḥ। kumāraṃ vānaram abhigacchantaṃ dṛṣṭvā mahārājenānājñāpitā apy anugatāḥ pañca senāpatayaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P29",
+     "रावणः — ततस् ततः।",
+     "rāvaṇaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P30",
+     "शङ्कुकर्णः — ततस् तान् अभिद्रुतान् दृष्ट्वा किञ्चिद् भीत इव तोरणम् आश्रित्य काञ्चनपरिघम् उद्यम्य निपातितास् तेन हरिणा पञ्च सेनापतयः।",
+     "śaṅkukarṇaḥ — tatas tān abhidrutān dṛṣṭvā kiñcid bhīta iva toraṇam āśritya kāñcanaparigham udyamya nipātitās tena hariṇā pañca senāpatayaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P31",
+     "रावणः — ततस् ततः।",
+     "rāvaṇaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P32",
+     "शङ्कुकर्णः — ततः कुमारम् अक्षं।",
+     "śaṅkukarṇaḥ — tataḥ kumāram akṣaṃ।",
+     "",
+     ""
+    ],
+    [
+     "3.7",
+     "शङ्कुकर्णः — \nक्रोधात् संरक्तनेत्रं त्वरिततरहयं स्यन्दनं वाहयन्तं\nप्रावृट्कालाभ्रकल्पं परमलघुतरं बाणजालान् वमन्तम्\nतान् बाणान् निर्विधून्वन् कपिर् अपि सहसा तद् रथं लङ्घयित्वा\nकण्ठे सङ्गृह्य धृष्टं मुदिततरमुखो मुष्टिना निर्जघान ॥ ७ ॥",
+     "śaṅkukarṇaḥ — \nkrodhāt saṃraktanetraṃ tvaritatarahayaṃ syandanaṃ vāhayantaṃ\nprāvṛṭkālābhrakalpaṃ paramalaghutaraṃ bāṇajālān vamantam\ntān bāṇān nirvidhūnvan kapir api sahasā tad rathaṃ laṅghayitvā\nkaṇṭhe saṅgṛhya dhṛṣṭaṃ muditataramukho muṣṭinā nirjaghāna ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P33",
+     "रावणः — (सरोषम्) आः कथं कथं निर्जघानेति।",
+     "rāvaṇaḥ — (saroṣam) āḥ kathaṃ kathaṃ nirjaghāneti।",
+     "",
+     ""
+    ],
+    [
+     "3.8",
+     "रावणः — \nतिष्ठ त्वम् अहम् एवैनम् आसाद्य कपिजन्तुकम्\nएष भस्मीकरोम्य् अस्मत्क्रोधानलकणैः क्षणात् ॥ ८ ॥",
+     "rāvaṇaḥ — \ntiṣṭha tvam aham evainam āsādya kapijantukam\neṣa bhasmīkaromy asmatkrodhānalakaṇaiḥ kṣaṇāt ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P34",
+     "शङ्कुकर्णः — प्रसीदतु प्रसीदतु महाराजः। कुमारम् अक्षं निहतं श्रुत्वा क्रोधाविष्टहृदयः कुमारेन्द्रजिद् अभिगतवांस् तं वनौकसम्।",
+     "śaṅkukarṇaḥ — prasīdatu prasīdatu mahārājaḥ। kumāram akṣaṃ nihataṃ śrutvā krodhāviṣṭahṛdayaḥ kumārendrajid abhigatavāṃs taṃ vanaukasam।",
+     "",
+     ""
+    ],
+    [
+     "3.P35",
+     "रावणः — तेन हि गच्छ। भूयो ज्ञायतां वृत्तान्तः।",
+     "rāvaṇaḥ — tena hi gaccha। bhūyo jñāyatāṃ vṛttāntaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P36",
+     "शङ्कुकर्णः — यद् आज्ञापयति महाराजः।",
+     "śaṅkukarṇaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P37",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P38",
+     "रावणः — कुमारो हि कृतास्त्रश् च।",
+     "rāvaṇaḥ — kumāro hi kṛtāstraś ca।",
+     "",
+     ""
+    ],
+    [
+     "3.9",
+     "रावणः — \nअवश्यं युधि वीराणां वधो वा विजयो ऽथवा\nतथापि क्षुद्रकर्मेदं मह्यमीषन् मनोज्वरः ॥ ९ ॥",
+     "rāvaṇaḥ — \navaśyaṃ yudhi vīrāṇāṃ vadho vā vijayo 'thavā\ntathāpi kṣudrakarmedaṃ mahyamīṣan manojvaraḥ ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P39",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "3.P40",
+     "शङ्कुकर्णः — जयतु महाराजः। जयतु लङ्केश्वरः। जयतु भद्रमुखः।",
+     "śaṅkukarṇaḥ — jayatu mahārājaḥ। jayatu laṅkeśvaraḥ। jayatu bhadramukhaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.10",
+     "शङ्कुकर्णः — \nसंवृत्तं तुमुलं युद्धं कुमारस्य च तस्य च\nततः स वानरः शीघ्रं बद्धः पाशेन साम्प्रतम् ॥ १० ॥",
+     "śaṅkukarṇaḥ — \nsaṃvṛttaṃ tumulaṃ yuddhaṃ kumārasya ca tasya ca\ntataḥ sa vānaraḥ śīghraṃ baddhaḥ pāśena sāmpratam ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P41",
+     "रावणः — को ऽत्र विस्मय इन्द्रजिता शाखामृगो बद्ध इति। को ऽत्र भोः।",
+     "rāvaṇaḥ — ko 'tra vismaya indrajitā śākhāmṛgo baddha iti। ko 'tra bhoḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P42",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "3.P43",
+     "राक्षसः — जयतु महाराजः।",
+     "rākṣasaḥ — jayatu mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P44",
+     "रावणः — गच्छ विभीषणस् तावद् आहूयताम्।",
+     "rāvaṇaḥ — gaccha vibhīṣaṇas tāvad āhūyatām।",
+     "",
+     ""
+    ],
+    [
+     "3.P45",
+     "राक्षसः — यद् आज्ञापयति महाराजः।",
+     "rākṣasaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P46",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P47",
+     "रावणः — त्वम् अपि तावद् वानरम् आनय।",
+     "rāvaṇaḥ — tvam api tāvad vānaram ānaya।",
+     "",
+     ""
+    ],
+    [
+     "3.P48",
+     "शङ्कुकर्णः — यद् आज्ञापयति महाराजः।",
+     "śaṅkukarṇaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P49",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P50",
+     "रावणः — (विचिन्त्य) भोः कष्टम्।",
+     "rāvaṇaḥ — (vicintya) bhoḥ kaṣṭam।",
+     "",
+     ""
+    ],
+    [
+     "3.11",
+     "रावणः — \nअचिन्त्या मनसा लङ्का सहितैः सुरदानवैः\nअभिभूय दशग्रीवं प्रविष्टः किल वानरः ॥ ११ ॥",
+     "rāvaṇaḥ — \nacintyā manasā laṅkā sahitaiḥ suradānavaiḥ\nabhibhūya daśagrīvaṃ praviṣṭaḥ kila vānaraḥ ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P51",
+     "रावणः — अपि च।",
+     "rāvaṇaḥ — api ca।",
+     "",
+     ""
+    ],
+    [
+     "3.12",
+     "रावणः — \nजित्वा त्रैलोक्यम् आजौ ससुरदनुसुतं यन् मया गर्वितेन\nक्रान्त्वा कैलासम् ईशं स्वगणपरिवृतं साकम् आकम्प्य देव्या\nलब्ध्वा तस्मात् प्रसादं पुनर् अगसुतया नन्दिनानादृतत्वाद्\nदत्तं शप्तं च ताभ्यां यदि कपिविकृतिच्छद्मना तन् मम स्यात् ॥ १२ ॥",
+     "rāvaṇaḥ — \njitvā trailokyam ājau sasuradanusutaṃ yan mayā garvitena\nkrāntvā kailāsam īśaṃ svagaṇaparivṛtaṃ sākam ākampya devyā\nlabdhvā tasmāt prasādaṃ punar agasutayā nandinānādṛtatvād\ndattaṃ śaptaṃ ca tābhyāṃ yadi kapivikṛticchadmanā tan mama syāt ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P52",
+     "(ततः प्रविशति विभीषणः)",
+     "(tataḥ praviśati vibhīṣaṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P53",
+     "विभीषणः — (सविमर्शम्) अहो नु खलु महाराजस्य विपरीता खलु बुद्धिः संवृत्ता। कुतः।",
+     "vibhīṣaṇaḥ — (savimarśam) aho nu khalu mahārājasya viparītā khalu buddhiḥ saṃvṛttā। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.13",
+     "विभीषणः — \nमयोक्तो मैतिली तस्मै बहुशो दीयताम् इति\nन मे शृणोति वचनं सुहृदां शोककारणात् ॥ १३ ॥",
+     "vibhīṣaṇaḥ — \nmayokto maitilī tasmai bahuśo dīyatām iti\nna me śṛṇoti vacanaṃ suhṛdāṃ śokakāraṇāt ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P54",
+     "विभीषणः — (उपेत्य) जयतु महाराजः।",
+     "vibhīṣaṇaḥ — (upetya) jayatu mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P55",
+     "रावणः — विभीषण एह्य् एहि। उपविश।",
+     "rāvaṇaḥ — vibhīṣaṇa ehy ehi। upaviśa।",
+     "",
+     ""
+    ],
+    [
+     "3.P56",
+     "विभीषणः — एष एष उपविशामि। (उपविशति)",
+     "vibhīṣaṇaḥ — eṣa eṣa upaviśāmi। (upaviśati)",
+     "",
+     ""
+    ],
+    [
+     "3.P57",
+     "रावणः — विभीषण निर्विण्णम् इव त्वां लक्षये।",
+     "rāvaṇaḥ — vibhīṣaṇa nirviṇṇam iva tvāṃ lakṣaye।",
+     "",
+     ""
+    ],
+    [
+     "3.P58",
+     "विभीषणः — निर्वेद एव खल्व् अनुक्तग्राहिणं स्वामिनम् उपाश्रितस्य भृत्यजनस्य।",
+     "vibhīṣaṇaḥ — nirveda eva khalv anuktagrāhiṇaṃ svāminam upāśritasya bhṛtyajanasya।",
+     "",
+     ""
+    ],
+    [
+     "3.P59",
+     "रावणः — छिद्यताम् एषा कथा। त्वम् अपि तावद् वानरम् आनय।",
+     "rāvaṇaḥ — chidyatām eṣā kathā। tvam api tāvad vānaram ānaya।",
+     "",
+     ""
+    ],
+    [
+     "3.P60",
+     "विभीषणः — यद् आज्ञापयति महाराजः।",
+     "vibhīṣaṇaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P61",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P62",
+     "(ततः प्रविशति राक्षसैर् गृहीतो हनूमान्)",
+     "(tataḥ praviśati rākṣasair gṛhīto hanūmān)",
+     "",
+     ""
+    ],
+    [
+     "3.P63",
+     "सर्वे — आः इत इतः।",
+     "sarve — āḥ ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.14",
+     "हनूमान् — \nनैवाहं धर्षितस् तेन नैरृतेन दुरात्मना\nस्वयं ग्रहणम् आपन्नो राक्षसेशदिदृक्षया ॥ १४ ॥",
+     "hanūmān — \nnaivāhaṃ dharṣitas tena nairṛtena durātmanā\nsvayaṃ grahaṇam āpanno rākṣaseśadidṛkṣayā ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P64",
+     "हनूमान् — (उपगम्य) भो राजन् अपि कुशली भवान्।",
+     "hanūmān — (upagamya) bho rājan api kuśalī bhavān।",
+     "",
+     ""
+    ],
+    [
+     "3.P65",
+     "रावणः — (सावज्ञम्) विभीषण किम् अस्य तत् कर्म।",
+     "rāvaṇaḥ — (sāvajñam) vibhīṣaṇa kim asya tat karma।",
+     "",
+     ""
+    ],
+    [
+     "3.P66",
+     "विभीषणः — महाराज अतो ऽप्य् अधिकम्।",
+     "vibhīṣaṇaḥ — mahārāja ato 'py adhikam।",
+     "",
+     ""
+    ],
+    [
+     "3.P67",
+     "रावणः — कथं त्वम् अवगच्छसि।",
+     "rāvaṇaḥ — kathaṃ tvam avagacchasi।",
+     "",
+     ""
+    ],
+    [
+     "3.P68",
+     "विभीषणः — प्रष्टुम् अर्हति महाराजः कस् त्वम् इति।",
+     "vibhīṣaṇaḥ — praṣṭum arhati mahārājaḥ kas tvam iti।",
+     "",
+     ""
+    ],
+    [
+     "3.P69",
+     "रावणः — भो वानर कस् त्वम्। केन कारणेन धर्षितो ऽस्माकम् अन्तःपुरं प्रविष्टः।",
+     "rāvaṇaḥ — bho vānara kas tvam। kena kāraṇena dharṣito 'smākam antaḥpuraṃ praviṣṭaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P70",
+     "हनूमान् — भोः श्रूयताम्।",
+     "hanūmān — bhoḥ śrūyatām।",
+     "",
+     ""
+    ],
+    [
+     "3.15",
+     "हनूमान् — \nअञ्जनायां समुत्पन्नो मारुतस्यौरसः सुतः\nप्रेषितो राघवेणाहं हनूमान् नाम वानरः ॥ १५ ॥",
+     "hanūmān — \nañjanāyāṃ samutpanno mārutasyaurasaḥ sutaḥ\npreṣito rāghaveṇāhaṃ hanūmān nāma vānaraḥ ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P71",
+     "विभीषणः — महाराज किं श्रुतम्।",
+     "vibhīṣaṇaḥ — mahārāja kiṃ śrutam।",
+     "",
+     ""
+    ],
+    [
+     "3.P72",
+     "रावणः — किं श्रुतेन।",
+     "rāvaṇaḥ — kiṃ śrutena।",
+     "",
+     ""
+    ],
+    [
+     "3.P73",
+     "विभीषणः — हनूमन् किम् आह तत्रभवान् राघवः।",
+     "vibhīṣaṇaḥ — hanūman kim āha tatrabhavān rāghavaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P74",
+     "हनूमान् — भोः श्रूयतां रामशासनम्।",
+     "hanūmān — bhoḥ śrūyatāṃ rāmaśāsanam।",
+     "",
+     ""
+    ],
+    [
+     "3.P75",
+     "रावणः — कथं कथं रामशासनम् इत्य् आह। आः हन्यताम् अयं वानरः।",
+     "rāvaṇaḥ — kathaṃ kathaṃ rāmaśāsanam ity āha। āḥ hanyatām ayaṃ vānaraḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P76",
+     "विभीषणः — प्रसीदतु प्रसीदतु महाराजः। सर्वापराधेष्व् अवध्याः खलु दूताः। अथवा रामस्य वचनं श्रुत्वा पश्चाद् यथेष्टं कर्तुम् अर्हति महाराजः।",
+     "vibhīṣaṇaḥ — prasīdatu prasīdatu mahārājaḥ। sarvāparādheṣv avadhyāḥ khalu dūtāḥ। athavā rāmasya vacanaṃ śrutvā paścād yatheṣṭaṃ kartum arhati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P77",
+     "रावणः — भो वानर किम् आह स मानुषः।",
+     "rāvaṇaḥ — bho vānara kim āha sa mānuṣaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P78",
+     "हनूमान् — भोः श्रूयतां।",
+     "hanūmān — bhoḥ śrūyatāṃ।",
+     "",
+     ""
+    ],
+    [
+     "3.16",
+     "हनूमान् — \nवरशरणम् उपेहि शङ्करं वा\nप्रविश च दुर्गतमं रसातलं वा\nशरवरपरिभिन्नसर्वगात्रं\nयमसदनं प्रतियापयाम्य् अहं त्वाम् ॥ १६ ॥",
+     "hanūmān — \nvaraśaraṇam upehi śaṅkaraṃ vā\npraviśa ca durgatamaṃ rasātalaṃ vā\nśaravaraparibhinnasarvagātraṃ\nyamasadanaṃ pratiyāpayāmy ahaṃ tvām ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P79",
+     "हनूमान् — इति।",
+     "hanūmān — iti।",
+     "",
+     ""
+    ],
+    [
+     "3.P80",
+     "रावणः — ह ह ह।",
+     "rāvaṇaḥ — ha ha ha।",
+     "",
+     ""
+    ],
+    [
+     "3.17",
+     "रावणः — \nदिव्यास्त्रैस् त्रिदशगणा मयाभिभूता\nदैत्येन्द्रा मम वशवर्तिनः समस्ताः\nपौलस्त्यो ऽप्य् अपहृतपुष्पको ऽवसन्नो\nभो रामः कथम् अभियाति मानुषो माम् ॥ १७ ॥",
+     "rāvaṇaḥ — \ndivyāstrais tridaśagaṇā mayābhibhūtā\ndaityendrā mama vaśavartinaḥ samastāḥ\npaulastyo 'py apahṛtapuṣpako 'vasanno\nbho rāmaḥ katham abhiyāti mānuṣo mām ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P81",
+     "हनूमान् — एवंविधेन भवता किम् अर्थं प्रच्छन्नं तस्य दारापहरणं कृतम्।",
+     "hanūmān — evaṃvidhena bhavatā kim arthaṃ pracchannaṃ tasya dārāpaharaṇaṃ kṛtam।",
+     "",
+     ""
+    ],
+    [
+     "3.P82",
+     "विभीषणः — सम्यग् आह हनूमान्।",
+     "vibhīṣaṇaḥ — samyag āha hanūmān।",
+     "",
+     ""
+    ],
+    [
+     "3.18",
+     "विभीषणः — \nअपास्य मायया रामं त्वया राक्षसपुङ्गव\nभिक्षुवेषं समास्थाय च्छलेनापहृता हि सा ॥ १८ ॥",
+     "vibhīṣaṇaḥ — \napāsya māyayā rāmaṃ tvayā rākṣasapuṅgava\nbhikṣuveṣaṃ samāsthāya cchalenāpahṛtā hi sā ॥ 18 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P83",
+     "रावणः — विभीषण किं विपक्षपक्षम् अवलम्बसे।",
+     "rāvaṇaḥ — vibhīṣaṇa kiṃ vipakṣapakṣam avalambase।",
+     "",
+     ""
+    ],
+    [
+     "3.19",
+     "विभीषणः — \nप्रसीद राजन् वचनं हितं मे\nप्रदीयतां राघवधर्मपत्नी\nइदं कुलं राक्षसपुङ्गवेन\nत्वया हि नेच्छामि विपद्यमानम् ॥ १९ ॥",
+     "vibhīṣaṇaḥ — \nprasīda rājan vacanaṃ hitaṃ me\npradīyatāṃ rāghavadharmapatnī\nidaṃ kulaṃ rākṣasapuṅgavena\ntvayā hi necchāmi vipadyamānam ॥ 19 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P84",
+     "रावणः — विभीषण अलम् अलं भयेन।",
+     "rāvaṇaḥ — vibhīṣaṇa alam alaṃ bhayena।",
+     "",
+     ""
+    ],
+    [
+     "3.20",
+     "रावणः — \nकथं लम्बसटः सिंहो मृगेण विनिपात्यते\nगजो वा सुमहान् मत्तः सृगालेन निहन्यते ॥ २० ॥",
+     "rāvaṇaḥ — \nkathaṃ lambasaṭaḥ siṃho mṛgeṇa vinipātyate\ngajo vā sumahān mattaḥ sṛgālena nihanyate ॥ 20 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P85",
+     "हनूमान् — भो रावण विपद्यमानभाग्येन भवता किं युक्तं राघवं एवं वक्तुम्। मा तावद् भोः।",
+     "hanūmān — bho rāvaṇa vipadyamānabhāgyena bhavatā kiṃ yuktaṃ rāghavaṃ evaṃ vaktum। mā tāvad bhoḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.21",
+     "हनूमान् — \nनक्तञ्चरापशद रावण राघवम् तं\nवीराग्रगण्यमतुलं त्रिदशेन्द्रकल्पम्\nप्रक्षीणपुण्य भवता भुवनैकनाथं\nवक्तुं किम् एवम् उचितं गतसार नीचैः ॥ २१ ॥",
+     "hanūmān — \nnaktañcarāpaśada rāvaṇa rāghavam taṃ\nvīrāgragaṇyamatulaṃ tridaśendrakalpam\nprakṣīṇapuṇya bhavatā bhuvanaikanāthaṃ\nvaktuṃ kim evam ucitaṃ gatasāra nīcaiḥ ॥ 21 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P86",
+     "रावणः — कथं कथं नामाभिधत्ते। हन्यताम् अयं वानरः। अथवा दूतवधः खलु वचनीयह्। शङ्कुकर्ण लाङ्गूलम् आदीप्य विसृज्यताम् अयं वानरः।",
+     "rāvaṇaḥ — kathaṃ kathaṃ nāmābhidhatte। hanyatām ayaṃ vānaraḥ। athavā dūtavadhaḥ khalu vacanīyah। śaṅkukarṇa lāṅgūlam ādīpya visṛjyatām ayaṃ vānaraḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P87",
+     "शङ्कुकर्णः — यद् आज्ञापयति महाराजः। इत इतः।",
+     "śaṅkukarṇaḥ — yad ājñāpayati mahārājaḥ। ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P88",
+     "रावणः — अथवा एहि तावत्।",
+     "rāvaṇaḥ — athavā ehi tāvat।",
+     "",
+     ""
+    ],
+    [
+     "3.P89",
+     "हनूमान् — अयम् अस्मि।",
+     "hanūmān — ayam asmi।",
+     "",
+     ""
+    ],
+    [
+     "3.P90",
+     "रावणः — अभिधीयतां मद्वचनात् स मानुषः।",
+     "rāvaṇaḥ — abhidhīyatāṃ madvacanāt sa mānuṣaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.22",
+     "रावणः — \nअभिभूतो मया राम दारापहरणाद् असि\nयदि ते ऽस्ति धनुः श्लाघा दीयतां मे रणो महान् ॥ २२ ॥",
+     "rāvaṇaḥ — \nabhibhūto mayā rāma dārāpaharaṇād asi\nyadi te 'sti dhanuḥ ślāghā dīyatāṃ me raṇo mahān ॥ 22 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P91",
+     "हनूमान् — अचिराद् द्रक्ष्यसि।",
+     "hanūmān — acirād drakṣyasi।",
+     "",
+     ""
+    ],
+    [
+     "3.23",
+     "हनूमान् — \nअभिहतवरवप्रगोपुराट्टां\nरघुवरकार्मुकनादनिर्जितस् त्वम्\nहरिगणपरिपीडितैः समन्तात्\nप्रमदवनैर् अभिसंवृतां स्वलङ्काम् ॥ २३ ॥",
+     "hanūmān — \nabhihatavaravapragopurāṭṭāṃ\nraghuvarakārmukanādanirjitas tvam\nharigaṇaparipīḍitaiḥ samantāt\npramadavanair abhisaṃvṛtāṃ svalaṅkām ॥ 23 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P92",
+     "रावणः — आः निर्वास्यताम् अयं वानरः।",
+     "rāvaṇaḥ — āḥ nirvāsyatām ayaṃ vānaraḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P93",
+     "राक्षसाः — इत इतः।",
+     "rākṣasāḥ — ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P94",
+     "(रक्षोभिः सह निष्क्रान्तो हनूमान्)",
+     "(rakṣobhiḥ saha niṣkrānto hanūmān)",
+     "",
+     ""
+    ],
+    [
+     "3.P95",
+     "विभीषणः — प्रसीदतु प्रसीदतु महाराजः। अस्ति काचिद् विवक्षा महाराजस्य हितम् अन्तरेण।",
+     "vibhīṣaṇaḥ — prasīdatu prasīdatu mahārājaḥ। asti kācid vivakṣā mahārājasya hitam antareṇa।",
+     "",
+     ""
+    ],
+    [
+     "3.P96",
+     "रावणः — उच्यतां तच् छ्रेयो वयम् अपि श्रोतारः।",
+     "rāvaṇaḥ — ucyatāṃ tac chreyo vayam api śrotāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P97",
+     "विभीषणः — सर्वथा राक्षसकुलस्य विनाशो ऽभ्यागत इति मन्ये।",
+     "vibhīṣaṇaḥ — sarvathā rākṣasakulasya vināśo 'bhyāgata iti manye।",
+     "",
+     ""
+    ],
+    [
+     "3.P98",
+     "रावणः — केन कारणेन।",
+     "rāvaṇaḥ — kena kāraṇena।",
+     "",
+     ""
+    ],
+    [
+     "3.P99",
+     "विभीषणः — महाराजस्य विप्रतिपत्त्या।",
+     "vibhīṣaṇaḥ — mahārājasya vipratipattyā।",
+     "",
+     ""
+    ],
+    [
+     "3.P100",
+     "रावणः — का मे विप्रतिपत्तिः।",
+     "rāvaṇaḥ — kā me vipratipattiḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P101",
+     "विभीषणः — ननु सीतापहरणम् एव।",
+     "vibhīṣaṇaḥ — nanu sītāpaharaṇam eva।",
+     "",
+     ""
+    ],
+    [
+     "3.P102",
+     "रावणः — सीतापहरणेन को दोषः स्यात्।",
+     "rāvaṇaḥ — sītāpaharaṇena ko doṣaḥ syāt।",
+     "",
+     ""
+    ],
+    [
+     "3.P103",
+     "विभीषणः — अधर्मश् च।",
+     "vibhīṣaṇaḥ — adharmaś ca।",
+     "",
+     ""
+    ],
+    [
+     "3.P104",
+     "रावणः — चशब्देन सावशेषम् इव ते वचनम्। तद् ब्रूहि।",
+     "rāvaṇaḥ — caśabdena sāvaśeṣam iva te vacanam। tad brūhi।",
+     "",
+     ""
+    ],
+    [
+     "3.P105",
+     "विभीषणः — तद् एव ननु।",
+     "vibhīṣaṇaḥ — tad eva nanu।",
+     "",
+     ""
+    ],
+    [
+     "3.P106",
+     "रावणः — विभीषण किं गूहसे मम खलु प्राणैः शापितः स्याः यदि सत्यं न ब्रूयाः।",
+     "rāvaṇaḥ — vibhīṣaṇa kiṃ gūhase mama khalu prāṇaiḥ śāpitaḥ syāḥ yadi satyaṃ na brūyāḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P107",
+     "विभीषणः — अभयं दातुम् अर्हति महाराजः।",
+     "vibhīṣaṇaḥ — abhayaṃ dātum arhati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "3.P108",
+     "रावणः — दत्तम् अभयम्। उच्यताम्।",
+     "rāvaṇaḥ — dattam abhayam। ucyatām।",
+     "",
+     ""
+    ],
+    [
+     "3.P109",
+     "विभीषणः — बलवद्विग्रहश् च।",
+     "vibhīṣaṇaḥ — balavadvigrahaś ca।",
+     "",
+     ""
+    ],
+    [
+     "3.P110",
+     "रावणः — (सरोषम्) कथं कथं बलवद्विग्रहो नाम।",
+     "rāvaṇaḥ — (saroṣam) kathaṃ kathaṃ balavadvigraho nāma।",
+     "",
+     ""
+    ],
+    [
+     "3.24",
+     "रावणः — \nशत्रुपक्षम् उपाश्रित्य माम् अयं राक्षसाधमः\nक्रोधम् आहारयंस् तीव्रम् अभीरुर् अभिभाषते ॥ २४ ॥",
+     "rāvaṇaḥ — \nśatrupakṣam upāśritya mām ayaṃ rākṣasādhamaḥ\nkrodham āhārayaṃs tīvram abhīrur abhibhāṣate ॥ 24 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P111",
+     "रावणः — को ऽत्र।",
+     "rāvaṇaḥ — ko 'tra।",
+     "",
+     ""
+    ],
+    [
+     "3.25",
+     "रावणः — \nममानवेक्ष्य सौभ्रात्रं शत्रुपक्षम् उपाश्रितम्\nनोत्सहे पुरतो द्रष्टुं तस्माद् एष निरस्यताम् ॥ २५ ॥",
+     "rāvaṇaḥ — \nmamānavekṣya saubhrātraṃ śatrupakṣam upāśritam\nnotsahe purato draṣṭuṃ tasmād eṣa nirasyatām ॥ 25 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P112",
+     "विभीषणः — प्रसीदतु प्रसीदतु महाराजः। अहम् एव यास्यामि।",
+     "vibhīṣaṇaḥ — prasīdatu prasīdatu mahārājaḥ। aham eva yāsyāmi।",
+     "",
+     ""
+    ],
+    [
+     "3.26",
+     "विभीषणः — \nशासितो ऽहं त्वया राजन् प्रयामि न च दोषवान्\nत्यक्त्वा रोषं च कामं च यथा कार्यं तथा कुरु ॥ २६ ॥",
+     "vibhīṣaṇaḥ — \nśāsito 'haṃ tvayā rājan prayāmi na ca doṣavān\ntyaktvā roṣaṃ ca kāmaṃ ca yathā kāryaṃ tathā kuru ॥ 26 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P113",
+     "विभीषणः — (परिक्रम्य) अयम् इदानीम्।",
+     "vibhīṣaṇaḥ — (parikramya) ayam idānīm।",
+     "",
+     ""
+    ],
+    [
+     "3.27",
+     "विभीषणः — \nअद्यैव तं कमललोचनम् उग्रचापं\nरामं हि रावणवधाय कृतप्रतिज्ञम्\nसंश्रित्य संश्रितहितप्रथितं नृदेवं\nनष्टं निशाचरकुलं पुनर् उद्धरिष्ये ॥ २७ ॥",
+     "vibhīṣaṇaḥ — \nadyaiva taṃ kamalalocanam ugracāpaṃ\nrāmaṃ hi rāvaṇavadhāya kṛtapratijñam\nsaṃśritya saṃśritahitaprathitaṃ nṛdevaṃ\nnaṣṭaṃ niśācarakulaṃ punar uddhariṣye ॥ 27 ॥",
+     "",
+     ""
+    ],
+    [
+     "3.P114",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P115",
+     "रावणः — हन्त निर्गतो विभीषणः। यावद् अहम् अपि नगररक्षां सम्पादयामि।",
+     "rāvaṇaḥ — hanta nirgato vibhīṣaṇaḥ। yāvad aham api nagararakṣāṃ sampādayāmi।",
+     "",
+     ""
+    ],
+    [
+     "3.P116",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "3.P117",
+     "(तृतीयो ऽङ्कः)",
+     "(tṛtīyo 'ṅkaḥ)",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Anka 4 — Vibhishana's Refuge, the Ocean Gives Way",
+   "hi": "अंक 4 — विभीषण की शरणागति, सागर ने मार्ग दिया",
+   "dev": "चतुर्थोऽङ्कः",
+   "sumHi": "Hindi summary — विष्कम्भक में वानरकाञ्चुकीय सेना को सन्नाह की आज्ञा देता है, क्योंकि हनुमान सीता का वृत्तान्त ले आए हैं (4.1)। तट पर राम पर्वतों और नदियों को पारकर समुद्र के सामने खड़े हैं (4.2–4.4); तभी विभीषण आकाश से उतरता है (4.5–4.8)। सुग्रीव की शङ्का के विरुद्ध हनुमान विभीषण की भक्ति का प्रमाण देता है (4.9–4.10), राम उसे शरण देते हैं और उसी क्षण कहते हैं — आज से मेरे वचन से लङ्केश्वर होओ — नाटक का दूसरा अभिषेक (4.11)। सागर मार्ग नहीं देता तो राम दिव्यास्त्र की धमकी देते हैं (4.12); वरुण प्रकट होकर मार्ग देता है (4.13–4.16)। सेना सागर पारकर सुवेल पर पड़ाव डालती है (4.17–4.18); वानरवेषधारी शुक-सारण पकड़े जाते हैं, विभीषण उन्हें पहचानता है (4.19–4.21), और राम उन्हें रावण के लिए सन्देश देकर छोड़ देते हैं — मैं आ गया हूँ, रणातिथि को देखना चाहता हूँ (4.22)। सन्ध्या का वर्णन अंक समाप्त करता है (4.23)।",
+   "sumEn": "English summary — In the interlude the vanara chamberlain orders the army to arm, for Hanuman has brought news of Sita (4.1). On the shore Rama stands before the ocean after crossing mountains and rivers (4.2-4.4) when Vibhishana descends from the sky (4.5-4.8). Against Sugriva's suspicion Hanuman vouches for Vibhishana's devotion (4.9-4.10); Rama grants refuge and at once declares, 'From today, by my word, be lord of Lanka' — the play's second abhisheka (4.11). When the ocean will not give way, Rama threatens the divine weapon (4.12); Varuna appears and opens the path (4.13-4.16). The army crosses and camps on Suvela (4.17-4.18); the spies Shuka and Sarana, disguised as vanaras, are caught and recognised by Vibhishana (4.19-4.21), and Rama releases them with a message for Ravana — I have come, eager to see my guest in battle (4.22). A sunset verse closes the act (4.23).",
+   "mantras": [
+    [
+     "4.P1",
+     "(अथ चतुर्थो ऽङ्कः) (ततः प्रविशति वानरकञ्चुकीयः)",
+     "(atha caturtho 'ṅkaḥ) (tataḥ praviśati vānarakañcukīyaḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P2",
+     "काञ्चुकीयः — भो भो बलाध्यक्ष सन्नाहम् आज्ञापय वानरवाहिनीम्।",
+     "kāñcukīyaḥ — bho bho balādhyakṣa sannāham ājñāpaya vānaravāhinīm।",
+     "",
+     ""
+    ],
+    [
+     "4.P3",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "4.P4",
+     "बलाध्यक्षः — आर्य किंकृतो ऽयं समुद्योगः।",
+     "balādhyakṣaḥ — ārya kiṃkṛto 'yaṃ samudyogaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P5",
+     "काञ्चुकीयः — तत्रभवता हनूमतानीतः खल्व् आर्यरामस्य देव्याः सीताया वृत्तान्तः।",
+     "kāñcukīyaḥ — tatrabhavatā hanūmatānītaḥ khalv āryarāmasya devyāḥ sītāyā vṛttāntaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P6",
+     "बलाध्यक्षः — किम् इति किम् इति।",
+     "balādhyakṣaḥ — kim iti kim iti।",
+     "",
+     ""
+    ],
+    [
+     "4.P7",
+     "काञ्चुकीयः — श्रूयतां।",
+     "kāñcukīyaḥ — śrūyatāṃ।",
+     "",
+     ""
+    ],
+    [
+     "4.1",
+     "काञ्चुकीयः — \nलङ्कायां किल वर्तते नृपसुता शोकाभिभूता भृशं\nपौलस्त्येन विहाय धर्मसमयं संक्लेष्यमाना ततः\nश्रुत्वैतद् भृशशोकतप्तमनसो रामस्य कार्यार्थिना\nराज्ञा वानरवाहिनी प्रतिभया सन्नाहम् आज्ञापिता ॥ १ ॥",
+     "kāñcukīyaḥ — \nlaṅkāyāṃ kila vartate nṛpasutā śokābhibhūtā bhṛśaṃ\npaulastyena vihāya dharmasamayaṃ saṃkleṣyamānā tataḥ\nśrutvaitad bhṛśaśokataptamanaso rāmasya kāryārthinā\nrājñā vānaravāhinī pratibhayā sannāham ājñāpitā ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P8",
+     "बलाध्यक्षः — एवम्। यद् आज्ञापयति महाराजः।",
+     "balādhyakṣaḥ — evam। yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P9",
+     "काञ्चुकीयः — यावद् अहम् अपि सन्नद्धा वानरवाहिनीति महाराजाय निवेदयामि।",
+     "kāñcukīyaḥ — yāvad aham api sannaddhā vānaravāhinīti mahārājāya nivedayāmi।",
+     "",
+     ""
+    ],
+    [
+     "4.P10",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "4.P11",
+     "(निष्कम्भकः)",
+     "(niṣkambhakaḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P12",
+     "(ततः प्रविशति रामो लक्ष्मणः सुग्रीवो हनुमांश् च)",
+     "(tataḥ praviśati rāmo lakṣmaṇaḥ sugrīvo hanumāṃś ca)",
+     "",
+     ""
+    ],
+    [
+     "4.2",
+     "रामः — \nआक्रान्ताः पृथुसानुकुञ्जगहना मेघोपमाः पर्वताः\nसिंहव्याघ्रगजेन्द्रपीतसलिला नद्यश् च तीर्णा मया\nक्रान्तं पुष्पफलाढ्यपादपयुतं चित्रं महत् काननं\nसम्प्राप्तो ऽस्मि कपीन्द्रसैन्यसहितो वेलातटं सांप्रतम् ॥ २ ॥",
+     "rāmaḥ — \nākrāntāḥ pṛthusānukuñjagahanā meghopamāḥ parvatāḥ\nsiṃhavyāghragajendrapītasalilā nadyaś ca tīrṇā mayā\nkrāntaṃ puṣpaphalāḍhyapādapayutaṃ citraṃ mahat kānanaṃ\nsamprāpto 'smi kapīndrasainyasahito velātaṭaṃ sāṃpratam ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P13",
+     "लक्ष्मणः — एष एष भगवान् वरुणः।",
+     "lakṣmaṇaḥ — eṣa eṣa bhagavān varuṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.3",
+     "लक्ष्मणः — \nसजलजलधरेन्द्रनीलनीरो\nविलुलितफेनतरङ्गचारुहारः\nसमधिगतनदीसहस्रबाहुर्\nहरिर् इव भाति सरित्पतिः शयानः ॥ ३ ॥",
+     "lakṣmaṇaḥ — \nsajalajaladharendranīlanīro\nvilulitaphenataraṅgacāruhāraḥ\nsamadhigatanadīsahasrabāhur\nharir iva bhāti saritpatiḥ śayānaḥ ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P14",
+     "रामः — कथं कथं भोः।",
+     "rāmaḥ — kathaṃ kathaṃ bhoḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.4",
+     "रामः — \nरिपुम् उद्धर्तुं उद्यन्तं माम् अयं सक्तसायकम्\nसजीवम् अद्य तं कर्तुं निवारयति सागरः ॥ ४ ॥",
+     "rāmaḥ — \nripum uddhartuṃ udyantaṃ mām ayaṃ saktasāyakam\nsajīvam adya taṃ kartuṃ nivārayati sāgaraḥ ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P15",
+     "सुग्रीवः — अये वियति।",
+     "sugrīvaḥ — aye viyati।",
+     "",
+     ""
+    ],
+    [
+     "4.5",
+     "सुग्रीवः — \nसजलजलदसन्निभप्रकाशः\nकनकमयामलभूषणोज्ज्वलाङ्गः\nअभिपतति कुतो नु राक्षसो ऽसौ\nशलभ इवाशु हुताशनं प्रवेष्टुम् ॥ ५ ॥",
+     "sugrīvaḥ — \nsajalajaladasannibhaprakāśaḥ\nkanakamayāmalabhūṣaṇojjvalāṅgaḥ\nabhipatati kuto nu rākṣaso 'sau\nśalabha ivāśu hutāśanaṃ praveṣṭum ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P16",
+     "हनूमान् — भो भो वानरवीराः अप्रमत्ता भवन्तु भवन्तः।",
+     "hanūmān — bho bho vānaravīrāḥ apramattā bhavantu bhavantaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.6",
+     "हनूमान् — \nशैलैर् द्रुमैः सम्प्रति मुष्टिबन्धैर्\nदन्तैर् नखैर् जानुभिर् उग्रनादैः\nरक्षोवधार्थं युधि वानरेन्द्रास्\nतिष्ठन्तु रक्षन्तु च नो नरेन्द्रम् ॥ ६ ॥",
+     "hanūmān — \nśailair drumaiḥ samprati muṣṭibandhair\ndantair nakhair jānubhir ugranādaiḥ\nrakṣovadhārthaṃ yudhi vānarendrās\ntiṣṭhantu rakṣantu ca no narendram ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P17",
+     "रामः — राक्षस इति। हनूमन् अलम् अलं सम्भ्रमेण।",
+     "rāmaḥ — rākṣasa iti। hanūman alam alaṃ sambhrameṇa।",
+     "",
+     ""
+    ],
+    [
+     "4.P18",
+     "हनूमान् — यद् आज्ञापयति देवः।",
+     "hanūmān — yad ājñāpayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P19",
+     "(ततः प्रविशति विभीषणः)",
+     "(tataḥ praviśati vibhīṣaṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P20",
+     "विभीषणः — भोः प्राप्तो ऽस्मि राघवस्य शिबिरसन्निवेशम्। (विचिन्त्य) अकृतदूतसम्प्रेषणम् अविदितागमनम् अमित्रसम्बन्धिनं कथं नुखलु माम् अवगच्छेत् तत्रभवान् राघवः। कुतः।",
+     "vibhīṣaṇaḥ — bhoḥ prāpto 'smi rāghavasya śibirasanniveśam। (vicintya) akṛtadūtasampreṣaṇam aviditāgamanam amitrasambandhinaṃ kathaṃ nukhalu mām avagacchet tatrabhavān rāghavaḥ। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.7",
+     "विभीषणः — \nक्रुद्धस्य यस्य पुरतः सहितो ऽप्य् अशक्तः\nस्थातुं सुरैः सुररिपोर् युधि वज्रपाणिः\nतस्यानुजं रघुपतिः शरणागतं मां\nकिं वक्ष्यतीति हृदयं परिशङ्कितं मे ॥ ७ ॥",
+     "vibhīṣaṇaḥ — \nkruddhasya yasya purataḥ sahito 'py aśaktaḥ\nsthātuṃ suraiḥ suraripor yudhi vajrapāṇiḥ\ntasyānujaṃ raghupatiḥ śaraṇāgataṃ māṃ\nkiṃ vakṣyatīti hṛdayaṃ pariśaṅkitaṃ me ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P21",
+     "विभीषणः — अथवा।",
+     "vibhīṣaṇaḥ — athavā।",
+     "",
+     ""
+    ],
+    [
+     "4.8",
+     "विभीषणः — \nदृष्टधर्मार्थतत्त्वो ऽयं साधुः संश्रितवत्सलः\nशङ्कनीयः कथं रामो विशुद्धमनसा मया ॥ ८ ॥",
+     "vibhīṣaṇaḥ — \ndṛṣṭadharmārthatattvo 'yaṃ sādhuḥ saṃśritavatsalaḥ\nśaṅkanīyaḥ kathaṃ rāmo viśuddhamanasā mayā ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P22",
+     "विभीषणः — (अधो ऽवलोक्य) इदं रघुकुलवृषभस्य स्कन्धावारम्। यावद् अवतरामि। (अवतीर्य) हन्त इह स्थित्वा ममागमनं देवाय निवेदयामि।",
+     "vibhīṣaṇaḥ — (adho 'valokya) idaṃ raghukulavṛṣabhasya skandhāvāram। yāvad avatarāmi। (avatīrya) hanta iha sthitvā mamāgamanaṃ devāya nivedayāmi।",
+     "",
+     ""
+    ],
+    [
+     "4.P23",
+     "हनूमान् — (ऊर्ध्वम् अवलोक्य) अये कथं तत्रभवान् विभीषणः।",
+     "hanūmān — (ūrdhvam avalokya) aye kathaṃ tatrabhavān vibhīṣaṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P24",
+     "विभीषणः — अये हनूमान्। हनूमन् ममागमनं देवाय निवेदय।",
+     "vibhīṣaṇaḥ — aye hanūmān। hanūman mamāgamanaṃ devāya nivedaya।",
+     "",
+     ""
+    ],
+    [
+     "4.P25",
+     "हनूमान् — बाढम्। (उपगम्य) जयतु जयतु देवः।",
+     "hanūmān — bāḍham। (upagamya) jayatu jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.9",
+     "हनूमान् — \nराजंस् त्वत्कारणाद् एव भ्रात्रा निर्विषयीकृतः\nविभीषणो ऽयं धर्मात्मा शरणार्थम् उपागतः ॥ ९ ॥",
+     "hanūmān — \nrājaṃs tvatkāraṇād eva bhrātrā nirviṣayīkṛtaḥ\nvibhīṣaṇo 'yaṃ dharmātmā śaraṇārtham upāgataḥ ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P26",
+     "रामः — कथं विभीषणः शरणागत इति। वत्स लक्ष्मण गच्छ सत्कृत्य प्रवेश्यतां विभीषणः।",
+     "rāmaḥ — kathaṃ vibhīṣaṇaḥ śaraṇāgata iti। vatsa lakṣmaṇa gaccha satkṛtya praveśyatāṃ vibhīṣaṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P27",
+     "लक्ष्मणः — यद् आज्ञापयति आर्यः।",
+     "lakṣmaṇaḥ — yad ājñāpayati āryaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P28",
+     "रामः — सुग्रीव वक्तुकामम् इव त्वां लक्षये।",
+     "rāmaḥ — sugrīva vaktukāmam iva tvāṃ lakṣaye।",
+     "",
+     ""
+    ],
+    [
+     "4.P29",
+     "सुग्रीवः — देव बहुमायाश् छलयोधिनश् च राक्षसाः। तस्मात् सम्प्रधार्य प्रवेश्यतां विभीषणः।",
+     "sugrīvaḥ — deva bahumāyāś chalayodhinaś ca rākṣasāḥ। tasmāt sampradhārya praveśyatāṃ vibhīṣaṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P30",
+     "हनूमान् — महाराज मा मैवं।",
+     "hanūmān — mahārāja mā maivaṃ।",
+     "",
+     ""
+    ],
+    [
+     "4.10",
+     "हनूमान् — \nदेवे यथा वयं भक्तास् तथा मन्ये विभीषणम्\nभ्रात्रा विवदमानो ऽपि दृष्टः पूर्वं पुरे मया ॥ १० ॥",
+     "hanūmān — \ndeve yathā vayaṃ bhaktās tathā manye vibhīṣaṇam\nbhrātrā vivadamāno 'pi dṛṣṭaḥ pūrvaṃ pure mayā ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P31",
+     "रामः — यद्य् एवं गच्छ सत्कृत्य प्रवेश्यतां विभीषणः।",
+     "rāmaḥ — yady evaṃ gaccha satkṛtya praveśyatāṃ vibhīṣaṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P32",
+     "लक्ष्मणः — यद् आज्ञापयति आर्यः। (परिक्रम्य) अये विभीषणः। विभीषण अपि कुशली भवान्।",
+     "lakṣmaṇaḥ — yad ājñāpayati āryaḥ। (parikramya) aye vibhīṣaṇaḥ। vibhīṣaṇa api kuśalī bhavān।",
+     "",
+     ""
+    ],
+    [
+     "4.P33",
+     "विभीषणः — अये कुमारो लक्ष्मणः। कुमार अद्य कुशली संवृत्तो ऽस्मि।",
+     "vibhīṣaṇaḥ — aye kumāro lakṣmaṇaḥ। kumāra adya kuśalī saṃvṛtto 'smi।",
+     "",
+     ""
+    ],
+    [
+     "4.P34",
+     "लक्ष्मणः — विभीषण उपसर्पावस् तावद् आर्यम्।",
+     "lakṣmaṇaḥ — vibhīṣaṇa upasarpāvas tāvad āryam।",
+     "",
+     ""
+    ],
+    [
+     "4.P35",
+     "विभीषणः — बाढम्।",
+     "vibhīṣaṇaḥ — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "4.P36",
+     "(उपसर्पतः)",
+     "(upasarpataḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P37",
+     "लक्ष्मणः — जयत्व् आर्यः।",
+     "lakṣmaṇaḥ — jayatv āryaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P38",
+     "विभीषणः — प्रसीदतु देवः। जयतु देवः।",
+     "vibhīṣaṇaḥ — prasīdatu devaḥ। jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P39",
+     "रामः — अये विभीषणः। विभीषण अपि कुशली भवान्।",
+     "rāmaḥ — aye vibhīṣaṇaḥ। vibhīṣaṇa api kuśalī bhavān।",
+     "",
+     ""
+    ],
+    [
+     "4.P40",
+     "विभीषणः — देव अद्य कुशली संवृत्तो ऽस्मि।",
+     "vibhīṣaṇaḥ — deva adya kuśalī saṃvṛtto 'smi।",
+     "",
+     ""
+    ],
+    [
+     "4.11",
+     "विभीषणः — \nभवन्तं पद्मपत्राक्षं शरण्यं शरणागतः\nअद्यास्मि कुशली राजंस् त्वद्दर्शनविकल्मषः ॥ ११ ॥",
+     "vibhīṣaṇaḥ — \nbhavantaṃ padmapatrākṣaṃ śaraṇyaṃ śaraṇāgataḥ\nadyāsmi kuśalī rājaṃs tvaddarśanavikalmaṣaḥ ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P41",
+     "रामः — अद्यप्रभृति मद्वचनाल् लङ्केश्वरो भव।",
+     "rāmaḥ — adyaprabhṛti madvacanāl laṅkeśvaro bhava।",
+     "",
+     ""
+    ],
+    [
+     "4.P42",
+     "विभीषणः — अनुगृहीतो ऽस्मि।",
+     "vibhīṣaṇaḥ — anugṛhīto 'smi।",
+     "",
+     ""
+    ],
+    [
+     "4.P43",
+     "रामः — विभीषण त्वदागमनाद् एव सिद्धम् अस्मत्कार्यम्। सागरतरणे खलूपायो नाधिगम्यते।",
+     "rāmaḥ — vibhīṣaṇa tvadāgamanād eva siddham asmatkāryam। sāgarataraṇe khalūpāyo nādhigamyate।",
+     "",
+     ""
+    ],
+    [
+     "4.P44",
+     "विभीषणः — देव किम् अत्रावगन्तव्यम्। यदि मार्गं न ददाति समुद्रे दिव्यम् अस्त्रं तावद् विस्रष्टुम् अर्हति देवः।",
+     "vibhīṣaṇaḥ — deva kim atrāvagantavyam। yadi mārgaṃ na dadāti samudre divyam astraṃ tāvad visraṣṭum arhati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P45",
+     "रामः — साधु विभीषण साधु। भवतु एवं तावत् करिष्ये। (सहसोत्तिष्ठन् सरोषम्)",
+     "rāmaḥ — sādhu vibhīṣaṇa sādhu। bhavatu evaṃ tāvat kariṣye। (sahasottiṣṭhan saroṣam)",
+     "",
+     ""
+    ],
+    [
+     "4.12",
+     "रामः — \nमम शरपरिदग्धतोयपङ्कं\nहतशतमत्स्यविकीर्णभूमिभागम्\nयदि मम न ददाति मार्गम् एनं\nप्रतिहतवीचिरवं करोमि शीघ्रम् ॥ १२ ॥",
+     "rāmaḥ — \nmama śaraparidagdhatoyapaṅkaṃ\nhataśatamatsyavikīrṇabhūmibhāgam\nyadi mama na dadāti mārgam enaṃ\npratihatavīciravaṃ karomi śīghram ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P46",
+     "(ततः प्रविशति वरुणः)",
+     "(tataḥ praviśati varuṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P47",
+     "(ससंभ्रमम्)",
+     "(sasaṃbhramam)",
+     "",
+     ""
+    ],
+    [
+     "4.13",
+     "वरुणः — \nनारायणस्य नररूपम् उपाश्रितस्य\nकार्यार्थम् अभ्युपगतस्य कृतापराधः\nदेवस्य देवरिपुदेहहरात् प्रतूर्णं\nभीतः शराच् छरणम् एनम् उपाश्रयामि ॥ १३ ॥",
+     "varuṇaḥ — \nnārāyaṇasya nararūpam upāśritasya\nkāryārtham abhyupagatasya kṛtāparādhaḥ\ndevasya devaripudehaharāt pratūrṇaṃ\nbhītaḥ śarāc charaṇam enam upāśrayāmi ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P48",
+     "वरुणः — (विलोक्य) अये अयं भगवान्।",
+     "varuṇaḥ — (vilokya) aye ayaṃ bhagavān।",
+     "",
+     ""
+    ],
+    [
+     "4.14",
+     "वरुणः — \nमानुषं रूपम् आस्थाय चक्रशार्ङ्गगदाधरः\nस्वयं कारणभूतः सन् कार्यार्थी समुपागतः ॥ १४ ॥",
+     "varuṇaḥ — \nmānuṣaṃ rūpam āsthāya cakraśārṅgagadādharaḥ\nsvayaṃ kāraṇabhūtaḥ san kāryārthī samupāgataḥ ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P49",
+     "वरुणः — नमो भगवते त्रैलोक्यकारणाय नारायणाय।",
+     "varuṇaḥ — namo bhagavate trailokyakāraṇāya nārāyaṇāya।",
+     "",
+     ""
+    ],
+    [
+     "4.P50",
+     "लक्ष्मणः — (विलोक्य) अये को नु खल्व् एषः।",
+     "lakṣmaṇaḥ — (vilokya) aye ko nu khalv eṣaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.15",
+     "लक्ष्मणः — \nमणिविरचितमौलिश् चारुताम्रायताक्षो\nनवकुवलयनीलो मत्तमातङ्गलीलः\nसलिलनिचयमध्याद् उत्थितस् त्व् एष शीघ्रम्\nअवनतम् इव कुर्वंस् तेजसा जीवलोकम् ॥ १५ ॥",
+     "lakṣmaṇaḥ — \nmaṇiviracitamauliś cārutāmrāyatākṣo\nnavakuvalayanīlo mattamātaṅgalīlaḥ\nsalilanicayamadhyād utthitas tv eṣa śīghram\navanatam iva kurvaṃs tejasā jīvalokam ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P51",
+     "विभीषणः — देव अयं खलु भगवान् वरुणः प्राप्तः।",
+     "vibhīṣaṇaḥ — deva ayaṃ khalu bhagavān varuṇaḥ prāptaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P52",
+     "रामः — किं वरुणो ऽयम्। भगवन् वरुण नमस्ते।",
+     "rāmaḥ — kiṃ varuṇo 'yam। bhagavan varuṇa namaste।",
+     "",
+     ""
+    ],
+    [
+     "4.P53",
+     "वरुणः — न मे नमस्कारं कर्तुम् अर्हति देवेशः। अथवा।",
+     "varuṇaḥ — na me namaskāraṃ kartum arhati deveśaḥ। athavā।",
+     "",
+     ""
+    ],
+    [
+     "4.16",
+     "वरुणः — \nराजपुत्र कुतः कोपो रोषेण किम् अलं तव\nकर्तव्यं तावद् अस्माभिर् वद शीघ्रं नरोत्तम ॥ १६ ॥",
+     "varuṇaḥ — \nrājaputra kutaḥ kopo roṣeṇa kim alaṃ tava\nkartavyaṃ tāvad asmābhir vada śīghraṃ narottama ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P54",
+     "रामः — लङ्कागमने मार्गं दातुम् अर्हति भवान्।",
+     "rāmaḥ — laṅkāgamane mārgaṃ dātum arhati bhavān।",
+     "",
+     ""
+    ],
+    [
+     "4.P55",
+     "वरुणः — एष मार्गः। प्रयातु भवान्।",
+     "varuṇaḥ — eṣa mārgaḥ। prayātu bhavān।",
+     "",
+     ""
+    ],
+    [
+     "4.P56",
+     "(अन्तर्हितः)",
+     "(antarhitaḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P57",
+     "रामः — कथम् अन्तर्हितो भगवान् वरुणः। विभीषण पश्य पश्य भगवत्प्रसादान् निष्कम्पवीचिमन्तं सलिलाधिपतिम्।",
+     "rāmaḥ — katham antarhito bhagavān varuṇaḥ। vibhīṣaṇa paśya paśya bhagavatprasādān niṣkampavīcimantaṃ salilādhipatim।",
+     "",
+     ""
+    ],
+    [
+     "4.P58",
+     "विभीषणः — देव साम्प्रतं द्विधाभूत इव दृश्यते जलनिधिः।",
+     "vibhīṣaṇaḥ — deva sāmprataṃ dvidhābhūta iva dṛśyate jalanidhiḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P59",
+     "रामः — क्व हनूमान्।",
+     "rāmaḥ — kva hanūmān।",
+     "",
+     ""
+    ],
+    [
+     "4.P60",
+     "हनूमान् — जयतु देवः।",
+     "hanūmān — jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P61",
+     "रामः — हनूमन् गच्छाग्रतः।",
+     "rāmaḥ — hanūman gacchāgrataḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P62",
+     "हनूमान् — यद् आज्ञापयति देवः।",
+     "hanūmān — yad ājñāpayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P63",
+     "(सर्वे परिक्रामन्ति)",
+     "(sarve parikrāmanti)",
+     "",
+     ""
+    ],
+    [
+     "4.P64",
+     "रामः — (विलोक्य सविस्मयम्) वत्स लक्ष्मण वयस्य विभीषण महाराज सुग्रीव सखे हनूमन् पश्यन्तु पश्यन्तु भवन्तः। अहो विचित्रता सागरस्य। इह हि।",
+     "rāmaḥ — (vilokya savismayam) vatsa lakṣmaṇa vayasya vibhīṣaṇa mahārāja sugrīva sakhe hanūman paśyantu paśyantu bhavantaḥ। aho vicitratā sāgarasya। iha hi।",
+     "",
+     ""
+    ],
+    [
+     "4.17",
+     "रामः — \nक्वचित् फेनोद्गारी क्वचिद् अपि च मीनाकुलजलः\nक्वचिच् छङ्खाकीर्णः क्वचिद् अपि च नीलाम्बुदनिभः\nक्वचिद् वीचीमालः क्वचिद् अपि च नक्रप्रतिभयः\nक्वचिद् भीमावर्तः क्वचिद् अपि च निष्कम्पसलिलः ॥ १७ ॥",
+     "rāmaḥ — \nkvacit phenodgārī kvacid api ca mīnākulajalaḥ\nkvacic chaṅkhākīrṇaḥ kvacid api ca nīlāmbudanibhaḥ\nkvacid vīcīmālaḥ kvacid api ca nakrapratibhayaḥ\nkvacid bhīmāvartaḥ kvacid api ca niṣkampasalilaḥ ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P65",
+     "रामः — भगवत्प्रसादाद् अतीतः सागरः।",
+     "rāmaḥ — bhagavatprasādād atītaḥ sāgaraḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P66",
+     "हनूमान् — देव इयम् इयं लङ्का।",
+     "hanūmān — deva iyam iyaṃ laṅkā।",
+     "",
+     ""
+    ],
+    [
+     "4.P67",
+     "रामः — (चिरं विलोक्य) अहो राक्षसनगरस्य श्रीर् अचिराद् विपत्स्यते।",
+     "rāmaḥ — (ciraṃ vilokya) aho rākṣasanagarasya śrīr acirād vipatsyate।",
+     "",
+     ""
+    ],
+    [
+     "4.18",
+     "रामः — \nमम शरवरवातपातभग्ना\nकपिवरसैन्यतरङ्गताडितान्ता\nउदधिजलगतेव नौर् विपन्ना\nनिपतति रावणकर्णधारदोषात् ॥ १८ ॥",
+     "rāmaḥ — \nmama śaravaravātapātabhagnā\nkapivarasainyataraṅgatāḍitāntā\nudadhijalagateva naur vipannā\nnipatati rāvaṇakarṇadhāradoṣāt ॥ 18 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P68",
+     "रामः — सुग्रीव अस्मिन् सुवेलपर्वते क्रियतां सेनानिवेशः। (उपविशति)",
+     "rāmaḥ — sugrīva asmin suvelaparvate kriyatāṃ senāniveśaḥ। (upaviśati)",
+     "",
+     ""
+    ],
+    [
+     "4.P69",
+     "सुग्रीवः — यद् आज्ञापयति देवः। नील एवं क्रियताम्।",
+     "sugrīvaḥ — yad ājñāpayati devaḥ। nīla evaṃ kriyatām।",
+     "",
+     ""
+    ],
+    [
+     "4.P70",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "4.P71",
+     "नीलः — यद् आज्ञापयति महाराजः। (निष्क्रम्य प्रविश्य) जयतु देवः। क्रमान् निवेश्यमानासु सेनासु वृन्दपरिग्रहेषु परीक्ष्यमाणेषु पुस्तकप्रमाण्यात् कुतश्चिद् अप्य् अविज्ञायमानौ द्वौ वनौकसौ गृहीतौ। वयं न जानीमः कर्तव्यम्। देवस् तस्मात् प्रमाणम्।",
+     "nīlaḥ — yad ājñāpayati mahārājaḥ। (niṣkramya praviśya) jayatu devaḥ। kramān niveśyamānāsu senāsu vṛndaparigraheṣu parīkṣyamāṇeṣu pustakapramāṇyāt kutaścid apy avijñāyamānau dvau vanaukasau gṛhītau। vayaṃ na jānīmaḥ kartavyam। devas tasmāt pramāṇam।",
+     "",
+     ""
+    ],
+    [
+     "4.P72",
+     "रामः — शीघ्रं प्रवेशयत्व् एतौ।",
+     "rāmaḥ — śīghraṃ praveśayatv etau।",
+     "",
+     ""
+    ],
+    [
+     "4.P73",
+     "नीलः — यद् आज्ञापयति देवः।",
+     "nīlaḥ — yad ājñāpayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P74",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "4.P75",
+     "(ततः प्रविशति नीलो वानरैर् गृह्यमाणौ वानररूपधारिणौ सम्पुटिकाहस्तौ शुकसारणौ च)",
+     "(tataḥ praviśati nīlo vānarair gṛhyamāṇau vānararūpadhāriṇau sampuṭikāhastau śukasāraṇau ca)",
+     "",
+     ""
+    ],
+    [
+     "4.P76",
+     "वानराः — अङ्घो भणह के तुह्मे भणह।\n\nसंस्कृतच्छाया — अङ्घो भणतं कौ युवां भणतं।",
+     "vānarāḥ — aṅgho bhaṇaha ke tuhme bhaṇaha।\n\nsaṃskṛtacchāyā — aṅgho bhaṇataṃ kau yuvāṃ bhaṇataṃ।",
+     "",
+     ""
+    ],
+    [
+     "4.P77",
+     "उभौ — भट्टा अह्मे अय्यकुमुदस्स सेवआ।\n\nसंस्कृतच्छाया — भर्तः आवाम् आर्यकुमुदस्य सेवकौ।",
+     "ubhau — bhaṭṭā ahme ayyakumudassa sevaā।\n\nsaṃskṛtacchāyā — bhartaḥ āvām āryakumudasya sevakau।",
+     "",
+     ""
+    ],
+    [
+     "4.P78",
+     "वानराः — भट्टा अय्यकुमुदस्स सेवअ त्ति अत्ताणं अवदिसन्ति।\n\nसंस्कृतच्छाया — भर्तः आर्यकुमुदस्य सेवकाव् इत्य् आत्मानम् अपदिशतः।",
+     "vānarāḥ — bhaṭṭā ayyakumudassa sevaa tti attāṇaṃ avadisanti।\n\nsaṃskṛtacchāyā — bhartaḥ āryakumudasya sevakāv ity ātmānam apadiśataḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P79",
+     "(सावधानं शुकसारणौ विलोक्य)",
+     "(sāvadhānaṃ śukasāraṇau vilokya)",
+     "",
+     ""
+    ],
+    [
+     "4.19",
+     "विभीषणः — \nस्वसैनिकौ न चाप्य् एतौ न चाप्य् एतौ वनौकसौ\nप्रेषितौ रावणेनैतौ राक्षसौ शुकसारणौ ॥ १९ ॥",
+     "vibhīṣaṇaḥ — \nsvasainikau na cāpy etau na cāpy etau vanaukasau\npreṣitau rāvaṇenaitau rākṣasau śukasāraṇau ॥ 19 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P80",
+     "उभौ — (आत्मगतम्) हन्त कुमारेण विज्ञातौ स्वः। (प्रकाशम्) आर्य आवां खलु राक्षसराजस्य विप्रतिपत्त्या विपद्यमानं राक्षसकुलं दृष्ट्वास्पदम् अलभमानौ आर्यसंश्रया र्थं वानररूपेण सम्प्राप्तौ।",
+     "ubhau — (ātmagatam) hanta kumāreṇa vijñātau svaḥ। (prakāśam) ārya āvāṃ khalu rākṣasarājasya vipratipattyā vipadyamānaṃ rākṣasakulaṃ dṛṣṭvāspadam alabhamānau āryasaṃśrayā rthaṃ vānararūpeṇa samprāptau।",
+     "",
+     ""
+    ],
+    [
+     "4.P81",
+     "रामः — वयस्य विभीषण कथम् इव भवान् मन्यते।",
+     "rāmaḥ — vayasya vibhīṣaṇa katham iva bhavān manyate।",
+     "",
+     ""
+    ],
+    [
+     "4.P82",
+     "विभीषणः — देव।",
+     "vibhīṣaṇaḥ — deva।",
+     "",
+     ""
+    ],
+    [
+     "4.20",
+     "विभीषणः — \nएतौ हि राक्षसेन्द्रस्य सम्मतौ मन्त्रिणौ नृप\nप्राणान्तिके ऽपि व्यसने लङ्केशं नैव मुञ्चतः ॥ २० ॥",
+     "vibhīṣaṇaḥ — \netau hi rākṣasendrasya sammatau mantriṇau nṛpa\nprāṇāntike 'pi vyasane laṅkeśaṃ naiva muñcataḥ ॥ 20 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P83",
+     "विभीषणः — तस्माद् यथार्हं दण्डम् आज्ञापयतु देवः।",
+     "vibhīṣaṇaḥ — tasmād yathārhaṃ daṇḍam ājñāpayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P84",
+     "रामः — विभीषण मा मैवम्।",
+     "rāmaḥ — vibhīṣaṇa mā maivam।",
+     "",
+     ""
+    ],
+    [
+     "4.21",
+     "रामः — \nअनयोः शासनाद् एव न मे वृद्धिर् भविष्यति\nक्षयो वा राक्षसेन्द्रस्य तस्माद् एतौ विमोचय ॥ २१ ॥",
+     "rāmaḥ — \nanayoḥ śāsanād eva na me vṛddhir bhaviṣyati\nkṣayo vā rākṣasendrasya tasmād etau vimocaya ॥ 21 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P85",
+     "लक्ष्मणः — यदि विमुञ्चेत् सर्वस्कन्धावारं प्रविश्य परीक्ष्य पुनर् मोक्षम् आज्ञापयत्व् आर्यः।",
+     "lakṣmaṇaḥ — yadi vimuñcet sarvaskandhāvāraṃ praviśya parīkṣya punar mokṣam ājñāpayatv āryaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P86",
+     "रामः — सम्यग् अभिहितं लक्ष्मणेन। नील एवं क्रियताम्।",
+     "rāmaḥ — samyag abhihitaṃ lakṣmaṇena। nīla evaṃ kriyatām।",
+     "",
+     ""
+    ],
+    [
+     "4.P87",
+     "नीलः — यद् आज्ञापयति देवः।",
+     "nīlaḥ — yad ājñāpayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P88",
+     "रामः — अथवा एहि तावत्।",
+     "rāmaḥ — athavā ehi tāvat।",
+     "",
+     ""
+    ],
+    [
+     "4.P89",
+     "उभौ — इमौ स्वः।",
+     "ubhau — imau svaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P90",
+     "रामः — अभिधीयतां मद्वचनात् स राक्षसेन्द्रः।",
+     "rāmaḥ — abhidhīyatāṃ madvacanāt sa rākṣasendraḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.22",
+     "रामः — \nमम दारापहारेण स्वयङ्ग्राहितविग्रहः\nआगतो ऽहं न पश्यामि द्रष्टुकामो रणातिथिः ॥ २२ ॥",
+     "rāmaḥ — \nmama dārāpahāreṇa svayaṅgrāhitavigrahaḥ\nāgato 'haṃ na paśyāmi draṣṭukāmo raṇātithiḥ ॥ 22 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P91",
+     "रामः — इति।",
+     "rāmaḥ — iti।",
+     "",
+     ""
+    ],
+    [
+     "4.P92",
+     "उभौ — यद् आज्ञापयति देवः।",
+     "ubhau — yad ājñāpayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P93",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "4.P94",
+     "रामः — विभीषण वयम् अपि तावद् आनन्तरीयं बलं परीक्षिष्यामहे।",
+     "rāmaḥ — vibhīṣaṇa vayam api tāvad ānantarīyaṃ balaṃ parīkṣiṣyāmahe।",
+     "",
+     ""
+    ],
+    [
+     "4.P95",
+     "विभीषणः — यद् आज्ञापयति देवः।",
+     "vibhīṣaṇaḥ — yad ājñāpayati devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "4.P96",
+     "रामः — (परिक्रम्य विलोक्य) अये अस्तमितो भगवान् दिवाकरः। सम्प्रति हि।",
+     "rāmaḥ — (parikramya vilokya) aye astamito bhagavān divākaraḥ। samprati hi।",
+     "",
+     ""
+    ],
+    [
+     "4.23",
+     "रामः — \nअस्ताद्रिमस्तकगतः प्रतिसंहृतांशुः\nसन्ध्यानुरञ्जितवपुः प्रतिभाति सूर्यः\nरक्तोज्ज्वलांशुकवृते द्विरदस्य कुम्भे\nजाम्बूनदेन रचितः पुलको यथेव ॥ २३ ॥",
+     "rāmaḥ — \nastādrimastakagataḥ pratisaṃhṛtāṃśuḥ\nsandhyānurañjitavapuḥ pratibhāti sūryaḥ\nraktojjvalāṃśukavṛte dviradasya kumbhe\njāmbūnadena racitaḥ pulako yatheva ॥ 23 ॥",
+     "",
+     ""
+    ],
+    [
+     "4.P97",
+     "(निष्क्रान्ताः सर्वे)",
+     "(niṣkrāntāḥ sarve)",
+     "",
+     ""
+    ],
+    [
+     "4.P98",
+     "(चतुर्थो ऽङ्कः)",
+     "(caturtho 'ṅkaḥ)",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Anka 5 — The False Heads of Rama and Lakshmana",
+   "hi": "अंक 5 — राम-लक्ष्मण के मायाशिर",
+   "dev": "पञ्चमोऽङ्कः",
+   "sumHi": "Hindi summary — विष्कम्भक में राक्षसकाञ्चुकीय बताता है कि समुद्र लाँघा जा चुका है, प्रहस्त और कुम्भकर्ण मारे गए हैं और इन्द्रजित् युद्ध को निकला है (5.1–5.3), और रावण विद्युज्जिह्व से राम-लक्ष्मण के शिरःप्रतिकृति मँगवाता है। सीता के सामने रावण फिर प्रणय-याचना करता है (5.4–5.7); तभी राक्षस मायाशिर लेकर आता है — कुमार ने युद्ध में दोनों राजपुत्रों को मारकर शिर लिए हैं (5.8)। सीता मूर्च्छित होती है, फिर शिरों को देखकर विलाप करती है और उसी असि से अपने वध की प्रार्थना करती है। नेपथ्य से 'रामेण, रामेण' सुनाई देता है: सत्य यह है कि राम ने लक्ष्मण सहित इन्द्रजित् को मारा है (5.11)। रावण मेघनाद के शोक में मूर्च्छित होता है (5.12–5.14), सीता को मारने उठता है पर रोका जाता है, और रथ मँगवाकर युद्ध को निकलता है (5.15–5.17)। सीता प्राकृत में प्रार्थना करती है — यदि मैं आर्यपुत्र का अनुसरण करती हूँ तो आर्यपुत्र का विजय हो।",
+   "sumEn": "English summary — In the interlude the rakshasa chamberlain reports the ocean crossed, Prahasta and Kumbhakarna slain, and Indrajit gone out to battle (5.1-5.3), while Ravana has Vidyujjihva fetch counterfeit heads of Rama and Lakshmana. Before Sita, Ravana renews his wooing (5.4-5.7); then a rakshasa brings the false heads — the prince has slain both royal sons in battle and taken their heads (5.8). Sita faints, laments over the heads and begs to be killed by the same sword. From offstage comes the cry 'By Rama, by Rama': the truth is that Rama with Lakshmana has killed Indrajit (5.11). Ravana swoons in grief for Meghanada (5.12-5.14), rises to kill Sita but is restrained, and goes out to battle in his chariot (5.15-5.17). Sita prays in Prakrit — if I follow my husband, may victory be his.",
+   "mantras": [
+    [
+     "5.P1",
+     "(अथ पञ्चमो ऽङ्कः) (ततः प्रविशति राक्षसकाञ्चुकीयः)",
+     "(atha pañcamo 'ṅkaḥ) (tataḥ praviśati rākṣasakāñcukīyaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P2",
+     "राक्षसकाञ्चुकीयः — क इह भोः प्रवालतोरणद्वारम् अशून्यं कुरुते।",
+     "rākṣasakāñcukīyaḥ — ka iha bhoḥ pravālatoraṇadvāram aśūnyaṃ kurute।",
+     "",
+     ""
+    ],
+    [
+     "5.P3",
+     "(प्रविश्य अन्यो राक्षसः)",
+     "(praviśya anyo rākṣasaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P4",
+     "राक्षसः — आर्य अयम् अस्मि। किं क्रियताम्।",
+     "rākṣasaḥ — ārya ayam asmi। kiṃ kriyatām।",
+     "",
+     ""
+    ],
+    [
+     "5.P5",
+     "काञ्चुकीयः — गच्छ महाराजस्य शासनाद् विद्युज्जिह्वस् तावद् आहूयताम्।",
+     "kāñcukīyaḥ — gaccha mahārājasya śāsanād vidyujjihvas tāvad āhūyatām।",
+     "",
+     ""
+    ],
+    [
+     "5.P6",
+     "राक्षसः — आर्य तथा।",
+     "rākṣasaḥ — ārya tathā।",
+     "",
+     ""
+    ],
+    [
+     "5.P7",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P8",
+     "काञ्चुकीयः — अहो नु खलु विपद्यमानाभ्युदये राक्षसकुले विपन्नसर्वसाधनस्य निहतवीरपुरुषस्य स्वयं च प्राणसंशयं प्राप्तस्येदानीम् अपि प्रसन्नत्वं नोपगच्छति महाराजस्य बुद्धिः। को हि नाम।",
+     "kāñcukīyaḥ — aho nu khalu vipadyamānābhyudaye rākṣasakule vipannasarvasādhanasya nihatavīrapuruṣasya svayaṃ ca prāṇasaṃśayaṃ prāptasyedānīm api prasannatvaṃ nopagacchati mahārājasya buddhiḥ। ko hi nāma।",
+     "",
+     ""
+    ],
+    [
+     "5.1",
+     "काञ्चुकीयः — \nचलत्तरङ्गाहतभीमवेलम्\nउदीर्णनक्राकुलनीलनीरम्\nसमुद्रम् आक्रान्तम् अवेक्ष्य तस्मै\nदारप्रदानान् न करोति शान्तिम् ॥ १ ॥",
+     "kāñcukīyaḥ — \ncalattaraṅgāhatabhīmavelam\nudīrṇanakrākulanīlanīram\nsamudram ākrāntam avekṣya tasmai\ndārapradānān na karoti śāntim ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P9",
+     "काञ्चुकीयः — अपि च।",
+     "kāñcukīyaḥ — api ca।",
+     "",
+     ""
+    ],
+    [
+     "5.2",
+     "काञ्चुकीयः — \nप्रहस्तप्रमुखा वीराः कुम्भकर्णपुरस्सराः\nनिहता राघवेणाद्य शक्रजिच् चापि निर्गतः ॥ २ ॥",
+     "kāñcukīyaḥ — \nprahastapramukhā vīrāḥ kumbhakarṇapurassarāḥ\nnihatā rāghaveṇādya śakrajic cāpi nirgataḥ ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P10",
+     "काञ्चुकीयः — एवम् अपि गते।",
+     "kāñcukīyaḥ — evam api gate।",
+     "",
+     ""
+    ],
+    [
+     "5.3",
+     "काञ्चुकीयः — \nमदनवशगतो महानयार्थं सचिववचो ऽप्य् अनवेक्ष्य वीरमानी\nरघुकुलवृषभस्य तस्य देवीं जनकसुतां न ददाति योद्धुकामः ॥ ३ ॥",
+     "kāñcukīyaḥ — \nmadanavaśagato mahānayārthaṃ sacivavaco 'py anavekṣya vīramānī\nraghukulavṛṣabhasya tasya devīṃ janakasutāṃ na dadāti yoddhukāmaḥ ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P11",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "5.P12",
+     "विद्युज्जिह्वः — अपि सुखम् आर्यस्य।",
+     "vidyujjihvaḥ — api sukham āryasya।",
+     "",
+     ""
+    ],
+    [
+     "5.P13",
+     "काञ्चुकीयः — विद्युज्जिह्व गच्छ महाराजवचनाद् रामलक्ष्मणयोः शिरःप्रतिकृतिर् आनीयताम्।",
+     "kāñcukīyaḥ — vidyujjihva gaccha mahārājavacanād rāmalakṣmaṇayoḥ śiraḥpratikṛtir ānīyatām।",
+     "",
+     ""
+    ],
+    [
+     "5.P14",
+     "विद्युज्जिह्वः — यद् आज्ञापयति महाराजः।",
+     "vidyujjihvaḥ — yad ājñāpayati mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.P15",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P16",
+     "काञ्चुकीयः — यावद् अहम् अपि महाराजस्य प्रत्यन्तरीभविष्यामि।",
+     "kāñcukīyaḥ — yāvad aham api mahārājasya pratyantarībhaviṣyāmi।",
+     "",
+     ""
+    ],
+    [
+     "5.P17",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P18",
+     "(निष्कम्भकः)",
+     "(niṣkambhakaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P19",
+     "(ततः प्रविशति राक्षसीगणपरिवृता सीता)",
+     "(tataḥ praviśati rākṣasīgaṇaparivṛtā sītā)",
+     "",
+     ""
+    ],
+    [
+     "5.P20",
+     "सीता — किण्णुहु अय्यउत्तस्स आगमणेण पहळादिअस्स हिअअस्स अज्ज आवेओ विअ संवुत्तो। अणिट्ठाणि णिमित्ताणि अ दिस्सन्ति। एवं वि दाणि हिअअस्स महन्तो अब्भुदओ वड्ढइ। सव्वहा इस्सरा सन्तिं करन्तु।\n\nसंस्कृतच्छाया — किन्नुखल्व् आर्यपुत्रस्यागमनेन प्रह्लादितस्य हृदयस्याद्यावेग इव संवृत्तः। अनिष्टानि निमित्तानि च दृश्यन्ते। एवम् अपीदानीं हृदयस्य महान् अभ्युदयो वर्धते। सर्वथेश्वराः शान्तिं कुर्वन्तु।",
+     "sītā — kiṇṇuhu ayyauttassa āgamaṇeṇa pahaḷādiassa hiaassa ajja āveo via saṃvutto। aṇiṭṭhāṇi ṇimittāṇi a dissanti। evaṃ vi dāṇi hiaassa mahanto abbhudao vaḍḍhai। savvahā issarā santiṃ karantu।\n\nsaṃskṛtacchāyā — kinnukhalv āryaputrasyāgamanena prahlāditasya hṛdayasyādyāvega iva saṃvṛttaḥ। aniṣṭāni nimittāni ca dṛśyante। evam apīdānīṃ hṛdayasya mahān abhyudayo vardhate। sarvatheśvarāḥ śāntiṃ kurvantu।",
+     "",
+     ""
+    ],
+    [
+     "5.P21",
+     "(ततः प्रविशति रावणः)",
+     "(tataḥ praviśati rāvaṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P22",
+     "रावणः — मा तावद्।",
+     "rāvaṇaḥ — mā tāvad।",
+     "",
+     ""
+    ],
+    [
+     "5.4",
+     "रावणः — \nएषा विहाय भवनं मम सम्प्रयाता\nनारी नवामलजलोद्भवलग्नहस्ता\nलङ्का यदा हि समरे वशम् आगता मे\nपौलस्त्यम् आशु परिजित्य तदा गृहीता ॥ ४ ॥",
+     "rāvaṇaḥ — \neṣā vihāya bhavanaṃ mama samprayātā\nnārī navāmalajalodbhavalagnahastā\nlaṅkā yadā hi samare vaśam āgatā me\npaulastyam āśu parijitya tadā gṛhītā ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P23",
+     "रावणः — भवति तिष्ठ तिष्ठ। न खलु न खलु गन्तव्यम्। किं ब्रवीषि उत्सृज्य त्वां रामम् उपगच्छामीति। आः अपध्वंस।",
+     "rāvaṇaḥ — bhavati tiṣṭha tiṣṭha। na khalu na khalu gantavyam। kiṃ bravīṣi utsṛjya tvāṃ rāmam upagacchāmīti। āḥ apadhvaṃsa।",
+     "",
+     ""
+    ],
+    [
+     "5.5",
+     "रावणः — \nबलाद् एव गृहीतासि तदा वैश्रवणालये\nबलाद् एव ग्रहीष्ये त्वां हत्वा राघवम् आहवे ॥ ५ ॥",
+     "rāvaṇaḥ — \nbalād eva gṛhītāsi tadā vaiśravaṇālaye\nbalād eva grahīṣye tvāṃ hatvā rāghavam āhave ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P24",
+     "रावणः — किम् अनया। यावद् अहम् अपि सीतां विलोभयिष्ये। (मदनावेशं निरूप्य) अहो नु खल्व् अतुलबलता कुसुमधन्वनः। कुतः।",
+     "rāvaṇaḥ — kim anayā। yāvad aham api sītāṃ vilobhayiṣye। (madanāveśaṃ nirūpya) aho nu khalv atulabalatā kusumadhanvanaḥ। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.6",
+     "रावणः — \nनिद्रां मे निशि विस्मरन्ति नयनान्य् आलोक्य सीताननं\nतत्संश्लेषसुखार्थिनी तनुतरा याता तनुः पाण्डुतां\nसन्तापं रमणीयवस्तुविषये बध्नाति पुष्पेषुणा\nकष्टं निर्जितविष्टपत्रयभुजो निर्जीयते रावणः ॥ ६ ॥",
+     "rāvaṇaḥ — \nnidrāṃ me niśi vismaranti nayanāny ālokya sītānanaṃ\ntatsaṃśleṣasukhārthinī tanutarā yātā tanuḥ pāṇḍutāṃ\nsantāpaṃ ramaṇīyavastuviṣaye badhnāti puṣpeṣuṇā\nkaṣṭaṃ nirjitaviṣṭapatrayabhujo nirjīyate rāvaṇaḥ ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P25",
+     "(उपेत्य)",
+     "(upetya)",
+     "",
+     ""
+    ],
+    [
+     "5.7",
+     "रावणः — \nसीते त्यज त्वम् अरविन्दपलाशनेत्रे\nचित्तं हि मानुषगतं मम चित्तनाथे\nशस्त्रेण मे ऽद्य समरे विनिपात्यमानं\nप्रेक्षस्व लक्ष्मणयुतं तव चित्तकान्तम् ॥ ७ ॥",
+     "rāvaṇaḥ — \nsīte tyaja tvam aravindapalāśanetre\ncittaṃ hi mānuṣagataṃ mama cittanāthe\nśastreṇa me 'dya samare vinipātyamānaṃ\nprekṣasva lakṣmaṇayutaṃ tava cittakāntam ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P26",
+     "सीता — हं मूढो खु सि रावणओ जो मन्दरं हत्थेण तुळयिदुकामो।\n\nसंस्कृतच्छाया — हं मूढः खल्व् असि रावणकः यो मन्दरं हस्तेन तुलयितुकामः।",
+     "sītā — haṃ mūḍho khu si rāvaṇao jo mandaraṃ hattheṇa tuḷayidukāmo।\n\nsaṃskṛtacchāyā — haṃ mūḍhaḥ khalv asi rāvaṇakaḥ yo mandaraṃ hastena tulayitukāmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.P27",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "5.P28",
+     "राक्षसः — जयतु महाराजः।",
+     "rākṣasaḥ — jayatu mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.8",
+     "राक्षसः — \nएते तयोर् मानुषयोः शिरसी राजपुत्रयोः\nयुधि हत्वा कुमारेण गृहीते त्वत्प्रियार्थिना ॥ ८ ॥",
+     "rākṣasaḥ — \nete tayor mānuṣayoḥ śirasī rājaputrayoḥ\nyudhi hatvā kumāreṇa gṛhīte tvatpriyārthinā ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P29",
+     "रावणः — सीते पश्य पश्य तयोर् मानुषयोः शिरसी।",
+     "rāvaṇaḥ — sīte paśya paśya tayor mānuṣayoḥ śirasī।",
+     "",
+     ""
+    ],
+    [
+     "5.P30",
+     "सीता — हा अय्यउत्त।\n\nसंस्कृतच्छाया — हा आर्यपुत्र।",
+     "sītā — hā ayyautta।\n\nsaṃskṛtacchāyā — hā āryaputra।",
+     "",
+     ""
+    ],
+    [
+     "5.P31",
+     "(इति मूर्छिता पतति)",
+     "(iti mūrchitā patati)",
+     "",
+     ""
+    ],
+    [
+     "5.9",
+     "रावणः — \nसीते भावं परित्यज्य मानुषे ऽस्मिन् गतायुषि\nअद्यैव त्वं विशालाक्षि महतीं श्रियम् आप्नुहि ॥ ९ ॥",
+     "rāvaṇaḥ — \nsīte bhāvaṃ parityajya mānuṣe 'smin gatāyuṣi\nadyaiva tvaṃ viśālākṣi mahatīṃ śriyam āpnuhi ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P32",
+     "सीता — (प्रत्यभिज्ञाय) हा अय्यउत्त परिमळणवकमळसण्णिहे वदणे परिवुत्तणअणे पेक्खन्ती अदिधीरा खु ह्मि मन्दभाआ। हा अय्यउत्त एदस्सिं दुःखसाअरे मं णिक्खिविअ कहिं गदो सि। जाव ण मरामि। किंणुखु अळिअं एदं भवे। भद्द जेण असिणा अय्यउत्तस्स असदिसं किदं तेण मं वि मारेहि।\n\nसंस्कृतच्छाया — हा आर्यपुत्र परिमलनवकमलसन्निभे वदने परिवृत्तनयने पश्यन्ती अतिधीरा खल्व् अस्मि मन्दभागा। हा आर्यपुत्र एतस्मिन् दुःखसागरे मां निक्षिप्य कुत्र गतो ऽसि। यावन् न म्रिये। किन्नुखल्व् अलीकम् एतद् भवेत्। भद्र येनासिना आर्यपुत्रस्य असदृशं कृतं तेन माम् अपि मारय।",
+     "sītā — (pratyabhijñāya) hā ayyautta parimaḷaṇavakamaḷasaṇṇihe vadaṇe parivuttaṇaaṇe pekkhantī adidhīrā khu hmi mandabhāā। hā ayyautta edassiṃ duḥkhasāare maṃ ṇikkhivia kahiṃ gado si। jāva ṇa marāmi। kiṃṇukhu aḷiaṃ edaṃ bhave। bhadda jeṇa asiṇā ayyauttassa asadisaṃ kidaṃ teṇa maṃ vi mārehi।\n\nsaṃskṛtacchāyā — hā āryaputra parimalanavakamalasannibhe vadane parivṛttanayane paśyantī atidhīrā khalv asmi mandabhāgā। hā āryaputra etasmin duḥkhasāgare māṃ nikṣipya kutra gato 'si। yāvan na mriye। kinnukhalv alīkam etad bhavet। bhadra yenāsinā āryaputrasya asadṛśaṃ kṛtaṃ tena mām api māraya।",
+     "",
+     ""
+    ],
+    [
+     "5.10",
+     "रावणः — \nव्यक्तम् इन्द्रजिता युद्धे हते तस्मिन् नराधमे\nलक्ष्मणेन सह भ्रात्रा केन त्वं मोक्षयिष्यसे ॥ १० ॥",
+     "rāvaṇaḥ — \nvyaktam indrajitā yuddhe hate tasmin narādhame\nlakṣmaṇena saha bhrātrā kena tvaṃ mokṣayiṣyase ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P33",
+     "नेपथ्ये — रामेण रामेण।",
+     "nepathye — rāmeṇa rāmeṇa।",
+     "",
+     ""
+    ],
+    [
+     "5.P34",
+     "सीता — चिरं जीव।",
+     "sītā — ciraṃ jīva।",
+     "",
+     ""
+    ],
+    [
+     "5.P35",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "5.P36",
+     "राक्षसः — (ससम्भ्रमम्) रामेण रामेण।",
+     "rākṣasaḥ — (sasambhramam) rāmeṇa rāmeṇa।",
+     "",
+     ""
+    ],
+    [
+     "5.P37",
+     "रावणः — कथं कथं रामेणेति।",
+     "rāvaṇaḥ — kathaṃ kathaṃ rāmeṇeti।",
+     "",
+     ""
+    ],
+    [
+     "5.P38",
+     "राक्षसः — प्रसीदतु प्रसीदतु महाराजः। अतिपातिवृत्तान्तनिवेदनत्वरयावस्थान्तरं नावेक्षितम्।",
+     "rākṣasaḥ — prasīdatu prasīdatu mahārājaḥ। atipātivṛttāntanivedanatvarayāvasthāntaraṃ nāvekṣitam।",
+     "",
+     ""
+    ],
+    [
+     "5.P39",
+     "रावणः — ब्रूहि ब्रूहि। किं कृतं मनुजतापेसेन।",
+     "rāvaṇaḥ — brūhi brūhi। kiṃ kṛtaṃ manujatāpesena।",
+     "",
+     ""
+    ],
+    [
+     "5.P40",
+     "राक्षसः — श्रोतुम् अर्हति महाराजः। तेन खलु।",
+     "rākṣasaḥ — śrotum arhati mahārājaḥ। tena khalu।",
+     "",
+     ""
+    ],
+    [
+     "5.11",
+     "राक्षसः — \nउदीर्णसत्त्वेन महाबलेन लङ्केश्वरं त्वाम् अभिभूय शीघ्रम्\nसलक्ष्मणेनाद्य हि राघवेण प्रसह्य युद्धे निहतः सुतस् ते ॥ ११ ॥",
+     "rākṣasaḥ — \nudīrṇasattvena mahābalena laṅkeśvaraṃ tvām abhibhūya śīghram\nsalakṣmaṇenādya hi rāghaveṇa prasahya yuddhe nihataḥ sutas te ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P41",
+     "रावणः — आः दुरात्मन् समरभीरो।",
+     "rāvaṇaḥ — āḥ durātman samarabhīro।",
+     "",
+     ""
+    ],
+    [
+     "5.12",
+     "रावणः — \nदेवाः सेन्द्रा जिता येन दैत्याश् चापि पराङ्मुखाः\nइन्द्रजित् सो ऽपि समरे मानुषेण निहन्यते ॥ १२ ॥",
+     "rāvaṇaḥ — \ndevāḥ sendrā jitā yena daityāś cāpi parāṅmukhāḥ\nindrajit so 'pi samare mānuṣeṇa nihanyate ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P42",
+     "राक्षसः — प्रसीदतु प्रसीदतु महाराजः। महाराजपादमूले कुमारम् अन्तरेणानृतं नाभिधीयते।",
+     "rākṣasaḥ — prasīdatu prasīdatu mahārājaḥ। mahārājapādamūle kumāram antareṇānṛtaṃ nābhidhīyate।",
+     "",
+     ""
+    ],
+    [
+     "5.P43",
+     "रावणः — हा वत्स मेघनाद।",
+     "rāvaṇaḥ — hā vatsa meghanāda।",
+     "",
+     ""
+    ],
+    [
+     "5.P44",
+     "(इति मूर्छितः पतति)",
+     "(iti mūrchitaḥ patati)",
+     "",
+     ""
+    ],
+    [
+     "5.P45",
+     "राक्षसः — महाराज समाश्वसिहि समाश्वसिहि।",
+     "rākṣasaḥ — mahārāja samāśvasihi samāśvasihi।",
+     "",
+     ""
+    ],
+    [
+     "5.P46",
+     "(प्रत्यभिज्ञाय)",
+     "(pratyabhijñāya)",
+     "",
+     ""
+    ],
+    [
+     "5.13",
+     "रावणः — \nहा वत्स सर्वजगतां ज्वरकृत् कृतास्त्र\nहा वत्स वासवजिद् आनतवैरिचक्र\nहा वत्स वीर गुरुवत्सल युद्धशौण्ड\nहा वत्स माम् इह विहाय गतो ऽसि कस्मात् ॥ १३ ॥",
+     "rāvaṇaḥ — \nhā vatsa sarvajagatāṃ jvarakṛt kṛtāstra\nhā vatsa vāsavajid ānatavairicakra\nhā vatsa vīra guruvatsala yuddhaśauṇḍa\nhā vatsa mām iha vihāya gato 'si kasmāt ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P47",
+     "(इति मोहम् उपगतः)",
+     "(iti moham upagataḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P48",
+     "राक्षसः — हा धिक् त्रैलोक्यविजयी लङ्केश्वर एताम् अवस्थां प्रापितो हतकेन विधिना। महाराज समाश्वसिहि समाश्वसिहि।",
+     "rākṣasaḥ — hā dhik trailokyavijayī laṅkeśvara etām avasthāṃ prāpito hatakena vidhinā। mahārāja samāśvasihi samāśvasihi।",
+     "",
+     ""
+    ],
+    [
+     "5.P49",
+     "रावणः — (समाश्वस्य) इदानीम् अनर्थहेतुभूतया सीतया किम् अनया त्रैलोक्यविजयविफलया चपलया श्रिया च। किं भोः कृतान्तहतक अद्यापि भयविह्वलो ऽसि।",
+     "rāvaṇaḥ — (samāśvasya) idānīm anarthahetubhūtayā sītayā kim anayā trailokyavijayaviphalayā capalayā śriyā ca। kiṃ bhoḥ kṛtāntahataka adyāpi bhayavihvalo 'si।",
+     "",
+     ""
+    ],
+    [
+     "5.14",
+     "रावणः — \nइदानीम् अपि निःस्नेहो वत्सेनेद्रजिता विना\nकष्टं कठोरहृदयो जीवत्य् एष दशाननः ॥ १४ ॥",
+     "rāvaṇaḥ — \nidānīm api niḥsneho vatsenedrajitā vinā\nkaṣṭaṃ kaṭhorahṛdayo jīvaty eṣa daśānanaḥ ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P50",
+     "(इति सन्तापात् पतति)",
+     "(iti santāpāt patati)",
+     "",
+     ""
+    ],
+    [
+     "5.P51",
+     "राक्षसः — हा भो रजनीचरवीराः एवंगते राजन्य् अन्तःकक्ष्यास्थिता रक्षिणश् चाऽप्रमत्ता भवन्तु भवन्तः।",
+     "rākṣasaḥ — hā bho rajanīcaravīrāḥ evaṃgate rājany antaḥkakṣyāsthitā rakṣiṇaś cā'pramattā bhavantu bhavantaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.P52",
+     "नेपथ्ये — भो भो राजनीचरवीराः समरमुखनिरस्तप्रहस्तनिकुम्भकुम्भकर्णेन्द्रजिद्विकलबलजलधिजनितभयचकितविमुखाः चपलपलायनम् अनुचितम् अविरतम् अमरसमराणि जितवतां भवताम् अथ च विश्वलोकविजयविख्यातविंशद्बाहुशालिनि भर्तर्य् अत्र स्थितवति लङ्केश्वरे।",
+     "nepathye — bho bho rājanīcaravīrāḥ samaramukhanirastaprahastanikumbhakumbhakarṇendrajidvikalabalajaladhijanitabhayacakitavimukhāḥ capalapalāyanam anucitam aviratam amarasamarāṇi jitavatāṃ bhavatām atha ca viśvalokavijayavikhyātaviṃśadbāhuśālini bhartary atra sthitavati laṅkeśvare।",
+     "",
+     ""
+    ],
+    [
+     "5.P53",
+     "रावणः — (श्रुत्वा सामर्षम्) गच्छ भूयो ज्ञायतां वृत्तान्तः।",
+     "rāvaṇaḥ — (śrutvā sāmarṣam) gaccha bhūyo jñāyatāṃ vṛttāntaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.P54",
+     "राक्षसः — यद् आज्ञापयति महाराजः। (निष्क्रम्य प्रविश्य) जयतु महाराजः। एष हि रामः।",
+     "rākṣasaḥ — yad ājñāpayati mahārājaḥ। (niṣkramya praviśya) jayatu mahārājaḥ। eṣa hi rāmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.15",
+     "राक्षसः — \nधनुषि निहितबाणस् त्वाम् अतिक्रम्य गर्वाद्\nहरिगणपरिवारो हाससम्फुल्लनेत्रः\nरणशिरसि सुतं ते पातयित्वा तु राजन्न्\nअभिपतति हि लङ्कां सन्दिधक्षुर् यथैव ॥ १५ ॥",
+     "rākṣasaḥ — \ndhanuṣi nihitabāṇas tvām atikramya garvād\nharigaṇaparivāro hāsasamphullanetraḥ\nraṇaśirasi sutaṃ te pātayitvā tu rājann\nabhipatati hi laṅkāṃ sandidhakṣur yathaiva ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P55",
+     "रावणः — (सहसोत्थाय सरोषम्) क्वासौ क्वासौ। (असिम् उद्यम्य)",
+     "rāvaṇaḥ — (sahasotthāya saroṣam) kvāsau kvāsau। (asim udyamya)",
+     "",
+     ""
+    ],
+    [
+     "5.16",
+     "रावणः — \nवज्रीभकुम्भतटभेदकठोरधारः\nक्रोधोपहारम् असिर् एष विधास्यति त्वाम्\nसम्प्रत्य् अवन्त्व् अनिमिषा इह मत्करस्थः\nक्षुद्र क्व यास्यसि कुतापस तिष्ठ तिष्ठ ॥ १६ ॥",
+     "rāvaṇaḥ — \nvajrībhakumbhataṭabhedakaṭhoradhāraḥ\nkrodhopahāram asir eṣa vidhāsyati tvām\nsampraty avantv animiṣā iha matkarasthaḥ\nkṣudra kva yāsyasi kutāpasa tiṣṭha tiṣṭha ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P56",
+     "राक्षसः — महाराज अलम् अतिसाहसेन।",
+     "rākṣasaḥ — mahārāja alam atisāhasena।",
+     "",
+     ""
+    ],
+    [
+     "5.P57",
+     "सीता — अणिट्ठणि अणरुहाणि अणिमित्ताणि इदाणिं करअंतस्स रावणस्स अइरेण मरणं भविस्सिदि।\n\nसंस्कृतच्छाया — अनिष्टान्य् अनर्हान्य् अनिमित्तानीदानीं कुर्वतो रावणस्याऽचिरेण मरणं भविष्यति।",
+     "sītā — aṇiṭṭhaṇi aṇaruhāṇi aṇimittāṇi idāṇiṃ karaaṃtassa rāvaṇassa aireṇa maraṇaṃ bhavissidi।\n\nsaṃskṛtacchāyā — aniṣṭāny anarhāny animittānīdānīṃ kurvato rāvaṇasyā'cireṇa maraṇaṃ bhaviṣyati।",
+     "",
+     ""
+    ],
+    [
+     "5.P58",
+     "रावणः — अस्याः कारणेन बहवो भ्रातरः सुताः सुहृदश् च मे निहताः। तस्माद् अमित्रविषयम् अस्या हृदयं भित्त्वा कृष्टान्त्रमालालङ्कृतः। खङ्गाशनिपातेन समनुजयुगलं सकलवानरकुलं ध्वंसयामि।",
+     "rāvaṇaḥ — asyāḥ kāraṇena bahavo bhrātaraḥ sutāḥ suhṛdaś ca me nihatāḥ। tasmād amitraviṣayam asyā hṛdayaṃ bhittvā kṛṣṭāntramālālaṅkṛtaḥ। khaṅgāśanipātena samanujayugalaṃ sakalavānarakulaṃ dhvaṃsayāmi।",
+     "",
+     ""
+    ],
+    [
+     "5.P59",
+     "राक्षसः — प्रसीदतु प्रसीदतु महाराजः। अलम् अलम् इदानीम् अरिबलावलेपम् अन्तरेणानवरतवृथाप्रयासेन। अवश्यं च स्त्रीवधो न कर्तव्यः।",
+     "rākṣasaḥ — prasīdatu prasīdatu mahārājaḥ। alam alam idānīm aribalāvalepam antareṇānavaratavṛthāprayāsena। avaśyaṃ ca strīvadho na kartavyaḥ।",
+     "",
+     ""
+    ],
+    [
+     "5.P60",
+     "रावणः — तेन हि स्यन्दनम् आनय।",
+     "rāvaṇaḥ — tena hi syandanam ānaya।",
+     "",
+     ""
+    ],
+    [
+     "5.P61",
+     "राक्षसः — यद् आज्ञापयति महाराजः। (निष्क्रम्य प्रविश्य) जयतु महाराजः। इदं स्यन्दनं।",
+     "rākṣasaḥ — yad ājñāpayati mahārājaḥ। (niṣkramya praviśya) jayatu mahārājaḥ। idaṃ syandanaṃ।",
+     "",
+     ""
+    ],
+    [
+     "5.P62",
+     "(रथम् आरुह्य)",
+     "(ratham āruhya)",
+     "",
+     ""
+    ],
+    [
+     "5.17",
+     "रावणः — \nसमावृतं सुरैर् अद्य सीते द्रक्ष्यसि राघवम्\nमम चापच्युतैस् तीक्ष्णैर् बाणैर् आक्रान्तचेतसम् ॥ १७ ॥",
+     "rāvaṇaḥ — \nsamāvṛtaṃ surair adya sīte drakṣyasi rāghavam\nmama cāpacyutais tīkṣṇair bāṇair ākrāntacetasam ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "5.P63",
+     "(निष्क्रान्तः सपरिवारो रावणः)",
+     "(niṣkrāntaḥ saparivāro rāvaṇaḥ)",
+     "",
+     ""
+    ],
+    [
+     "5.P64",
+     "सीता — इस्सरा अत्तणो कुळसदिसेण चारित्तेण जदि अहं अणुसरामि अय्यउत्तं अय्यउत्तस्स विजओ होदु।\n\nसंस्कृतच्छाया — ईश्वराः आत्मनः कुलसदृशेन चारित्रेण यद्य् अहम् अनुसराम्य् आर्यपुत्रम् आर्यपुत्रस्य विजयो भवतु।",
+     "sītā — issarā attaṇo kuḷasadiseṇa cāritteṇa jadi ahaṃ aṇusarāmi ayyauttaṃ ayyauttassa vijao hodu।\n\nsaṃskṛtacchāyā — īśvarāḥ ātmanaḥ kulasadṛśena cāritreṇa yady aham anusarāmy āryaputram āryaputrasya vijayo bhavatu।",
+     "",
+     ""
+    ],
+    [
+     "5.P65",
+     "(निष्क्रान्ता)",
+     "(niṣkrāntā)",
+     "",
+     ""
+    ],
+    [
+     "5.P66",
+     "(पञ्चमो ऽङ्कः)",
+     "(pañcamo 'ṅkaḥ)",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Anka 6 — Ravana Falls, Sita from the Fire, Rama Consecrated",
+   "hi": "अंक 6 — रावण का पतन, अग्नि से सीता, राम का अभिषेक",
+   "dev": "षष्ठोऽङ्कः",
+   "sumHi": "Hindi summary — तीन विद्याधर युद्धभूमि का वर्णन करते हैं: पहला श्लोक चारों मिलकर पाद-पाद करके कहते हैं (6.1), बाण और शैल चलते हैं (6.5), रावण की शक्ति राम स्मित से दो टुकड़े करते हैं (6.8), मातलि इन्द्र का रथ लाता है (6.12), और राम पितामहास्त्र से रावण को मारते हैं (6.16–6.18)। विभीषण को लङ्केश्वर बनाकर राम सीता को आश्वासन देने आते हैं (6.19), पर रजनिचरावमर्श की बात कहकर उसे दूर ही रखने को कहते हैं (6.21–6.22)। सीता अग्निप्रवेश करती है (6.24); अग्नि स्वयं उसे लेकर प्रकट होता है — अपापा, अक्षता, शुद्धा जानकी, लक्ष्मी स्वयं मानुषी तनु में (6.25–6.28)। राम कहते हैं कि शुद्धि जानते हुए भी लोकप्रत्यय के लिए ऐसा किया (6.29)। नेपथ्य में गन्धर्व स्तुति गाते हैं (6.30–6.31), और दशरथ के वचन से अभिषिक्त राम सीता सहित आते हैं (6.32–6.34) — तीसरा और अन्तिम अभिषेक। भरतवाक्य (6.35): गौएँ अरजस हों, परचक्र शान्त हो, राजसिंह इस समस्त मही का शासन करे।",
+   "sumEn": "English summary — Three Vidyadharas describe the battlefield: the first verse is spoken pada by pada among them (6.1), arrows and rocks fly (6.5), Rama smiling cuts Ravana's shakti in two (6.8), Matali brings Indra's chariot (6.12), and Rama slays Ravana with the Brahmastra (6.16-6.18). Having made Vibhishana lord of Lanka, Rama comes to comfort Sita (6.19), yet speaks of the rakshasa's touch and would keep her at a distance (6.21-6.22). Sita enters the fire (6.24); Agni himself appears bearing her — sinless, unharmed, pure Janaki, Lakshmi herself in human form (6.25-6.28). Rama says he knew her purity and acted for the world's assurance (6.29). Offstage the gandharvas sing his praise (6.30-6.31), and Rama, consecrated by Dasharatha's word, enters with Sita (6.32-6.34) — the third and final abhisheka. The bharatavakya (6.35): may the kine be free of dust, may the enemy host be stilled, may our lion-king rule this whole earth.",
+   "mantras": [
+    [
+     "6.P1",
+     "(अथ षष्ठो ऽङ्कः) (ततः प्रविशति विद्याधरास् त्रयः)",
+     "(atha ṣaṣṭho 'ṅkaḥ) (tataḥ praviśati vidyādharās trayaḥ)",
+     "",
+     ""
+    ],
+    [
+     "6.P2",
+     "सर्वे — एते स्मो भो एते स्मः।",
+     "sarve — ete smo bho ete smaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.1",
+     "प्रथमः — इक्ष्वाकुवंशविपुलोज्ज्वलदीप्तकेतोः\nद्वितीयः — रामस्य रावणवधाय कृतोद्यमस्य\nतृतीयः — सङ्ग्रामदर्शनकुतूहलबद्धचित्ताः\nसर्वे — प्राप्ता वयं हिमवतः शिखरात् प्रतूर्णम् ॥ १ ॥",
+     "prathamaḥ — ikṣvākuvaṃśavipulojjvaladīptaketoḥ\ndvitīyaḥ — rāmasya rāvaṇavadhāya kṛtodyamasya\ntṛtīyaḥ — saṅgrāmadarśanakutūhalabaddhacittāḥ\nsarve — prāptā vayaṃ himavataḥ śikharāt pratūrṇam ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P3",
+     "प्रथमः — चित्ररथ एते देवदेवर्षिसिद्धविद्याधरादयो निरन्तरं नभः कृत्वा स्थिताः। तस्माद् वयम् अप्य् एतेषाम् एतान् गणान् परिहरन्तः स्वैरम् एकान्ते स्थित्वा रामरावणयोर् युद्धविशेषं पश्यामः।",
+     "prathamaḥ — citraratha ete devadevarṣisiddhavidyādharādayo nirantaraṃ nabhaḥ kṛtvā sthitāḥ। tasmād vayam apy eteṣām etān gaṇān pariharantaḥ svairam ekānte sthitvā rāmarāvaṇayor yuddhaviśeṣaṃ paśyāmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P4",
+     "उभौ — बाढम्।",
+     "ubhau — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "6.P5",
+     "(तथा कृत्वा)",
+     "(tathā kṛtvā)",
+     "",
+     ""
+    ],
+    [
+     "6.P6",
+     "प्रथमः — अहो प्रतिभयदर्शनीया खल्व् इयं युद्धभूमिः। इह हि।",
+     "prathamaḥ — aho pratibhayadarśanīyā khalv iyaṃ yuddhabhūmiḥ। iha hi।",
+     "",
+     ""
+    ],
+    [
+     "6.2",
+     "प्रथमः — \nरजनिचरशरीरनीरकीर्णा\nकपिवरवीचियुता वरासिनक्रा\nउदधिर् इव विभाति युद्धभूमी\nरघुवरचन्द्रशरांशुवृद्धवेगा ॥ २ ॥",
+     "prathamaḥ — \nrajanicaraśarīranīrakīrṇā\nkapivaravīciyutā varāsinakrā\nudadhir iva vibhāti yuddhabhūmī\nraghuvaracandraśarāṃśuvṛddhavegā ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P7",
+     "द्वितीयः — एवम् एतत्।",
+     "dvitīyaḥ — evam etat।",
+     "",
+     ""
+    ],
+    [
+     "6.3",
+     "द्वितीयः — \nएते पादपशैलभग्नशिरसो मुष्टिप्रहारैर् हताः\nक्रुद्धैर् वानरयूथपैर् अतिबलैर् उत्पुच्छकर्णैर् वृताः\nकण्ठग्राहविवृत्ततुङ्गनयनैर् दष्टोष्ठतीव्रैर् मुखैः\nशैला वज्रहता इवाशु समरे रक्षोगणाः पातिताः ॥ ३ ॥",
+     "dvitīyaḥ — \nete pādapaśailabhagnaśiraso muṣṭiprahārair hatāḥ\nkruddhair vānarayūthapair atibalair utpucchakarṇair vṛtāḥ\nkaṇṭhagrāhavivṛttatuṅganayanair daṣṭoṣṭhatīvrair mukhaiḥ\nśailā vajrahatā ivāśu samare rakṣogaṇāḥ pātitāḥ ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P8",
+     "तृतीयः — एते चापि द्रष्टव्या भवद्भ्यां।",
+     "tṛtīyaḥ — ete cāpi draṣṭavyā bhavadbhyāṃ।",
+     "",
+     ""
+    ],
+    [
+     "6.4",
+     "तृतीयः — \nनिशितविमलखड्गाः क्रोधविष्फारिताक्षा\nविमलविकृतदंष्ट्रा नीलजीमूतकल्पाः\nहरिगणपतिसैन्यं हन्तुकामाः समन्ताद्\nरभसविवृतवक्त्रा राक्षसाः सम्पतन्तः ॥ ४ ॥",
+     "tṛtīyaḥ — \nniśitavimalakhaḍgāḥ krodhaviṣphāritākṣā\nvimalavikṛtadaṃṣṭrā nīlajīmūtakalpāḥ\nharigaṇapatisainyaṃ hantukāmāḥ samantād\nrabhasavivṛtavaktrā rākṣasāḥ sampatantaḥ ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P9",
+     "प्रथमः — अहो तु खलु।",
+     "prathamaḥ — aho tu khalu।",
+     "",
+     ""
+    ],
+    [
+     "6.5",
+     "प्रथमः — बाणाः पात्यन्ते राक्षसैर् वानरेषु\nद्वितीयः — शैला क्षिप्यन्ते वानरैर् नैरृतेषु\nतृतीयः — मुष्टिप्रक्षेपैर् जानुसङ्घट्टनैश् च\nसर्वे — भीमश् चित्रं भोः सम्प्रमर्दः प्रवृत्तः ॥ ५ ॥",
+     "prathamaḥ — bāṇāḥ pātyante rākṣasair vānareṣu\ndvitīyaḥ — śailā kṣipyante vānarair nairṛteṣu\ntṛtīyaḥ — muṣṭiprakṣepair jānusaṅghaṭṭanaiś ca\nsarve — bhīmaś citraṃ bhoḥ sampramardaḥ pravṛttaḥ ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P10",
+     "प्रथमः — रावणम् अपि पश्येतां भवन्तौ।",
+     "prathamaḥ — rāvaṇam api paśyetāṃ bhavantau।",
+     "",
+     ""
+    ],
+    [
+     "6.6",
+     "प्रथमः — \nकनकरचितदण्डां शक्तिम् उल्लालयन्तं\nविमलविकृतदंष्ट्रं स्यन्दनं वाहयन्तम्\nउदयशिखरिमध्ये पूर्णबिम्बं शशाङ्कं\nग्रहम् इव भगणेशं रामम् आलोक्य रुष्टम् ॥ ६ ॥",
+     "prathamaḥ — \nkanakaracitadaṇḍāṃ śaktim ullālayantaṃ\nvimalavikṛtadaṃṣṭraṃ syandanaṃ vāhayantam\nudayaśikharimadhye pūrṇabimbaṃ śaśāṅkaṃ\ngraham iva bhagaṇeśaṃ rāmam ālokya ruṣṭam ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P11",
+     "द्वितीयः — रामम् अपि पश्येतां भवन्तौ।",
+     "dvitīyaḥ — rāmam api paśyetāṃ bhavantau।",
+     "",
+     ""
+    ],
+    [
+     "6.7",
+     "द्वितीयः — \nसव्येन चापम् अवलम्ब्य करेण वीरम्\nअन्येन सायकवरं परिवर्तयन्तम्\nभूमौ स्थितं रथगतं रिपुम् ईक्षमाणं\nक्रौञ्चं यथा गिरिवरं युधि कार्त्तिकेयम् ॥ ७ ॥",
+     "dvitīyaḥ — \nsavyena cāpam avalambya kareṇa vīram\nanyena sāyakavaraṃ parivartayantam\nbhūmau sthitaṃ rathagataṃ ripum īkṣamāṇaṃ\nkrauñcaṃ yathā girivaraṃ yudhi kārttikeyam ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P12",
+     "तृतीयः — हहह।",
+     "tṛtīyaḥ — hahaha।",
+     "",
+     ""
+    ],
+    [
+     "6.8",
+     "तृतीयः — \nरावणेन विमुक्तेयं शक्तिः कालान्तकोपमा\nरामेण स्मयमानेन द्विधा छिन्ना धनुष्मता ॥ ८ ॥",
+     "tṛtīyaḥ — \nrāvaṇena vimukteyaṃ śaktiḥ kālāntakopamā\nrāmeṇa smayamānena dvidhā chinnā dhanuṣmatā ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.9",
+     "प्रथमः — \nशक्तिं निपातितां दृष्ट्वा क्रोधविष्फारितेक्षणः\nरामं प्रत्यैषवं वर्षम् अभिवर्षति रावणः ॥ ९ ॥",
+     "prathamaḥ — \nśaktiṃ nipātitāṃ dṛṣṭvā krodhaviṣphāritekṣaṇaḥ\nrāmaṃ pratyaiṣavaṃ varṣam abhivarṣati rāvaṇaḥ ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P13",
+     "द्वितीयः — अहो रामस्य शोभा।",
+     "dvitīyaḥ — aho rāmasya śobhā।",
+     "",
+     ""
+    ],
+    [
+     "6.10",
+     "द्वितीयः — \nएता रावणजीमूताद् बाणधारा विनिस्सृताः\nविभान्ति रामम् आसाद्य वारिधारा वृषं यथा ॥ १० ॥",
+     "dvitīyaḥ — \netā rāvaṇajīmūtād bāṇadhārā vinissṛtāḥ\nvibhānti rāmam āsādya vāridhārā vṛṣaṃ yathā ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P14",
+     "तृतीयः — एष एष।",
+     "tṛtīyaḥ — eṣa eṣa।",
+     "",
+     ""
+    ],
+    [
+     "6.11",
+     "तृतीयः — \nकनकरचितचापं तीक्ष्णम् उद्यम्य शीघ्रं\nरणशिरसि सुघोरं बाणजालं विधून्वन्\nरथगतम् अभियान्तं रावणं याति पद्भ्यां\nगजपतिम् इव मत्तं तीक्ष्णदंष्ट्रो मृगेन्द्रः ॥ ११ ॥",
+     "tṛtīyaḥ — \nkanakaracitacāpaṃ tīkṣṇam udyamya śīghraṃ\nraṇaśirasi sughoraṃ bāṇajālaṃ vidhūnvan\nrathagatam abhiyāntaṃ rāvaṇaṃ yāti padbhyāṃ\ngajapatim iva mattaṃ tīkṣṇadaṃṣṭro mṛgendraḥ ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P15",
+     "सर्वे — अये ज्वलित इव प्रभयायं देशः। किन्नुखल्व् इदम्।",
+     "sarve — aye jvalita iva prabhayāyaṃ deśaḥ। kinnukhalv idam।",
+     "",
+     ""
+    ],
+    [
+     "6.P16",
+     "प्रथमः — आ युद्धसामान्यजनितशङ्केन महेन्द्रेण प्रेषितो मातलिवाहितो रथः।",
+     "prathamaḥ — ā yuddhasāmānyajanitaśaṅkena mahendreṇa preṣito mātalivāhito rathaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P17",
+     "द्वितीयः — उपस्थितं मातलिं दृष्ट्वा तस्य वचनाद् रथम् आरूढवान् रामः।",
+     "dvitīyaḥ — upasthitaṃ mātaliṃ dṛṣṭvā tasya vacanād ratham ārūḍhavān rāmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P18",
+     "तृतीयः — एष हि।",
+     "tṛtīyaḥ — eṣa hi।",
+     "",
+     ""
+    ],
+    [
+     "6.12",
+     "तृतीयः — \nसुरवरजयदर्पदेशिके ऽस्मिन्\nदितिसुतनाशकरे रथे विभाति\nरजनिचरविनाशकारणः संस्\nत्रिपुरवधाय यथा पुरा कपर्दी ॥ १२ ॥",
+     "tṛtīyaḥ — \nsuravarajayadarpadeśike 'smin\nditisutanāśakare rathe vibhāti\nrajanicaravināśakāraṇaḥ saṃs\ntripuravadhāya yathā purā kapardī ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P19",
+     "प्रथमः — अहो महत् प्रवृत्तं युद्धं।",
+     "prathamaḥ — aho mahat pravṛttaṃ yuddhaṃ।",
+     "",
+     ""
+    ],
+    [
+     "6.13",
+     "प्रथमः — \nशरवरपरिपीततीव्रबाणं\nनरवरनैरृतयोः समीक्ष्य युद्धम्\nविरतविविधशस्त्रपातम् एते\nहरिवरराक्षससैनिकाः स्थिताश् च ॥ १३ ॥",
+     "prathamaḥ — \nśaravaraparipītatīvrabāṇaṃ\nnaravaranairṛtayoḥ samīkṣya yuddham\nviratavividhaśastrapātam ete\nharivararākṣasasainikāḥ sthitāś ca ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P20",
+     "द्वितीयः — अहो नु खलु।",
+     "dvitīyaḥ — aho nu khalu।",
+     "",
+     ""
+    ],
+    [
+     "6.14",
+     "द्वितीयः — \nचारीभिर् एतौ परिवर्तमानौ\nरथे स्थितौ बाणगणान् वमन्तौ\nस्वरश्मिजालैर् धरणिं दहन्तौ\nसूर्याव् इव द्वौ नभसि भ्रमन्तौ ॥ १४ ॥",
+     "dvitīyaḥ — \ncārībhir etau parivartamānau\nrathe sthitau bāṇagaṇān vamantau\nsvaraśmijālair dharaṇiṃ dahantau\nsūryāv iva dvau nabhasi bhramantau ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P21",
+     "तृतीयः — रावणम् अपि पश्येतां भवन्तौ।",
+     "tṛtīyaḥ — rāvaṇam api paśyetāṃ bhavantau।",
+     "",
+     ""
+    ],
+    [
+     "6.15",
+     "तृतीयः — \nशरैर् भीमवेगैर् हयान् मर्दयित्वा\nध्वजं चापि शीघ्रं बलेनाभिहत्य\nमहद् बाणवर्षं सृजन्तं नदन्तं\nहसन्तं नृदेवं भृशं भीषयन्तम् ॥ १५ ॥",
+     "tṛtīyaḥ — \nśarair bhīmavegair hayān mardayitvā\ndhvajaṃ cāpi śīghraṃ balenābhihatya\nmahad bāṇavarṣaṃ sṛjantaṃ nadantaṃ\nhasantaṃ nṛdevaṃ bhṛśaṃ bhīṣayantam ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P22",
+     "प्रथमः — एष हि रामः।",
+     "prathamaḥ — eṣa hi rāmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.16",
+     "प्रथमः — \nस्थानाक्रामणवामनीकृततनुः किञ्चित् समाश्वास्य वै\nतीव्रं बाणम् अवेक्ष्य रक्तनयनो मध्याह्नसूर्यप्रभः\nव्यक्तं मातलिना स्वयं नरपतिर् दत्तास्पदो वीर्यवान्\nक्रुद्धः संहितवान् वरास्त्रम् अमितं पैतामहं पार्थिवः ॥ १६ ॥",
+     "prathamaḥ — \nsthānākrāmaṇavāmanīkṛtatanuḥ kiñcit samāśvāsya vai\ntīvraṃ bāṇam avekṣya raktanayano madhyāhnasūryaprabhaḥ\nvyaktaṃ mātalinā svayaṃ narapatir dattāspado vīryavān\nkruddhaḥ saṃhitavān varāstram amitaṃ paitāmahaṃ pārthivaḥ ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P23",
+     "द्वितीयः — एतद् अस्त्रं।",
+     "dvitīyaḥ — etad astraṃ।",
+     "",
+     ""
+    ],
+    [
+     "6.17",
+     "द्वितीयः — \nरघुवरभुजवेगविप्रमुक्तं\nज्वलनदिवाकरयुक्ततीक्ष्णधारं\nरजनिचरवरं निहत्य सङ्ख्ये\nपुनर् अभिगच्छति रामम् एव शीघ्रम् ॥ १७ ॥",
+     "dvitīyaḥ — \nraghuvarabhujavegavipramuktaṃ\njvalanadivākarayuktatīkṣṇadhāraṃ\nrajanicaravaraṃ nihatya saṅkhye\npunar abhigacchati rāmam eva śīghram ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P24",
+     "सर्वे — हन्त निपातितो रावणः।",
+     "sarve — hanta nipātito rāvaṇaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.18",
+     "प्रथमः — \nरावणं निहतं दृष्ट्वा पुष्पवृष्टिर् निपातिता\nएता नदन्ति गम्बीरं भेर्यस् त्रिदिवसद्मनाम् ॥ १८ ॥",
+     "prathamaḥ — \nrāvaṇaṃ nihataṃ dṛṣṭvā puṣpavṛṣṭir nipātitā\netā nadanti gambīraṃ bheryas tridivasadmanām ॥ 18 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P25",
+     "द्वितीयः — भवतु। सिद्धं देवकार्यम्।",
+     "dvitīyaḥ — bhavatu। siddhaṃ devakāryam।",
+     "",
+     ""
+    ],
+    [
+     "6.P26",
+     "प्रथमः — तद् आगम्यताम्। वयम् अपि तावत् सर्वहितं रामं सम्भावयिष्यामः।",
+     "prathamaḥ — tad āgamyatām। vayam api tāvat sarvahitaṃ rāmaṃ sambhāvayiṣyāmaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P27",
+     "उभौ — बाढम्। प्रथमः कल्पः।",
+     "ubhau — bāḍham। prathamaḥ kalpaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P28",
+     "(निष्क्रान्ताः सर्वे)",
+     "(niṣkrāntāḥ sarve)",
+     "",
+     ""
+    ],
+    [
+     "6.P29",
+     "(विष्कम्भकः)",
+     "(viṣkambhakaḥ)",
+     "",
+     ""
+    ],
+    [
+     "6.P30",
+     "(ततः प्रविशति रामः)",
+     "(tataḥ praviśati rāmaḥ)",
+     "",
+     ""
+    ],
+    [
+     "6.19",
+     "रामः — \nहत्वा रावणम् आहवे ऽद्य तरसा मद्बाणवेगार्दितं\nकृत्वा चापि विभीषणं शुभमतिं लङ्केश्वरं साम्प्रतम्\nतीर्त्वा चैवम् अनल्पसत्त्वचरितं दोर्भ्यां प्रतिज्ञार्णवं\nलङ्कां अभ्युपयामि बन्धुसहितः सीतां समाश्वासितुम् ॥ १९ ॥",
+     "rāmaḥ — \nhatvā rāvaṇam āhave 'dya tarasā madbāṇavegārditaṃ\nkṛtvā cāpi vibhīṣaṇaṃ śubhamatiṃ laṅkeśvaraṃ sāmpratam\ntīrtvā caivam analpasattvacaritaṃ dorbhyāṃ pratijñārṇavaṃ\nlaṅkāṃ abhyupayāmi bandhusahitaḥ sītāṃ samāśvāsitum ॥ 19 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P31",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P32",
+     "लक्ष्मणः — जयत्व् आर्यः। आर्य एषा ह्य् आर्या आर्यस्य समीपम् उपसर्पति।",
+     "lakṣmaṇaḥ — jayatv āryaḥ। ārya eṣā hy āryā āryasya samīpam upasarpati।",
+     "",
+     ""
+    ],
+    [
+     "6.P33",
+     "रामः — वत्स लक्ष्मण।",
+     "rāmaḥ — vatsa lakṣmaṇa।",
+     "",
+     ""
+    ],
+    [
+     "6.20",
+     "रामः — \nअपायाच् च हि वैदेह्या उषिताया रिपुक्षये\nदर्शनात् साम्प्रतं धैर्यं मन्युर् मे वारयिष्यति ॥ २० ॥",
+     "rāmaḥ — \napāyāc ca hi vaidehyā uṣitāyā ripukṣaye\ndarśanāt sāmprataṃ dhairyaṃ manyur me vārayiṣyati ॥ 20 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P34",
+     "लक्ष्मणः — यद् आज्ञापयत्य् आर्यः।",
+     "lakṣmaṇaḥ — yad ājñāpayaty āryaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P35",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "6.P36",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P37",
+     "विभीषणः — जयतु देवः।",
+     "vibhīṣaṇaḥ — jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.21",
+     "विभीषणः — \nएषा हि राजंस् तव धर्मपत्नी\nत्वद्बाहुवीर्येण विधूतदुःखा\nलक्ष्मीः पुरा दैत्यकुलच्युतेव\nतव प्रसादात् समुपस्थिता सा ॥ २१ ॥",
+     "vibhīṣaṇaḥ — \neṣā hi rājaṃs tava dharmapatnī\ntvadbāhuvīryeṇa vidhūtaduḥkhā\nlakṣmīḥ purā daityakulacyuteva\ntava prasādāt samupasthitā sā ॥ 21 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P38",
+     "रामः — विभीषण तत्रैव तावत् तिष्ठतु रजनिचरावमर्शजातकल्मषा इक्ष्वाकुकुलस्याङ्कभूता। राजानं दशरथं पितरम् उद्दिश्य न युक्तं भो लङ्काधिपते मां द्रष्टुम्। अपि च।",
+     "rāmaḥ — vibhīṣaṇa tatraiva tāvat tiṣṭhatu rajanicarāvamarśajātakalmaṣā ikṣvākukulasyāṅkabhūtā। rājānaṃ daśarathaṃ pitaram uddiśya na yuktaṃ bho laṅkādhipate māṃ draṣṭum। api ca।",
+     "",
+     ""
+    ],
+    [
+     "6.22",
+     "रामः — \nमज्जमानम् अकार्येषु पुरुषं विषयेषु वै\nनिवारयति यो राजन् स मित्रं रिपुर् अन्यथा ॥ २२ ॥",
+     "rāmaḥ — \nmajjamānam akāryeṣu puruṣaṃ viṣayeṣu vai\nnivārayati yo rājan sa mitraṃ ripur anyathā ॥ 22 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P39",
+     "विभीषणः — प्रसीदतु देवः।",
+     "vibhīṣaṇaḥ — prasīdatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P40",
+     "रामः — नार्हति भवान् अतः परं पीडयितुम्।",
+     "rāmaḥ — nārhati bhavān ataḥ paraṃ pīḍayitum।",
+     "",
+     ""
+    ],
+    [
+     "6.P41",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P42",
+     "लक्ष्मणः — जयत्व् आर्यः। आर्यस्याभिप्रायं श्रुत्वा एवाग्निप्रवेशाय प्रसादं प्रतिपालयत्य् आर्या।",
+     "lakṣmaṇaḥ — jayatv āryaḥ। āryasyābhiprāyaṃ śrutvā evāgnipraveśāya prasādaṃ pratipālayaty āryā।",
+     "",
+     ""
+    ],
+    [
+     "6.P43",
+     "रामः — लक्ष्मण अस्याः पतिव्रतायाश् छन्दम् अनुतिष्ठ।",
+     "rāmaḥ — lakṣmaṇa asyāḥ pativratāyāś chandam anutiṣṭha।",
+     "",
+     ""
+    ],
+    [
+     "6.P44",
+     "लक्ष्मणः — यद् आज्ञापयति आर्यः। (परिक्रम्य) भोः कष्टम्।",
+     "lakṣmaṇaḥ — yad ājñāpayati āryaḥ। (parikramya) bhoḥ kaṣṭam।",
+     "",
+     ""
+    ],
+    [
+     "6.23",
+     "लक्ष्मणः — \nविज्ञाय देव्याः शौचं च श्रुत्वा चार्यस्य शासनम्\nधर्मस्नेहान्तरे न्यस्ता बुद्धिर् दोलायते मम ॥ २३ ॥",
+     "lakṣmaṇaḥ — \nvijñāya devyāḥ śaucaṃ ca śrutvā cāryasya śāsanam\ndharmasnehāntare nyastā buddhir dolāyate mama ॥ 23 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P45",
+     "लक्ष्मणः — को ऽत्र।",
+     "lakṣmaṇaḥ — ko 'tra।",
+     "",
+     ""
+    ],
+    [
+     "6.P46",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P47",
+     "हनूमान् — जयतु कुमारः।",
+     "hanūmān — jayatu kumāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P48",
+     "लक्ष्मणः — हनूमन् यदि ते शक्तिर् अस्ति एवम् आज्ञापयत्य् आर्यःः।",
+     "lakṣmaṇaḥ — hanūman yadi te śaktir asti evam ājñāpayaty āryaḥḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P49",
+     "हनूमान् — अत्र किं तर्कयति कुमारः।",
+     "hanūmān — atra kiṃ tarkayati kumāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P50",
+     "लक्ष्मणः — निष्फलो मम तर्कः। अथवा वयम् आर्यस्याभिप्रायम् अनुवर्तितारः। गच्छामस् तावत्।",
+     "lakṣmaṇaḥ — niṣphalo mama tarkaḥ। athavā vayam āryasyābhiprāyam anuvartitāraḥ। gacchāmas tāvat।",
+     "",
+     ""
+    ],
+    [
+     "6.P51",
+     "हनूमान् — यद् आज्ञापयति कुमारः।",
+     "hanūmān — yad ājñāpayati kumāraḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P52",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "6.P53",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P54",
+     "लक्ष्मणः — प्रसीदत्व् आर्यः। आर्य आश्चर्यम् आश्चर्यम्। एषा ह्य् आर्या।",
+     "lakṣmaṇaḥ — prasīdatv āryaḥ। ārya āścaryam āścaryam। eṣā hy āryā।",
+     "",
+     ""
+    ],
+    [
+     "6.24",
+     "लक्ष्मणः — \nविकसितशतपत्रदामकल्पा\nज्वलनम् इहाशु विमुक्तजीविताशा\nश्रमम् इह तव निष्फलं च कृत्वा\nप्रविशति पद्मवनं यथैव हंसी ॥ २४ ॥",
+     "lakṣmaṇaḥ — \nvikasitaśatapatradāmakalpā\njvalanam ihāśu vimuktajīvitāśā\nśramam iha tava niṣphalaṃ ca kṛtvā\npraviśati padmavanaṃ yathaiva haṃsī ॥ 24 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P55",
+     "रामः — आश्चर्यम् आश्चर्यम्। लक्ष्मण निवारय निवारय।",
+     "rāmaḥ — āścaryam āścaryam। lakṣmaṇa nivāraya nivāraya।",
+     "",
+     ""
+    ],
+    [
+     "6.P56",
+     "लक्ष्मणः — यद् आज्ञापयत्य् आर्यःः।",
+     "lakṣmaṇaḥ — yad ājñāpayaty āryaḥḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P57",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P58",
+     "हनूमान् — जयतु देवः।",
+     "hanūmān — jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.25",
+     "हनूमान् — \nएषा कनकमालेव ज्वलनाद् वर्धितप्रभा\nपावना पावकं प्राप्य निर्विकारम् उपागता ॥ २५ ॥",
+     "hanūmān — \neṣā kanakamāleva jvalanād vardhitaprabhā\npāvanā pāvakaṃ prāpya nirvikāram upāgatā ॥ 25 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P59",
+     "रामः — (सविस्मयम्) किम् इति किम् इति।",
+     "rāmaḥ — (savismayam) kim iti kim iti।",
+     "",
+     ""
+    ],
+    [
+     "6.P60",
+     "लक्ष्मणः — अहो आश्चर्यम्।",
+     "lakṣmaṇaḥ — aho āścaryam।",
+     "",
+     ""
+    ],
+    [
+     "6.P61",
+     "(प्रविश्य)",
+     "(praviśya)",
+     "",
+     ""
+    ],
+    [
+     "6.P62",
+     "सुग्रीवः — जयतु देवः।",
+     "sugrīvaḥ — jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.26",
+     "सुग्रीवः — \nको नु खल्व् एष जीवन्तीम् आदाय जनकात्मजाम्\nप्रणम्यरूपः सम्भूतो ज्वलतो हव्यवाहनात् ॥ २६ ॥",
+     "sugrīvaḥ — \nko nu khalv eṣa jīvantīm ādāya janakātmajām\npraṇamyarūpaḥ sambhūto jvalato havyavāhanāt ॥ 26 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P63",
+     "लक्ष्मणः — अये अयम् आर्यां पुरस्कृत्येत एवाभिवर्तते भगवान् विभावसुः।",
+     "lakṣmaṇaḥ — aye ayam āryāṃ puraskṛtyeta evābhivartate bhagavān vibhāvasuḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P64",
+     "रामः — अये अयं भगवान् हुताशनः। उपसर्पामस् तावत्।",
+     "rāmaḥ — aye ayaṃ bhagavān hutāśanaḥ। upasarpāmas tāvat।",
+     "",
+     ""
+    ],
+    [
+     "6.P65",
+     "(सर्वे उपसर्पन्ति)",
+     "(sarve upasarpanti)",
+     "",
+     ""
+    ],
+    [
+     "6.P66",
+     "(ततः प्रविशत्य् अग्निः सीतां गृहीत्वा)",
+     "(tataḥ praviśaty agniḥ sītāṃ gṛhītvā)",
+     "",
+     ""
+    ],
+    [
+     "6.P67",
+     "अग्निः — एष भगवान् नारायणः। जयतु देवः।",
+     "agniḥ — eṣa bhagavān nārāyaṇaḥ। jayatu devaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P68",
+     "रामः — भगवन् नमस्ते।",
+     "rāmaḥ — bhagavan namaste।",
+     "",
+     ""
+    ],
+    [
+     "6.P69",
+     "अग्निः — न मे नमस्कारं कर्तुम् अर्हति देवेशः।",
+     "agniḥ — na me namaskāraṃ kartum arhati deveśaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.27",
+     "अग्निः — \nइमां गृह्णीष्व राजेन्द्र सर्वलोकनमस्कृताम्\nअपापाम् अक्षतां शुद्धां जानकीं पुरुषोत्तम ॥ २७ ॥",
+     "agniḥ — \nimāṃ gṛhṇīṣva rājendra sarvalokanamaskṛtām\napāpām akṣatāṃ śuddhāṃ jānakīṃ puruṣottama ॥ 27 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P70",
+     "अग्निः — अपि च।",
+     "agniḥ — api ca।",
+     "",
+     ""
+    ],
+    [
+     "6.28",
+     "अग्निः — \nइमां भगवतीं लक्ष्मीं जानीहि जनकात्मजाम्\nसा भवन्तम् अनुप्राप्ता मानुषीं तनुम् आस्थिता ॥ २८ ॥",
+     "agniḥ — \nimāṃ bhagavatīṃ lakṣmīṃ jānīhi janakātmajām\nsā bhavantam anuprāptā mānuṣīṃ tanum āsthitā ॥ 28 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P71",
+     "रामः — अनुगृहीतो ऽस्मि।",
+     "rāmaḥ — anugṛhīto 'smi।",
+     "",
+     ""
+    ],
+    [
+     "6.29",
+     "रामः — \nजानतापि च वैदेह्याः शुचितां धूमकेतन\nप्रत्ययार्थं हि लोकानाम् एवम् एव मया कृतम् ॥ २९ ॥",
+     "rāmaḥ — \njānatāpi ca vaidehyāḥ śucitāṃ dhūmaketana\npratyayārthaṃ hi lokānām evam eva mayā kṛtam ॥ 29 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P72",
+     "नेपथ्ये दिव्यगन्धर्वा गायन्ति — नमो भगवते त्रैलोक्यकारणाय नारायणाय।",
+     "nepathye divyagandharvā gāyanti — namo bhagavate trailokyakāraṇāya nārāyaṇāya।",
+     "",
+     ""
+    ],
+    [
+     "6.30",
+     "नेपथ्ये दिव्यगन्धर्वा गायन्ति — \nब्रह्मा ते हृदयं जगत्त्रयपते रुद्रश् च कोपस् तव\nनेत्रे चन्द्रदिवाकरौ सुरपते जिह्वा च ते भारती\nसब्रह्मेन्द्रमरुद्गणं त्रिभुवनं सृष्टं त्वयैव प्रभो\nसीतेयं जलसम्भवालयरता विष्णुर् भवान् गृह्यताम् ॥ ३० ॥",
+     "nepathye divyagandharvā gāyanti — \nbrahmā te hṛdayaṃ jagattrayapate rudraś ca kopas tava\nnetre candradivākarau surapate jihvā ca te bhāratī\nsabrahmendramarudgaṇaṃ tribhuvanaṃ sṛṣṭaṃ tvayaiva prabho\nsīteyaṃ jalasambhavālayaratā viṣṇur bhavān gṛhyatām ॥ 30 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.31",
+     "पुनर् नेपथ्ये अपरे गायन्ति — \nमग्नेयं हि जले वराहवपुषा भूमिस् त्वयैवोद्धृता\nविक्रान्तं भुवनत्रयं सुरपते पादत्रयेण त्वया\nस्वैरं रूपम् उपस्थितेन भवता देव्या यथा साम्प्रतं\nहत्वा रावणम् आहवे न हि तथा देवाः समाश्वासिताः ॥ ३१ ॥",
+     "punar nepathye apare gāyanti — \nmagneyaṃ hi jale varāhavapuṣā bhūmis tvayaivoddhṛtā\nvikrāntaṃ bhuvanatrayaṃ surapate pādatrayeṇa tvayā\nsvairaṃ rūpam upasthitena bhavatā devyā yathā sāmprataṃ\nhatvā rāvaṇam āhave na hi tathā devāḥ samāśvāsitāḥ ॥ 31 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P73",
+     "अग्निः — भद्रमुख एते देवदेवर्षिसिद्धविद्याधरगन्धर्वाप्सरोगणाः स्वविभवैर् भवन्तं वर्धयन्ति।",
+     "agniḥ — bhadramukha ete devadevarṣisiddhavidyādharagandharvāpsarogaṇāḥ svavibhavair bhavantaṃ vardhayanti।",
+     "",
+     ""
+    ],
+    [
+     "6.P74",
+     "रामः — अनुगृहीतो ऽस्मि।",
+     "rāmaḥ — anugṛhīto 'smi।",
+     "",
+     ""
+    ],
+    [
+     "6.P75",
+     "अग्निः — भद्रमुख अभिषेकार्थम् इत इतो भवान्।",
+     "agniḥ — bhadramukha abhiṣekārtham ita ito bhavān।",
+     "",
+     ""
+    ],
+    [
+     "6.P76",
+     "रामः — यद् आज्ञापयति भगवान्।",
+     "rāmaḥ — yad ājñāpayati bhagavān।",
+     "",
+     ""
+    ],
+    [
+     "6.P77",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "6.P78",
+     "नेपथ्ये — जयतु देवः जयतु स्वामी। जयतु भद्रमुखः। जयतु महाराजः। जयतु रावणान्तकः। जयत्व् आयुष्मान्।",
+     "nepathye — jayatu devaḥ jayatu svāmī। jayatu bhadramukhaḥ। jayatu mahārājaḥ। jayatu rāvaṇāntakaḥ। jayatv āyuṣmān।",
+     "",
+     ""
+    ],
+    [
+     "6.P79",
+     "विभीषणः — एष एष महाराजः।",
+     "vibhīṣaṇaḥ — eṣa eṣa mahārājaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.32",
+     "विभीषणः — \nतीर्त्वा प्रतिज्ञार्णवम् आहवे ऽद्य\nसम्प्राप्य देवीं च विधूतपापाम्\nदेवैः समस्तैश् च कृताभिषेको\nविभाति शुभ्रे नभसीव चन्द्रः ॥ ३२ ॥",
+     "vibhīṣaṇaḥ — \ntīrtvā pratijñārṇavam āhave 'dya\nsamprāpya devīṃ ca vidhūtapāpām\ndevaiḥ samastaiś ca kṛtābhiṣeko\nvibhāti śubhre nabhasīva candraḥ ॥ 32 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P80",
+     "लक्ष्मणः — अहो नु खल्व् आर्यस्य वैष्णवं तेजः।",
+     "lakṣmaṇaḥ — aho nu khalv āryasya vaiṣṇavaṃ tejaḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.33",
+     "लक्ष्मणः — \nयमवरुणकुबेरवासवाद्यैस्\nत्रिदशगणैर् अभिसंवृतो विभाति\nदशरथवचनात् कृताभिषेकस्\nत्रिदशपतित्वम् अवाप्य वृत्रहेव ॥ ३३ ॥",
+     "lakṣmaṇaḥ — \nyamavaruṇakuberavāsavādyais\ntridaśagaṇair abhisaṃvṛto vibhāti\ndaśarathavacanāt kṛtābhiṣekas\ntridaśapatitvam avāpya vṛtraheva ॥ 33 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P81",
+     "(ततः प्रविशति कृताभिषेको रामः सीतया सह)",
+     "(tataḥ praviśati kṛtābhiṣeko rāmaḥ sītayā saha)",
+     "",
+     ""
+    ],
+    [
+     "6.P82",
+     "रामः — वत्स लक्ष्मण।",
+     "rāmaḥ — vatsa lakṣmaṇa।",
+     "",
+     ""
+    ],
+    [
+     "6.34",
+     "रामः — \nयेनाहं कृतमङ्गलप्रतिसरो भद्रासनारोपितो\nऽप्य् अम्बायाः प्रियम् इच्छता नृपतिना भिन्नाभिषेकः कृतः\nव्यक्तं दैवगतिं गतेन गुरुणा प्रत्यक्षतः साम्प्रतं\nतेनैवाद्य पुनः प्रहृष्टमनसा प्राप्ताभिषेकः कृतः ॥ ३४ ॥",
+     "rāmaḥ — \nyenāhaṃ kṛtamaṅgalapratisaro bhadrāsanāropito\n'py ambāyāḥ priyam icchatā nṛpatinā bhinnābhiṣekaḥ kṛtaḥ\nvyaktaṃ daivagatiṃ gatena guruṇā pratyakṣataḥ sāmprataṃ\ntenaivādya punaḥ prahṛṣṭamanasā prāptābhiṣekaḥ kṛtaḥ ॥ 34 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P83",
+     "अग्निः — भद्रमुख एता हि महेन्द्रनियोगाद् भरतशत्रुघ्नपुरःसराः प्रकृतयो भवन्तम् उपस्थिताः।",
+     "agniḥ — bhadramukha etā hi mahendraniyogād bharataśatrughnapuraḥsarāḥ prakṛtayo bhavantam upasthitāḥ।",
+     "",
+     ""
+    ],
+    [
+     "6.P84",
+     "रामः — भगवन् प्रहृष्टो ऽस्मि।",
+     "rāmaḥ — bhagavan prahṛṣṭo 'smi।",
+     "",
+     ""
+    ],
+    [
+     "6.P85",
+     "अग्निः — इमे महेन्द्रादयो ऽमृतभुजो भवन्तम् अभिवर्धयन्ति।",
+     "agniḥ — ime mahendrādayo 'mṛtabhujo bhavantam abhivardhayanti।",
+     "",
+     ""
+    ],
+    [
+     "6.P86",
+     "रामः — अनुगृहीतो ऽस्मि।",
+     "rāmaḥ — anugṛhīto 'smi।",
+     "",
+     ""
+    ],
+    [
+     "6.P87",
+     "अग्निः — भद्रमुख किं ते भूयो प्रियम् उपहरामि।",
+     "agniḥ — bhadramukha kiṃ te bhūyo priyam upaharāmi।",
+     "",
+     ""
+    ],
+    [
+     "6.P88",
+     "रामः — यदि मे भगवान् प्रसन्नः किम् अतः परम् अहम् इच्छामि।",
+     "rāmaḥ — yadi me bhagavān prasannaḥ kim ataḥ param aham icchāmi।",
+     "",
+     ""
+    ],
+    [
+     "6.35",
+     "(भरतवाक्यम्)\nभवन्त्व् अरजसो गावः परचक्रं प्रशाम्यतु\nइमाम् अपि महीं कृत्स्नां राजसिंहः प्रशास्तु नः ॥ ३५ ॥",
+     "(bharatavākyam)\nbhavantv arajaso gāvaḥ paracakraṃ praśāmyatu\nimām api mahīṃ kṛtsnāṃ rājasiṃhaḥ praśāstu naḥ ॥ 35 ॥",
+     "",
+     ""
+    ],
+    [
+     "6.P89",
+     "(निष्क्रान्ताः सर्वे)",
+     "(niṣkrāntāḥ sarve)",
+     "",
+     ""
+    ],
+    [
+     "6.P90",
+     "(षष्ठो ऽङ्कः)",
+     "(ṣaṣṭho 'ṅkaḥ)",
+     "",
+     ""
+    ],
+    [
+     "6.P91",
+     "(अभिषेकनाटकं समाप्तम्)",
+     "(abhiṣekanāṭakaṃ samāptam)",
+     "",
+     ""
+    ],
+    [
+     "6.P92",
+     "(शुभम् भूयात्)",
+     "(śubham bhūyāt)",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
