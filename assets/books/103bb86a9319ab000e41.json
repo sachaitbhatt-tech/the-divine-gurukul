@@ -1,0 +1,1559 @@
+{
+ "veda": "Kavya · Kshemendra",
+ "extentEn": "3 vinyasas · 124 karikas · 217 reader entries",
+ "extentHi": "३ विन्यास · १२४ कारिकाएँ · २१७ पाठक-प्रविष्टियाँ",
+ "nounEn": "entries",
+ "nounHi": "प्रविष्टियाँ",
+ "nounSEn": "Entry",
+ "nounSHi": "प्रविष्टि",
+ "noteEn": "Complete text in three vinyasas: Vrittavacaya (38 karikas), Gunadoshadarshana (46 karikas) and Vrittaviniyoga (40 karikas) — 124 numbered karikas in all, with 90 illustrative verses quoted under their attribution headings and the three section colophons, 217 reader entries in all. Example verses are numbered here by the karika they follow with an -e suffix (for example 1.14-e1) and colophons with a -c suffix (for example 1.38-c); these are Gurukul reader-entry numbers, labelled as such, not printed verse numbers. Base text: the Kavyamala edition, second gucchaka (1932), as transcribed on Sanskrit Wikisource, cross-checked against a second printed edition of Kshemendra's Kavikanthabharanam and Suvrittatilaka (Suvrittatilaka at pages 461–485) whose modern appendices and indexes are not part of the grantha and are not included. The transcription was proofread before this book was labelled complete: clear conversion slips were corrected in the Devanagari and the IAST together — for example the repeated स्व misread as ख (ह्रस्वं, स्वप्नविलासा, स्वागताभिमुख, सरस्वती, स्वभावेन, स्वाधिकार), ग्रचुर for प्रचुर, श्रन्यता for श्रव्यता, गुवीं for गुर्वी, घत्ते for धत्ते, पड्भिः for षड्भिः, ग्रहार्षिणी for प्रहर्षिणी, मुक्कालता for मुक्तालता, गाण्डीवधवा for गाण्डीवधन्वा, मेधैः for मेघैः, सेन्यन्तां for सेव्यन्तां, सारवतो for सारस्वतो, दिङ्भात्रैः for दिङ्मात्रैः, गिरर्गलतरङ्गिणी for निरर्गलतरङ्गिणी, colophon नृत्तविनियोगो for वृत्तविनियोगो, and stray ASCII colons restored to visarga — and the IAST was generated from the cleaned Devanagari so the two scripts agree. Genuine or doubtful readings are kept and recorded, not silently rewritten: the example at 1.17-e1 reads कायसहर्मोहमयी as printed, which fits the metre but remains doubtful; karika 2.11 keeps शत्रन्ताक्षरसंयोगैः as printed; karika 1.11 keeps अविराम; karika 3.1 keeps the parenthetical variant विवेचकः (निवेशितैः) as printed; and karika 2.40, numbered here in the Kavyamala sequence, is treated in the second printed edition as an unnumbered antarakarika, so that edition numbers the rest of the vinyasa one lower and ends it at 45. The modern editors' footnotes are not reproduced, except where a note explains a kept reading or attribution: the poet's name at 2.9-e2 is read Tunjira, the Sharada na/ra similarity leaving Tunjina possible; Kalashaka at 2.14-e1 is King Ananta's son Kalasha; and the metre at 1.16 is also called Bhujagashishubhrita. This is a cleaned reading text, not a critical edition. Meaning is given by section summaries only, labelled as such; no verse-by-verse translation is claimed.",
+ "noteHi": "तीन विन्यासों में सम्पूर्ण पाठ: वृत्तावचय (३८ कारिकाएँ), गुणदोषदर्शन (४६ कारिकाएँ) और वृत्तविनियोग (४० कारिकाएँ) — कुल १२४ क्रमांकित कारिकाएँ, अपने attribution-शीर्षकों सहित उद्धृत ९० उदाहरण-श्लोक और तीन खण्ड-पुष्पिकाएँ, कुल २१७ पाठक-प्रविष्टियाँ। उदाहरण-श्लोक यहाँ उस कारिका के क्रमांक के साथ -e प्रत्यय से (जैसे 1.14-e1) और पुष्पिकाएँ -c प्रत्यय से (जैसे 1.38-c) क्रमांकित हैं; ये गुरुकुल के पाठक-प्रविष्टि क्रमांक हैं, मुद्रित श्लोक-क्रमांक नहीं, और इसी रूप में चिह्नित हैं। आधार-पाठ: काव्यमाला संस्करण, द्वितीय गुच्छक (१९३२), जैसा संस्कृत विकिस्रोत पर लिप्यन्तरित है, और क्षेमेन्द्र के कविकण्ठाभरण तथा सुवृत्ततिलक के एक द्वितीय मुद्रित संस्करण (सुवृत्ततिलक पृष्ठ ४६१–४८५) से मिलान किया गया है; उस संस्करण के आधुनिक परिशिष्ट और अनुक्रमणिकाएँ ग्रन्थ का भाग नहीं हैं और सम्मिलित नहीं की गई हैं। इस ग्रन्थ को सम्पूर्ण चिह्नित करने से पहले लिप्यन्तरण का प्रूफ-पठन किया गया: स्पष्ट रूपान्तरण-त्रुटियाँ देवनागरी और IAST दोनों में एक साथ सुधारी गईं — जैसे स्व का बार-बार ख पढ़ा जाना (ह्रस्वं, स्वप्नविलासा, स्वागताभिमुख, सरस्वती, स्वभावेन, स्वाधिकार), ग्रचुर के स्थान पर प्रचुर, श्रन्यता के स्थान पर श्रव्यता, गुवीं के स्थान पर गुर्वी, घत्ते के स्थान पर धत्ते, पड्भिः के स्थान पर षड्भिः, ग्रहार्षिणी के स्थान पर प्रहर्षिणी, मुक्कालता के स्थान पर मुक्तालता, गाण्डीवधवा के स्थान पर गाण्डीवधन्वा, मेधैः के स्थान पर मेघैः, सेन्यन्तां के स्थान पर सेव्यन्तां, सारवतो के स्थान पर सारस्वतो, दिङ्भात्रैः के स्थान पर दिङ्मात्रैः, गिरर्गलतरङ्गिणी के स्थान पर निरर्गलतरङ्गिणी, पुष्पिका में नृत्तविनियोगो के स्थान पर वृत्तविनियोगो, और ASCII कोलन के स्थान पर विसर्ग — तथा IAST स्वच्छ देवनागरी से ही उत्पन्न किया गया है ताकि दोनों लिपियाँ सहमत रहें। वास्तविक या सन्दिग्ध पाठ चुपचाप बदले बिना रखे और दर्ज किए गए हैं: 1.17-e1 का उदाहरण मुद्रित कायसहर्मोहमयी ही है, जो छन्द में बैठता है पर सन्दिग्ध रहता है; कारिका 2.11 में शत्रन्ताक्षरसंयोगैः मुद्रित रूप में ही है; कारिका 1.11 में अविराम रखा गया है; कारिका 3.1 में कोष्ठकीय पाठान्तर विवेचकः (निवेशितैः) मुद्रित रूप में ही है; और कारिका 2.40, जो यहाँ काव्यमाला-क्रम में क्रमांकित है, द्वितीय मुद्रित संस्करण में अक्रमांकित अन्तरकारिका मानी गई है, इसलिए वह संस्करण शेष विन्यास को एक कम क्रमांक देता है और ४५ पर समाप्त करता है। आधुनिक सम्पादकों की पाद-टिप्पणियाँ पुनः प्रस्तुत नहीं की गई हैं, सिवाय जहाँ कोई टिप्पणी रखे गए पाठ या attribution को स्पष्ट करती है: 2.9-e2 के कवि का नाम तुञ्जीर पढ़ा गया है, शारदा लिपि में न/र की समानता के कारण तुञ्जिन भी सम्भव है; 2.14-e1 के कलशक राजा अनन्त के पुत्र कलश हैं; और 1.16 का वृत्त भुजगशिशुभृता भी कहलाता है। यह स्वच्छ पठन-पाठ है, आलोचनात्मक संस्करण नहीं। अर्थ केवल खण्ड-सारों द्वारा दिया गया है, उसी रूप में चिह्नित; श्लोक-दर-श्लोक अनुवाद का दावा नहीं किया गया है।",
+ "sections": [
+  {
+   "en": "Vinyasa 1 · Vrittavacaya — Choice of Metres",
+   "hi": "विन्यास १ · वृत्तावचय — वृत्तों का चयन",
+   "dev": "वृत्तावचयो नाम प्रथमो विन्यासः",
+   "sumEn": "English summary — Vrittavacaya, the choice of metres (karikas 1.1–1.38). After salutations to Shiva's crest-moon, to Vishnu as Vamana, and to Vyasa (1.1–1.3), Kshemendra presents the Suvrittatilaka as an ornament for Sarasvati on the lips of good disciples and gathers the metres useful in famed poetic composition (1.4–1.5). He first defines guru and laghu and the eight ganas — ma, bha, ja, sa, na, ya, ra, ta — with la for laghu and ga for guru (1.6–1.9). Then twenty-seven metres in common use are defined one by one, mostly with his own illustrative verses: Tanumadhya, Kumaralalita, Vidyunmala, Pramani, Anushtubh or Shloka (whose fifth syllable is light, seventh light in the second and fourth padas, sixth heavy, 1.14), Shishubhrita, Rukmavati, Indravajra, Upendravajra and their mixture Upajati, Dodhaka, Shalini, Rathoddhata, Svagata, Totaka, Vamshastha, Drutavilambita, Praharshini, Vasantatilaka, Malini, Narkuta, Prithvi, Harini, Shikharini, Mandakranta, Shardulavikridita and Sragdhara (1.10–1.37). The closing karika (1.38) says these metres are simple, fit for all poetry, familiar to good poets and nectar to the ear, free of harsh uneven metres and clumsy caesuras. Meaning is given by this section summary only.",
+   "sumHi": "हिन्दी सार — वृत्तावचय, वृत्तों का चयन (कारिका १.१–१.३८)। शिव के चूडाचन्द्र, वामन-रूप विष्णु और व्यास को नमस्कार (१.१–१.३) के बाद क्षेमेन्द्र सुवृत्ततिलक को सुशिष्यों के मुख पर सरस्वती का प्रसाधन बताकर प्रसिद्ध काव्यकर्म में उपयोगी वृत्तों का संग्रह प्रस्तुत करते हैं (१.४–१.५)। पहले गुरु-लघु और आठ गणों — म, भ, ज, स, न, य, र, त — की परिभाषा है, जहाँ ल लघु और ग गुरु का संकेत है (१.६–१.९)। फिर प्रचलित सत्ताईस वृत्त एक-एक करके, प्रायः अपने ही उदाहरणों सहित, परिभाषित हैं: तनुमध्या, कुमारललिता, विद्युन्माला, प्रमाणी, अनुष्टुप् या श्लोक (पाँचवाँ अक्षर लघु, द्वितीय-चतुर्थ पाद में सातवाँ लघु, छठा गुरु, १.१४), शिशुभृता, रुक्मवती, इन्द्रवज्रा, उपेन्द्रवज्रा और उनका मिश्र उपजाति, दोधक, शालिनी, रथोद्धता, स्वागता, तोटक, वंशस्थ, द्रुतविलम्बित, प्रहर्षिणी, वसन्ततिलक, मालिनी, नर्कुट, पृथ्वी, हरिणी, शिखरिणी, मन्दाक्रान्ता, शार्दूलविक्रीडित और स्रग्धरा (१.१०–१.३७)। अन्तिम कारिका (१.३८) कहती है कि ये वृत्त सरल, सर्वकाव्योचित, सुकवियों से परिचित और कर्णामृत हैं, परुष विषम वृत्तों और दुर्विरामों से रहित। अर्थ केवल इस खण्ड-सार द्वारा दिया गया है।",
+   "mantras": [
+    [
+     "1.1",
+     "गणपतिगुरोर्वक्रश्चूडाशशाङ्ककलाङ्कुरः\nस्फुटफणिफणारत्नच्छायाछटाछुरणारुणः ।\nगिरिपतिसुतासंसक्तेर्ष्याविलासकचग्रह-\nच्युतनखशिखालेखाकान्तस्तनोतु सुखानि वः ॥",
+     "gaṇapatigurorvakraścūḍāśaśāṅkakalāṅkuraḥ\nsphuṭaphaṇiphaṇāratnacchāyāchaṭāchuraṇāruṇaḥ /\ngiripatisutāsaṃsakterṣyāvilāsakacagraha-\ncyutanakhaśikhālekhākāntastanotu sukhāni vaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.2",
+     "स्वच्छन्दलघुरूपाय त्रिजगद्गुरवे नमः ।\nस्पष्टवामनवृत्ताय मायावक्राय चक्रिणे ॥",
+     "svacchandalaghurūpāya trijagadgurave namaḥ /\nspaṣṭavāmanavṛttāya māyāvakrāya cakriṇe //",
+     "",
+     ""
+    ],
+    [
+     "1.3",
+     "नमश्छन्दोनिधानाय सुवृत्ताचारवेधसे ।\nतपःसत्यनिवासाय व्यासायामिततेजसे ॥",
+     "namaśchandonidhānāya suvṛttācāravedhase /\ntapaḥsatyanivāsāya vyāsāyāmitatejase //",
+     "",
+     ""
+    ],
+    [
+     "1.4",
+     "क्षेमेन्द्रेण सुशिष्याणां सरस्वत्याः प्रसाधनम् ।\nसुवृत्ततिलकं वर्णरुचिरं क्रियते मुखे ॥",
+     "kṣemendreṇa suśiṣyāṇāṃ sarasvatyāḥ prasādhanam /\nsuvṛttatilakaṃ varṇaruciraṃ kriyate mukhe //",
+     "",
+     ""
+    ],
+    [
+     "1.5",
+     "दृष्ट्वा छन्दांसि सौन्दर्यं विचार्यार्यप्रियः कृतः ।\nप्रसिद्धकाव्यकर्मण्यवृत्तानामेष संग्रहः ॥",
+     "dṛṣṭvā chandāṃsi saundaryaṃ vicāryāryapriyaḥ kṛtaḥ /\nprasiddhakāvyakarmaṇyavṛttānāmeṣa saṃgrahaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.6",
+     "दीर्घे संयोगपूर्वे च गुरुसंज्ञा प्रकीर्तिता ।\nअसंयोगग्रहं ह्रस्वं लघुसंज्ञं प्रकीर्तितम् ॥",
+     "dīrghe saṃyogapūrve ca gurusaṃjñā prakīrtitā /\nasaṃyogagrahaṃ hrasvaṃ laghusaṃjñaṃ prakīrtitam //",
+     "",
+     ""
+    ],
+    [
+     "1.7",
+     "त्रिगुरुः प्राग्गुरुर्मध्यगुरुरन्तगुरुस्तथा ।\nत्रिलघुः प्राग्लघुर्मध्यलघुरन्तलघुस्तथा ॥",
+     "triguruḥ prāggururmadhyagururantagurustathā /\ntrilaghuḥ prāglaghurmadhyalaghurantalaghustathā //",
+     "",
+     ""
+    ],
+    [
+     "1.8",
+     "मभजाः सनया रेफतकारौ चेति संज्ञिताः ।\nज्ञेयो लघुर्लकारोऽत्र गकारश्च गुरुर्मतः ॥ (युग्मम् )",
+     "mabhajāḥ sanayā rephatakārau ceti saṃjñitāḥ /\njñeyo laghurlakāro'tra gakāraśca gururmataḥ // (yugmam )",
+     "",
+     ""
+    ],
+    [
+     "1.9",
+     "क्वचिद्विक्षिप्तसंस्थानैः क्वचिदेकपदस्थितैः ।\nसंयोगस्थैः क्वचिद्दत्तमुदाहरणमक्षरैः ॥",
+     "kvacidvikṣiptasaṃsthānaiḥ kvacidekapadasthitaiḥ /\nsaṃyogasthaiḥ kvaciddattamudāharaṇamakṣaraiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.10",
+     "पूर्वाक्षरद्वयासक्तविरामेण षडक्षरा ।\nतकारेण यकारेण तनुमध्याभिधीयते ॥",
+     "pūrvākṣaradvayāsaktavirāmeṇa ṣaḍakṣarā /\ntakāreṇa yakāreṇa tanumadhyābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.10-e1",
+     "यथा मम—\n'तेन प्रविभक्ता कामं वयसा सा ।\nयेन प्रविलासं धत्ते तनुमध्या ।'",
+     "yathā mama—\n'tena pravibhaktā kāmaṃ vayasā sā /\nyena pravilāsaṃ dhatte tanumadhyā /'",
+     "",
+     ""
+    ],
+    [
+     "1.11",
+     "सप्ताक्षरसमायुक्तं जसाभ्यां गुरुणा तथा ।\nअविराम विदुर्वृत्तं कुमारललिताभिधम् ॥",
+     "saptākṣarasamāyuktaṃ jasābhyāṃ guruṇā tathā /\navirāma vidurvṛttaṃ kumāralalitābhidham //",
+     "",
+     ""
+    ],
+    [
+     "1.11-e1",
+     "यथा मम—\n'जनं स्मृतिदशाप्तं गतानुगतिकः किम् ।\nन शोचति जनोऽयं कुमारललितं तत् ॥'",
+     "yathā mama—\n'janaṃ smṛtidaśāptaṃ gatānugatikaḥ kim /\nna śocati jano'yaṃ kumāralalitaṃ tat //'",
+     "",
+     ""
+    ],
+    [
+     "1.12",
+     "मकारयुगपर्यन्ते यत्संयुक्तगुरुद्वयम् ।\nविद्युन्मालाभिधं तद्धि वृत्तमष्टाक्षरं विदुः ॥",
+     "makārayugaparyante yatsaṃyuktagurudvayam /\nvidyunmālābhidhaṃ taddhi vṛttamaṣṭākṣaraṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.12-e1",
+     "यथा मम—\n'मौनं ध्यानं भूमौ शय्या गुर्वी तस्याः कामावस्था ।\nमेघोत्सङ्गे नृत्तासक्ता यस्मिन्काले विद्युन्माला ॥'",
+     "yathā mama—\n'maunaṃ dhyānaṃ bhūmau śayyā gurvī tasyāḥ kāmāvasthā /\nmeghotsaṅge nṛttāsaktā yasminkāle vidyunmālā //'",
+     "",
+     ""
+    ],
+    [
+     "1.13",
+     "लघोर्गुरोश्च विच्छित्त्या यत्रानन्तर्यसंगतिः ।\nवृत्तप्रमाणनिपुणैः सा प्रमाणीति कीर्तिता ॥",
+     "laghorgurośca vicchittyā yatrānantaryasaṃgatiḥ /\nvṛttapramāṇanipuṇaiḥ sā pramāṇīti kīrtitā //",
+     "",
+     ""
+    ],
+    [
+     "1.13-e1",
+     "यथा मम—\n'लघु श्रुतं मदोद्धतं गुरुश्रमाय केवलम् ।\nन यत्परोपकारकृद्वृथैव तत्प्रमाण्यपि ॥",
+     "yathā mama—\n'laghu śrutaṃ madoddhataṃ guruśramāya kevalam /\nna yatparopakārakṛdvṛthaiva tatpramāṇyapi //",
+     "",
+     ""
+    ],
+    [
+     "1.14",
+     "पञ्चमं लघु सर्वेषु सप्तमं द्विचतुर्थयोः ।\nगुरु षष्ठं च सर्वेषामेतच्छ्लोकस्य लक्षणम् ॥",
+     "pañcamaṃ laghu sarveṣu saptamaṃ dvicaturthayoḥ /\nguru ṣaṣṭhaṃ ca sarveṣāmetacchlokasya lakṣaṇam //",
+     "",
+     ""
+    ],
+    [
+     "1.15",
+     "असंख्यो भेदसंसर्गादनुष्टुप्छन्दसां गणः।\nतत्र लक्ष्यानुसारेण श्रव्यतायाः प्रधानता ॥",
+     "asaṃkhyo bhedasaṃsargādanuṣṭupchandasāṃ gaṇaḥ/\ntatra lakṣyānusāreṇa śravyatāyāḥ pradhānatā //",
+     "",
+     ""
+    ],
+    [
+     "1.15-e1",
+     "यथा भगवतो व्यासस्य—\n'ततः कुमुदनाथेन कामिनीगण्डपाण्डुना ।\nनेत्रानन्देन चन्द्रेण माहेन्द्री दिगलंकृता ।'",
+     "yathā bhagavato vyāsasya—\n'tataḥ kumudanāthena kāminīgaṇḍapāṇḍunā /\nnetrānandena candreṇa māhendrī digalaṃkṛtā /'",
+     "",
+     ""
+    ],
+    [
+     "1.16",
+     "नवाक्षरापि ननमैरक्षरैरुपलक्षिता ।\nभुजगाग्रा शिशुभृता कथिता वृत्तकोविदैः ॥",
+     "navākṣarāpi nanamairakṣarairupalakṣitā /\nbhujagāgrā śiśubhṛtā kathitā vṛttakovidaiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.16-e1",
+     "यथा मम—\n'न नमति चरणौ भक्त्या किमिति जडमतिर्लोकः ।\nभवभयशमनौ शम्भोर्भुजगशिशुभृतावने ।'",
+     "yathā mama—\n'na namati caraṇau bhaktyā kimiti jaḍamatirlokaḥ /\nbhavabhayaśamanau śambhorbhujagaśiśubhṛtāvane /'",
+     "",
+     ""
+    ],
+    [
+     "1.17",
+     "संयुक्तं भमसैरन्ते गुरुणा च दशाक्षरम् ।\nवृत्तं रुक्मवती नाम कथितं वृत्तशालिभिः ॥",
+     "saṃyuktaṃ bhamasairante guruṇā ca daśākṣaram /\nvṛttaṃ rukmavatī nāma kathitaṃ vṛttaśālibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.17-e1",
+     "यथा मम—\n'भग्नमसत्यैः कायसहर्मोहमयी गुर्वी भवमाया ।\nस्वप्नविलासा योगवियोगा रुक्मवती हा कस्य कृते श्रीः ॥'",
+     "yathā mama—\n'bhagnamasatyaiḥ kāyasaharmohamayī gurvī bhavamāyā /\nsvapnavilāsā yogaviyogā rukmavatī hā kasya kṛte śrīḥ //'",
+     "",
+     ""
+    ],
+    [
+     "1.18",
+     "तकाराभ्यां जकारेण युक्तं गुरुयुगेण च ।\nइन्द्रवज्राभिधं पाहुर्वृत्तमेकादशाक्षरम् ॥",
+     "takārābhyāṃ jakāreṇa yuktaṃ guruyugeṇa ca /\nindravajrābhidhaṃ pāhurvṛttamekādaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.18-e1",
+     "यथा मम—\n'तौ जन्मगूढौ चरणेन यस्य कष्टौ निविष्टौ हृदि कामकोपौ ।\nतं दुःसहास्ता ज्वलदिन्द्रवज्रपातोपमाः क्लेशदशा विशन्ति ॥'",
+     "yathā mama—\n'tau janmagūḍhau caraṇena yasya kaṣṭau niviṣṭau hṛdi kāmakopau /\ntaṃ duḥsahāstā jvaladindravajrapātopamāḥ kleśadaśā viśanti //'",
+     "",
+     ""
+    ],
+    [
+     "1.19",
+     "जतजैर्गुरुयुग्मेन संसक्तैरुपलक्षितम् ।\nवदन्त्युपेन्द्रवज्राख्यं वृत्तमेकादशाक्षरम् ॥",
+     "jatajairguruyugmena saṃsaktairupalakṣitam /\nvadantyupendravajrākhyaṃ vṛttamekādaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.19-e1",
+     "यथा मम—\n'जितो जगत्येष भवभ्रमस्तैर्गुरूदितं ये गिरिशं स्मरन्ति ।\nउपास्यमानं कमलासनाद्यैरुपेन्द्रवज्रायुधवारिनाथैः ||'",
+     "yathā mama—\n'jito jagatyeṣa bhavabhramastairgurūditaṃ ye giriśaṃ smaranti /\nupāsyamānaṃ kamalāsanādyairupendravajrāyudhavārināthaiḥ ||'",
+     "",
+     ""
+    ],
+    [
+     "1.20",
+     "पदानन्तरविन्यासयोगैर्बहुभिरेतयोः ।\nवैचित्र्यजातिरुचिरा भवन्त्येवोपजातयः ॥",
+     "padānantaravinyāsayogairbahubhiretayoḥ /\nvaicitryajātirucirā bhavantyevopajātayaḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.21",
+     "भकारत्रयसंयुक्तमन्ते गुरुयुगान्वितम् ।\nकथितं दोधकं नाम वृत्तमेकादशाक्षरम् ॥",
+     "bhakāratrayasaṃyuktamante guruyugānvitam /\nkathitaṃ dodhakaṃ nāma vṛttamekādaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.21-e1",
+     "यथा मम—\n'भो भवविभ्रमभङ्गुरभोगा गच्छत नास्त्यधुना मम मोहः ।\nतिष्ठति चेतसि चन्द्रकलाभृद्भक्तजनाभयदोऽथ कपाली ।'",
+     "yathā mama—\n'bho bhavavibhramabhaṅgurabhogā gacchata nāstyadhunā mama mohaḥ /\ntiṣṭhati cetasi candrakalābhṛdbhaktajanābhayado'tha kapālī /'",
+     "",
+     ""
+    ],
+    [
+     "1.22",
+     "पूर्वाक्षरचतुष्कान्तविरतिर्मततान्विता ।\nगुरुद्वितययुक्ता च शालिन्येकादशाक्षरा ॥",
+     "pūrvākṣaracatuṣkāntaviratirmatatānvitā /\ngurudvitayayuktā ca śālinyekādaśākṣarā //",
+     "",
+     ""
+    ],
+    [
+     "1.22-e1",
+     "यथा मम—\n'मत्ता गोष्ठीगर्भमूढप्रलापा प्रौढा गाढालिङ्गिता यौवनेन ।\nमध्वाताम्रस्वेदमीलत्कपोला लोला लीलाशालिनी कस्य नेष्टा ॥'",
+     "yathā mama—\n'mattā goṣṭhīgarbhamūḍhapralāpā prauḍhā gāḍhāliṅgitā yauvanena /\nmadhvātāmrasvedamīlatkapolā lolā līlāśālinī kasya neṣṭā //'",
+     "",
+     ""
+    ],
+    [
+     "1.23",
+     "रनरैरन्वितं युक्तं लघुना गुरुणा तथा ।\nख्यातं रथोद्धता नाम वृत्तमेकादशाक्षरम् ॥",
+     "ranarairanvitaṃ yuktaṃ laghunā guruṇā tathā /\nkhyātaṃ rathoddhatā nāma vṛttamekādaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.23-e1",
+     "यथा मम—\n'रम्यनर्मकलभोगतर्जनी भ्रूलतेव तरलारियोषिताम् ।\nवैजयन्त्यभिमुखी रणे रणे भाति ते नरपते रथोद्धता ।'",
+     "yathā mama—\n'ramyanarmakalabhogatarjanī bhrūlateva taralāriyoṣitām /\nvaijayantyabhimukhī raṇe raṇe bhāti te narapate rathoddhatā /'",
+     "",
+     ""
+    ],
+    [
+     "1.24",
+     "गुरुद्वययुतैरन्तेरनभैरुपलक्षिता ।\nगदिता स्वागता नाम वृत्तमेकादशाक्षरम् ॥",
+     "gurudvayayutairanteranabhairupalakṣitā /\ngaditā svāgatā nāma vṛttamekādaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.24-e1",
+     "यथा मम—\n'रत्नभङ्गविमलैर्गुणतुङ्गैरर्थिनामभिमतार्पणसक्तैः ।\nस्वागताभिमुखनम्रशिरस्कैर्जीव्यते जगति साधुभिरेव ॥",
+     "yathā mama—\n'ratnabhaṅgavimalairguṇatuṅgairarthināmabhimatārpaṇasaktaiḥ /\nsvāgatābhimukhanamraśiraskairjīvyate jagati sādhubhireva //",
+     "",
+     ""
+    ],
+    [
+     "1.25",
+     "सकारैरन्वितं वृत्तं चतुर्भिर्युगपस्थितैः ।\nउदितं तोटकं नाम वृत्तज्ञैर्द्वादशाक्षरम् ॥",
+     "sakārairanvitaṃ vṛttaṃ caturbhiryugapasthitaiḥ /\nuditaṃ toṭakaṃ nāma vṛttajñairdvādaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.25-e1",
+     "यथा मम—\n'सरसः स्मरसारतरो वयसः समयः स्मृतिशेषदशापतितः ।\nगलिताखिलरागरुचिर्विजने परितोऽट कपालकरः सुमते ॥'",
+     "yathā mama—\n'sarasaḥ smarasārataro vayasaḥ samayaḥ smṛtiśeṣadaśāpatitaḥ /\ngalitākhilarāgarucirvijane parito'ṭa kapālakaraḥ sumate //'",
+     "",
+     ""
+    ],
+    [
+     "1.26",
+     "संलक्षितं जतजरैर्द्वादशाक्षरमक्षरैः ।\nछन्दोविचक्षणा वृत्तं वंशस्थाख्यं प्रचक्षते ॥",
+     "saṃlakṣitaṃ jatajarairdvādaśākṣaramakṣaraiḥ /\nchandovicakṣaṇā vṛttaṃ vaṃśasthākhyaṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "1.26-e1",
+     "यथा मम—\n'जनस्य तीव्रातपजार्तिवारणा जयन्ति सन्तः सततं समुन्नताः ।\nसितातपत्रप्रतिमा विभान्ति ये विशालवंशस्थतया गुणोचिताः ॥'",
+     "yathā mama—\n'janasya tīvrātapajārtivāraṇā jayanti santaḥ satataṃ samunnatāḥ /\nsitātapatrapratimā vibhānti ye viśālavaṃśasthatayā guṇocitāḥ //'",
+     "",
+     ""
+    ],
+    [
+     "1.27",
+     "अभिव्यक्तं नमभरैरक्षरैर्द्वादशाक्षरम् ।\nवदन्ति वृत्तजातिज्ञा वृत्तं द्रुतविलम्बितम् ॥",
+     "abhivyaktaṃ namabharairakṣarairdvādaśākṣaram /\nvadanti vṛttajātijñā vṛttaṃ drutavilambitam //",
+     "",
+     ""
+    ],
+    [
+     "1.27-e1",
+     "यथा मम—\n'नभसि भर्गगलच्छविभिर्घनैर्द्रुतविलम्बितगैः परिवारितः ।\nसितकरः कलहंस इवाभितस्तरति संवलितो यमुनोर्मिभिः ॥'",
+     "yathā mama—\n'nabhasi bhargagalacchavibhirghanairdrutavilambitagaiḥ parivāritaḥ /\nsitakaraḥ kalahaṃsa ivābhitastarati saṃvalito yamunormibhiḥ //'",
+     "",
+     ""
+    ],
+    [
+     "1.28",
+     "समन्वितं मनजरैश्छिन्नं पूर्वाक्षरैस्त्रिभिः ।\nत्रयोदशाक्षरं नाम्ना कीर्तयन्ति प्रहर्षिणीम् ॥",
+     "samanvitaṃ manajaraiśchinnaṃ pūrvākṣaraistribhiḥ /\ntrayodaśākṣaraṃ nāmnā kīrtayanti praharṣiṇīm //",
+     "",
+     ""
+    ],
+    [
+     "1.28-e1",
+     "यथा मम—\n'मानौजःसुरभिगुणैर्यशःसितानां निर्व्याजा निजभुजविक्रमक्रमाप्ता ।\nसर्वाशाप्रणयिजनोपजीव्यमाना भव्यानां भवति परप्रहर्षिणी श्रीः ॥'",
+     "yathā mama—\n'mānaujaḥsurabhiguṇairyaśaḥsitānāṃ nirvyājā nijabhujavikramakramāptā /\nsarvāśāpraṇayijanopajīvyamānā bhavyānāṃ bhavati parapraharṣiṇī śrīḥ //'",
+     "",
+     ""
+    ],
+    [
+     "1.29",
+     "अभिज्ञातं तभजजैरन्तासक्तगुरुद्वयम् ।\nचतुर्दशाक्षरं वृत्तं वसन्ततिलकं विदुः ॥",
+     "abhijñātaṃ tabhajajairantāsaktagurudvayam /\ncaturdaśākṣaraṃ vṛttaṃ vasantatilakaṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.29-e1",
+     "यथा मम—\n'तद्भाजि जन्मसचिवे भगवत्यनङ्गे\nप्राप्ते लसत्कुसुममण्डलपाण्डुरेण ।\nभृङ्गावलीकुटिलकुन्तलसंनिवेशा\nकान्ता वसन्ततिलकेन विभूषिता भूः ॥'",
+     "yathā mama—\n'tadbhāji janmasacive bhagavatyanaṅge\nprāpte lasatkusumamaṇḍalapāṇḍureṇa /\nbhṛṅgāvalīkuṭilakuntalasaṃniveśā\nkāntā vasantatilakena vibhūṣitā bhūḥ //'",
+     "",
+     ""
+    ],
+    [
+     "1.30",
+     "अष्टाक्षरविरामेण युक्ता ननमयैः सयैः ।\nवदन्ति मालिनी नाम वृत्तं पञ्चदशाक्षरम् ॥",
+     "aṣṭākṣaravirāmeṇa yuktā nanamayaiḥ sayaiḥ /\nvadanti mālinī nāma vṛttaṃ pañcadaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.30-e1",
+     "यथा मम—\n'ननननमयवाणी मेखलाकृष्टिकाले\nप्रविचलदिव शीलं नोत्सृजन्ती दुकूलम् ।\nतृणलवचलनेऽपि स्वैरिणी शङ्कमाना\nदिशि दिशि कृतदृष्टिर्मालिनी कस्य नेष्टा ॥'",
+     "yathā mama—\n'nanananamayavāṇī mekhalākṛṣṭikāle\npravicaladiva śīlaṃ notsṛjantī dukūlam /\ntṛṇalavacalane'pi svairiṇī śaṅkamānā\ndiśi diśi kṛtadṛṣṭirmālinī kasya neṣṭā //'",
+     "",
+     ""
+    ],
+    [
+     "1.31",
+     "नजभैर्जजलैरन्तगुरुभिर्नर्कुटाभिधम् ।\nवृत्तं चानष्टविच्छेदं विदुः सप्तदशाक्षरम् ॥",
+     "najabhairjajalairantagurubhirnarkuṭābhidham /\nvṛttaṃ cānaṣṭavicchedaṃ viduḥ saptadaśākṣaram //",
+     "",
+     ""
+    ],
+    [
+     "1.31-e1",
+     "यथा मम—\n'निजभुजजैर्विशालगुणविक्रमकीर्तिभरैः\nप्रविदधता सुधांशुधवलं भवता भुवनम् ।\nकथय कथं कृतेयमतिरागवतीं जनता\nचरितमपूर्वमेव तव कस्य न नर्कुटकृत् ॥'",
+     "yathā mama—\n'nijabhujajairviśālaguṇavikramakīrtibharaiḥ\npravidadhatā sudhāṃśudhavalaṃ bhavatā bhuvanam /\nkathaya kathaṃ kṛteyamatirāgavatīṃ janatā\ncaritamapūrvameva tava kasya na narkuṭakṛt //'",
+     "",
+     ""
+    ],
+    [
+     "1.32",
+     "जसजैः सयलैर्गेन युताष्टनवसंहतिः ।\nदशसप्ताक्षरा पृथ्वी कथिता वृत्तवेदिभिः ॥",
+     "jasajaiḥ sayalairgena yutāṣṭanavasaṃhatiḥ /\ndaśasaptākṣarā pṛthvī kathitā vṛttavedibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.32-e1",
+     "यथा मम—\n'जवात्स रजसा युतः श्रमविसंस्थुलाङ्गः पथा\nव्रजन्सततसेवकः पिशुनधाम वेश्म प्रभोः ।\nकदाचिदवलोकनैः फलविवर्जितैर्मन्यते\nजडः करसमर्पितामिव मदेन पृथ्वीमिमाम् ॥'",
+     "yathā mama—\n'javātsa rajasā yutaḥ śramavisaṃsthulāṅgaḥ pathā\nvrajansatatasevakaḥ piśunadhāma veśma prabhoḥ /\nkadācidavalokanaiḥ phalavivarjitairmanyate\njaḍaḥ karasamarpitāmiva madena pṛthvīmimām //'",
+     "",
+     ""
+    ],
+    [
+     "1.33",
+     "नसमै रसलैर्गेन युक्ता सप्तदशाक्षरा ।\nविच्छिन्ना हरिणी षड्भिश्चतुर्भिः सप्तभिस्तथा ॥",
+     "nasamai rasalairgena yuktā saptadaśākṣarā /\nvicchinnā hariṇī ṣaḍbhiścaturbhiḥ saptabhistathā //",
+     "",
+     ""
+    ],
+    [
+     "1.33-e1",
+     "यथा मम—\n'न समरसनाः काले भोगाश्चलं धनयौवनं\nकुरुत सुकृतं यावन्नेयं तनुः प्रविशीर्यते ।\nकिमपि कलना कालस्येयं प्रधावति सत्वरा\nतरुणहरिणी संत्रस्तेव प्लवप्रविसारिणी ॥'",
+     "yathā mama—\n'na samarasanāḥ kāle bhogāścalaṃ dhanayauvanaṃ\nkuruta sukṛtaṃ yāvanneyaṃ tanuḥ praviśīryate /\nkimapi kalanā kālasyeyaṃ pradhāvati satvarā\ntaruṇahariṇī saṃtrasteva plavapravisāriṇī //'",
+     "",
+     ""
+    ],
+    [
+     "1.34",
+     "यमनैः सभलैर्गेन युक्ता सप्तदशाक्षरा ।\nषडेकादशविच्छेदवती शिखरिणी मता ॥",
+     "yamanaiḥ sabhalairgena yuktā saptadaśākṣarā /\nṣaḍekādaśavicchedavatī śikhariṇī matā //",
+     "",
+     ""
+    ],
+    [
+     "1.34-e1",
+     "यथा मम—\n'यथा मन्युर्लीनः स च विभवभग्नः स्मरपद-\nस्तथा जाने जाता शमसमयरम्या परिणतिः ।\nइदानीं संसारव्यतिकरहरा तीव्रतपसे\nविविक्ता युक्ता मे गिरिवरमही सा शिखरिणी ॥'",
+     "yathā mama—\n'yathā manyurlīnaḥ sa ca vibhavabhagnaḥ smarapada-\nstathā jāne jātā śamasamayaramyā pariṇatiḥ /\nidānīṃ saṃsāravyatikaraharā tīvratapase\nviviktā yuktā me girivaramahī sā śikhariṇī //'",
+     "",
+     ""
+    ],
+    [
+     "1.35",
+     "चतुःषट्सप्तविरतिर्वृत्तं सप्तदशाक्षरम् ।\nमन्दाक्रान्ता मभनतैस्तगगैश्वाभिधीयते ॥",
+     "catuḥṣaṭsaptaviratirvṛttaṃ saptadaśākṣaram /\nmandākrāntā mabhanataistagagaiśvābhidhīyate //",
+     "",
+     ""
+    ],
+    [
+     "1.35-e1",
+     "यथा मम—\n'मध्येभङ्गीवलनविततापाङ्गसंसङ्गभाजः\nस्मर्यन्ते ते यदि धृतिमुषः पक्ष्मलाक्षीकटाक्षाः ।\nतत्किं मिथ्या नियमनिभृतैः कानने धीयते धी-\nमन्दाक्रान्ता दशति निशिता पन्नगी पाणिसक्ता ।'",
+     "yathā mama—\n'madhyebhaṅgīvalanavitatāpāṅgasaṃsaṅgabhājaḥ\nsmaryante te yadi dhṛtimuṣaḥ pakṣmalākṣīkaṭākṣāḥ /\ntatkiṃ mithyā niyamanibhṛtaiḥ kānane dhīyate dhī-\nmandākrāntā daśati niśitā pannagī pāṇisaktā /'",
+     "",
+     ""
+    ],
+    [
+     "1.36",
+     "मसजैः सततैर्गेन युक्तमेकोनविंशवत् ।\nशार्दूलक्रीडितं प्राहुश्छिन्नं द्वादशसप्तभिः ॥",
+     "masajaiḥ satatairgena yuktamekonaviṃśavat /\nśārdūlakrīḍitaṃ prāhuśchinnaṃ dvādaśasaptabhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.36-e1",
+     "यथा मम—\n'माद्यत्सज्जसमाततोग्रसुभटोद्भिन्नेभकुम्भस्थल-\nश्लिष्यन्मौक्तिकदन्तुरः सरभसोद्वेल्लद्यशः केसरः।\nजृम्भारम्भभयंकरव्यतिकरत्रस्तैः समुद्वीक्षितः\nशत्रूणां त्वदसिः करोति समरे शार्दूलविक्रीडितम् ॥'",
+     "yathā mama—\n'mādyatsajjasamātatograsubhaṭodbhinnebhakumbhasthala-\nśliṣyanmauktikadanturaḥ sarabhasodvelladyaśaḥ kesaraḥ/\njṛmbhārambhabhayaṃkaravyatikaratrastaiḥ samudvīkṣitaḥ\nśatrūṇāṃ tvadasiḥ karoti samare śārdūlavikrīḍitam //'",
+     "",
+     ""
+    ],
+    [
+     "1.37",
+     "युक्तं मरभनैर्यैश्च त्रिभिः सप्ताक्षरैस्त्रिभिः ।\nछेदैश्च स्रग्धरावृत्तमेकविंशाक्षरं विदुः ॥",
+     "yuktaṃ marabhanairyaiśca tribhiḥ saptākṣaraistribhiḥ /\nchedaiśca sragdharāvṛttamekaviṃśākṣaraṃ viduḥ //",
+     "",
+     ""
+    ],
+    [
+     "1.37-e1",
+     "यथा मम—\n'सारारम्भानुभावप्रियपरिचयया स्वर्गरङ्गाङ्गनानां\nलीलाकर्णावतंसश्रियमतनुगुणश्लेषया संश्रयन्त्या ।\nआभाति व्यक्तमुक्ताविचकिललवलीवृन्दकुन्देन्दुकान्त्या\nत्वत्कीर्त्या भूषितेयं भुवनपरिवृढ स्रग्धरेव त्रिलोकी ॥'",
+     "yathā mama—\n'sārārambhānubhāvapriyaparicayayā svargaraṅgāṅganānāṃ\nlīlākarṇāvataṃsaśriyamatanuguṇaśleṣayā saṃśrayantyā /\nābhāti vyaktamuktāvicakilalavalīvṛndakundendukāntyā\ntvatkīrtyā bhūṣiteyaṃ bhuvanaparivṛḍha sragdhareva trilokī //'",
+     "",
+     ""
+    ],
+    [
+     "1.38",
+     "इति सरलतरत्वात्सर्वकाव्योचितत्वा-\nत्सुकविपरिचितत्वात्कीर्णकर्णामृतत्वात् ।\nपरुषविषममात्रादुर्विरामोज्झितेयं\nप्रचुररुचिरवृत्तव्यक्तिरुक्ता हिताय ॥",
+     "iti saralataratvātsarvakāvyocitatvā-\ntsukaviparicitatvātkīrṇakarṇāmṛtatvāt /\nparuṣaviṣamamātrādurvirāmojjhiteyaṃ\npracuraruciravṛttavyaktiruktā hitāya //",
+     "",
+     ""
+    ],
+    [
+     "1.38-c",
+     "इति श्रीप्रकाशेन्द्रात्मजव्यासदासापरनामश्रीक्षेमेन्द्रविरचिते सुवृत्ततिलके\nवृत्तावचयो नाम प्रथमो विन्यासः ।",
+     "iti śrīprakāśendrātmajavyāsadāsāparanāmaśrīkṣemendraviracite suvṛttatilake\nvṛttāvacayo nāma prathamo vinyāsaḥ /",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Vinyasa 2 · Gunadoshadarshana — Merits and Faults of Versification",
+   "hi": "विन्यास २ · गुणदोषदर्शन — वृत्त-रचना के गुण-दोष",
+   "dev": "गुणदोषदर्शनं नाम द्वितीयो विन्यासः",
+   "sumEn": "English summary — Gunadoshadarshana, the showing of merits and faults (karikas 2.1–2.46). Speech does not rest in six- or seven-syllable metres; compounds suit short metres and uncompounded words the larger ones (2.1–2.3). The Anushtubh rule for the fifth and sixth syllables is not absolute — shravyata, euphony, is weightier (2.4–2.5), as Kalidasa's Dilipa verse shows. Upajati should begin with a light syllable: a light opening enters the ear like a needle, a heavy one knots and annoys (2.6–2.8). Then Dodhaka, Shalini, Rathoddhata, Svagata, Totaka, Vamshastha, Drutavilambita, Praharshini, Vasantatilaka, Malini, Narkuta, Prithvi, Harini, Shikharini, Mandakranta, Shardulavikridita and Sragdhara are judged one by one — by visarga endings, compounds, pauses, an opening ā, speed or slowness, and harsh conjuncts — with quoted examples from Kalidasa, Bana, Bhavabhuti, Rajashekhara, Shriharsha, Ratnakara, Bhallata and many others, the attribution headings preserved. Bhavabhuti's Shikharini verse (2.32-e1) is praised for chamatkara and rasa, yet said to lose its essential nature through the Shikharini alone (2.33). The closing karikas (2.43–2.46) generalise the method and praise this subtle discussion of metres. Meaning is given by this section summary only.",
+   "sumHi": "हिन्दी सार — गुणदोषदर्शन, गुणों और दोषों का प्रदर्शन (कारिका २.१–२.४६)। छह-सात अक्षरों के वृत्त में वाणी विश्राम नहीं पाती; समास लघु वृत्तों को और असमस्त पद बड़े वृत्तों को शोभा देते हैं (२.१–२.३)। अनुष्टुप् के पाँचवें-छठे अक्षर का नियम अटल नहीं है — श्रव्यता ही अधिक भारी है (२.४–२.५), जैसा कालिदास के दिलीप-श्लोक से स्पष्ट है। उपजाति का आरम्भ लघु अक्षर से होना चाहिए: लघु मुख सुई की तरह कान में प्रवेश करता है, गुरु अक्षर गाँठ बनकर कष्ट देता है (२.६–२.८)। फिर दोधक, शालिनी, रथोद्धता, स्वागता, तोटक, वंशस्थ, द्रुतविलम्बित, प्रहर्षिणी, वसन्ततिलक, मालिनी, नर्कुट, पृथ्वी, हरिणी, शिखरिणी, मन्दाक्रान्ता, शार्दूलविक्रीडित और स्रग्धरा का एक-एक करके विवेचन है — विसर्गान्तता, समास, विराम, आदि आकार, गति की त्वरा या मन्थरता और कठोर संयुक्ताक्षरों की दृष्टि से — कालिदास, बाण, भवभूति, राजशेखर, श्रीहर्ष, रत्नाकर, भल्लट आदि अनेक कवियों के उद्धृत उदाहरणों सहित, जिनके attribution-शीर्षक सुरक्षित हैं। भवभूति का शिखरिणी-श्लोक (२.३२-e1) चमत्कार और रस के लिए प्रशंसित है, फिर भी कहा गया है कि केवल शिखरिणी के कारण उसका स्वरूप अपहृत हो गया (२.३३)। अन्तिम कारिकाएँ (२.४३–२.४६) इस पद्धति का सामान्यीकरण करती हैं और वृत्तों की इस सूक्ष्म चर्चा की प्रशंसा करती हैं। अर्थ केवल इस खण्ड-सार द्वारा दिया गया है।",
+   "mantras": [
+    [
+     "2.1",
+     "कृते प्रसिद्धवृत्तानां लक्ष्यलक्षणसंग्रहे ।\nअधुना क्रियते तेषां गुणदोषप्रदर्शनम् ॥",
+     "kṛte prasiddhavṛttānāṃ lakṣyalakṣaṇasaṃgrahe /\nadhunā kriyate teṣāṃ guṇadoṣapradarśanam //",
+     "",
+     ""
+    ],
+    [
+     "2.2",
+     "न षट्सप्ताक्षरे वृत्ते विश्राम्यति सरस्वती ।\nभृङ्गीव मल्लिकाबालकलिकाकोटिसंकटे ॥",
+     "na ṣaṭsaptākṣare vṛtte viśrāmyati sarasvatī /\nbhṛṅgīva mallikābālakalikākoṭisaṃkaṭe //",
+     "",
+     ""
+    ],
+    [
+     "2.3",
+     "समासैर्लघुवृत्तानामसमासैर्महीयसाम् ।\nशोभा भवति भव्यानामुपयोगवशेन वा ॥",
+     "samāsairlaghuvṛttānāmasamāsairmahīyasām /\nśobhā bhavati bhavyānāmupayogavaśena vā //",
+     "",
+     ""
+    ],
+    [
+     "2.4",
+     "अनुष्टुप्छन्दसां भेदे कैश्चित्सामान्यलक्षणम् ।\nयदुक्तं पञ्चमं कुर्याल्लघु षष्ठं तथा गुरु ॥",
+     "anuṣṭupchandasāṃ bhede kaiścitsāmānyalakṣaṇam /\nyaduktaṃ pañcamaṃ kuryāllaghu ṣaṣṭhaṃ tathā guru //",
+     "",
+     ""
+    ],
+    [
+     "2.5",
+     "तत्राप्यनियमो दृष्टः प्रबन्धे महतामपि ।\nतस्मादव्यभिचारेण श्रव्यतैव गरीयसी ॥",
+     "tatrāpyaniyamo dṛṣṭaḥ prabandhe mahatāmapi /\ntasmādavyabhicāreṇa śravyataiva garīyasī //",
+     "",
+     ""
+    ],
+    [
+     "2.5-e1",
+     "यथा कालिदासस्य—\n'तदन्वये शुद्धिमति प्रसूतः शुद्धिमत्तरः ।\nदिलीप इति राजेन्दुरिन्दुः क्षीरनिधाविव ॥'",
+     "yathā kālidāsasya—\n'tadanvaye śuddhimati prasūtaḥ śuddhimattaraḥ /\ndilīpa iti rājendurinduḥ kṣīranidhāviva //'",
+     "",
+     ""
+    ],
+    [
+     "2.6",
+     "उपजातिविकल्पानां सिद्धो यद्यपि संकरः।\nतथापि प्रथमं कुर्यात्पूर्वपादाक्षरं लघु ॥",
+     "upajātivikalpānāṃ siddho yadyapi saṃkaraḥ/\ntathāpi prathamaṃ kuryātpūrvapādākṣaraṃ laghu //",
+     "",
+     ""
+    ],
+    [
+     "2.6-e1",
+     "यथा श्रीमदुत्पलराजस्य—\n'हृताञ्जनश्यामरुचस्तवैते स्थूलाः किमित्यश्रुकणाः पतन्ति ।\nभृङ्गा इव व्यायतपङ्क्तयो ये तनीयसीं रोमलतां श्रयन्ति ॥'",
+     "yathā śrīmadutpalarājasya—\n'hṛtāñjanaśyāmarucastavaite sthūlāḥ kimityaśrukaṇāḥ patanti /\nbhṛṅgā iva vyāyatapaṅktayo ye tanīyasīṃ romalatāṃ śrayanti //'",
+     "",
+     ""
+    ],
+    [
+     "2.7",
+     "सूत्रस्येवात्र तीक्ष्णाग्रं श्लोकस्य लघुना मुखम् ।\nकर्णं विशति निर्विघ्नं सरलत्वं च नोज्झति ॥",
+     "sūtrasyevātra tīkṣṇāgraṃ ślokasya laghunā mukham /\nkarṇaṃ viśati nirvighnaṃ saralatvaṃ ca nojjhati //",
+     "",
+     ""
+    ],
+    [
+     "2.8",
+     "गुर्वक्षरेण संरुद्धं ग्रन्थियुक्तमिवाग्रतः।\nकरोति प्रथमं स्थूलं किंचित्कर्णकदर्थनाम् ॥",
+     "gurvakṣareṇa saṃruddhaṃ granthiyuktamivāgrataḥ/\nkaroti prathamaṃ sthūlaṃ kiṃcitkarṇakadarthanām //",
+     "",
+     ""
+    ],
+    [
+     "2.8-e1",
+     "यथा कालिदासस्य—\n'अस्त्युत्तरस्यां दिशि देवतात्मा हिमालयो नाम नगाधिराजः ।\nपूर्वापरौ तोयनिधी वगाह्य स्थितः पृथिव्या इव मानदण्डः ॥'",
+     "yathā kālidāsasya—\n'astyuttarasyāṃ diśi devatātmā himālayo nāma nagādhirājaḥ /\npūrvāparau toyanidhī vagāhya sthitaḥ pṛthivyā iva mānadaṇḍaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.9",
+     "त्र्यक्षरत्यक्षरैरेव च्छेदैराभाति दोधकम् ।\nअतोऽल्पैरधिकैर्वापि यतिं तालमिवोज्झति ॥",
+     "tryakṣaratyakṣaraireva cchedairābhāti dodhakam /\nato'lpairadhikairvāpi yatiṃ tālamivojjhati //",
+     "",
+     ""
+    ],
+    [
+     "2.9-e1",
+     "यथा मम—\n'सज्जनपूजनशीलनशोभामर्जय वर्जय दुर्जनसङ्गम् ।\nदुस्तरसंसृतिसागरवेगे मज्जनकारणवारणमेतत् ।'",
+     "yathā mama—\n'sajjanapūjanaśīlanaśobhāmarjaya varjaya durjanasaṅgam /\ndustarasaṃsṛtisāgaravege majjanakāraṇavāraṇametat /'",
+     "",
+     ""
+    ],
+    [
+     "2.9-e2",
+     "अतोऽल्पाधिकैर्यथा तुञ्जीरस्य—\n'त्वन्मुखचन्द्रनिरीक्षणवर्त्या यः सुतरामिह निर्मलनेत्रः ।\nसर्वजनस्य पुरः स्थितमेतत्सोऽन्तकवर्त्म न पश्यति चित्रम् ॥'",
+     "ato'lpādhikairyathā tuñjīrasya—\n'tvanmukhacandranirīkṣaṇavartyā yaḥ sutarāmiha nirmalanetraḥ /\nsarvajanasya puraḥ sthitametatso'ntakavartma na paśyati citram //'",
+     "",
+     ""
+    ],
+    [
+     "2.10",
+     "शालिनी श्लथबन्धैव स्वभावेन विभाव्यते ।\nउत्तेजयेत्तां यत्नेन मन्ददीपशिखामिव ॥",
+     "śālinī ślathabandhaiva svabhāvena vibhāvyate /\nuttejayettāṃ yatnena mandadīpaśikhāmiva //",
+     "",
+     ""
+    ],
+    [
+     "2.10-e1",
+     "श्लथा यथा मम—\n'प्लोषक्लेशं प्रोषितानां दिशन्ती मानम्लानिं मानिनीनां दधाना ।\nगाढं सक्ता सद्गुणग्लानिदाने चन्द्रस्य श्रीदुर्जनस्येव जाता ॥'",
+     "ślathā yathā mama—\n'ploṣakleśaṃ proṣitānāṃ diśantī mānamlāniṃ māninīnāṃ dadhānā /\ngāḍhaṃ saktā sadguṇaglānidāne candrasya śrīdurjanasyeva jātā //'",
+     "",
+     ""
+    ],
+    [
+     "2.11",
+     "शत्रन्ताक्षरसंयोगैः किंचित्कार्कश्यकारिभिः।\nअन्ते विसर्जनीयैश्च शालिनी याति दीप्तताम् ॥",
+     "śatrantākṣarasaṃyogaiḥ kiṃcitkārkaśyakāribhiḥ/\nante visarjanīyaiśca śālinī yāti dīptatām //",
+     "",
+     ""
+    ],
+    [
+     "2.11-e1",
+     "यथा मम—\n'लज्जामज्जल्लोलतारान्तकान्तास्तिर्यङ्निर्यत्केतकीपत्त्रतीक्ष्णाः ।\nमग्नाश्चित्ते कस्य निर्यान्ति भूयः प्रेमोन्मीलत्पक्ष्मलाक्षीकटाक्षाः ॥'",
+     "yathā mama—\n'lajjāmajjallolatārāntakāntāstiryaṅniryatketakīpattratīkṣṇāḥ /\nmagnāścitte kasya niryānti bhūyaḥ premonmīlatpakṣmalākṣīkaṭākṣāḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.12",
+     "श्लथस्वभावान्माधुर्यं शालिन्याः परिवर्ज्यते ।\nरुचिः प्रयाति मन्दाग्नेः क्षीरेणात्यन्तमन्दताम् ॥",
+     "ślathasvabhāvānmādhuryaṃ śālinyāḥ parivarjyate /\nruciḥ prayāti mandāgneḥ kṣīreṇātyantamandatām //",
+     "",
+     ""
+    ],
+    [
+     "2.13",
+     "विसर्गयुक्तैः पादान्तैर्विराजति रथोद्धता।\nकलापरिचयैर्याता लटभेव प्रगल्भताम् ॥",
+     "visargayuktaiḥ pādāntairvirājati rathoddhatā/\nkalāparicayairyātā laṭabheva pragalbhatām //",
+     "",
+     ""
+    ],
+    [
+     "2.13-e1",
+     "यथा मम—\n'अत्र चैत्रसमये निरन्तराः प्रोषिताहृदयकीर्णपावकाः ।\nवान्ति कामुकमनोविमोहना व्याललोलमलयाचलानिलाः ॥'",
+     "yathā mama—\n'atra caitrasamaye nirantarāḥ proṣitāhṛdayakīrṇapāvakāḥ /\nvānti kāmukamanovimohanā vyālalolamalayācalānilāḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.14",
+     "अविसर्गैस्तु पादान्तैर्निष्प्रभैव रथोद्धता ।\nअप्रार्थनाप्रणयिनी म्लानमानेव मानिनी ॥",
+     "avisargaistu pādāntairniṣprabhaiva rathoddhatā /\naprārthanāpraṇayinī mlānamāneva māninī //",
+     "",
+     ""
+    ],
+    [
+     "2.14-e1",
+     "यथा कलशकस्य—\n'अञ्जलौ जलमधीरलोचना लोचनप्रतिशरीरशारितम् ।\nआत्तमात्तमपि कान्तमुक्षितुं कातरा शफरशङ्किनी जहौ ॥'",
+     "yathā kalaśakasya—\n'añjalau jalamadhīralocanā locanapratiśarīraśāritam /\nāttamāttamapi kāntamukṣituṃ kātarā śapharaśaṅkinī jahau //'",
+     "",
+     ""
+    ],
+    [
+     "2.15",
+     "साकाराद्यैर्विसर्गान्तैः सर्वपादैः सविभ्रमा ।\nस्वागता स्वागता भाति कविकर्मविलासिनी ॥",
+     "sākārādyairvisargāntaiḥ sarvapādaiḥ savibhramā /\nsvāgatā svāgatā bhāti kavikarmavilāsinī //",
+     "",
+     ""
+    ],
+    [
+     "2.15-e1",
+     "यथा मम—\n'व्यावलन्ति तरला जलधाराः पान्थसंगमधृतेः परिहाराः ।\nप्रान्तरत्ननिभविद्युदुदाराः प्रावृषः पृथुपयोघरहाराः ॥'",
+     "yathā mama—\n'vyāvalanti taralā jaladhārāḥ pānthasaṃgamadhṛteḥ parihārāḥ /\nprāntaratnanibhavidyududārāḥ prāvṛṣaḥ pṛthupayogharahārāḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.15-e2",
+     "न तु यथा ममैव—\n'अम्बरेऽम्बुभरलम्बिपयोदे मत्तबर्हिरुचिरेऽद्विनितम्बे ।\nपुष्पधामनि कदम्बकदम्बे का गतिः पथिक कालविलम्बे ॥'",
+     "na tu yathā mamaiva—\n'ambare'mbubharalambipayode mattabarhirucire'dvinitambe /\npuṣpadhāmani kadambakadambe kā gatiḥ pathika kālavilambe //'",
+     "",
+     ""
+    ],
+    [
+     "2.16",
+     "द्रुतताललयैरेव व्यक्तं रूक्षाक्षरैः पदैः ।\nप्रनर्तयति यच्चित्तं तत्तोटकमभीप्सितम् ॥",
+     "drutatālalayaireva vyaktaṃ rūkṣākṣaraiḥ padaiḥ /\npranartayati yaccittaṃ tattoṭakamabhīpsitam //",
+     "",
+     ""
+    ],
+    [
+     "2.16-e1",
+     "यथा मम—\n'मदघूर्णितलोचनषट्चरणं धनरागमनङ्गकराभरणम् ।\nकमलद्युति मुग्धवधूवदनं सुकृती पिबतीह सुधासदनम् ॥'",
+     "yathā mama—\n'madaghūrṇitalocanaṣaṭcaraṇaṃ dhanarāgamanaṅgakarābharaṇam /\nkamaladyuti mugdhavadhūvadanaṃ sukṛtī pibatīha sudhāsadanam //'",
+     "",
+     ""
+    ],
+    [
+     "2.17",
+     "असमस्तपदैः पादसंधिविच्छेदसुन्दरम् ।\nसर्वपादैर्विसर्गान्तैर्वंशस्थं यात्यनर्घताम् ॥",
+     "asamastapadaiḥ pādasaṃdhivicchedasundaram /\nsarvapādairvisargāntairvaṃśasthaṃ yātyanarghatām //",
+     "",
+     ""
+    ],
+    [
+     "2.17-e1",
+     "यथा भट्टबाणस्य—\n'जयन्ति बाणासुरमौलिलालिता दशास्यचूडामणिचक्रचुम्बिनः ।\nसुरासुराधीशशिखान्तशायिनस्तमश्छिदस्र्यम्बकपादपांसवः ॥",
+     "yathā bhaṭṭabāṇasya—\n'jayanti bāṇāsuramaulilālitā daśāsyacūḍāmaṇicakracumbinaḥ /\nsurāsurādhīśaśikhāntaśāyinastamaśchidasryambakapādapāṃsavaḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.17-e2",
+     "विपरीतं यथास्यैव—\n'नमामि भर्वोश्चरणाम्बुजद्वयं सशेखरैर्मौखरिभिः कृतार्चनम् ।\nसमस्तसामन्तकिरीटवेदिकाविटङ्कपीठोल्लुठितारुणाङ्गुलि ।'",
+     "viparītaṃ yathāsyaiva—\n'namāmi bharvoścaraṇāmbujadvayaṃ saśekharairmaukharibhiḥ kṛtārcanam /\nsamastasāmantakirīṭavedikāviṭaṅkapīṭholluṭhitāruṇāṅguli /'",
+     "",
+     ""
+    ],
+    [
+     "2.18",
+     "प्रारम्भे द्रुतविन्यासं पर्यन्तेषु विलम्बितम् ।\nविच्छित्त्या सर्वपादानां भाति द्रुतविलम्बितम् ॥",
+     "prārambhe drutavinyāsaṃ paryanteṣu vilambitam /\nvicchittyā sarvapādānāṃ bhāti drutavilambitam //",
+     "",
+     ""
+    ],
+    [
+     "2.18-e1",
+     "यथा मम—\n'कमलपल्लववारिकणोपमं किमिव पासि सदा निधनं धनम् ।\nकलभकर्णचलाञ्चलचञ्चलं स्थिरतराणि यशांसि न जीवितम् ॥'",
+     "yathā mama—\n'kamalapallavavārikaṇopamaṃ kimiva pāsi sadā nidhanaṃ dhanam /\nkalabhakarṇacalāñcalacañcalaṃ sthiratarāṇi yaśāṃsi na jīvitam //'",
+     "",
+     ""
+    ],
+    [
+     "2.18-e2",
+     "द्रुतहीनं विलम्बितं यथा मम—\n'निपततां भ्रमतां विनिमज्जतां प्रविशतां परिवारशतैरधः ।\nतनुभृतां भव एव भवार्णवे भयमये भगवानवलम्बनम् ॥'",
+     "drutahīnaṃ vilambitaṃ yathā mama—\n'nipatatāṃ bhramatāṃ vinimajjatāṃ praviśatāṃ parivāraśatairadhaḥ /\ntanubhṛtāṃ bhava eva bhavārṇave bhayamaye bhagavānavalambanam //'",
+     "",
+     ""
+    ],
+    [
+     "2.19",
+     "आकारमन्थरैः प्रायः पादे पादेऽक्षरैस्त्रिभिः ।\nशेषाक्षरैर्द्रुततरैः प्रहर्षाय प्रहर्षिणी ॥",
+     "ākāramantharaiḥ prāyaḥ pāde pāde'kṣaraistribhiḥ /\nśeṣākṣarairdrutataraiḥ praharṣāya praharṣiṇī //",
+     "",
+     ""
+    ],
+    [
+     "2.19-e1",
+     "यथा श्रीहर्षदेवस्य—\nदुर्वारां कुसुमशरव्यथां वहन्त्या कामिन्या यदभिहितं पुरः सखीनाम् ।\nतद्भूयः शिशुशुकसारिकाभिरुक्तं धन्यानां श्रवणपथातिथित्वमेति ॥'",
+     "yathā śrīharṣadevasya—\ndurvārāṃ kusumaśaravyathāṃ vahantyā kāminyā yadabhihitaṃ puraḥ sakhīnām /\ntadbhūyaḥ śiśuśukasārikābhiruktaṃ dhanyānāṃ śravaṇapathātithitvameti //'",
+     "",
+     ""
+    ],
+    [
+     "2.19-e2",
+     "विपरीतं यथा मम—\n\"संकोचव्यतिकरबद्धभीतिलोलैर्निर्याद्भिर्भ्रमरभरैः सरोरुहेभ्यः ।\nआरब्धः क्षणमिव संध्यया जगत्यामुत्पत्त्यै घनतिमिरस्य बीजवापः ॥\"",
+     "viparītaṃ yathā mama—\n\"saṃkocavyatikarabaddhabhītilolairniryādbhirbhramarabharaiḥ saroruhebhyaḥ /\nārabdhaḥ kṣaṇamiva saṃdhyayā jagatyāmutpattyai ghanatimirasya bījavāpaḥ //\"",
+     "",
+     ""
+    ],
+    [
+     "2.20",
+     "वसन्ततिलकस्याग्रे साकारे प्रथमाक्षरे ।\nओजसा जायते कान्तिः सविकासविलासिनी ॥",
+     "vasantatilakasyāgre sākāre prathamākṣare /\nojasā jāyate kāntiḥ savikāsavilāsinī //",
+     "",
+     ""
+    ],
+    [
+     "2.20-e1",
+     "यथा विद्याधिपत्यपरनाम्नो रत्नाकरस्य—\n'कण्ठश्रियं कुवलयस्तबकाभिराम-\nदामानुकारिविकटच्छविकालकूटाम् ।\nबिभ्रत्सुखानि दिशतादुपहारपीत-\nधूपोत्थधूममलिनामिव धूर्जटिवः ॥'",
+     "yathā vidyādhipatyaparanāmno ratnākarasya—\n'kaṇṭhaśriyaṃ kuvalayastabakābhirāma-\ndāmānukārivikaṭacchavikālakūṭām /\nbibhratsukhāni diśatādupahārapīta-\ndhūpotthadhūmamalināmiva dhūrjaṭivaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.21",
+     "आकारेऽपि कृते पूर्वं बन्धेऽल्पपदपेशले ।\nवसन्ततिलकं धत्ते निर्गन्धि रमणीयताम् ॥",
+     "ākāre'pi kṛte pūrvaṃ bandhe'lpapadapeśale /\nvasantatilakaṃ dhatte nirgandhi ramaṇīyatām //",
+     "",
+     ""
+    ],
+    [
+     "2.21-e1",
+     "यथा परिमलस्य—\n'अच्छासु हंस इव बालमृणालिकासु\nभृङ्गो नवास्विव मधुद्रुममञ्जरीषु ।\nकोऽवन्तिभर्तुरपरो रसनिर्भरासु\nपृथ्वीपतिः सुकविसूक्तिषु बद्धभावः ॥\"",
+     "yathā parimalasya—\n'acchāsu haṃsa iva bālamṛṇālikāsu\nbhṛṅgo navāsviva madhudrumamañjarīṣu /\nko'vantibharturaparo rasanirbharāsu\npṛthvīpatiḥ sukavisūktiṣu baddhabhāvaḥ //\"",
+     "",
+     ""
+    ],
+    [
+     "2.22",
+     "विसर्गहीनपर्यन्ता मालिनी न विराजते ।\nचमरी छिन्नपुच्छेव वल्लीवालूनपल्लवा ॥",
+     "visargahīnaparyantā mālinī na virājate /\ncamarī chinnapuccheva vallīvālūnapallavā //",
+     "",
+     ""
+    ],
+    [
+     "2.22-e1",
+     "यथा भट्टभल्लटस्य—\n'वरमिह रवितापैः किं न शीर्णासि गुल्मे\nकिमु दवदहनैर्वा सर्वदाहं न दग्धा ।\nयदहृदयजनौघैर्वृन्तपर्णानभिज्ञै-\nरितरकुसुममध्ये मालति प्रोम्भितासि ॥'",
+     "yathā bhaṭṭabhallaṭasya—\n'varamiha ravitāpaiḥ kiṃ na śīrṇāsi gulme\nkimu davadahanairvā sarvadāhaṃ na dagdhā /\nyadahṛdayajanaughairvṛntaparṇānabhijñai-\nritarakusumamadhye mālati prombhitāsi //'",
+     "",
+     ""
+    ],
+    [
+     "2.22-e2",
+     "संपूर्णा सा यथा कालिदासस्य—\n'अथ स ललितयोषिद्भूलताचारुशृङ्गं\nरतिवलयपदाङ्के चापमासज्य कण्ठे ।\nसहचरमधुहस्तन्यस्तचूताङ्कुरास्त्रः\nशतमखमुपतस्थे प्राञ्जलिः पुष्पकेतुः ॥'",
+     "saṃpūrṇā sā yathā kālidāsasya—\n'atha sa lalitayoṣidbhūlatācāruśṛṅgaṃ\nrativalayapadāṅke cāpamāsajya kaṇṭhe /\nsahacaramadhuhastanyastacūtāṅkurāstraḥ\nśatamakhamupatasthe prāñjaliḥ puṣpaketuḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.23",
+     "द्वितीयार्धं समस्ताभ्यां पादाभ्यां मालिनी वरा ।\nप्रथमार्थे समस्ताभ्यां पादाभ्यामवरा मता ॥",
+     "dvitīyārdhaṃ samastābhyāṃ pādābhyāṃ mālinī varā /\nprathamārthe samastābhyāṃ pādābhyāmavarā matā //",
+     "",
+     ""
+    ],
+    [
+     "2.23-e1",
+     "द्वितीयार्धे समस्तपादा यथा गन्दिनकस्य—\n'करतरलितबन्धं कञ्चकं कुर्वतीनां\nप्रतिफलितमिदानीं दैपमातासमर्चिः ।\nस्तनतटपरिणाहे भामिनीनां भविष्य-\nन्नखपदलिपिलीलासूत्रपातं करोति ॥'",
+     "dvitīyārdhe samastapādā yathā gandinakasya—\n'karataralitabandhaṃ kañcakaṃ kurvatīnāṃ\npratiphalitamidānīṃ daipamātāsamarciḥ /\nstanataṭapariṇāhe bhāminīnāṃ bhaviṣya-\nnnakhapadalipilīlāsūtrapātaṃ karoti //'",
+     "",
+     ""
+    ],
+    [
+     "2.23-e2",
+     "प्रथमार्धे समस्तपादा यथा राजशेखरस्य—\n'इह हि नववसन्ते मञ्जरीपुञ्जरेणु-\nच्छुरणधवलदेहा बद्धहेलं सरन्ति ।\nतरलमलिसमूहा हारिहुंकारकण्ठा\nबहुलपरिमलालीसुन्दरं सिन्दुवारम् ॥'",
+     "prathamārdhe samastapādā yathā rājaśekharasya—\n'iha hi navavasante mañjarīpuñjareṇu-\ncchuraṇadhavaladehā baddhahelaṃ saranti /\ntaralamalisamūhā hārihuṃkārakaṇṭhā\nbahulaparimalālīsundaraṃ sinduvāram //'",
+     "",
+     ""
+    ],
+    [
+     "2.24",
+     "अज्ञोऽप्यलक्ष्यं मालिन्यां वीणायामिव विस्वरम् ।\nश्रुत्वैवोद्वेगमायाति वाचा वक्तुं न वेत्ति तम् ॥",
+     "ajño'pyalakṣyaṃ mālinyāṃ vīṇāyāmiva visvaram /\nśrutvaivodvegamāyāti vācā vaktuṃ na vetti tam //",
+     "",
+     ""
+    ],
+    [
+     "2.24-e1",
+     "यथा भट्टेन्दुराजस्य—\n'रहसि हृतदुकूला शीलिता तैलदीपे\nत्वदुपगतसमृद्धेः प्रेयसी श्रोत्रियस्य ।\nविकिरति पटवासैर्हन्ति कर्णावतंसैः\nशमयति मणिदीपं पाणिफूत्कानिलेन ॥'",
+     "yathā bhaṭṭendurājasya—\n'rahasi hṛtadukūlā śīlitā tailadīpe\ntvadupagatasamṛddheḥ preyasī śrotriyasya /\nvikirati paṭavāsairhanti karṇāvataṃsaiḥ\nśamayati maṇidīpaṃ pāṇiphūtkānilena //'",
+     "",
+     ""
+    ],
+    [
+     "2.25",
+     "गुरुलघ्वादिनियमादविभ्रष्टेऽपि लक्षणात् ।\nदोषस्त्वदुपगेत्यत्र श्रोत्रग्राह्योऽस्ति विस्वरः ॥",
+     "gurulaghvādiniyamādavibhraṣṭe'pi lakṣaṇāt /\ndoṣastvadupagetyatra śrotragrāhyo'sti visvaraḥ //",
+     "",
+     ""
+    ],
+    [
+     "2.26",
+     "प्रथमं द्वयक्षरैश्छेदैस्ततस्त्रिचतुराक्षरैः ।\nपञ्चाक्षरैश्च पर्यन्ते नर्कुटं याति चारुताम् ॥",
+     "prathamaṃ dvayakṣaraiśchedaistatastricaturākṣaraiḥ /\npañcākṣaraiśca paryante narkuṭaṃ yāti cārutām //",
+     "",
+     ""
+    ],
+    [
+     "2.26-e1",
+     "यथा वीरदेवस्य—\n'तव शतपत्रपत्रमृदुताम्रतलश्चरण-\nश्चलकलहंसनूपुरवरध्वनिना मुखरः ।\nमहिषमहासुरस्य शिरसि प्रसभं निहितः\nसकलमहीधरेन्द्रगुरुतां कथमम्ब गतः ॥'",
+     "yathā vīradevasya—\n'tava śatapatrapatramṛdutāmratalaścaraṇa-\nścalakalahaṃsanūpuravaradhvaninā mukharaḥ /\nmahiṣamahāsurasya śirasi prasabhaṃ nihitaḥ\nsakalamahīdharendragurutāṃ kathamamba gataḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.26-e2",
+     "विपरीतं यथास्यैव—\n'सशिखिशिखेव धूमनिचिताञ्जनशैलगुहा\nसकपिशपन्नगेव यमुनोन्नतनीलशिला ।\nमहिषमहासुरोपहितभासुरशूलकरा\nबहुलनिशेव भासि सतडिद्गुणमेघयुता ॥'",
+     "viparītaṃ yathāsyaiva—\n'saśikhiśikheva dhūmanicitāñjanaśailaguhā\nsakapiśapannageva yamunonnatanīlaśilā /\nmahiṣamahāsuropahitabhāsuraśūlakarā\nbahulaniśeva bhāsi sataḍidguṇameghayutā //'",
+     "",
+     ""
+    ],
+    [
+     "2.27",
+     "असमासैः पदैर्भाति पृथ्वी पृथ्वी पृथक्स्थितैः ।\nसमासग्रन्थिभिः सैव याति संकोचखर्वताम् ॥",
+     "asamāsaiḥ padairbhāti pṛthvī pṛthvī pṛthaksthitaiḥ /\nsamāsagranthibhiḥ saiva yāti saṃkocakharvatām //",
+     "",
+     ""
+    ],
+    [
+     "2.27-e1",
+     "पृथक्पदा यथा साहिलस्य—\n'कचग्रहमनुग्रहं दशनखण्डनं मण्डनं\nदृगञ्चनमवञ्चनं मुखरसार्पणं तर्पणम् ।\nनखार्दनमतर्दनं दृढमपीडनं पीडनं\nकरोति रतिसंगरे मकरकेतनः कामिनाम् ॥'",
+     "pṛthakpadā yathā sāhilasya—\n'kacagrahamanugrahaṃ daśanakhaṇḍanaṃ maṇḍanaṃ\ndṛgañcanamavañcanaṃ mukharasārpaṇaṃ tarpaṇam /\nnakhārdanamatardanaṃ dṛḍhamapīḍanaṃ pīḍanaṃ\nkaroti ratisaṃgare makaraketanaḥ kāminām //'",
+     "",
+     ""
+    ],
+    [
+     "2.27-e2",
+     "समासवती यथा मम—\n'कचग्रहसमुल्लसत्कमलकोषपीडाजड-\nद्विरेफकल्लकूजितानुकृतसीत्कृतालंकृताः ।\nजयन्ति सुरतोत्सवव्यतिकरे कुरङ्गीदृशां\nप्रमोदमदनिर्भरप्रणयचुम्बिनो विभ्रमाः ॥'",
+     "samāsavatī yathā mama—\n'kacagrahasamullasatkamalakoṣapīḍājaḍa-\ndvirephakallakūjitānukṛtasītkṛtālaṃkṛtāḥ /\njayanti suratotsavavyatikare kuraṅgīdṛśāṃ\npramodamadanirbharapraṇayacumbino vibhramāḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.28",
+     "पृथ्वी साकारगम्भीरैरोजःसर्जिभिरक्षरैः ।\nसमासग्रन्थियुक्तापि याति प्रत्युत दीर्घताम् ॥",
+     "pṛthvī sākāragambhīrairojaḥsarjibhirakṣaraiḥ /\nsamāsagranthiyuktāpi yāti pratyuta dīrghatām //",
+     "",
+     ""
+    ],
+    [
+     "2.28-e1",
+     "यथा भट्टनारायणस्य—\n'महाप्रलयमारुतक्षुभितपुष्करावर्तक-\nप्रचण्डघनगर्जितप्रतिरुतानुकारी मुहुः ।\nरवः श्रवणभैरवः स्थगितरोदसीकंदरः\nकुतोऽद्य समरोदधेरयमभूतपूर्वः श्रुतः ॥'",
+     "yathā bhaṭṭanārāyaṇasya—\n'mahāpralayamārutakṣubhitapuṣkarāvartaka-\npracaṇḍaghanagarjitapratirutānukārī muhuḥ /\nravaḥ śravaṇabhairavaḥ sthagitarodasīkaṃdaraḥ\nkuto'dya samarodadherayamabhūtapūrvaḥ śrutaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.29",
+     "त्वरातरलविच्छेदैर्विभाति हरिणी पदैः ।\nमन्थरैर्ग्रन्थिबद्धेव याति निःस्पन्दसङ्गताम् ॥",
+     "tvarātaralavicchedairvibhāti hariṇī padaiḥ /\nmantharairgranthibaddheva yāti niḥspandasaṅgatām //",
+     "",
+     ""
+    ],
+    [
+     "2.29-e1",
+     "तरलपदा यथा दीपकस्य—\n'तनुधनहरक्रूरस्तेनोत्कटां विकटाटवीं\nतरति तरसा शौर्योत्सेकात्स्वसार्थवशाज्जनः ।\nपुरवरवधूलीलावल्गत्कटाक्षबलाकुले\nनगरनिकटे पन्थाः पान्थ स्फुटं दुरतिक्रमः ॥'",
+     "taralapadā yathā dīpakasya—\n'tanudhanaharakrūrastenotkaṭāṃ vikaṭāṭavīṃ\ntarati tarasā śauryotsekātsvasārthavaśājjanaḥ /\npuravaravadhūlīlāvalgatkaṭākṣabalākule\nnagaranikaṭe panthāḥ pāntha sphuṭaṃ duratikramaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.29-e2",
+     "मन्थरैर्यथा भट्टेन्दुराजस्य—\n'गुणपरिचयस्तीर्थे वासस्थिरोभयपक्षता\nवपुरतिदृढं वृत्तं सम्यक्सखे तव किं पुनः ।\nसरति सुमते यस्त्वां पातुं दृशा विनिमेषया\nबडिश विषमं तस्याक्षेपं करोषि सहासुभिः ॥'",
+     "mantharairyathā bhaṭṭendurājasya—\n'guṇaparicayastīrthe vāsasthirobhayapakṣatā\nvapuratidṛḍhaṃ vṛttaṃ samyaksakhe tava kiṃ punaḥ /\nsarati sumate yastvāṃ pātuṃ dṛśā vinimeṣayā\nbaḍiśa viṣamaṃ tasyākṣepaṃ karoṣi sahāsubhiḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.30",
+     "त्रिषु पादेषु विश्रान्तविलासैर्ललिता पदैः ।\nअन्ते तरङ्गितगतिर्हरिणी हारिणीतराम् ॥",
+     "triṣu pādeṣu viśrāntavilāsairlalitā padaiḥ /\nante taraṅgitagatirhariṇī hāriṇītarām //",
+     "",
+     ""
+    ],
+    [
+     "2.30-e1",
+     "यथास्यैव—\n'उपपरिसरं गोदावर्याः परित्यजताध्वगाः\nसरणिमपरो मार्गस्तावद्भवद्भिरवेक्ष्यताम् ।\nइह हि विहितो रक्ताशोकः कयापि हताशया\nचरणनलिनन्यासोदञ्चन्नवाङ्कुरकञ्चुकः ॥'",
+     "yathāsyaiva—\n'upaparisaraṃ godāvaryāḥ parityajatādhvagāḥ\nsaraṇimaparo mārgastāvadbhavadbhiravekṣyatām /\niha hi vihito raktāśokaḥ kayāpi hatāśayā\ncaraṇanalinanyāsodañcannavāṅkurakañcukaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.31",
+     "शिखरिण्याः समारोहात्सहजैवौजसः स्थितिः।\nसैव लुप्तविसर्गान्तैः प्रयात्यत्यन्तमुन्नतिम् ॥",
+     "śikhariṇyāḥ samārohātsahajaivaujasaḥ sthitiḥ/\nsaiva luptavisargāntaiḥ prayātyatyantamunnatim //",
+     "",
+     ""
+    ],
+    [
+     "2.31-e1",
+     "यथा मुक्ताकणस्य—\n'यथा रन्ध्रं व्योम्नश्चलजलदधूमः स्थगयति\nस्फुलिङ्गानां रूपं दधति च यथा कीटमणयः ।\nयथा विद्युज्ज्वालोल्लसनपरिपिङ्गाश्च ककुभ-\nस्तथा मन्ये लग्नः पथिक तरुखण्डे स्मरदवः ॥'",
+     "yathā muktākaṇasya—\n'yathā randhraṃ vyomnaścalajaladadhūmaḥ sthagayati\nsphuliṅgānāṃ rūpaṃ dadhati ca yathā kīṭamaṇayaḥ /\nyathā vidyujjvālollasanaparipiṅgāśca kakubha-\nstathā manye lagnaḥ pathika tarukhaṇḍe smaradavaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.31-e2",
+     "विपरीता यथा भट्टश्यामलस्य—\n'धृतो गण्डाभोगे मधुप इव बद्धोऽब्जविवरे\nविलासिन्या मुक्तो बकुलतरुमापुष्पयति यः ।\nविलासो नेत्राणां तरुणसहकारप्रियसखः\nस गण्डूषः सीधोः कथमिव शिरः प्राप्स्यति मधोः ॥'",
+     "viparītā yathā bhaṭṭaśyāmalasya—\n'dhṛto gaṇḍābhoge madhupa iva baddho'bjavivare\nvilāsinyā mukto bakulatarumāpuṣpayati yaḥ /\nvilāso netrāṇāṃ taruṇasahakārapriyasakhaḥ\nsa gaṇḍūṣaḥ sīdhoḥ kathamiva śiraḥ prāpsyati madhoḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.32",
+     "शिखरिण्याः पदैश्छिन्नैः स्वरूपं परिहीयते ।\nमुक्तालताया निःसूत्रमुक्तैर्मुक्ताफलैरिव ॥",
+     "śikhariṇyāḥ padaiśchinnaiḥ svarūpaṃ parihīyate /\nmuktālatāyā niḥsūtramuktairmuktāphalairiva //",
+     "",
+     ""
+    ],
+    [
+     "2.32-e1",
+     "यथा भट्टभवभूतेः—\n'असारं संसारं परिमुषितरत्नं त्रिभुवनं\nनिरालोकं लोकं मरणशरणं बान्धवजनम् ।\nअदर्पं कन्दर्पं जननयननिर्माणमफलं\nजगज्जीर्णारण्यं कथमसि विधातुं व्यवसितः ॥'",
+     "yathā bhaṭṭabhavabhūteḥ—\n'asāraṃ saṃsāraṃ parimuṣitaratnaṃ tribhuvanaṃ\nnirālokaṃ lokaṃ maraṇaśaraṇaṃ bāndhavajanam /\nadarpaṃ kandarpaṃ jananayananirmāṇamaphalaṃ\njagajjīrṇāraṇyaṃ kathamasi vidhātuṃ vyavasitaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.33",
+     "श्लोकेऽस्मिन्सचमत्कारसरसास्वादशालिनि ।\nकेवलं शिखरिण्यैव स्वरूपमपहारितम् ॥",
+     "śloke'sminsacamatkārasarasāsvādaśālini /\nkevalaṃ śikhariṇyaiva svarūpamapahāritam //",
+     "",
+     ""
+    ],
+    [
+     "2.34",
+     "मन्थराक्रान्तविस्रब्धैश्चतुर्भिः प्रथमाक्षरैः ।\nमध्यषट्केऽतिचतुरे मन्दाक्रान्ता विराजते ॥",
+     "mantharākrāntavisrabdhaiścaturbhiḥ prathamākṣaraiḥ /\nmadhyaṣaṭke'ticature mandākrāntā virājate //",
+     "",
+     ""
+    ],
+    [
+     "2.34-e1",
+     "यथा कालिदासस्य—\n'ब्रह्मावर्तं जनपदमधश्छायया गाहमानः\nक्षेत्रं क्षत्रप्रधनपिशुनं कौरवं तद्भजेथाः ।\nराजन्यानां शितशरशतैर्यत्र गाण्डीवधन्वा\nधारासारैस्त्वमिव कमलान्यभ्यषिञ्चन्मुखानि ।'",
+     "yathā kālidāsasya—\n'brahmāvartaṃ janapadamadhaśchāyayā gāhamānaḥ\nkṣetraṃ kṣatrapradhanapiśunaṃ kauravaṃ tadbhajethāḥ /\nrājanyānāṃ śitaśaraśatairyatra gāṇḍīvadhanvā\ndhārāsāraistvamiva kamalānyabhyaṣiñcanmukhāni /'",
+     "",
+     ""
+    ],
+    [
+     "2.34-e2",
+     "आदिमध्ये तुल्या यथास्यैव—\n'कश्चित्कान्ताविरहगुरुणा स्वाधिकारप्रमत्तः\nशापेनास्तंगमितमहिमा वर्षभोग्येण भर्तुः ।\nयक्षश्चक्रे जनकतनयास्नानपुण्योदकेषु\nस्निग्धच्छायातरुषु वसतिं रामगिर्याश्रमेषु ॥'",
+     "ādimadhye tulyā yathāsyaiva—\n'kaścitkāntāvirahaguruṇā svādhikārapramattaḥ\nśāpenāstaṃgamitamahimā varṣabhogyeṇa bhartuḥ /\nyakṣaścakre janakatanayāsnānapuṇyodakeṣu\nsnigdhacchāyātaruṣu vasatiṃ rāmagiryāśrameṣu //'",
+     "",
+     ""
+    ],
+    [
+     "2.35",
+     "साकाराद्यक्षरैः पादपर्यन्तैः सविसर्गकैः ।\nशार्दूलक्रीडितं धत्ते तेजोजीवितमूर्जितम् ॥",
+     "sākārādyakṣaraiḥ pādaparyantaiḥ savisargakaiḥ /\nśārdūlakrīḍitaṃ dhatte tejojīvitamūrjitam //",
+     "",
+     ""
+    ],
+    [
+     "2.35-e1",
+     "यथा भट्टश्यामलस्य—\n'आलानं जयकुञ्जरस्य दृषदां सेतुर्विपद्वारिधेः\nपूर्वाद्रिः करवालचण्डमहसो लीलोपघानं श्रियः ।\nसङ्ग्रामामृतसागरप्रमथनक्रीडाकृतौ मन्दरो\nराजन् राजति वीरवैरिवनितावैधव्यदस्ते भुजः ॥'",
+     "yathā bhaṭṭaśyāmalasya—\n'ālānaṃ jayakuñjarasya dṛṣadāṃ seturvipadvāridheḥ\npūrvādriḥ karavālacaṇḍamahaso līlopaghānaṃ śriyaḥ /\nsaṅgrāmāmṛtasāgarapramathanakrīḍākṛtau mandaro\nrājan rājati vīravairivanitāvaidhavyadaste bhujaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.35-e2",
+     "विपरीतं यथा लाटडिण्डीरस्य—\n'चित्रं तावदिदं सुरेन्द्रभवनान्मन्दाकिनीपाथसा\nकेनाप्युत्तमतेजसा नृपतिना क्ष्मामण्डलं मण्डितम् ।\nनातश्चित्रतरं निशाकरकलालावण्यदुग्धोदधे\nभूमेर्यद्भवता विरिञ्चिनगरी कीर्तिप्लवैः प्लाव्यते ॥",
+     "viparītaṃ yathā lāṭaḍiṇḍīrasya—\n'citraṃ tāvadidaṃ surendrabhavanānmandākinīpāthasā\nkenāpyuttamatejasā nṛpatinā kṣmāmaṇḍalaṃ maṇḍitam /\nnātaścitrataraṃ niśākarakalālāvaṇyadugdhodadhe\nbhūmeryadbhavatā viriñcinagarī kīrtiplavaiḥ plāvyate //",
+     "",
+     ""
+    ],
+    [
+     "2.36",
+     "विसर्जनीयस्योत्वेन पदैर्निम्नोन्नतैरिव ।\nशार्दूलक्रीडितं याति पाठे सायासतामिव ॥",
+     "visarjanīyasyotvena padairnimnonnatairiva /\nśārdūlakrīḍitaṃ yāti pāṭhe sāyāsatāmiva //",
+     "",
+     ""
+    ],
+    [
+     "2.36-e1",
+     "यथा मुक्ताकणस्य—\n'लीलाचामरडम्बरो रतिपतेर्वालाम्बुदश्रेणयो\nरागोद्दण्डशिखण्डिनो मुखविधूद्भूतास्तमोविभ्रमाः ।\nसौगन्ध्योद्धतघावदाकुलवलन्मत्तालिमालाकुलो\nधम्मिल्लो हरिणीदृशो विजयते स्रस्तो रतिव्यत्यये ।'",
+     "yathā muktākaṇasya—\n'līlācāmaraḍambaro ratipatervālāmbudaśreṇayo\nrāgoddaṇḍaśikhaṇḍino mukhavidhūdbhūtāstamovibhramāḥ /\nsaugandhyoddhataghāvadākulavalanmattālimālākulo\ndhammillo hariṇīdṛśo vijayate srasto rativyatyaye /'",
+     "",
+     ""
+    ],
+    [
+     "2.37",
+     "विच्छिन्नपादं पूर्वार्धे द्वितीयार्धे समासवत् ।\nशार्दूलक्रीडितं भाति विपरीतमतोऽधमम् ॥",
+     "vicchinnapādaṃ pūrvārdhe dvitīyārdhe samāsavat /\nśārdūlakrīḍitaṃ bhāti viparītamato'dhamam //",
+     "",
+     ""
+    ],
+    [
+     "2.37-e1",
+     "पूर्वार्धे यथा भट्टभवभूते—\n'अज्ञानाद्यदि वाधिपत्यरभसादस्मत्परोक्षं हृता\nसीतेयं प्रविमुच्यतां शठ मरुत्पुत्रस्य हस्तेऽधुना।\nनो चेल्लक्ष्मणमुक्तमार्गणगणच्छेदोच्छलच्छोणित-\nच्छत्रच्छन्नदिगन्तमन्तकपुरं पुत्रैर्वृतो यास्यसि ॥'",
+     "pūrvārdhe yathā bhaṭṭabhavabhūte—\n'ajñānādyadi vādhipatyarabhasādasmatparokṣaṃ hṛtā\nsīteyaṃ pravimucyatāṃ śaṭha marutputrasya haste'dhunā/\nno cellakṣmaṇamuktamārgaṇagaṇacchedocchalacchoṇita-\ncchatracchannadigantamantakapuraṃ putrairvṛto yāsyasi //'",
+     "",
+     ""
+    ],
+    [
+     "2.37-e2",
+     "विपरीतं यथा रिस्सोः—\n'स्नातुं वाञ्छसि किं मुधैव धवलक्षीरोदफेनच्छटा-\nछायाहारिणि वारिणि द्युसरितो डिण्डीरविस्तारिणि ।\nआस्ते ते कलिकालकल्मषमषीप्रक्षालनकक्षमा\nकीर्तिः संनिहितैव सप्तभुवनस्वच्छन्दमन्दाकिनी ॥'",
+     "viparītaṃ yathā rissoḥ—\n'snātuṃ vāñchasi kiṃ mudhaiva dhavalakṣīrodaphenacchaṭā-\nchāyāhāriṇi vāriṇi dyusarito ḍiṇḍīravistāriṇi /\nāste te kalikālakalmaṣamaṣīprakṣālanakakṣamā\nkīrtiḥ saṃnihitaiva saptabhuvanasvacchandamandākinī //'",
+     "",
+     ""
+    ],
+    [
+     "2.38",
+     "आद्यन्तयोर्गुणोत्कर्षकान्त्या सर्वातिशायिनोः ।\nशार्दूलक्रीडितं धत्ते मध्ये तद्गौरवोन्नतिम् ॥",
+     "ādyantayorguṇotkarṣakāntyā sarvātiśāyinoḥ /\nśārdūlakrīḍitaṃ dhatte madhye tadgauravonnatim //",
+     "",
+     ""
+    ],
+    [
+     "2.38-e1",
+     "यथा कालिदासस्य—\n'गाहन्तां महिषा निपानसलिलं शृङ्गैर्मुहुस्ताडितं\nछायाबद्धकदम्बकं मृगकुलं रोमन्थमभ्यस्यतु ।\nविस्रब्धैः क्रियतां वराहपतिभिर्मुस्ताक्षतिः पल्वले\nविश्रान्तिं लभतामिदं च शिथिलज्याबन्धमस्मद्धनुः ॥'",
+     "yathā kālidāsasya—\n'gāhantāṃ mahiṣā nipānasalilaṃ śṛṅgairmuhustāḍitaṃ\nchāyābaddhakadambakaṃ mṛgakulaṃ romanthamabhyasyatu /\nvisrabdhaiḥ kriyatāṃ varāhapatibhirmustākṣatiḥ palvale\nviśrāntiṃ labhatāmidaṃ ca śithilajyābandhamasmaddhanuḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.39",
+     "आद्यन्ताकारविरहात्पर्यन्ते चाविसर्गतः।\nशार्दूलक्रीडितं स्वस्थं रूपं नैवोपलभ्यते ॥",
+     "ādyantākāravirahātparyante cāvisargataḥ/\nśārdūlakrīḍitaṃ svasthaṃ rūpaṃ naivopalabhyate //",
+     "",
+     ""
+    ],
+    [
+     "2.39-e1",
+     "यथा श्रीयशोवर्मणः—\n'यत्त्वन्नेत्रसमानकान्ति सलिले मग्नं तदिन्दीवरं\nमेघैरन्तरितः प्रिये तव मुखच्छायानुकारी शशी ।\nयेऽपि त्वद्गमनानुकारिगतयस्ते राजहंसा गता-\nस्त्वत्सादृश्यविनोदमात्रमपि मे दैवेन न क्षम्यते ॥'",
+     "yathā śrīyaśovarmaṇaḥ—\n'yattvannetrasamānakānti salile magnaṃ tadindīvaraṃ\nmeghairantaritaḥ priye tava mukhacchāyānukārī śaśī /\nye'pi tvadgamanānukārigatayaste rājahaṃsā gatā-\nstvatsādṛśyavinodamātramapi me daivena na kṣamyate //'",
+     "",
+     ""
+    ],
+    [
+     "2.40",
+     "सुकुमाररसस्यात्र रक्षायै वृत्तमुद्धतम् ।\nवाक्पाकेनैव गलितं कविना नीतमल्पताम् ॥",
+     "sukumārarasasyātra rakṣāyai vṛttamuddhatam /\nvākpākenaiva galitaṃ kavinā nītamalpatām //",
+     "",
+     ""
+    ],
+    [
+     "2.41",
+     "आकारगुरुयुक्तादिपर्यन्तान्तविसर्गिणी ।\nअसंस्यूतविरामा च स्रग्धरा राजतेतराम् ॥",
+     "ākāraguruyuktādiparyantāntavisargiṇī /\nasaṃsyūtavirāmā ca sragdharā rājatetarām //",
+     "",
+     ""
+    ],
+    [
+     "2.41-e1",
+     "यथा राजशेखरस्य—\n'ताम्बूलीनद्धमुग्धक्रमुकतरुलताप्रस्तरे सानुगाभिः\nपायं पायं कलायीकृतकदलिदलं नारिकेलीफलाम्भः ।\nसेव्यन्तां व्योमयात्राश्रमजलजयिनः सैन्यसीमन्तिनीभि-\nर्दात्यूहव्यूहकेलीकलितकुहकुहारावकान्ता वनान्ताः ॥\"",
+     "yathā rājaśekharasya—\n'tāmbūlīnaddhamugdhakramukatarulatāprastare sānugābhiḥ\npāyaṃ pāyaṃ kalāyīkṛtakadalidalaṃ nārikelīphalāmbhaḥ /\nsevyantāṃ vyomayātrāśramajalajayinaḥ sainyasīmantinībhi-\nrdātyūhavyūhakelīkalitakuhakuhārāvakāntā vanāntāḥ //\"",
+     "",
+     ""
+    ],
+    [
+     "2.41-e2",
+     "विपरीतं यथा चक्रस्य—\n'सत्यं पातालकुक्षिंभरि चिरविलसद्दिक्करि प्रीणिताभ्रं\nश्रीगर्भश्वभ्रमभ्रंलिहलहरि हरिस्थानमप्येव किंचित् ।\nकल्पान्ते व्याप्तविश्वं परिरटति सरिन्नाथ पाथस्त्वदीयं\nकिं वेतत्कुम्भयोनेः करकुहरदरीपूरमाचामतोऽभूत् ॥",
+     "viparītaṃ yathā cakrasya—\n'satyaṃ pātālakukṣiṃbhari ciravilasaddikkari prīṇitābhraṃ\nśrīgarbhaśvabhramabhraṃlihalahari haristhānamapyeva kiṃcit /\nkalpānte vyāptaviśvaṃ pariraṭati sarinnātha pāthastvadīyaṃ\nkiṃ vetatkumbhayoneḥ karakuharadarīpūramācāmato'bhūt //",
+     "",
+     ""
+    ],
+    [
+     "2.42",
+     "आद्यन्ताकारविरहाद्बन्धदोषः स्फुटोऽपि यः ।\nअविलुप्तैर्विसर्गान्तैः स्रग्धरायां समीहते ॥",
+     "ādyantākāravirahādbandhadoṣaḥ sphuṭo'pi yaḥ /\naviluptairvisargāntaiḥ sragdharāyāṃ samīhate //",
+     "",
+     ""
+    ],
+    [
+     "2.42-e1",
+     "यथा मम—\n'शौर्यश्रीकेशपाशः करिदलनमिलन्मौक्तिकव्यक्तपुष्पः\nक्षोणीरक्षाभुजंगः कुलशिखरिलुठत्कीर्तिनिर्मोकपट्टः ।\nशत्रुत्रातप्रतापप्रलयजलघरस्फारधाराकरालः\nप्रीत्यै लक्ष्मीकटाक्षः कुवलयविजयी यस्य पाणौ कृपाणः ॥'",
+     "yathā mama—\n'śauryaśrīkeśapāśaḥ karidalanamilanmauktikavyaktapuṣpaḥ\nkṣoṇīrakṣābhujaṃgaḥ kulaśikhariluṭhatkīrtinirmokapaṭṭaḥ /\nśatrutrātapratāpapralayajalagharasphāradhārākarālaḥ\nprītyai lakṣmīkaṭākṣaḥ kuvalayavijayī yasya pāṇau kṛpāṇaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "2.43",
+     "एवमुद्देशलेशेन वृत्तानां दर्शितः क्रमः ।\nअनयैव दिशा सर्वं ज्ञेयं तज्ज्ञैर्यथोचितम् ॥",
+     "evamuddeśaleśena vṛttānāṃ darśitaḥ kramaḥ /\nanayaiva diśā sarvaṃ jñeyaṃ tajjñairyathocitam //",
+     "",
+     ""
+    ],
+    [
+     "2.44",
+     "मन्दाक्रान्ता भवेन्मध्ये शालिनी पूरिताक्षरा ।\nउपेन्द्रवज्रं वंशस्थं पर्यन्तैकाक्षराधिकम् ॥",
+     "mandākrāntā bhavenmadhye śālinī pūritākṣarā /\nupendravajraṃ vaṃśasthaṃ paryantaikākṣarādhikam //",
+     "",
+     ""
+    ],
+    [
+     "2.45",
+     "इत्यादि दर्शितं नेह स्वतःसिद्धो ह्ययं क्रमः ।\nन वेति तदवृत्तज्ञस्तज्ज्ञस्य क्वोपयुज्यते ॥",
+     "ityādi darśitaṃ neha svataḥsiddho hyayaṃ kramaḥ /\nna veti tadavṛttajñastajjñasya kvopayujyate //",
+     "",
+     ""
+    ],
+    [
+     "2.46",
+     "इति परिचितनानारूपवाणीगुणानां\nविदितविविधदोषोद्देशलेशान्तराणाम् ।\nइदमतिशयसूक्ष्मैर्वृत्तचर्चाविचारै-\nरभिहितमभिगम्यं योगितुल्याशयानाम् ॥",
+     "iti paricitanānārūpavāṇīguṇānāṃ\nviditavividhadoṣoddeśaleśāntarāṇām /\nidamatiśayasūkṣmairvṛttacarcāvicārai-\nrabhihitamabhigamyaṃ yogitulyāśayānām //",
+     "",
+     ""
+    ],
+    [
+     "2.46-c",
+     "इति श्रीप्रकाशेन्द्रात्मजव्यासदासापरनामश्रीक्षेमेन्द्रविरचिते सुवृत्ततिलके\nगुणदोषदर्शनं नाम द्वितीयो विन्यासः ।",
+     "iti śrīprakāśendrātmajavyāsadāsāparanāmaśrīkṣemendraviracite suvṛttatilake\nguṇadoṣadarśanaṃ nāma dvitīyo vinyāsaḥ /",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Vinyasa 3 · Vrittaviniyoga — Proper Employment of Metres",
+   "hi": "विन्यास ३ · वृत्तविनियोग — वृत्तों का उचित प्रयोग",
+   "dev": "वृत्तविनियोगो नाम तृतीयो विन्यासः",
+   "sumEn": "English summary — Vrittaviniyoga, the proper employment of metres (karikas 3.1–3.40). A composition shines when faultless, guna-endowed metres are set in their proper places like pearls (3.1). Sarasvata expansion is fourfold — shastra, kavya, shastra-kavya and kavya-shastra (3.2–3.5), with Vagbhata's verse as example. Shastra should use clear Anushtubh; kavya should choose metres by rasa and description; very long metres are not needed in shastra-kavya, and in kavya-shastra metres depend on rasa (3.6–3.8). Puranic, instruction-led works should use Anushtubh throughout (3.9). Then the proper places are shown: Anushtubh at a sarga's opening, in story expansion and in shama-upadesha; Upajati for the heroine's form and for spring; Rathoddhata for moonrise and like vibhavas; Vamshastha for policy; Vasantatilaka for mixed vira and raudra; Malini at a sarga's end; Shikharini for a fitting conclusion; Harini for audarya and propriety; Prithvi for reproach, anger and rebuke; Mandakranta for rainy-season separation; Shardulavikridita for praise of royal valour; Sragdhara for swift wind and the like; Dodhaka, Totaka and Narkuta for muktaka verses (3.16–3.23). Unmentioned metres serve variety alone, and a poet should display the metre in which practice has made him fluent (3.24–3.28). Famous affinities follow — Abhinanda with Anushtubh, Panini with Upajati, Bharavi with Vamshastha, Ratnakara with Vasantatilaka, Bhavabhuti with Shikharini, Kalidasa with Mandakranta, Rajashekhara with Shardulavikridita (3.29–3.35). Gems and metres alike gain lustre by right placement; the rule is guidance, not an absolute command; and the final verse names the reign of King Ananta (3.36–3.40). Meaning is given by this section summary only.",
+   "sumHi": "हिन्दी सार — वृत्तविनियोग, वृत्तों का उचित प्रयोग (कारिका ३.१–३.४०)। प्रबन्ध तभी शोभता है जब निर्दोष, गुणयुक्त वृत्त मोतियों की तरह यथास्थान रखे जाएँ (३.१)। सारस्वत प्रसार चार प्रकार का है — शास्त्र, काव्य, शास्त्रकाव्य और काव्यशास्त्र (३.२–३.५), वाग्भट के श्लोक के उदाहरण सहित। शास्त्र में प्रसन्नार्थ अनुष्टुप् होना चाहिए; काव्य में रस और वर्णन के अनुसार वृत्त चुनना चाहिए; शास्त्रकाव्य में अतिदीर्घ वृत्तों का प्रयोजन नहीं, और काव्यशास्त्र में वृत्त रस के अधीन हैं (३.६–३.८)। पुराण-प्रतिबिम्ब, उपदेशप्रधान ग्रन्थों में सर्वत्र अनुष्टुप् ही रखना चाहिए (३.९)। फिर उचित स्थान बताए गए हैं: सर्गारम्भ, कथाविस्तार और शमोपदेश में अनुष्टुप्; नायिका-रूप और वसन्त में उपजाति; चन्द्रोदय आदि विभावों में रथोद्धता; नीति में वंशस्थ; वीर-रौद्र के संकर में वसन्ततिलक; सर्गान्त में मालिनी; उपपन्न परिच्छेद में शिखरिणी; औदार्य-औचित्य में हरिणी; साक्षेप-क्रोध-धिक्कार में पृथ्वी; प्रावृट्-प्रवास में मन्दाक्रान्ता; नृप-शौर्यस्तव में शार्दूलविक्रीडित; सावेग पवन आदि के वर्णन में स्रग्धरा; मुक्तक श्लोकों में दोधक, तोटक, नर्कुट (३.१६–३.२३)। अनुक्त वृत्त केवल वैचित्र्य के लिए हैं, और कवि को वही वृत्त प्रदर्शित करना चाहिए जिसमें अभ्यास से प्रगल्भता आ गई हो (३.२४–३.२८)। फिर प्रसिद्ध वृत्त-स्नेह हैं — अभिनन्द का अनुष्टुप्, पाणिनि की उपजाति, भारवि का वंशस्थ, रत्नाकर का वसन्ततिलक, भवभूति की शिखरिणी, कालिदास की मन्दाक्रान्ता, राजशेखर का शार्दूलविक्रीडित (३.२९–३.३५)। रत्न और वृत्त दोनों यथास्थान निवेश से ही अधिक रुचिर होते हैं; यह नियम मार्गदर्शन है, अटल आदेश नहीं; और अन्तिम श्लोक राजा अनन्त के राज्य का उल्लेख करता है (३.३६–३.४०)। अर्थ केवल इस खण्ड-सार द्वारा दिया गया है।",
+   "mantras": [
+    [
+     "3.1",
+     "प्रबन्धः सुतरां भाति यथास्थानं विवेचकः (निवेशितैः) ।\nनिर्दोषैर्गुणसंयुक्तैः सुवृत्तैर्मौक्तिकैरिव ॥",
+     "prabandhaḥ sutarāṃ bhāti yathāsthānaṃ vivecakaḥ (niveśitaiḥ) /\nnirdoṣairguṇasaṃyuktaiḥ suvṛttairmauktikairiva //",
+     "",
+     ""
+    ],
+    [
+     "3.2",
+     "शास्त्रं काव्यं शास्त्रकाव्यं काव्यशास्त्रं च भेदतः ।\nचतुष्प्रकारः प्रसरः सतां सारस्वतो मतः ॥",
+     "śāstraṃ kāvyaṃ śāstrakāvyaṃ kāvyaśāstraṃ ca bhedataḥ /\ncatuṣprakāraḥ prasaraḥ satāṃ sārasvato mataḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.3",
+     "शास्त्रं काव्यविदः प्राहुः सर्वकाव्याङ्गलक्षणम् ।\nकाव्यं विशिष्टशब्दार्थसाहित्यं सदलङ्कृति ॥",
+     "śāstraṃ kāvyavidaḥ prāhuḥ sarvakāvyāṅgalakṣaṇam /\nkāvyaṃ viśiṣṭaśabdārthasāhityaṃ sadalaṅkṛti //",
+     "",
+     ""
+    ],
+    [
+     "3.4",
+     "शास्त्रकाव्यं चतुर्वर्गप्रायं सर्वोपदेशकृत् ।\nभट्टिभौमककाव्यादि काव्यशास्त्रं प्रचक्षते ॥",
+     "śāstrakāvyaṃ caturvargaprāyaṃ sarvopadeśakṛt /\nbhaṭṭibhaumakakāvyādi kāvyaśāstraṃ pracakṣate //",
+     "",
+     ""
+    ],
+    [
+     "3.5",
+     "तत्र केवलशास्त्रेऽपि केचित्काव्यं प्रयुञ्जते ।\nतिक्तौषधरसोद्वेगे गुडलेशमिवोपरि ॥",
+     "tatra kevalaśāstre'pi kecitkāvyaṃ prayuñjate /\ntiktauṣadharasodvege guḍaleśamivopari //",
+     "",
+     ""
+    ],
+    [
+     "3.5-e1",
+     "यथा वैद्यके वाग्भटस्य—\n'मधु मुखमिव सोत्पलं प्रियायाः कलरसना परिवादिनी प्रियेव ।\nकुसुमचयमनोहरा च शय्या किसलयिनी लतिकेव पुष्पिताग्रा ॥'",
+     "yathā vaidyake vāgbhaṭasya—\n'madhu mukhamiva sotpalaṃ priyāyāḥ kalarasanā parivādinī priyeva /\nkusumacayamanoharā ca śayyā kisalayinī latikeva puṣpitāgrā //'",
+     "",
+     ""
+    ],
+    [
+     "3.6",
+     "शास्त्रं कुर्यात्प्रयत्नेन प्रसन्नार्थमनुष्टुभा ।\nयेन सर्वोपकाराय याति सुस्पष्टसेतुताम् ॥",
+     "śāstraṃ kuryātprayatnena prasannārthamanuṣṭubhā /\nyena sarvopakārāya yāti suspaṣṭasetutām //",
+     "",
+     ""
+    ],
+    [
+     "3.7",
+     "काव्ये रसानुसारेण वर्णनानुगुणेन च ।\nकुर्वीत सर्ववृत्तानां विनियोगं विभागवित् ॥",
+     "kāvye rasānusāreṇa varṇanānuguṇena ca /\nkurvīta sarvavṛttānāṃ viniyogaṃ vibhāgavit //",
+     "",
+     ""
+    ],
+    [
+     "3.8",
+     "शास्त्रकाव्येऽतिदीर्घाणां वृत्तानां न प्रयोजनम् ।\nकाव्यशास्त्रेऽपि वृत्तानि रसायत्तानि काव्यवित् ॥",
+     "śāstrakāvye'tidīrghāṇāṃ vṛttānāṃ na prayojanam /\nkāvyaśāstre'pi vṛttāni rasāyattāni kāvyavit //",
+     "",
+     ""
+    ],
+    [
+     "3.9",
+     "पुराणप्रतिबिम्बेषु प्रसन्नोपायवर्त्मसु ।\nउपदेशप्रधानेषु कुर्यात्सर्वेष्वनुष्टुभम् ॥",
+     "purāṇapratibimbeṣu prasannopāyavartmasu /\nupadeśapradhāneṣu kuryātsarveṣvanuṣṭubham //",
+     "",
+     ""
+    ],
+    [
+     "3.10",
+     "नानावृत्तविशेषास्तु कवेः शस्तस्य शासनात् ।\nयान्ति प्रभोरिवात्यन्तमयोग्या अपि योग्यताम् ॥",
+     "nānāvṛttaviśeṣāstu kaveḥ śastasya śāsanāt /\nyānti prabhorivātyantamayogyā api yogyatām //",
+     "",
+     ""
+    ],
+    [
+     "3.11",
+     "उग्रगोग्रहसङ्ग्रामे तत्कालसदृशोपमाः ।\nदृष्टास्त एव वैराटेस्त एवाश्वाः किरीटिनः ॥",
+     "ugragograhasaṅgrāme tatkālasadṛśopamāḥ /\ndṛṣṭāsta eva vairāṭesta evāśvāḥ kirīṭinaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.12",
+     "तथाप्यवस्थासदृशैः साधुशब्दपदस्थिताः ।\nसुवृत्तैरेव शोभन्ते प्रबन्धाः सजना इव ॥",
+     "tathāpyavasthāsadṛśaiḥ sādhuśabdapadasthitāḥ /\nsuvṛttaireva śobhante prabandhāḥ sajanā iva //",
+     "",
+     ""
+    ],
+    [
+     "3.13",
+     "वृत्तरत्नावली कामादस्थाने विनिवेशिता ।\nकथयत्यज्ञतामेव मेखलेव गले कृता ॥",
+     "vṛttaratnāvalī kāmādasthāne viniveśitā /\nkathayatyajñatāmeva mekhaleva gale kṛtā //",
+     "",
+     ""
+    ],
+    [
+     "3.14",
+     "नहि नाम नवोन्मेषिकुचायाश्चारुचक्षुषः ।\nचिरत्यक्तस्मराचारे जराजीर्णकचे रुचिः॥",
+     "nahi nāma navonmeṣikucāyāścārucakṣuṣaḥ /\nciratyaktasmarācāre jarājīrṇakace ruciḥ//",
+     "",
+     ""
+    ],
+    [
+     "3.15",
+     "तस्मादत्र यथास्थाने विनियोगाय संगतिः ।\nउदाहरणदिङ्मात्रैर्दर्शिताभिमता सताम् ॥",
+     "tasmādatra yathāsthāne viniyogāya saṃgatiḥ /\nudāharaṇadiṅmātrairdarśitābhimatā satām //",
+     "",
+     ""
+    ],
+    [
+     "3.16",
+     "आरम्भे सर्गबन्धस्य कथाविस्तरसंग्रहे ।\nशमोपदेशवृत्तान्ते सन्तः शंसन्त्यनुष्टुभम् ॥",
+     "ārambhe sargabandhasya kathāvistarasaṃgrahe /\nśamopadeśavṛttānte santaḥ śaṃsantyanuṣṭubham //",
+     "",
+     ""
+    ],
+    [
+     "3.16-e1",
+     "आरम्भे यथा भर्तृमेण्ठस्य—\n'आसीदैत्यो हयग्रीवः सुहृद्वेश्मसु यस्य ताः ।\nप्रथयन्ति बलं बाह्वोः सितच्छत्रस्मिताः श्रियः ॥'",
+     "ārambhe yathā bhartṛmeṇṭhasya—\n'āsīdaityo hayagrīvaḥ suhṛdveśmasu yasya tāḥ /\nprathayanti balaṃ bāhvoḥ sitacchatrasmitāḥ śriyaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.16-e2",
+     "कथाप्रसङ्गे यथाभिनन्दस्य—\n'तस्यां निजभुजोद्योगविजितारातिमण्डलः ।\nआखण्डल इव श्रीमान्राजा शूद्रक इत्यभूत् ॥'",
+     "kathāprasaṅge yathābhinandasya—\n'tasyāṃ nijabhujodyogavijitārātimaṇḍalaḥ /\nākhaṇḍala iva śrīmānrājā śūdraka ityabhūt //'",
+     "",
+     ""
+    ],
+    [
+     "3.16-e3",
+     "शमोपदेशे यथा मम—\n'पृथुशास्त्रकथाकन्थारोमन्थेन वृथैव किम् ।\nअन्वेष्टव्यं प्रयत्नेन तत्त्वज्ञैर्ज्योतिरान्तरम् ॥",
+     "śamopadeśe yathā mama—\n'pṛthuśāstrakathākanthāromanthena vṛthaiva kim /\nanveṣṭavyaṃ prayatnena tattvajñairjyotirāntaram //",
+     "",
+     ""
+    ],
+    [
+     "3.17",
+     "शृङ्गारालम्बनोदारनायिकारूपवर्णनम् ।\nवसन्तादि तदङ्गं च सच्छायमुपजातिभिः ॥",
+     "śṛṅgārālambanodāranāyikārūpavarṇanam /\nvasantādi tadaṅgaṃ ca sacchāyamupajātibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.17-e1",
+     "रूपवर्णनं यथा कालिदासस्य—\n'मध्येन सा वेदिविलग्नमध्या वलित्रयं चारु बभार बाला ।\nआरोहणार्थं नवयौवनेन कामस्य सोपानमिव प्रयुक्तम् ॥'",
+     "rūpavarṇanaṃ yathā kālidāsasya—\n'madhyena sā vedivilagnamadhyā valitrayaṃ cāru babhāra bālā /\nārohaṇārthaṃ navayauvanena kāmasya sopānamiva prayuktam //'",
+     "",
+     ""
+    ],
+    [
+     "3.17-e2",
+     "वसन्तवर्णनं यथास्यैव—\n'बालेन्दुवक्राण्यविकासभावाद्बभुः पलाशान्यतिलोहितानि ।\nसद्यो वसन्तेन समागतानां नखक्षतानीव वनस्थलीनाम् ॥'",
+     "vasantavarṇanaṃ yathāsyaiva—\n'bālenduvakrāṇyavikāsabhāvādbabhuḥ palāśānyatilohitāni /\nsadyo vasantena samāgatānāṃ nakhakṣatānīva vanasthalīnām //'",
+     "",
+     ""
+    ],
+    [
+     "3.18",
+     "रथोद्धता विभावेषु भव्या चन्द्रोदयादिषु ।\nषाड्गुण्यप्रगुणा नीतिर्वंशस्थेन विराजते ॥",
+     "rathoddhatā vibhāveṣu bhavyā candrodayādiṣu /\nṣāḍguṇyapraguṇā nītirvaṃśasthena virājate //",
+     "",
+     ""
+    ],
+    [
+     "3.18-e1",
+     "चन्द्रोदये यथास्यैव—\n'अङ्गुलीभिरिव केशसंचयं संनियम्य तिमिरं मरीचिभिः ।\nकुड्मलीकृतसरोजलोचनं चुम्बतीव रजनीमुखं शशी ॥'",
+     "candrodaye yathāsyaiva—\n'aṅgulībhiriva keśasaṃcayaṃ saṃniyamya timiraṃ marīcibhiḥ /\nkuḍmalīkṛtasarojalocanaṃ cumbatīva rajanīmukhaṃ śaśī //'",
+     "",
+     ""
+    ],
+    [
+     "3.18-e2",
+     "नीतिर्यथा भारवेः—\n\"श्रियः कुरूणामधिपस्य पालिनीं प्रजासु वृत्तिं यमयुङ्क्त वेदितुम् ।\nस वर्णिलिङ्गी विदितः समाययौ युधिष्ठिरं द्वैतवने वनेचरः ॥'",
+     "nītiryathā bhāraveḥ—\n\"śriyaḥ kurūṇāmadhipasya pālinīṃ prajāsu vṛttiṃ yamayuṅkta veditum /\nsa varṇiliṅgī viditaḥ samāyayau yudhiṣṭhiraṃ dvaitavane vanecaraḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.19",
+     "वसन्ततिलकं भाति संकरे वीररौद्रयोः ।\nकुर्यात्सर्गस्य पर्यन्ते मालिनीं द्रुततालवत् ॥",
+     "vasantatilakaṃ bhāti saṃkare vīraraudrayoḥ /\nkuryātsargasya paryante mālinīṃ drutatālavat //",
+     "",
+     ""
+    ],
+    [
+     "3.19-e1",
+     "वीररौद्रयोर्यथा रत्नाकरस्य—\n'जृम्भाविकासितमुखं नखदर्पणान्त-\nराविष्कृतप्रतिमुखं गुरुरोषगर्भम् ।\nरूपं पुनातु जनितारिचमूविमर्श-\nमुद्वृत्तदैत्यवधनिर्वहणं हरेर्वः ॥'",
+     "vīraraudrayoryathā ratnākarasya—\n'jṛmbhāvikāsitamukhaṃ nakhadarpaṇānta-\nrāviṣkṛtapratimukhaṃ gururoṣagarbham /\nrūpaṃ punātu janitāricamūvimarśa-\nmudvṛttadaityavadhanirvahaṇaṃ harervaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.19-e2",
+     "सर्गान्ते यथा कालिदासस्य—\n'अवचितबलिपुष्पा वेदिसंमार्गदक्षा\nनियमविधिजलानां बर्हिषां चोपनेत्री ।\nगिरिशमुपचचार प्रत्यहं सा सुकेशी\nनियमितपरिखेदा तच्छिरश्चन्द्रपादैः ॥'",
+     "sargānte yathā kālidāsasya—\n'avacitabalipuṣpā vedisaṃmārgadakṣā\nniyamavidhijalānāṃ barhiṣāṃ copanetrī /\ngiriśamupacacāra pratyahaṃ sā sukeśī\nniyamitaparikhedā tacchiraścandrapādaiḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.20",
+     "उपपन्नपरिच्छेदकाले शिखरिणी मता ।\nऔदार्यरुचिरौचित्यविचारे हरिणी वरा ॥",
+     "upapannaparicchedakāle śikhariṇī matā /\naudāryaruciraucityavicāre hariṇī varā //",
+     "",
+     ""
+    ],
+    [
+     "3.20-e1",
+     "उपपन्नपरिच्छेदे यथा भर्तृहरेः—\n'भवन्तो वेदान्तप्रणिहितधियामत्र गुरवो\nविचित्रालापानां वयमपि कवीनामनुचराः ।\nतथाप्येवं ब्रूमो नहि परहितात्पुण्यमपरं\nन चास्मिन्संसारे कुवलयदृशो रम्यमपरम् ॥'",
+     "upapannaparicchede yathā bhartṛhareḥ—\n'bhavanto vedāntapraṇihitadhiyāmatra guravo\nvicitrālāpānāṃ vayamapi kavīnāmanucarāḥ /\ntathāpyevaṃ brūmo nahi parahitātpuṇyamaparaṃ\nna cāsminsaṃsāre kuvalayadṛśo ramyamaparam //'",
+     "",
+     ""
+    ],
+    [
+     "3.20-e2",
+     "औदार्येऽप्यस्यैव—\n'विपुलहृदयैरन्यैः कैश्चिज्जगज्जनितं पुरा\nविधृतमपरैर्दत्तं चान्यैर्विजित्य तृणं यथा ।\nइह हि भुवनान्यन्ये धीराश्चतुर्दश भुञ्जते\nकतिपयपुरस्वाम्ये पुंसां क एष मदज्वरः ॥'",
+     "audārye'pyasyaiva—\n'vipulahṛdayairanyaiḥ kaiścijjagajjanitaṃ purā\nvidhṛtamaparairdattaṃ cānyairvijitya tṛṇaṃ yathā /\niha hi bhuvanānyanye dhīrāścaturdaśa bhuñjate\nkatipayapurasvāmye puṃsāṃ ka eṣa madajvaraḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.21",
+     "साक्षेपक्रोधधिक्कारे परं पृथ्वी भरक्षमा ।\nप्रावृट्प्रवासव्यसने मन्दाक्रान्ता विराजते ॥",
+     "sākṣepakrodhadhikkāre paraṃ pṛthvī bharakṣamā /\nprāvṛṭpravāsavyasane mandākrāntā virājate //",
+     "",
+     ""
+    ],
+    [
+     "3.21-e1",
+     "साक्षेपे यथा यशोवर्मणः—\n'स यस्य दशकंधरं कृतवतोऽपि कक्षान्तरे\nगतः स्फुटमवन्ध्यतामधिपयोधि सांध्यो विधिः ।\nतदात्मज इहाङ्गदः प्रहित एष सौमित्रिणा\nक्व स क्व स दशाननो ननु निवेद्यतां राक्षसः ॥'",
+     "sākṣepe yathā yaśovarmaṇaḥ—\n'sa yasya daśakaṃdharaṃ kṛtavato'pi kakṣāntare\ngataḥ sphuṭamavandhyatāmadhipayodhi sāṃdhyo vidhiḥ /\ntadātmaja ihāṅgadaḥ prahita eṣa saumitriṇā\nkva sa kva sa daśānano nanu nivedyatāṃ rākṣasaḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.21-e2",
+     "प्रावृट्प्रवासे यथा कालिदासस्य—\n'तस्मिन्नद्रौ कतिचिदबलाविप्रयुक्तः स कामी\nनीत्वा मासान्कनकवलयभ्रंशरिक्तप्रकोष्ठः ।\nआषाढस्य प्रथमदिवसे मेघमाश्लिष्टसानुं\nवप्रक्रीडापरिणतगजप्रेक्षणीयं ददर्श ॥'",
+     "prāvṛṭpravāse yathā kālidāsasya—\n'tasminnadrau katicidabalāviprayuktaḥ sa kāmī\nnītvā māsānkanakavalayabhraṃśariktaprakoṣṭhaḥ /\nāṣāḍhasya prathamadivase meghamāśliṣṭasānuṃ\nvaprakrīḍāpariṇatagajaprekṣaṇīyaṃ dadarśa //'",
+     "",
+     ""
+    ],
+    [
+     "3.22",
+     "शौर्यस्तवे नृपादीनां शार्दूलक्रीडितं मतम् ।\nसावेगपवनादीनां वर्णने स्रग्धरा मता ॥",
+     "śauryastave nṛpādīnāṃ śārdūlakrīḍitaṃ matam /\nsāvegapavanādīnāṃ varṇane sragdharā matā //",
+     "",
+     ""
+    ],
+    [
+     "3.22-e1",
+     "शौर्यस्तवे यथा श्रीचक्रस्य—\n'नेतुं नौभिरिभा न यान्ति दृतिभिस्तार्याः कियन्तो हया-\nस्तज्जानुद्वयसेन देव पयसा सैन्यं समुत्तार्यताम् ।\nनो चेद्भङ्गभयद्रुतारिवनितानेत्रप्रणालीलुठ-\nद्वाष्पाम्भःप्लवपूरितोभयतटी द्राग्वर्त्स्यतीरावती ॥'",
+     "śauryastave yathā śrīcakrasya—\n'netuṃ naubhiribhā na yānti dṛtibhistāryāḥ kiyanto hayā-\nstajjānudvayasena deva payasā sainyaṃ samuttāryatām /\nno cedbhaṅgabhayadrutārivanitānetrapraṇālīluṭha-\ndvāṣpāmbhaḥplavapūritobhayataṭī drāgvartsyatīrāvatī //'",
+     "",
+     ""
+    ],
+    [
+     "3.22-e2",
+     "सावेगपवने यथा मम पवनपञ्चाशिकायाम्—\nप्रेङ्खच्छङ्खाभिघातस्फुटदखिलचलच्छुक्तिनिर्मुक्तमुक्ता-\nमुक्तव्यक्ताट्टहासाः स्मरनृपसकलद्वीपसंचारचाराः ।\nसर्पत्कर्पूरपूरप्रवणकरचिता दिग्वधूकर्णपूरा\nधावन्त्याध्मातविश्वा रतविधुतवधूबन्धवो गन्धवाहाः ॥'",
+     "sāvegapavane yathā mama pavanapañcāśikāyām—\npreṅkhacchaṅkhābhighātasphuṭadakhilacalacchuktinirmuktamuktā-\nmuktavyaktāṭṭahāsāḥ smaranṛpasakaladvīpasaṃcāracārāḥ /\nsarpatkarpūrapūrapravaṇakaracitā digvadhūkarṇapūrā\ndhāvantyādhmātaviśvā ratavidhutavadhūbandhavo gandhavāhāḥ //'",
+     "",
+     ""
+    ],
+    [
+     "3.23",
+     "दोधकतोटकनर्कुटयुक्तं मुक्तकमेव विराजति सूक्तम् ।\nनिर्विषयस्तु रसादिषु तेषां निर्नियमश्च सदा विनियोगः ॥",
+     "dodhakatoṭakanarkuṭayuktaṃ muktakameva virājati sūktam /\nnirviṣayastu rasādiṣu teṣāṃ nirniyamaśca sadā viniyogaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.24",
+     "शेषाणामप्यनुक्तानां वृत्तानां विषयं विना ।\nवैचित्र्यमात्रपात्राणां विनियोगो न दर्शितः ॥",
+     "śeṣāṇāmapyanuktānāṃ vṛttānāṃ viṣayaṃ vinā /\nvaicitryamātrapātrāṇāṃ viniyogo na darśitaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.25",
+     "इत्येष वश्यवचसां सर्ववृत्तप्रसङ्गिनाम् ।\nउक्तो विभागः सद्वृत्तविनिवेशे विशेषवान् ॥",
+     "ityeṣa vaśyavacasāṃ sarvavṛttaprasaṅginām /\nukto vibhāgaḥ sadvṛttaviniveśe viśeṣavān //",
+     "",
+     ""
+    ],
+    [
+     "3.26",
+     "एकस्मिन्नेव यैर्वृत्ते कृतो द्वित्रेषु वा श्रमः ।\nन नाम विनियोगार्हास्ते दरिद्रा इवोत्सवे ॥",
+     "ekasminneva yairvṛtte kṛto dvitreṣu vā śramaḥ /\nna nāma viniyogārhāste daridrā ivotsave //",
+     "",
+     ""
+    ],
+    [
+     "3.27",
+     "वृत्ते यस्य भवेद्यस्मिन्नभ्यासेन प्रगल्भता ।\nस तेनैव विशेषेण स्वसंदर्भं प्रदर्शयेत् ॥",
+     "vṛtte yasya bhavedyasminnabhyāsena pragalbhatā /\nsa tenaiva viśeṣeṇa svasaṃdarbhaṃ pradarśayet //",
+     "",
+     ""
+    ],
+    [
+     "3.28",
+     "एकवृत्तादरः प्रायः पूर्वेषामपि दृश्यते ।\nतत्रैवातिचमत्कारादन्यत्रारब्धपूरणात् ॥",
+     "ekavṛttādaraḥ prāyaḥ pūrveṣāmapi dṛśyate /\ntatraivāticamatkārādanyatrārabdhapūraṇāt //",
+     "",
+     ""
+    ],
+    [
+     "3.29",
+     "अनुष्टुप्सततासक्ता साभिनन्दस्य नन्दिनी ।\nविद्याधरस्य वदने गुलिकेव प्रभावभूः ॥",
+     "anuṣṭupsatatāsaktā sābhinandasya nandinī /\nvidyādharasya vadane gulikeva prabhāvabhūḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.30",
+     "स्पृहणीयत्वचरितं पाणिनेरुपजातिभिः ।\nचमत्कारैकसाराभिरुद्यानस्येव जातिभिः ॥",
+     "spṛhaṇīyatvacaritaṃ pāṇinerupajātibhiḥ /\ncamatkāraikasārābhirudyānasyeva jātibhiḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.31",
+     "वृत्तच्छत्रस्य सा कापि वंशस्थस्य विचित्रता ।\nप्रतिभा भारवेर्येन सच्छायेनाधिकीकृता ॥",
+     "vṛttacchatrasya sā kāpi vaṃśasthasya vicitratā /\npratibhā bhāraveryena sacchāyenādhikīkṛtā //",
+     "",
+     ""
+    ],
+    [
+     "3.32",
+     "वसन्ततिलकारूढा वाग्वल्ली गाढसङ्गिनी ।\nरत्नाकरस्योत्कलिका चकास्त्याननकानने ॥",
+     "vasantatilakārūḍhā vāgvallī gāḍhasaṅginī /\nratnākarasyotkalikā cakāstyānanakānane //",
+     "",
+     ""
+    ],
+    [
+     "3.33",
+     "भवभूतेः शिखरिणी निरर्गलतरङ्गिणी ।\nरुचिरा घनसंदर्भे या मयुरीव नृत्यति ॥",
+     "bhavabhūteḥ śikhariṇī nirargalataraṅgiṇī /\nrucirā ghanasaṃdarbhe yā mayurīva nṛtyati //",
+     "",
+     ""
+    ],
+    [
+     "3.34",
+     "सुवशा कालिदासस्य मन्दाक्रान्ता प्रवल्गति ।\nसदश्वदमकस्येव काम्बोजतुरगाङ्गना ॥",
+     "suvaśā kālidāsasya mandākrāntā pravalgati /\nsadaśvadamakasyeva kāmbojaturagāṅganā //",
+     "",
+     ""
+    ],
+    [
+     "3.35",
+     "शार्दूलक्रीडितैरेव प्रख्यातो राजशेखरः ।\nशिखरीव परं वक्रैः सोल्लेखैरुच्चशेखरः ॥",
+     "śārdūlakrīḍitaireva prakhyāto rājaśekharaḥ /\nśikharīva paraṃ vakraiḥ sollekhairuccaśekharaḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.36",
+     "इत्येवं पूर्वकवयः सर्ववृत्तकरा अपि ।\nअस्मिन्हार इवैकस्मिन्प्रायेणाभ्यधिकादराः ॥",
+     "ityevaṃ pūrvakavayaḥ sarvavṛttakarā api /\nasminhāra ivaikasminprāyeṇābhyadhikādarāḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.37",
+     "सुवर्णार्हप्रबन्धेषु यथास्थाननिवेशिनाम् ।\nरत्नानामिव वृत्तानां भवत्यभ्यधिका रुचिः ॥",
+     "suvarṇārhaprabandheṣu yathāsthānaniveśinām /\nratnānāmiva vṛttānāṃ bhavatyabhyadhikā ruciḥ //",
+     "",
+     ""
+    ],
+    [
+     "3.38",
+     "तस्माद्यथायं विनियोगमार्गः प्रदर्शितो वृत्तनिवेशनेषु ।\nतथैव कार्यः कविभिः कृतज्ञैरवश्यवाचां नियमस्तु नायम् ॥",
+     "tasmādyathāyaṃ viniyogamārgaḥ pradarśito vṛttaniveśaneṣu /\ntathaiva kāryaḥ kavibhiḥ kṛtajñairavaśyavācāṃ niyamastu nāyam //",
+     "",
+     ""
+    ],
+    [
+     "3.39",
+     "इत्यारुरुक्षोः प्रथमोपयुक्तं प्रवृत्तवाचश्च विवेककारि ।\nमहाकवेरप्यतिसूक्ष्मतत्त्वविचारहर्षप्रदमेतदुक्तम् ॥",
+     "ityārurukṣoḥ prathamopayuktaṃ pravṛttavācaśca vivekakāri /\nmahākaverapyatisūkṣmatattvavicāraharṣapradametaduktam //",
+     "",
+     ""
+    ],
+    [
+     "3.40",
+     "इत्यौचित्यप्रचुररचनाविश्रुतश्रव्यवृत्त-\nव्यक्तिः शक्तिप्रसृतवचसां दर्शिता संग्रहेण ।\nक्षेमेन्द्रेण प्रणयिविपदां हर्तुराश्चर्यकर्तु-\nर्भूभृद्भर्तुर्भुवनजयिनोऽनन्तराजस्य राज्ये ॥",
+     "ityaucityapracuraracanāviśrutaśravyavṛtta-\nvyaktiḥ śaktiprasṛtavacasāṃ darśitā saṃgraheṇa /\nkṣemendreṇa praṇayivipadāṃ harturāścaryakartu-\nrbhūbhṛdbharturbhuvanajayino'nantarājasya rājye //",
+     "",
+     ""
+    ],
+    [
+     "3.40-c",
+     "इति श्रीप्रकाशेन्द्रात्मजव्यासदासापरनामश्रीक्षेमेन्द्रविरचिते सुवृत्ततिलके\nवृत्तविनियोगो नाम तृतीयो विन्यासः ।",
+     "iti śrīprakāśendrātmajavyāsadāsāparanāmaśrīkṣemendraviracite suvṛttatilake\nvṛttaviniyogo nāma tṛtīyo vinyāsaḥ /",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
