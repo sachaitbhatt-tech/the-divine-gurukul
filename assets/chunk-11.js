@@ -345,7 +345,7 @@ function dgMbCoverHTML(b){
   +coverHTML(b,esc(lang==="hi"?d.extentHi:d.extentEn))
   +bookPlateHTML(b)+"<div>"+bookBadge(b)+"</div>"+downloadPanelHTML(b)
   +"<h3>"+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+"</p>"
-  +'<p style="text-align:left"><b>'+esc(t("aboutBook"))+": </b>"+esc(L(b.about))+"</p>"
+  +granthaIntroHTML(b)
   +'<p class="note" style="text-align:left">'+esc(lang==="hi"?d.noteHi:d.noteEn)+"</p>"
   +structHTML(b)+dgMbToolsHTML()
   +'<h4 style="text-align:left;font-family:Cormorant Garamond,serif;font-size:1.5rem;margin:10px 0 4px">'

@@ -1,6 +1,89 @@
 
 
 function bk(id,cat,glyph,color,en,hi,dev,aEn,aHi,ch,full){return{id:id,cat:cat,glyph:glyph,color:color,t:{en:en,hi:hi},dev:dev,about:{en:aEn,hi:aHi},ch:ch,full:!!full}}
+/* About this grantha — original editorial introductions for the
+   ten most-read granthas (2026-12-15 content-quality stage).
+   Written for this Gurukul; no copied text. Other books keep
+   their existing about line through the same block. */
+var GRANTHA_INTROS={
+'gita':{rel:['mahabharata','up-katha','yoga-sutras'],
+en:["The Bhagavad Gita is a conversation held at the worst possible moment: two armies face each other at Kurukshetra, and the warrior Arjuna, seeing teachers and kin across the field, lays down his bow. What follows in eighteen chapters is not a lecture from a safe distance but counsel inside a crisis — what duty means when every choice wounds, how action can be done without slavery to its fruits, and how knowledge, devotion and disciplined work become one path rather than rivals.",
+"Read it slowly here, a few verses at a time. Each verse carries the Sanskrit, transliteration, and Hindi and English meaning, so the sound and the sense can be held together. Begin with chapter 2 for the teaching in seed, then read from the start; return to chapter 12 when the heart needs devotion, and chapter 18 when a decision must finally be made."],
+hi:["भगवद्गीता सबसे कठिन क्षण में हुआ संवाद है: कुरुक्षेत्र में दो सेनाएँ आमने-सामने हैं, और योद्धा अर्जुन सामने गुरुजनों और स्वजनों को देखकर धनुष रख देता है। आगे के अठारह अध्यायों में दूर से दिया उपदेश नहीं, संकट के भीतर का परामर्श है — जब हर चुनाव चोट पहुँचाए तब कर्तव्य का अर्थ क्या है, फल की दासता के बिना कर्म कैसे हो, और ज्ञान, भक्ति तथा अनुशासित कर्म प्रतिद्वंद्वी न रहकर एक ही मार्ग कैसे बनें।",
+"यहाँ इसे धीरे-धीरे, कुछ श्लोक करके पढ़ें। हर श्लोक के साथ संस्कृत, लिप्यंतरण और हिन्दी-अंग्रेज़ी अर्थ है, ताकि ध्वनि और भाव साथ रहें। पहले अध्याय 2 से शिक्षा का बीज लें, फिर आरंभ से पढ़ें; मन को भक्ति चाहिए तो अध्याय 12 पर लौटें, और जब निर्णय लेना ही हो तो अध्याय 18 पढ़ें।"],
+src:{en:"Source note: complete text, all 18 chapters. Sanskrit follows the received text; English meaning is Annie Besant's public-domain translation (1922); Hindi is a simple study meaning prepared for this Gurukul, not a scholarly translation.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, सभी 18 अध्याय। संस्कृत प्रचलित पाठ के अनुसार है; अंग्रेज़ी अर्थ एनी बेसेंट का सार्वजनिक-डोमेन अनुवाद (1922) है; हिन्दी इस गुरुकुल के लिए तैयार सरल अध्ययन-अर्थ है, विद्वत्तापूर्ण अनुवाद नहीं।"}},
+'ramayana':{rel:['mahabharata','bhagavata','gita'],
+en:["The Ramayana tells how dharma walks through a human life. Prince Rama accepts exile to keep his father's word, and the forest years that follow test every bond — husband and wife, brother and brother, king and subject, human and the beings of the wild. Sita's abduction and the war in Lanka give the epic its fire, but its enduring question is quieter: what does a person owe to truth when truth costs everything he loves?",
+"Here the complete poem stands in its seven kandas, so it can be read as a journey rather than sampled as famous episodes. Read one sarga a day and notice how often Rama chooses the harder, cleaner act. Families often read it aloud together; the Sundarkanda, Hanuman's search, is traditionally read in times of difficulty."],
+hi:["रामायण बताती है कि धर्म मनुष्य के जीवन में कैसे चलता है। राजकुमार राम पिता के वचन के लिए वनवास स्वीकार करते हैं, और आगे के वन-वर्ष हर बंधन की परीक्षा लेते हैं — पति-पत्नी, भाई-भाई, राजा-प्रजा, मनुष्य और वन के प्राणी। सीता-हरण और लंका का युद्ध महाकाव्य को अग्नि देते हैं, पर इसका स्थायी प्रश्न शांत है: जब सत्य सब कुछ छीन ले, तब मनुष्य सत्य के प्रति क्या ऋणी है?",
+"यहाँ संपूर्ण काव्य अपने सात काण्डों में है, इसलिए इसे प्रसिद्ध प्रसंगों के नमूने की तरह नहीं, एक यात्रा की तरह पढ़ा जा सकता है। रोज़ एक सर्ग पढ़ें और देखें कि राम कितनी बार कठिन, स्वच्छ कर्म चुनते हैं। परिवार प्रायः इसे साथ बैठकर पढ़ते हैं; हनुमान की खोज वाला सुन्दरकाण्ड परंपरागत रूप से कठिन समय में पढ़ा जाता है।"],
+src:{en:"Source note: complete text in 7 kandas, 645 sargas. Verse numbering follows the received Valmiki recension; meanings here are study renderings, and regional retellings may differ in detail.",hi:"स्रोत-टिप्पणी: 7 काण्ड, 645 सर्ग में संपूर्ण पाठ। श्लोक-क्रम प्रचलित वाल्मीकि पाठ के अनुसार है; यहाँ के अर्थ अध्ययन-अर्थ हैं, और क्षेत्रीय पुनर्कथाओं में विवरण भिन्न हो सकता है।"}},
+'mahabharata':{rel:['gita','ramayana','bhagavata'],
+en:["The Mahabharata is less a single story than a whole civilisation remembering itself. A family quarrel over a throne widens until it draws in kings, sages, gods and the fate of an age; around that spine the epic gathers law, statecraft, philosophy, devotion and hundreds of tales within tales. Its own famous claim is modest only in tone: what is found here may be found elsewhere, and what is not here is nowhere.",
+"No one reads it in a week, and no one needs to. Here all eighteen parvas stand complete, so a reader can follow the main line from Adi to Svargarohana, or enter through a doorway that calls — the dice game, Yaksha's questions, the Shanti Parva's long teaching on dharma. Keep a notebook; the epic rewards those who argue with it."],
+hi:["महाभारत एक कथा से अधिक, स्वयं को स्मरण करती हुई पूरी सभ्यता है। सिंहासन को लेकर पारिवारिक कलह इतना फैलता है कि उसमें राजा, ऋषि, देवता और एक युग का भाग्य खिंच आता है; उसी रीढ़ के चारों ओर महाकाव्य धर्म, राजनीति, दर्शन, भक्ति और सैकड़ों अंतर्कथाएँ समेटता है। इसका अपना प्रसिद्ध दावा केवल स्वर में विनम्र है: जो यहाँ है वह अन्यत्र मिल सकता है, जो यहाँ नहीं वह कहीं नहीं।",
+"इसे कोई एक सप्ताह में नहीं पढ़ता, और आवश्यकता भी नहीं। यहाँ सभी अठारह पर्व संपूर्ण हैं, इसलिए पाठक आदि से स्वर्गारोहण तक मुख्य धारा का अनुसरण कर सकता है, या किसी बुलाते द्वार से प्रवेश कर सकता है — द्यूत-प्रसंग, यक्ष-प्रश्न, शांतिपर्व की लंबी धर्म-शिक्षा। एक नोटबुक रखें; यह महाकाव्य उनसे संवाद करने वालों को पुरस्कृत करता है जो इससे तर्क करते हैं।"],
+src:{en:"Source note: complete text, 18 parvas and 2,315 adhyayas in the numbering used here. The epic grew over centuries and recensions differ; meanings are study renderings, not a critical-edition translation.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 18 पर्व और 2,315 अध्याय। यह महाकाव्य शताब्दियों में विकसित हुआ और पाठ-परंपराएँ भिन्न हैं; अर्थ अध्ययन-अर्थ हैं, आलोचनात्मक संस्करण का अनुवाद नहीं।"}},
+'rigveda':{rel:['yajurveda','samaveda','atharvaveda'],
+en:["The Rigveda is the oldest layer of the Vedic canon: hymns of praise and inquiry sung to dawn, fire, rivers, wind and the mystery of how anything came to be. These are not doctrines arranged in a system but voices — poets wondering aloud at a world still bright with presence. In them a reader meets both the Gayatri, India's most recited mantra, and the Nasadiya hymn, which asks whether even the gods know how creation began.",
+"Because the whole Samhita is vast, this Gurukul presents a guided selection of representative hymns with translation and explanation, honestly labelled as such. Read one hymn at sunrise if you can; the Rigveda was composed for the ear and the open sky. Let the questions stay questions — that honesty is part of its teaching."],
+hi:["ऋग्वेद वैदिक परंपरा की प्राचीनतम परत है: उषा, अग्नि, नदियों, वायु और सृष्टि के रहस्य को गाए गए स्तुति और जिज्ञासा के सूक्त। ये किसी व्यवस्था में सजे सिद्धांत नहीं, स्वर हैं — कवि उस संसार पर आश्चर्य करते हुए जो अभी उपस्थिति से दीप्त था। इनमें पाठक को गायत्री भी मिलती है, भारत का सर्वाधिक जपा जाने वाला मंत्र, और नासदीय सूक्त भी, जो पूछता है कि क्या देवता भी जानते हैं कि सृष्टि कैसे आरंभ हुई।",
+"संपूर्ण संहिता विशाल है, इसलिए यह गुरुकुल प्रतिनिधि सूक्तों का मार्गदर्शित चयन अनुवाद और व्याख्या सहित देता है, स्पष्ट रूप से ऐसा ही चिह्नित। हो सके तो सूर्योदय पर एक सूक्त पढ़ें; ऋग्वेद कान और खुले आकाश के लिए रचा गया था। प्रश्नों को प्रश्न ही रहने दें — यही ईमानदारी इसकी शिक्षा का भाग है।"],
+src:{en:"Source note: guided selection, not yet the complete Samhita of 1,028 hymns. Selected hymns follow the received text; translation and explanation are study renderings prepared for this Gurukul.",hi:"स्रोत-टिप्पणी: मार्गदर्शित चयन, अभी 1,028 सूक्तों की संपूर्ण संहिता नहीं। चुने सूक्त प्रचलित पाठ के अनुसार हैं; अनुवाद और व्याख्या इस गुरुकुल के लिए तैयार अध्ययन-अर्थ हैं।"}},
+'up-isha':{rel:['up-katha','up-mundaka','up-mandukya'],
+en:["The Isha Upanishad is only eighteen mantras, yet it opens the Upanishadic library with a complete vision: all this — whatever moves in the moving world — is enveloped by the Divine. From that seeing comes its famous ethic: enjoy through renunciation, and covet no one's wealth. The text refuses every easy half: knowledge and ignorance, action and stillness, the manifest and the unmanifest must each be understood, and neither worshipped alone.",
+"Read it as the doorway to the other Upanishads kept here. One mantra a morning, with its meaning, is enough; these verses were meant for contemplation, not speed. When the Isha's balance of world and renunciation feels clear, move to the Katha, where a boy questions Death himself, and then to the Mundaka's distinction between lower and higher knowledge."],
+hi:["ईश उपनिषद केवल अठारह मंत्रों का है, फिर भी उपनिषद-ग्रन्थागार का आरंभ एक संपूर्ण दृष्टि से करता है: यह सब — गतिमान संसार में जो कुछ चलता है — ईश्वर से व्याप्त है। उसी दर्शन से इसका प्रसिद्ध आचार निकलता है: त्यागपूर्वक भोग करो, किसी के धन का लोभ मत करो। यह पाठ हर सरल आधे सत्य को अस्वीकार करता है: विद्या और अविद्या, कर्म और स्थिरता, व्यक्त और अव्यक्त — प्रत्येक को समझना है, किसी एक की अकेले पूजा नहीं करनी।",
+"इसे यहाँ रखे अन्य उपनिषदों का द्वार मानकर पढ़ें। हर सुबह एक मंत्र, उसके अर्थ सहित, पर्याप्त है; ये श्लोक चिंतन के लिए हैं, गति के लिए नहीं। जब संसार और त्याग का ईश का संतुलन स्पष्ट लगे, तब कठ उपनिषद पर जाएँ, जहाँ एक बालक स्वयं मृत्यु से प्रश्न करता है, और फिर मुण्डक के परा-अपरा विद्या के भेद पर।"],
+src:{en:"Source note: complete text, 18 mantras, from the Shukla Yajurveda. Sanskrit follows the received text; Hindi and English meanings are simple study renderings prepared for this Gurukul.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, 18 मंत्र, शुक्ल यजुर्वेद से। संस्कृत प्रचलित पाठ के अनुसार है; हिन्दी और अंग्रेज़ी अर्थ इस गुरुकुल के लिए तैयार सरल अध्ययन-अर्थ हैं।"}},
+'yoga-sutras':{rel:['gita','hatha-pradipika','up-katha'],
+en:["Patanjali's Yoga Sutras are a map drawn in the fewest possible words. In four padas the text defines yoga as the stilling of the mind's fluctuations, then patiently shows the terrain: practice and dispassion, the eight limbs, the obstacles that every meditator meets, the powers that arise and must not be grasped, and finally kaivalya — freedom itself. Almost every later school of yoga, and much of Indian psychology, speaks in its vocabulary.",
+"Here all 196 sutras stand complete with Sanskrit, transliteration and meaning. Read one sutra a day and sit with it; a sutra is a thread meant to be held, not a paragraph to be finished. Practitioners should pair this reading with guidance from a teacher, especially where breath and meditation deepen."],
+hi:["पतंजलि के योगसूत्र न्यूनतम शब्दों में बनाया गया मानचित्र हैं। चार पादों में पाठ योग को चित्त की वृत्तियों का निरोध कहता है, फिर धैर्य से भूमि दिखाता है: अभ्यास और वैराग्य, अष्टांग, वे विघ्न जिनसे हर साधक मिलता है, वे सिद्धियाँ जो उठती हैं और जिन्हें पकड़ना नहीं चाहिए, और अंत में कैवल्य — स्वयं मुक्ति। योग की लगभग हर परवर्ती धारा, और भारतीय मनोविज्ञान का बहुत भाग, इसी की शब्दावली में बोलता है।",
+"यहाँ सभी 196 सूत्र संस्कृत, लिप्यंतरण और अर्थ सहित संपूर्ण हैं। रोज़ एक सूत्र पढ़ें और उसके साथ बैठें; सूत्र पकड़ने के लिए धागा है, समाप्त करने के लिए अनुच्छेद नहीं। साधकों को यह पठन गुरु के मार्गदर्शन के साथ जोड़ना चाहिए, विशेषकर जहाँ श्वास और ध्यान गहरे हों।"],
+src:{en:"Source note: complete text, 4 padas and 196 sutras in the 196-sutra numbering; some editions count 195. Sanskrit follows the received text; meanings are study renderings checked against public-domain translations.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, 4 पाद और 196-सूत्र क्रम में 196 सूत्र; कुछ संस्करण 195 गिनते हैं। संस्कृत प्रचलित पाठ के अनुसार है; अर्थ सार्वजनिक-डोमेन अनुवादों से जाँचे गए अध्ययन-अर्थ हैं।"}},
+'bhagavata':{rel:['ramayana','gita','vishnu-purana'],
+en:["The Bhagavata Purana is the Purana of the heart. Across twelve skandhas it tells of creation and the avatars, of kings who learned humility and devotees who wanted nothing but love — Prahlada before his father, Dhruva beneath the stars, and above all Krishna, whose childhood, friendships and counsel fill its beloved tenth skandha. Philosophy here does not argue its way in; it arrives carried by story and song.",
+"Read it in the evening, a chapter at a time, as it has been read in homes and temples for centuries. Begin with the first skandha to learn why the text was composed, then let the tenth skandha be read slowly and aloud. Those who come from the Gita will meet Krishna again — earlier, younger, and surrounded by love."],
+hi:["भागवत पुराण हृदय का पुराण है। बारह स्कंधों में यह सृष्टि और अवतारों की, विनम्रता सीखने वाले राजाओं और केवल प्रेम चाहने वाले भक्तों की कथा कहता है — पिता के सामने प्रह्लाद, तारों के नीचे ध्रुव, और सबसे बढ़कर कृष्ण, जिनका बचपन, मैत्री और परामर्श प्रिय दशम स्कंध को भरता है। दर्शन यहाँ तर्क से प्रवेश नहीं करता; वह कथा और गान के साथ आता है।",
+"इसे संध्या को, एक-एक अध्याय करके पढ़ें, जैसे शताब्दियों से घरों और मंदिरों में पढ़ा जाता रहा है। प्रथम स्कंध से आरंभ करें कि ग्रंथ क्यों रचा गया, फिर दशम स्कंध धीरे-धीरे और सस्वर पढ़ें। गीता से आने वाले कृष्ण से पुनः मिलेंगे — पहले, छोटे, और प्रेम से घिरे हुए, अपने भक्तों के बीच।"],
+src:{en:"Source note: complete text, 12 skandhas and 335 adhyayas in the numbering used here. Meanings are study renderings; the Bhagavata's commentarial tradition is vast and readings may differ.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 12 स्कंध और 335 अध्याय। अर्थ अध्ययन-अर्थ हैं; भागवत की टीका-परंपरा विशाल है और व्याख्याएँ भिन्न हो सकती हैं।"}},
+'shiva-purana':{rel:['bhagavata','devi-mahatmyam','up-mundaka'],
+en:["The Shiva Purana contemplates the still centre of things. Shiva here is ascetic and householder at once: meditating on Kailasa beyond all disturbance, yet married to Parvati, father of Ganesha and Kartikeya, and moved by the prayers of devotees. Its seven samhitas move through creation, the linga of light that Brahma and Vishnu could not measure, the goddess's tapas, and the many forms in which the formless accepts worship.",
+"Read it as a companion to practice rather than a race through mythology: one adhyaya with the morning, especially in Shravana or on Mondays, as devotees have long done. Readers drawn to meditation will find here the mythology of stillness itself; readers drawn to story will find some of the most tender household scenes in the Puranas."],
+hi:["शिव पुराण वस्तुओं के स्थिर केंद्र का चिंतन करता है। यहाँ शिव एक साथ तपस्वी और गृहस्थ हैं: कैलास पर हर विक्षोभ से परे ध्यानमग्न, फिर भी पार्वती के पति, गणेश और कार्तिकेय के पिता, और भक्तों की प्रार्थना से द्रवित। इसकी सात संहिताएँ सृष्टि, उस ज्योतिर्लिंग जिसे ब्रह्मा और विष्णु नाप नहीं सके, देवी के तप, और उन अनेक रूपों से होकर चलती हैं जिनमें निराकार पूजा स्वीकार करता है।",
+"इसे पौराणिक कथाओं की दौड़ नहीं, साधना का साथी मानकर पढ़ें: प्रातः एक अध्याय, विशेषकर श्रावण में या सोमवार को, जैसे भक्त लंबे समय से करते आए हैं। ध्यान की ओर खिंचने वालों को यहाँ स्वयं स्थिरता की कथा मिलेगी; कथा की ओर खिंचने वालों को पुराणों के सबसे कोमल गृहस्थ दृश्य मिलेंगे।"],
+src:{en:"Source note: complete text, 7 samhitas and 457 adhyayas in the numbering used here. Puranic recensions vary; meanings are study renderings prepared for this Gurukul.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 7 संहिताएँ और 457 अध्याय। पौराणिक पाठ-परंपराएँ भिन्न होती हैं; अर्थ इस गुरुकुल के लिए तैयार अध्ययन-अर्थ हैं।"}},
+'charaka':{rel:['ashtanga-hridaya','sushruta','atharvaveda'],
+en:["The Charaka Samhita is Ayurveda's foundational text on health and internal medicine, traditionally ascribed to Charaka and rooted in the teaching lineage of Atreya. Its eight sthanas range from the philosophy of life and the three doshas to diet, seasons, diagnosis, treatment and the ethics of the physician. Read historically, it shows a medicine that begins not with disease but with how a person eats, sleeps, works and thinks.",
+"This Gurukul presents the complete text for study and cultural understanding. It is traditional knowledge, not medical advice: nothing here should be used to diagnose or treat illness, and health decisions belong with qualified practitioners. Students of Ayurveda's history will value its careful reasoning; general readers may begin with the Sutra Sthana's chapters on daily and seasonal routine."],
+hi:["चरक संहिता स्वास्थ्य और कायचिकित्सा पर आयुर्वेद का मूल ग्रंथ है, परंपरागत रूप से चरक को आरोपित और आत्रेय की शिक्षा-परंपरा में स्थित। इसके आठ स्थान जीवन-दर्शन और त्रिदोष से लेकर आहार, ऋतु, निदान, चिकित्सा और वैद्य के आचार तक जाते हैं। ऐतिहासिक रूप से पढ़ने पर यह ऐसी चिकित्सा दिखाता है जो रोग से नहीं, इससे आरंभ होती है कि मनुष्य कैसे खाता, सोता, काम करता और सोचता है।",
+"यह गुरुकुल संपूर्ण पाठ अध्ययन और सांस्कृतिक समझ के लिए प्रस्तुत करता है। यह पारंपरिक ज्ञान है, चिकित्सा सलाह नहीं: यहाँ का कुछ भी रोग के निदान या उपचार के लिए प्रयोग नहीं करना चाहिए, और स्वास्थ्य-निर्णय योग्य चिकित्सकों के पास रहने चाहिए। आयुर्वेद के इतिहास के विद्यार्थी इसके सावधान तर्क को मूल्य देंगे; सामान्य पाठक सूत्रस्थान के दिनचर्या और ऋतुचर्या अध्यायों से आरंभ कर सकते हैं।"],
+src:{en:"Source note: complete text, 8 sthanas and 120 adhyayas in the numbering used here. Presented for study only, not as medical advice; meanings are study renderings.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 8 स्थान और 120 अध्याय। केवल अध्ययन हेतु प्रस्तुत, चिकित्सा सलाह नहीं; अर्थ अध्ययन-अर्थ हैं।"}},
+'manusmriti':{rel:['mahabharata','arthashastra','gita'],
+en:["The Manusmriti, or Manava Dharmashastra, is the most studied of the dharmashastras: twelve adhyayas on the sources of dharma, the stages of life, marriage and household, the king's duties, courts and punishments, inheritance and penance. Traditionally attributed to Manu and taught by Bhrigu, it was composed in the early centuries BCE/CE — the date is debated — and it shaped law and custom in India for many centuries.",
+"Read it historically and critically. Parts of it, especially its rules on caste and women, reflect the hierarchy of its age and are rightly questioned today; other parts preserve early thinking on education, kingship and justice. This Gurukul keeps the complete text available for honest study, neither hiding it nor presenting its social rules as guidance for the present."],
+hi:["मनुस्मृति, अर्थात् मानव धर्मशास्त्र, धर्मशास्त्रों में सर्वाधिक अध्ययन किया गया ग्रंथ है: धर्म के स्रोतों, जीवन के आश्रमों, विवाह और गृहस्थ, राजा के कर्तव्यों, न्यायालयों और दण्डों, उत्तराधिकार और प्रायश्चित पर बारह अध्याय। परंपरागत रूप से मनु को आरोपित और भृगु द्वारा उपदिष्ट, यह ईसा-पूर्व/ईस्वी की प्रारंभिक शताब्दियों में रचा गया — तिथि विवादित है — और शताब्दियों तक भारत में विधि और आचार को आकार देता रहा।",
+"इसे ऐतिहासिक और आलोचनात्मक दृष्टि से पढ़ें। इसके कुछ भाग, विशेषकर जाति और स्त्रियों संबंधी नियम, अपने युग की श्रेणीबद्धता को दर्शाते हैं और आज उचित रूप से प्रश्नांकित हैं; अन्य भाग शिक्षा, राजधर्म और न्याय पर प्रारंभिक चिंतन सुरक्षित रखते हैं। यह गुरुकुल संपूर्ण पाठ ईमानदार अध्ययन के लिए उपलब्ध रखता है — न इसे छिपाकर, न इसके सामाजिक नियमों को वर्तमान का मार्गदर्शन बनाकर।"],
+src:{en:"Source note: complete text, 12 adhyayas and 2,684 verses in the numbering used here. Presented for historical study; meanings are study renderings, and the text's social rules are not endorsed as present-day guidance.",hi:"स्रोत-टिप्पणी: संपूर्ण पाठ, यहाँ प्रयुक्त क्रम में 12 अध्याय और 2,684 श्लोक। ऐतिहासिक अध्ययन हेतु प्रस्तुत; अर्थ अध्ययन-अर्थ हैं, और ग्रंथ के सामाजिक नियम वर्तमान मार्गदर्शन के रूप में स्वीकृत नहीं हैं।"}}
+};
+function granthaIntroHTML(b){
+ var g=GRANTHA_INTROS[b.id];
+ if(!g)return '<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p>';
+ var hi=lang==='hi';
+ var paras=(hi?g.hi:g.en).map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
+ var rel=g.rel.map(function(id){
+   var r=BOOKS.filter(function(x){return x.id===id})[0];if(!r)return '';
+   return '<a class="giRelLink" href="/books/'+id+'" onclick="openBook(\''+id+'\');return false">'+esc(L(r.t))+' →</a>';
+ }).join('');
+ return '<section class="granthaIntro" aria-label="'+esc(t('aboutBook'))+'">'
+  +'<h4>'+esc(hi?'इस ग्रन्थ के बारे में':'About this grantha')+'</h4>'
+  +paras
+  +'<p class="giSrc">'+esc(hi?g.src.hi:g.src.en)+'</p>'
+  +(rel?'<p class="giRel"><span>'+esc(hi?'साथ पढ़ें':'Read alongside')+':</span> '+rel+'</p>':'')
+  +'</section>';
+}
+
 var GITA_SUM=[
 ['The armies gather and Arjuna, seeing his own kin across the field, collapses in grief and doubt. The whole Gita begins with an honest crisis.','सेनाएँ एकत्र होती हैं और अर्जुन अपने ही स्वजनों को देखकर शोक और संशय में डूब जाता है। गीता का आरंभ एक सच्चे संकट से होता है।'],
 ['Krishna teaches the eternal Self, steady wisdom, and karma yoga — action without attachment to fruits.','कृष्ण शाश्वत आत्मा, स्थितप्रज्ञता और कर्मयोग सिखाते हैं — फल की आसक्ति के बिना कर्म।'],
@@ -336,7 +419,7 @@ function renderGitaReader(){
  if(curPage===-1){
   main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,'18 '+t('chaptersWord')+' · '+GITA_TOTAL+' '+t('versesWord'))
   +bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'
-  +'<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p><p class="note" style="text-align:left">'+t('gitaBookNote')+'</p>'
+  +''+granthaIntroHTML(b)+'<p class="note" style="text-align:left">'+t('gitaBookNote')+'</p>'
   +gitaToolsHTML()
   +'<h4 style="text-align:left;font-family:Cormorant Garamond,serif;font-size:1.5rem;margin:10px 0 4px">'+t('allChapters')+'</h4><div class="chGridBtns">'
   +CHAPTERS.map(function(c,i){return '<button onclick="goGitaVerse('+(i+1)+',1)"><b>'+(i+1)+'</b> · '+esc(gitaChapterName(i))+'<br><small style="color:var(--muted)">'+c[2]+' · '+GITA_COUNTS[i]+' '+t('versesWord')+'</small></button>'}).join('')
@@ -429,7 +512,7 @@ function renderYogaReader(){
  if(curPage===-1){
   main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,'4 '+t('padasWord')+' · '+YOGA_TOTAL+' '+t('sutrasWord'))
   +bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'
-  +'<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p><p class="note" style="text-align:left">'+t('yogaBookNote')+'</p>'
+  +''+granthaIntroHTML(b)+'<p class="note" style="text-align:left">'+t('yogaBookNote')+'</p>'
   +yogaToolsHTML()
   +'<h4 style="text-align:left;font-family:Cormorant Garamond,serif;font-size:1.5rem;margin:10px 0 4px">'+t('allPadas')+'</h4><div class="chGridBtns">'
   +YOGA_PADAS.map(function(x,i){return '<button onclick="goYogaSutra('+(i+1)+',1)"><b>'+(i+1)+'</b> · '+esc(yogaPadaName(i))+'<br><small style="color:var(--muted)">'+x.dev+' · '+YOGA_COUNTS[i]+' '+t('sutrasWord')+'</small></button>'}).join('')
@@ -521,7 +604,7 @@ function renderHathaReader(){
  if(curPage===-1){
   main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,'4 '+t('upadeshasWord')+' · '+HATHA_TOTAL+' '+t('versesWord'))
   +bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'
-  +'<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p><p class="note" style="text-align:left">'+t('hathaBookNote')+'</p>'
+  +''+granthaIntroHTML(b)+'<p class="note" style="text-align:left">'+t('hathaBookNote')+'</p>'
   +'<p class="note" style="text-align:left"><b>'+t('hathaSafetyTitle')+'</b> '+t('hathaSafety')+'</p>'
   +hathaToolsHTML()
   +'<h4 style="text-align:left;font-family:Cormorant Garamond,serif;font-size:1.5rem;margin:10px 0 4px">'+t('allUpadeshas')+'</h4><div class="chGridBtns">'
@@ -612,7 +695,7 @@ function renderBrahmaReader(){
  if(curPage===-1){
   main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,'16 '+t('padasWord')+' · '+BRAHMA_TOTAL+' '+t('sutrasWord'))
   +bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'
-  +'<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p><p class="note" style="text-align:left">'+t('brahmaBookNote')+'</p>'
+  +''+granthaIntroHTML(b)+'<p class="note" style="text-align:left">'+t('brahmaBookNote')+'</p>'
   +brahmaToolsHTML()
   +'<h4 style="text-align:left;font-family:Cormorant Garamond,serif;font-size:1.5rem;margin:10px 0 4px">'+t('allBrahmaPadas')+'</h4><div class="chGridBtns">'
   +BRAHMA_PADAS.map(function(x,i){return '<button onclick="goBrahmaSutra('+i+',1)"><b>'+(Math.floor(i/4)+1)+'.'+(i%4+1)+'</b> · '+esc(brahmaPadaName(i))+'<br><small style="color:var(--muted)">'+x.dev+' · '+BRAHMA_COUNTS[i]+' '+t('sutrasWord')+'</small></button>'}).join('')
@@ -806,7 +889,7 @@ function renderAshtaReader(){
  if(curPage===-1){
   main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,'32 '+t('padasWord')+' · '+ASHTA_TOTAL.toLocaleString('en-IN')+' '+t('sutrasWord'))
   +bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'
-  +'<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p><p class="note" style="text-align:left">'+t('ashtaBookNote')+'</p>'
+  +''+granthaIntroHTML(b)+'<p class="note" style="text-align:left">'+t('ashtaBookNote')+'</p>'
   +ashtaToolsHTML()
   +'<h4 style="text-align:left;font-family:Cormorant Garamond,serif;font-size:1.5rem;margin:10px 0 4px">'+t('allAshtaPadas')+'</h4><div class="chGridBtns">'
   +ASHTA_PADAS.map(function(x,i){return '<button onclick="goAshtaSutra('+i+',1)"><b>'+(Math.floor(i/4)+1)+'.'+(i%4+1)+'</b> · '+esc(ashtaPadaName(i))+'<br><small style="color:var(--muted)">'+x.dev+' · '+ASHTA_COUNTS[i]+' '+t('sutrasWord')+'</small></button>'}).join('')
@@ -904,7 +987,7 @@ function renderUpReader(){
  if(curPage===-1){
   main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+' · '+esc(d.veda)+'</span><div style="height:14px"></div>'+coverHTML(b,extent)
   +bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'
-  +'<p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p>'
+  +''+granthaIntroHTML(b)+''
   +(d.opening?'<div class="shantiBox"><span class="tag" style="color:var(--saffron)">'+(lang==='hi'?'शांतिपाठ':'Shanti invocation')+'</span><p class="dev">'+esc(d.opening)+'</p><p class="translit">'+esc(d.openingIast)+'</p></div>':'')
   +'<p class="note" style="text-align:left">'+esc(lang==='hi'?d.noteHi:d.noteEn)+'</p>'+structHTML(b)
   +upToolsHTML(b)
@@ -1095,7 +1178,7 @@ function renderBookReader(){
  var side='<div class="bookSide"><button class="ghost" style="margin-bottom:14px" onclick="closeBook()">'+t('backShelf')+'</button>'+coverHTML(b,n+' '+t('chaptersWord'))+downloadSideHTML(b)+'<div class="tag" style="color:var(--gold);margin:8px 2px">'+t('contents')+' · '+read+'/'+n+' '+t('readOf')+' ('+pct+'%)</div><div class="progress" style="background:#ffffff22"><i style="width:'+pct+'%"></i></div><div class="tocWrap">'+toc+'</div></div>';
  var main;
  if(curPage===-1){
-  main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,n+' '+t('chaptersWord'))+bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p><p style="text-align:left"><b>'+t('aboutBook')+': </b>'+esc(L(b.about))+'</p><p class="note" style="text-align:left">'+t('curatedNote')+'</p>'+structHTML(b)+'<div class="btnRow" style="justify-content:center"><button class="cta" onclick="goPage(0)">'+t('beginReading')+'</button><button class="tab" onclick="closeBook()">'+t('backShelf')+'</button></div></div>';
+  main='<div class="pageIn coverPage"><span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span><div style="height:14px"></div>'+coverHTML(b,n+' '+t('chaptersWord'))+bookPlateHTML(b)+'<div>'+bookBadge(b)+'</div>'+downloadPanelHTML(b)+'<h3>'+esc(L(b.t))+'</h3><p class="dev" style="font-size:1.3rem;color:var(--saffron)">'+b.dev+'</p>'+granthaIntroHTML(b)+'<p class="note" style="text-align:left">'+t('curatedNote')+'</p>'+structHTML(b)+'<div class="btnRow" style="justify-content:center"><button class="cta" onclick="goPage(0)">'+t('beginReading')+'</button><button class="tab" onclick="closeBook()">'+t('backShelf')+'</button></div></div>';
  }else{
   var c=chs[curPage];
   var mainText=lang==='hi'?c[4]:c[3];var otherText=lang==='hi'?c[3]:c[4];
