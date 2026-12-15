@@ -20,9 +20,10 @@ if(typeof filteredProducts==="function"){
  };
 }
 function catCount(id){
- if(id==="all")return PRODUCTS.length;
+ var sellable=PRODUCTS.filter(function(p){return typeof dgSellable==="function"&&dgSellable(p)});
+ if(id==="all")return sellable.length;
  if(id==="wish")return Object.keys(ST.wish).length;
- return PRODUCTS.filter(function(p){return p.cat===id}).length;
+ return sellable.filter(function(p){return p.cat===id}).length;
 }
 if(typeof renderStore==="function"){
  var _renderStore=renderStore;
@@ -56,17 +57,19 @@ if(typeof renderStore==="function"){
    var defs=[["all",T("All Yoga","समस्त योग")],["mats",T("Yoga Mats","योग मैट")],
              ["clothes",T("Yoga Clothes","योग वस्त्र")],["accessories",T("Accessories","सहायक वस्तुएँ")]];
    subs.innerHTML=defs.map(function(d){
-    var n=d[0]==="all"?catCount("yoga"):PRODUCTS.filter(function(p){return p.cat==="yoga"&&yogaSubOf(p)===d[0]}).length;
+    var n=d[0]==="all"?catCount("yoga"):PRODUCTS.filter(function(p){return typeof dgSellable==="function"&&dgSellable(p)&&p.cat==="yoga"&&yogaSubOf(p)===d[0]}).length;
     return '<button type="button" role="tab" aria-selected="'+(ST.yogaSub===d[0])+'" class="dg45Sub'+(ST.yogaSub===d[0]?" on":"")+'" onclick="dg45YogaSub(\''+d[0]+'\')">'+esc(d[1])+' <span class="dg45Count">('+n+')</span></button>';
    }).join("");
    subs.hidden=false;
   }else if(subs){subs.hidden=true}
   
   var filtering=ST.cat!=="all"||!!ST.q;
+  var anySellable=PRODUCTS.some(function(p){return typeof dgSellable==="function"&&dgSellable(p)});
   var deals=document.getElementById("storeDeals");
   var dealsHead=document.querySelector("#store .st-dealsHead");
-  if(deals)deals.style.display=filtering?"none":"";
-  if(dealsHead)dealsHead.style.display=filtering?"none":"";
+  if(deals)deals.style.display=(filtering||!anySellable)?"none":"";
+  if(dealsHead)dealsHead.style.display=(filtering||!anySellable)?"none":"";
+  var subsEl=document.getElementById("dg45Subs");if(subsEl&&!anySellable)subsEl.hidden=true;
   
   var grid=document.getElementById("storeGrid");
   if(grid){
@@ -74,11 +77,12 @@ if(typeof renderStore==="function"){
    if(!line){line=document.createElement("div");line.id="dg45Results";line.className="dg45Results";
     grid.parentNode.insertBefore(line,grid);}
    var n=filteredProducts().length;
+   line.style.display=anySellable?"":"none";
    var catObj=ST_CATS.filter(function(c){return c.id===ST.cat})[0];
    line.innerHTML="<span><b>"+n+"</b> "+esc(T(n===1?"product":"products","वस्तुएँ"))+
     (catObj&&ST.cat!=="all"?" · "+esc(su(catObj)):"")+
     (ST.cat==="yoga"&&ST.yogaSub!=="all"?" · "+esc(ST.yogaSub==="mats"?T("Yoga Mats","योग मैट"):ST.yogaSub==="clothes"?T("Yoga Clothes","योग वस्त्र"):T("Accessories","सहायक वस्तुएँ")):"")+
-    (ST.q?" · “"+esc(ST.q)+"”":"")+" · "+esc(T("sample prices","नमूना मूल्य"))+"</span>"+
+    (ST.q?" · “"+esc(ST.q)+"”":"")+" · "+esc(T("indicative prices — final price on partner site","सांकेतिक मूल्य — अंतिम मूल्य साझेदार साइट पर"))+"</span>"+
     (filtering?'<button type="button" onclick="clearStoreFilters()">'+esc(T("Clear filters","फ़िल्टर हटाएँ"))+"</button>":"");
   }
  };
@@ -96,8 +100,8 @@ if(typeof renderCart==="function"){
   if(!d||!cartCount())return;
   var t=cartTotals();
   var bar=document.createElement("div");bar.className="dg45CartBar";
-  bar.innerHTML='<span class="sum">'+fmtRs(t.total)+"<small>"+esc(T("Total · sample prices","कुल · नमूना मूल्य"))+"</small></span>"+
-   '<button type="button" class="st-buy" onclick="showCartList()">'+esc(T("Copy cart list","कार्ट-सूची कॉपी करें"))+"</button>";
+  bar.innerHTML='<span class="sum">'+fmtRs(t.total)+"<small>"+esc(T("Total · indicative prices","कुल · सांकेतिक मूल्य"))+"</small></span>"+
+   '<button type="button" class="st-buy" onclick="showCartList()">'+esc(T("Copy list","सूची कॉपी करें"))+"</button>";
   d.appendChild(bar);
  };
 }

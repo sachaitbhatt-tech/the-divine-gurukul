@@ -29,6 +29,10 @@
 
   /* ================= partners ================= */
   var PARTNERS = {
+    flipkart: { name: "Flipkart", url: "https://fktr.in/lme5xcx",
+      en: "Books, yoga essentials and puja items from India's large online marketplace.",
+      hi: "भारत के बड़े ऑनलाइन बाज़ार से पुस्तकें, योग आवश्यक वस्तुएँ व पूजा सामग्री।",
+      buyEn: "Buy on Flipkart ↗", buyHi: "फ्लिपकार्ट पर खरीदें ↗" },
     kerala: { name: "Kerala Ayurveda", url: "https://bitli.in/cD1T03G",
       en: "Classical Ayurvedic essentials and aushadhi preparations from a trusted Ayurveda house.",
       hi: "विश्वसनीय आयुर्वेद संस्थान से शास्त्रीय आयुर्वेदिक आवश्यक वस्तुएँ व औषधि उत्पाद।",
@@ -47,59 +51,10 @@
     return A("Affiliate disclosure: these are affiliate links — if you buy through them, The Divine Gurukul may earn a small commission at no extra cost to you. The price you pay stays the same, and ordering, payment and delivery happen on the partner's site.",
              "एफिलिएट घोषणा: ये एफिलिएट लिंक हैं — इनसे खरीदने पर द डिवाइन गुरुकुल को छोटा कमीशन मिल सकता है, आपको कोई अतिरिक्त मूल्य नहीं देना पड़ता। आपका मूल्य वही रहता है, और ऑर्डर, भुगतान व डिलीवरी साझेदार की साइट पर होती है।");
   }
-  function partnerFor(p) {
-    if (!p) return null;
-    if (p.id === "attar" || p.id === "incense-holder" || p.id === "eye-pillow") return PARTNERS.soul;
-    if (p.cat === "plants" || p.cat === "essentials") return PARTNERS.kerala;
-    if (p.cat === "puja") return PARTNERS.puja;
-    if (p.cat === "art") return { name: "Flipkart", url: FK_URL,
-      buyEn: "Buy on Flipkart ↗", buyHi: "फ्लिपकार्ट पर खरीदें ↗" };
-    return null; /* books/yoga already carry the Flipkart button (part 25) */
-  }
-  /* Real Buy buttons on every sellable product; no "not available". */
-  if (typeof productCard === "function") {
-    var _card81 = productCard;
-    window.productCard = function (p) {
-      var html = _card81(p);
-      var partner = partnerFor(p);
-      if (!partner) return html;
-      var btn = '<a class="st-buy dgPartnerBuy" href="' + partner.url
-        + '" target="_blank" rel="sponsored noopener">'
-        + escA(A(partner.buyEn, partner.buyHi)) + "</a>";
-      html = html.replace(/<button type="button" class="st-buy" onclick="sevaNotice\('store'\)">[\s\S]*?<\/button>/, btn);
-      html = html.replace(/<a class="st-buy dgFkBuy"[^>]*>[\s\S]*?<\/a>/, btn);
-      return html;
-    };
-  }
-  if (typeof openProduct === "function") {
-    var _open81 = openProduct;
-    window.openProduct = function (id, keep) {
-      _open81(id, keep);
-      try {
-        var p = (typeof prodById === "function") ? prodById(id) : null;
-        var partner = partnerFor(p);
-        var sheet = document.getElementById("stDetailSheet");
-        if (!partner || !sheet || sheet.querySelector(".dgPartnerBox")) return;
-        sheet.querySelectorAll("button.st-buy, a.st-buy").forEach(function (b) {
-          if (b.closest && b.closest(".st-related")) return;
-          var a = document.createElement("a");
-          a.className = "st-buy dgPartnerBuy";
-          a.href = partner.url; a.target = "_blank"; a.rel = "sponsored noopener";
-          a.textContent = A(partner.buyEn, partner.buyHi);
-          b.parentNode.replaceChild(a, b);
-        });
-        var box = document.createElement("div");
-        box.className = "dgPartnerBox";
-        box.innerHTML = "<p>" + escA(A(
-          "Ordering, payment and delivery happen on " + partner.name + ". Prices shown here are indicative only — please check the live price there.",
-          "ऑर्डर, भुगतान व डिलीवरी " + partner.name + " पर होती है। यहाँ के मूल्य केवल सांकेतिक हैं — वास्तविक मूल्य वहीं देखें।"))
-          + '</p><p class="dgFkDisc">' + escA(disclosure()) + "</p>";
-        var bar = sheet.querySelector(".st-stickyBar");
-        if (bar && bar.parentNode) bar.parentNode.insertBefore(box, bar);
-        else sheet.appendChild(box);
-      } catch (e) {}
-    };
-  }
+  /* Store honesty (Sachait, 2026-12-15): category-based partner guessing
+     on product cards is removed. A product shows only when genuinely
+     available with a verified product-level link (chunk-05 dgSellable),
+     and its Buy button is rendered directly from that link. */
   function partnerCard(key) {
     var x = PARTNERS[key];
     return '<article class="dgPartnerCard"><h3>' + escA(x.name) + "</h3><p>"
@@ -113,14 +68,14 @@
       sec.id = "dgPartners"; sec.className = "dgPartners";
       sec.setAttribute("role", "region");
       sec.setAttribute("aria-label", A("Trusted partners", "विश्वसनीय साझेदार"));
-      var anchor = document.getElementById("dgFkSection") || document.getElementById("storeNote");
+      var anchor = document.getElementById("storeNote");
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
       else store.appendChild(sec);
     }
     var box = document.getElementById("dgPartners");
     if (box) {
       box.innerHTML = "<h3>" + escA(A("Trusted partners", "विश्वसनीय साझेदार")) + "</h3>"
-        + '<div class="dgPartnerGrid">' + partnerCard("kerala") + partnerCard("puja") + partnerCard("soul") + "</div>"
+        + '<div class="dgPartnerGrid">' + partnerCard("flipkart") + partnerCard("kerala") + partnerCard("puja") + partnerCard("soul") + "</div>"
         + '<p class="dgFkDisc">' + escA(disclosure()) + "</p>";
     }
     var ayu = document.getElementById("ayurveda");
@@ -136,12 +91,17 @@
       abox.innerHTML = '<div class="dgPartnerGrid dgPartnerGrid1">' + partnerCard("kerala") + "</div>"
         + '<p class="dgFkDisc">' + escA(disclosure()) + "</p>";
     }
-    /* Store note: real selling routes exist now — no "no orders" wording. */
+    /* Store note: only genuinely available products are shown. */
     var note = document.getElementById("storeNote");
     if (note) {
-      note.textContent = A(
-        "Buy through our trusted partners — Flipkart, Kerala Ayurveda, Art of Puja and Soulflower. Every product carries a real Buy button that opens the partner's site in a new tab, where ordering, payment and delivery happen. Prices shown here are indicative only; please check the live price on the partner's site. We may earn a small commission at no extra cost to you.",
-        "हमारे विश्वसनीय साझेदारों से खरीदें — फ्लिपकार्ट, केरल आयुर्वेद, आर्ट ऑफ़ पूजा व सोलफ़्लावर। प्रत्येक उत्पाद पर वास्तविक खरीद बटन है जो साझेदार की साइट नए टैब में खोलता है, जहाँ ऑर्डर, भुगतान व डिलीवरी होती है। यहाँ के मूल्य केवल सांकेतिक हैं; वास्तविक मूल्य साझेदार की साइट पर देखें। आपको बिना अतिरिक्त मूल्य के हमें छोटा कमीशन मिल सकता है।");
+      var anySellable = (typeof PRODUCTS !== "undefined" && typeof dgSellable === "function")
+        ? PRODUCTS.some(dgSellable) : false;
+      note.textContent = anySellable ? A(
+        "Only genuinely available products are shown here, each with a verified link. Add items to your cart, then confirm your order on each partner's site at payment time — ordering, payment and delivery happen there. Prices here are indicative; the final price is on the partner's site. We may earn a small commission at no extra cost to you, and the price you pay stays the same.",
+        "यहाँ केवल वास्तव में उपलब्ध उत्पाद दिखाए जाते हैं, प्रत्येक सत्यापित लिंक के साथ। वस्तुएँ कार्ट में जोड़ें, फिर भुगतान के समय प्रत्येक साझेदार की साइट पर ऑर्डर की पुष्टि करें — ऑर्डर, भुगतान व डिलीवरी वहीं होती है। यहाँ के मूल्य सांकेतिक हैं; अंतिम मूल्य साझेदार की साइट पर है। आपको बिना अतिरिक्त मूल्य के हमें छोटा कमीशन मिल सकता है, और आपका मूल्य वही रहता है।")
+      : A(
+        "Only genuinely available products are shown here. Products are being added one by one with verified links; until then, shop directly with our trusted partners below. Ordering, payment and delivery happen on the partner's site — the price you pay there stays the same, and we may earn a small commission at no extra cost to you.",
+        "यहाँ केवल वास्तव में उपलब्ध उत्पाद दिखाए जाते हैं। सत्यापित लिंक के साथ उत्पाद एक-एक करके जोड़े जा रहे हैं; तब तक नीचे हमारे विश्वसनीय साझेदारों से सीधे खरीदें। ऑर्डर, भुगतान व डिलीवरी साझेदार की साइट पर होती है — वहाँ आपका मूल्य वही रहता है, और आपको बिना किसी अतिरिक्त मूल्य के हमें छोटा कमीशन मिल सकता है।");
     }
   }
   if (typeof renderStore === "function") {

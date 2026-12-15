@@ -11,8 +11,22 @@ var ST_CATS=[
  {id:'art',en:'Art & Gifts',hi:'कला व उपहार',img:'/assets/img/0980edbab66973988701.webp',g:'क'},
  {id:'wish',en:'Wishlist',hi:'पसंदीदा',img:'',g:'♥'}
 ];
-function P(id,cat,en,hi,price,mrp,rating,rc,img,glyph,dEn,dHi,vars,hlEn,hlHi,imgs){
+/* Store honesty (Sachait, 2026-12-15): a product is shown ONLY when it is
+   genuinely available with a verified product-level partner link
+   (available:true + url). All catalogue entries below are unavailable
+   until such a link is generated in Sachait's EarnKaro account and set
+   here — no sample products, prices or ratings are displayed. */
+var DG_STORE_PARTNERS={
+ flipkart:{name:'Flipkart',url:'https://fktr.in/lme5xcx'},
+ kerala:{name:'Kerala Ayurveda',url:'https://bitli.in/cD1T03G'},
+ puja:{name:'Art of Puja',url:'https://bitli.in/NPpJmj6'},
+ soul:{name:'Soulflower',url:'https://bitli.in/KVU1iOq'}
+};
+function dgPartnerName(key){return (DG_STORE_PARTNERS[key]||{}).name||key||''}
+function dgSellable(p){return !!(p&&p.available&&p.url)}
+function P(id,cat,en,hi,price,mrp,rating,rc,img,glyph,dEn,dHi,vars,hlEn,hlHi,imgs,partner,url,available){
  return{id:id,cat:cat,en:en,hi:hi,price:price,mrp:mrp,rating:rating,rc:rc,img:img,glyph:glyph,
+ partner:partner||'',url:url||'',available:available===true,
  desc:{en:dEn,hi:dHi},vars:vars,hl:{en:hlEn,hi:hlHi},imgs:(imgs||(img?[img]:[])).filter(function(v,i,a){return a.indexOf(v)===i})}}
 var SIZE=['Size','आकार','S','M','L','XL','XXL'],COL=['Colour','रंग','Ivory','Forest Green','Saffron','Maroon'];
 var PRODUCTS=[
@@ -58,27 +72,27 @@ P('rangoli-art','art','Mandala Rangoli Art — Canvas','मंडला रं�
 ];
 var ST={cat:'all',q:'',sort:'pop',price:'all',rating:0,cart:{},wish:{},later:{},detail:null,detailVar:'',detailQty:1,detailImg:0,detailView:'photo',yogaSub:'all'};
 var ST_UI={
- storeName:{en:'Gurukul Store',hi:'गुरुकुल स्टोर'},note:{en:'Sample catalogue for reading only: prices and ratings are indicative samples, with no discount claim. No orders are taken and no payment is asked for anywhere in the Gurukul — the cart is just a list for this visit.',hi:'केवल पढ़ने हेतु नमूना सूची: मूल्य व रेटिंग सांकेतिक नमूने हैं, छूट का कोई दावा नहीं। गुरुकुल में कहीं कोई ऑर्डर नहीं लिया जाता और कोई भुगतान नहीं माँगा जाता — कार्ट केवल इस यात्रा की सूची है।'},
+ storeName:{en:'Gurukul Store',hi:'गुरुकुल स्टोर'},note:{en:'Only genuinely available products are shown here. Products are being added one by one with verified links; until then, shop directly with our trusted partners below. Ordering, payment and delivery happen on the partner\'s site — the price you pay there stays the same, and we may earn a small commission at no extra cost to you.',hi:'यहाँ केवल वास्तव में उपलब्ध उत्पाद दिखाए जाते हैं। सत्यापित लिंक के साथ उत्पाद एक-एक करके जोड़े जा रहे हैं; तब तक नीचे हमारे विश्वसनीय साझेदारों से सीधे खरीदें। ऑर्डर, भुगतान व डिलीवरी साझेदार की साइट पर होती है — वहाँ आपका मूल्य वही रहता है, और आपको बिना किसी अतिरिक्त मूल्य के हमें छोटा कमीशन मिल सकता है।'},
  search:{en:'Search books, plants, yoga mats, clothes…',hi:'पुस्तकें, पौधे, योग मैट, कपड़े खोजें…'},
- cart:{en:'Cart',hi:'कार्ट'},deals:{en:'Featured from the catalogue',hi:'सूची से चुने हुए'},
- endsIn:{en:'Sample catalogue',hi:'नमूना सूची'},sample:{en:'sample',hi:'नमूना'},
- sampleTag:{en:'Sample price',hi:'नमूना मूल्य'},
- catalogueTag:{en:'Reading catalogue listing',hi:'पठन-सूची प्रविष्टि'},
-addCart:{en:'Add to Cart',hi:'कार्ट में डालें'},buy:{en:'Buy',hi:'खरीदें'},addAndOpenCart:{en:'Add & open cart list',hi:'जोड़कर कार्ट-सूची देखें'},
+ cart:{en:'Cart',hi:'कार्ट'},deals:{en:'Available now',hi:'अभी उपलब्ध'},
+ endsIn:{en:'Verified links only',hi:'केवल सत्यापित लिंक'},sample:{en:'indicative',hi:'सांकेतिक'},
+ sampleTag:{en:'Indicative price — final price on partner site',hi:'सांकेतिक मूल्य — अंतिम मूल्य साझेदार साइट पर'},
+ catalogueTag:{en:'Available through our partner',hi:'हमारे साझेदार से उपलब्ध'},
+addCart:{en:'Add to Cart',hi:'कार्ट में डालें'},buy:{en:'Buy Now',hi:'अभी खरीदें'},viewCart:{en:'View Cart',hi:'कार्ट देखें'},addMore:{en:'Add more items',hi:'और सामान जोड़ें'},addAndOpenCart:{en:'Add & open cart list',hi:'जोड़कर कार्ट-सूची देखें'},
  added:{en:'Added to cart',hi:'कार्ट में जुड़ गया'},photoSoon:{en:'Photo coming soon',hi:'तस्वीर शीघ्र'},
  filters:{en:'Filters',hi:'फ़िल्टर'},category:{en:'Category',hi:'श्रेणी'},price:{en:'Price',hi:'मूल्य'},
  rating:{en:'Rating',hi:'रेटिंग'},andUp:{en:'& up',hi:'व अधिक'},allPrices:{en:'All prices',hi:'सभी मूल्य'},
  clear:{en:'Clear filters',hi:'फ़िल्टर साफ़ करें'},noResults:{en:'No products match. Try another search or filter.',hi:'कोई उत्पाद नहीं मिला। दूसरी खोज या फ़िल्टर आज़माएँ।'},
  highlights:{en:'Highlights',hi:'मुख्य विशेषताएँ'},specs:{en:'Specifications',hi:'विवरण'},
  qty:{en:'Quantity',hi:'मात्रा'},related:{en:'Related products',hi:'संबंधित उत्पाद'},share:{en:'Share',hi:'साझा करें'},
- copied:{en:'Copied',hi:'कॉपी हो गया'},cartListTitle:{en:'Cart list',hi:'कार्ट-सूची'},
- emptyCart:{en:'The cart list is empty. Add granth, plants or sadhana essentials from the catalogue.',hi:'कार्ट-सूची खाली है। सूची से ग्रंथ, पौधे या साधना-सामग्री जोड़ें।'},
+ copied:{en:'Copied',hi:'कॉपी हो गया'},cartListTitle:{en:'Cart',hi:'कार्ट'},
+ emptyCart:{en:'Your cart is empty. Add an available product, then confirm your order on the partner\'s site at payment time.',hi:'आपकी कार्ट खाली है। कोई उपलब्ध उत्पाद जोड़ें, फिर भुगतान के समय साझेदार की साइट पर ऑर्डर की पुष्टि करें।'},
  remove:{en:'Remove',hi:'हटाएँ'},saveLater:{en:'Save for later',hi:'बाद हेतु रखें'},
  savedLater:{en:'Saved for later',hi:'बाद हेतु रखा गया'},moveCart:{en:'Move to cart',hi:'कार्ट में लाएँ'},
  priceBreak:{en:'Price details',hi:'मूल्य विवरण'},mrpTotal:{en:'Total MRP',hi:'कुल MRP'},
  discount:{en:'Discount',hi:'छूट'},subtotal:{en:'Subtotal',hi:'उप-योग'},free:{en:'FREE',hi:'मुफ़्त'},total:{en:'Total',hi:'कुल'},
  copyList:{en:'Copy cart list',hi:'कार्ट-सूची कॉपी करें'},
- copyListNote:{en:'This copies the cart list as text so it can be kept for this visit. Prices shown are samples.',hi:'इससे कार्ट-सूची टेक्स्ट के रूप में कॉपी होती है ताकि इस यात्रा हेतु रखी जा सके। दिखाए मूल्य नमूना हैं।'},
+ copyListNote:{en:'This copies the list as text so you can find each item on the partner\'s site. Prices are indicative; the final price is on the partner\'s site.',hi:'इससे सूची टेक्स्ट के रूप में कॉपी होती है ताकि साझेदार की साइट पर प्रत्येक वस्तु मिल सके। मूल्य सांकेतिक हैं; अंतिम मूल्य साझेदार की साइट पर है।'},
  copyListBtn:{en:'Copy list',hi:'सूची कॉपी करें'},
  sortPop:{en:'Sort: Popularity',hi:'क्रम: लोकप्रियता'},sortLow:{en:'Price: Low to High',hi:'मूल्य: कम से अधिक'},
  sortHigh:{en:'Price: High to Low',hi:'मूल्य: अधिक से कम'},sortRating:{en:'Rating: High to Low',hi:'रेटिंग: अधिक से कम'},
@@ -102,6 +116,17 @@ function offPct(p){return Math.round((1-p.price/p.mrp)*100)}
 function stars(r){var f=Math.round(r),s='';for(var i=1;i<=5;i++)s+=(i<=f?'★':'☆');return s}
 function prodById(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
 function toast(msg){var t=document.getElementById('stToast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
+/* Flipkart/Amazon-style flow (Sachait, 2026-12-15): Buy Now goes straight
+   to the partner page where the real purchase happens; Add to Cart shows
+   View Cart / Add more items; cart Buy confirms on the partner site. */
+function dgHideCartToast(){var t=document.getElementById('stToast');if(t){t.classList.remove('show');clearTimeout(t._h)}}
+function dgCartToast(p){var t=document.getElementById('stToast');if(!t)return;
+ t.innerHTML='<span class="dgCartToastMsg">✓ '+esc(stT('added'))+': '+esc(lang==='hi'?p.hi:p.en)+' · '+esc(stT('cart'))+' ('+cartCount()+')</span>'
+ +'<span class="dgCartToastBtns"><button type="button" class="dgViewCartBtn" onclick="dgViewCartFromToast()">'+esc(stT('viewCart'))+'</button>'
+ +'<button type="button" class="dgAddMoreBtn" onclick="dgAddMoreFromToast()">'+esc(stT('addMore'))+'</button></span>';
+ t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(dgHideCartToast,8000)}
+function dgViewCartFromToast(){dgHideCartToast();closeDetail();openCart()}
+function dgAddMoreFromToast(){dgHideCartToast();closeDetail();var el=document.getElementById('store');if(el)el.scrollIntoView({behavior:'smooth'})}
 function downloadText(name,text){var b=new Blob([text],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
 function copyText(text,msg){function done(){toast(msg||stT('copied'))}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
@@ -118,18 +143,18 @@ function productCard(p){
  +'<button type="button" class="ph" onclick="openProduct(\''+p.id+'\')" aria-label="'+esc(p.en)+'">'+stPhoto(p)+'</button>'
  +'<div class="st-body"><button type="button" class="st-title" onclick="openProduct(\''+p.id+'\')">'+esc(lang==='hi'?p.hi:p.en)+'</button>'
  +'<span class="st-hi">'+esc(lang==='hi'?p.en:p.hi)+'</span>'
- +'<span class="dg45Badges"><span class="dg45Badge">'+stT('sample')+' '+(lang==='hi'?'मूल्य':'price')+'</span>'
+ +'<span class="dg45Badges"><span class="dg45Badge">'+esc(dgPartnerName(p.partner))+'</span>'
  +(p.cat==='essentials'?'<span class="dg45Badge warn">'+(lang==='hi'?'सुरक्षा लेबल · चिकित्सा दावा नहीं':'Safety labelling · no medical claims')+'</span>':'')
  +(p.cat==='plants'?'<span class="dg45Badge">'+(lang==='hi'?'जीवित पौधा':'Living plant')+'</span>':'')
  +(p.cat==='books'?'<span class="dg45Badge">'+(lang==='hi'?'मुद्रित ग्रन्थ':'Printed granth')+'</span>':'')+'</span>'
- +'<span class="st-stars" aria-label="'+p.rating+' / 5">'+stars(p.rating)+' <b>'+p.rating+'</b> <span class="rc">('+p.rc.toLocaleString('en-IN')+' · '+stT('sample')+')</span></span>'
  +'<span class="st-priceRow"><span class="st-price">'+fmtRs(p.price)+'</span><span class="st-del">'+stT('sampleTag')+'</span></span>'
  +'<span class="st-hi">'+stT('catalogueTag')+'</span>'
  +'<span class="st-actions"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',\'\',1)">'+stT('addCart')+'</button>'
- +'<button type="button" class="st-buy" onclick="sevaNotice(\'store\')">'+stT('buy')+'</button></span></div></article>';
+ +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></span></div></article>';
 }
 function filteredProducts(){
  var list=PRODUCTS.filter(function(p){
+  if(!dgSellable(p))return false;
   if(ST.cat==='wish'&&!ST.wish[p.id])return false;
   if(ST.cat!=='all'&&ST.cat!=='wish'&&p.cat!==ST.cat)return false;
   if(ST.q){var q=ST.q.toLowerCase();if((p.en+' '+p.hi+' '+p.desc.en+' '+p.desc.hi+' '+p.cat).toLowerCase().indexOf(q)<0)return false}
@@ -155,7 +180,7 @@ function renderStore(){
   return '<button type="button" role="tab" aria-selected="'+(ST.cat===c.id)+'" class="st-cat'+(ST.cat===c.id?' on':'')+'" onclick="setStoreCat(\''+c.id+'\')">'
   +(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':'<span class="g" aria-hidden="true">'+c.g+'</span>')
   +'<small>'+esc(su(c))+'</small></button>'}).join('');
- var deals=PRODUCTS.slice().sort(function(a,b){return b.rc-a.rc}).slice(0,10);
+ var deals=PRODUCTS.filter(dgSellable).slice().sort(function(a,b){return b.rc-a.rc}).slice(0,10);
  document.getElementById('storeDeals').innerHTML=deals.map(productCard).join('');
  var f=document.getElementById('storeFilters');
  var priceOpts=[['all',stT('allPrices')],['0-299',fmtPriceRange(0,299)],['300-699',fmtPriceRange(300,699)],['700-1199',fmtPriceRange(700,1199)],['1200-99999',fmtPriceMin(1200)]];
@@ -166,7 +191,12 @@ function renderStore(){
   +'<p><button type="button" class="st-linkBtn" onclick="clearStoreFilters()">'+stT('clear')+'</button></p>';
  var list=filteredProducts();
  document.getElementById('storeGrid').innerHTML=list.map(productCard).join('');
- var empty=document.getElementById('storeEmpty');empty.hidden=list.length>0;empty.textContent=stT('noResults');
+ var anySellable=PRODUCTS.some(dgSellable);
+ ['storeCats','storeFilters'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=anySellable?'':'none'});
+ var dealsHead=document.querySelector('.st-dealsHead');if(dealsHead)dealsHead.style.display=anySellable?'':'none';
+ var dealsRail=document.getElementById('storeDeals');if(dealsRail)dealsRail.style.display=anySellable?'':'none';
+ var grid=document.getElementById('storeGrid');if(grid)grid.style.display=anySellable?'':'none';
+ var empty=document.getElementById('storeEmpty');empty.hidden=!anySellable||list.length>0;empty.textContent=stT('noResults');
  updateCartBadge();tickDealTimer();
 }
 function setStoreCat(c){ST.cat=c;renderStore()}
@@ -174,21 +204,22 @@ function setStorePrice(v){ST.price=v;renderStore()}
 function setStoreRating(r){ST.rating=r;renderStore()}
 function clearStoreFilters(){ST.cat='all';ST.q='';ST.price='all';ST.rating=0;ST.sort='pop';renderStore()}
 function tickDealTimer(){var el=document.getElementById('dealTimer');if(el)el.textContent=stT('endsIn');}
-function toggleWish(id){ST.wish[id]=!ST.wish[id];if(!ST.wish[id])delete ST.wish[id];renderStore();if(ST.detail===id)openProduct(id,true)}
+function toggleWish(id){ST.wish[id]=!ST.wish[id];if(!ST.wish[id])delete ST.wish[id];dgSaveCart();renderStore();if(ST.detail===id)openProduct(id,true)}
 function cartCount(){var n=0;for(var k in ST.cart)n+=ST.cart[k].qty;return n}
 function updateCartBadge(){var n=cartCount();
  ['storeCartBadge','bottomCartBadge'].forEach(function(id){var b=document.getElementById(id);if(b){b.textContent=n;b.hidden=n===0}})}
 function cartKey(id,variant){return id+'|'+(variant||'')}
-function addToCart(id,variant,qty){var p=prodById(id);if(!p)return;
+function addToCart(id,variant,qty){var p=prodById(id);if(!dgSellable(p))return;
  var v=variant||(p.vars?p.vars[2]:'');var k=cartKey(id,v);
- if(!ST.cart[k])ST.cart[k]={id:id,variant:v,qty:0};
- ST.cart[k].qty+=qty||1;updateCartBadge();toast(stT('added')+': '+(lang==='hi'?p.hi:p.en))}
+ if(!ST.cart[k])ST.cart[k]={id:id,variant:v,qty:0,partner:p.partner,url:p.url};
+ ST.cart[k].partner=p.partner;ST.cart[k].url=p.url;
+ ST.cart[k].qty+=qty||1;dgSaveCart();updateCartBadge();dgCartToast(p)}
 function addAndOpenCart(id){addToCart(id,'',1);openCart()}
-function openProduct(id,keep){var p=prodById(id);if(!p)return;
+function openProduct(id,keep){var p=prodById(id);if(!dgSellable(p))return;
  if(!keep||ST.detail!==id){ST.detailVar=p.vars?p.vars[2]:'';ST.detailQty=1;ST.detailImg=0;ST.detailView='photo'}
  ST.detail=id;
  var img=p.imgs[ST.detailImg]||p.img;
- var related=PRODUCTS.filter(function(x){return x.cat===p.cat&&x.id!==p.id}).slice(0,4);
+ var related=PRODUCTS.filter(function(x){return dgSellable(x)&&x.cat===p.cat&&x.id!==p.id}).slice(0,4);
  var catObj=ST_CATS.filter(function(c){return c.id===p.cat})[0];
  var html='<button class="closeX" onclick="closeDetail()" aria-label="'+stT('close')+'">✕</button>'
  +'<nav class="dg45Crumb" aria-label="Breadcrumb"><button type="button" onclick="closeDetail();document.getElementById(\'store\').scrollIntoView({behavior:\'smooth\'})">'+stT('storeName')+'</button><span aria-hidden="true">›</span><button type="button" onclick="closeDetail();setStoreCat(\''+p.cat+'\');document.getElementById(\'store\').scrollIntoView({behavior:\'smooth\'})">'+esc(su(catObj))+'</button><span aria-hidden="true">›</span><b>'+esc(lang==='hi'?p.hi:p.en)+'</b></nav>'
@@ -199,7 +230,6 @@ function openProduct(id,keep){var p=prodById(id);if(!p)return;
  +'<span class="tag">'+esc(su(catObj))+'</span>'
  +'<h3 style="font-family:Cormorant Garamond,serif;font-size:2rem;margin:6px 0">'+esc(lang==='hi'?p.hi:p.en)+'</h3>'
  +'<p class="st-hi" style="font-size:1rem">'+esc(lang==='hi'?p.en:p.hi)+'</p>'
- +'<p class="st-stars">'+stars(p.rating)+' <b>'+p.rating+'</b> <span class="rc">('+p.rc.toLocaleString('en-IN')+' '+stT('sample')+' ratings)</span></p>'
  +'<p class="st-priceRow"><span class="st-price" style="font-size:1.9rem">'+fmtRs(p.price)+'</span><span class="st-del">'+stT('sampleTag')+'</span></p>'
  +'<p>'+esc(su(p.desc))+'</p>'
  +(p.vars?'<b>'+esc(lang==='hi'?p.vars[1]:p.vars[0])+'</b><div class="st-varRow">'+p.vars.slice(2).map(function(o){return '<button type="button" class="st-var'+(ST.detailVar===o?' on':'')+'" onclick="setDetailVar(\''+esc(o)+'\')">'+esc(o)+'</button>'}).join('')+'</div>':'')
@@ -208,11 +238,11 @@ function openProduct(id,keep){var p=prodById(id);if(!p)return;
  +'<h4>'+stT('highlights')+'</h4><p>'+esc(su(p.hl))+'</p>'
  +'<h4>'+stT('specs')+'</h4><p>'+esc(su(p.desc))+'<br>'+stT('sampleTag')+': '+fmtRs(p.price)+'</p>'
  +'<div class="st-actions"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+'</button>'
- +'<button type="button" class="st-buy" onclick="sevaNotice(\'store\')">'+stT('buy')+'</button>'
+ +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a>'
  +'<button type="button" class="tab" onclick="toggleWish(\''+p.id+'\')">'+(ST.wish[p.id]?'♥':'♡')+'</button>'
  +'<button type="button" class="tab" onclick="shareProduct(\''+p.id+'\')">'+stT('share')+'</button></div>'
  +'</div></div>'
-+'<div class="st-stickyBar"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+' · '+fmtRs(p.price)+'</button><button type="button" class="st-buy" onclick="sevaNotice(\'store\')">'+stT('buy')+'</button></div>'
++'<div class="st-stickyBar"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+' · '+fmtRs(p.price)+'</button><a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></div>'
  +(related.length?'<h3 style="font-family:Cormorant Garamond,serif;font-size:1.6rem;margin:26px 0 4px">'+stT('related')+'</h3><div class="st-related">'+related.map(productCard).join('')+'</div>':'');
  document.getElementById('stDetailSheet').innerHTML=html;
  document.getElementById('stDetail').classList.add('open');
@@ -223,49 +253,90 @@ function setDetailQty(d){ST.detailQty=Math.max(1,Math.min(20,ST.detailQty+d));op
 function setDetailImg(i){ST.detailImg=i;openProduct(ST.detail,true)}
 function setDetailView(v){ST.detailView=v;openProduct(ST.detail,true)}
 function addDetailAndOpenCart(){addToCart(ST.detail,ST.detailVar,ST.detailQty);closeDetail();openCart()}
-function shareProduct(id){var p=prodById(id);shareText(p.en,p.en+' · '+p.hi+' · '+fmtRs(p.price)+' ('+stT('sample')+') — Divine Gurukul Store')}
+function shareProduct(id){var p=prodById(id);shareText(p.en,p.en+' · '+p.hi+' · '+fmtRs(p.price)+' — Divine Gurukul Store: '+p.url)}
 function closeDetail(){document.getElementById('stDetail').classList.remove('open');ST.detail=null}
-function cartTotals(){var mrp=0,sub=0;for(var k in ST.cart){var p=prodById(ST.cart[k].id);mrp+=p.mrp*ST.cart[k].qty;sub+=p.price*ST.cart[k].qty}
+/* Cart: persisted on this device; grouped by partner. At payment time
+   each group is confirmed on that partner's own site — no payment or
+   order confirmation happens on the Gurukul (ChatGPT advice, 2026-12-15). */
+var DG_CART_KEY='dgStoreCartV1';
+function dgSaveCart(){try{localStorage.setItem(DG_CART_KEY,JSON.stringify({cart:ST.cart,wish:ST.wish,later:ST.later}))}catch(e){}}
+function dgLoadCart(){try{
+ var raw=localStorage.getItem(DG_CART_KEY);if(!raw)return;
+ var data=JSON.parse(raw)||{};
+ ['cart','later'].forEach(function(bucket){
+  var src=data[bucket]||{};ST[bucket]={};
+  Object.keys(src).forEach(function(k){var line=src[k];
+   if(line&&prodById(line.id)&&line.qty>0)ST[bucket][k]={id:line.id,variant:line.variant||'',qty:Math.min(20,line.qty),partner:line.partner||'',url:line.url||''}});});
+ ST.wish={};Object.keys(data.wish||{}).forEach(function(id){if(prodById(id))ST.wish[id]=true});
+}catch(e){}}
+dgLoadCart();
+function cartTotals(){var mrp=0,sub=0;for(var k in ST.cart){var p=prodById(ST.cart[k].id);if(!p)continue;mrp+=p.mrp*ST.cart[k].qty;sub+=p.price*ST.cart[k].qty}
  return{mrp:mrp,sub:sub,discount:mrp-sub,total:sub}}
-function cartLineHTML(k,line,later){var p=prodById(line.id);
+function dgLinePartner(line){var p=prodById(line.id);return line.partner||(p?p.partner:'')||''}
+function dgLineUrl(line){var p=prodById(line.id);return line.url||(p?p.url:'')||''}
+function dgCartGroups(){var groups={},order=[];
+ Object.keys(ST.cart).forEach(function(k){var key=dgLinePartner(ST.cart[k])||'partner';
+  if(!groups[key]){groups[key]=[];order.push(key)}groups[key].push(k)});
+ return order.map(function(key){return{key:key,keys:groups[key]}})}
+function cartLineHTML(k,line,later){var p=prodById(line.id);if(!p)return '';
  return '<div class="st-line">'+(p.cat!=='books'&&p.img?'<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">':'<span class="g">'+esc(p.glyph)+'</span>')
  +'<div style="flex:1"><b>'+esc(lang==='hi'?p.hi:p.en)+'</b><br><span class="st-hi">'+esc(lang==='hi'?p.en:p.hi)+(line.variant?' · '+esc(line.variant):'')+'</span>'
  +'<br><span class="st-price" style="font-size:1.05rem">'+fmtRs(p.price*line.qty)+'</span> <span class="st-del">'+stT('sampleTag')+'</span>'
  +(later?'<br><button type="button" class="st-linkBtn" onclick="moveToCart(\''+k+'\')">'+stT('moveCart')+'</button> <button type="button" class="st-linkBtn" onclick="removeLater(\''+k+'\')">'+stT('remove')+'</button>'
  :'<br><span class="st-qty"><button type="button" onclick="changeQty(\''+k+'\',-1)" aria-label="Less">−</button><b>'+line.qty+'</b><button type="button" onclick="changeQty(\''+k+'\',1)" aria-label="More">+</button></span> '
  +'<button type="button" class="st-linkBtn" onclick="saveForLater(\''+k+'\')">'+stT('saveLater')+'</button>'
- +'<button type="button" class="st-linkBtn" onclick="removeLine(\''+k+'\')">'+stT('remove')+'</button>')
+ +'<button type="button" class="st-linkBtn" onclick="removeLine(\''+k+'\')">'+stT('remove')+'</button>'
+ +(dgLineUrl(line)?'<br><a class="st-buy dgLineBuyBtn" style="display:inline-block;margin-top:6px;padding:7px 16px" href="'+esc(dgLineUrl(line))+'" target="_blank" rel="sponsored noopener">'
+   +(lang==='hi'?dgPartnerName(dgLinePartner(line))+' पर यह खरीदें ↗':'Buy this on '+dgPartnerName(dgLinePartner(line))+' ↗')+'</a>':''))
  +'</div></div>'}
+function dgPartnerDisclosure(name){
+ return lang==='hi'
+  ? 'ऑर्डर, भुगतान व डिलीवरी '+name+' की साइट पर पुष्ट होगी। यहाँ का मूल्य सांकेतिक है; अंतिम मूल्य वहीं देखें। यह एफिलिएट लिंक है — आपको बिना किसी अतिरिक्त मूल्य के हमें छोटा कमीशन मिल सकता है, आपका मूल्य वही रहता है।'
+  : 'Your order, payment and delivery are confirmed on '+name+'. Prices here are indicative; please check the final price there. This is an affiliate link — we may earn a small commission at no extra cost to you, and the price you pay stays the same.'}
 function renderCart(){var d=document.getElementById('stCartDrawer');var keys=Object.keys(ST.cart);var laterKeys=Object.keys(ST.later);
- var t=cartTotals();
  var html='<button class="closeX" onclick="closeCart()" aria-label="'+stT('close')+'">✕</button>'
  +'<h3 style="font-family:Cormorant Garamond,serif;font-size:1.9rem;margin:4px 0 10px">🛒 '+stT('cartListTitle')+' ('+cartCount()+')</h3>';
  if(!keys.length)html+='<p>'+stT('emptyCart')+'</p>';
  else{
-  html+=keys.map(function(k){return cartLineHTML(k,ST.cart[k],false)}).join('');
-  html+='<div class="st-break"><b>'+stT('priceBreak')+' ('+stT('sample')+')</b>'
-  +'<div><span>'+stT('subtotal')+' ('+stT('sample')+')</span><span>'+fmtRs(t.sub)+'</span></div>'
-  +'<div class="tot"><span>'+stT('total')+'</span><span>'+fmtRs(t.total)+'</span></div></div>'
-  +'<button type="button" class="st-buy" style="width:100%" onclick="showCartList()">'+stT('copyList')+'</button>'
+  dgCartGroups().forEach(function(g){
+   var name=dgPartnerName(g.key);
+   var sub=g.keys.reduce(function(sum,k){var p=prodById(ST.cart[k].id);return sum+(p?p.price*ST.cart[k].qty:0)},0);
+   var urls=[];g.keys.forEach(function(k){var u=dgLineUrl(ST.cart[k]);if(u&&urls.indexOf(u)<0)urls.push(u)});
+   var href=urls.length===1?urls[0]:'';
+   html+='<div class="dgCartGroup" data-partner="'+esc(g.key)+'"><h4 style="margin:18px 0 4px">'
+    +(lang==='hi'?'यहाँ से ऑर्डर: ':'Order from: ')+esc(name)+'</h4>'
+    +g.keys.map(function(k){return cartLineHTML(k,ST.cart[k],false)}).join('')
+    +'<div class="st-break"><div class="tot"><span>'+(lang==='hi'?'उप-योग (सांकेतिक)':'Subtotal (indicative)')+'</span><span>'+fmtRs(sub)+'</span></div></div>'
+    +(href?'<a class="st-buy dgConfirmBtn" style="display:block;text-align:center;width:100%" href="'+esc(href)+'" target="_blank" rel="sponsored noopener">'
+    +(lang==='hi'?name+' पर खरीदें — ऑर्डर पुष्ट करें ↗':'Buy on '+name+' — confirm order ↗')+'</a>'
+    :'<p class="dgFkDisc">'+(lang==='hi'?'हर वस्तु के "यह खरीदें" बटन से उसी वस्तु का पृष्ठ खुलेगा — '+name+' पर फिर से खोजना नहीं पड़ेगा।':'Each item\'s "Buy this" button opens that exact product page — you will not have to search for it again on '+name+'.')+'</p>')
+    +'<p><button type="button" class="st-linkBtn" onclick="copyPartnerList(\''+esc(g.key)+'\')">'+(lang==='hi'?'इस साझेदार की सूची कॉपी करें':'Copy list for this partner')+'</button></p>'
+    +'<p class="dgFkDisc">'+esc(dgPartnerDisclosure(name))+'</p></div>';
+  });
+  html+='<p style="text-align:center;margin:16px 0 4px"><button type="button" class="st-add dgAddMoreCartBtn" style="padding:10px 22px" onclick="closeCart();dgAddMoreFromToast()">'+esc(stT('addMore'))+'</button></p>'
   +'<div id="stCartList"></div>';
  }
  if(laterKeys.length)html+='<h4 style="margin:22px 0 4px">'+stT('savedLater')+'</h4>'+laterKeys.map(function(k){return cartLineHTML(k,ST.later[k],true)}).join('');
  d.innerHTML=html;updateCartBadge();
 }
-function openCart(){renderCart();document.getElementById('stCartWrap').classList.add('open')}
+function openCart(){dgHideCartToast();renderCart();document.getElementById('stCartWrap').classList.add('open')}
 function closeCart(){document.getElementById('stCartWrap').classList.remove('open')}
-function changeQty(k,d){if(!ST.cart[k])return;ST.cart[k].qty+=d;if(ST.cart[k].qty<1)delete ST.cart[k];renderCart()}
-function removeLine(k){delete ST.cart[k];renderCart()}
-function saveForLater(k){ST.later[k]=ST.cart[k];delete ST.cart[k];renderCart();toast(stT('savedLater'))}
-function moveToCart(k){ST.cart[k]=ST.later[k];delete ST.later[k];renderCart()}
-function removeLater(k){delete ST.later[k];renderCart()}
-function cartListText(){var t=cartTotals();var lines=['Divine Gurukul — Cart list / कार्ट-सूची',''];
- Object.keys(ST.cart).forEach(function(k,i){var line=ST.cart[k],p=prodById(line.id);
-  lines.push((i+1)+'. '+p.en+' ('+p.hi+')'+(line.variant?' — '+line.variant:'')+' × '+line.qty+' = '+fmtRs(p.price*line.qty))});
- lines.push('',stT('subtotal')+': '+fmtRs(t.sub),
- stT('total')+': '+fmtRs(t.total)+' ('+stT('sample')+' prices)',
- 'Sample catalogue — prices are indicative samples. / नमूना सूची — मूल्य सांकेतिक नमूने हैं।');
+function changeQty(k,d){if(!ST.cart[k])return;ST.cart[k].qty+=d;if(ST.cart[k].qty<1)delete ST.cart[k];dgSaveCart();renderCart()}
+function removeLine(k){delete ST.cart[k];dgSaveCart();renderCart()}
+function saveForLater(k){ST.later[k]=ST.cart[k];delete ST.cart[k];dgSaveCart();renderCart();toast(stT('savedLater'))}
+function moveToCart(k){ST.cart[k]=ST.later[k];delete ST.later[k];dgSaveCart();renderCart()}
+function removeLater(k){delete ST.later[k];dgSaveCart();renderCart()}
+function cartListText(partnerKey){var lines=['Divine Gurukul — Cart / कार्ट',''];var sub=0;var i=0;
+ Object.keys(ST.cart).forEach(function(k){var line=ST.cart[k],p=prodById(line.id);if(!p)return;
+  if(partnerKey&&dgLinePartner(line)!==partnerKey)return;
+  i++;sub+=p.price*line.qty;
+  lines.push(i+'. '+p.en+' ('+p.hi+')'+(line.variant?' — '+line.variant:'')+' × '+line.qty+' = '+fmtRs(p.price*line.qty)
+   +(dgLinePartner(line)?' ['+dgPartnerName(dgLinePartner(line))+']':'')
+   +(dgLineUrl(line)?'\n   '+dgLineUrl(line):''))});
+ lines.push('',(lang==='hi'?'उप-योग (सांकेतिक): ':'Subtotal (indicative): ')+fmtRs(sub),
+ 'Order, payment and delivery are confirmed on the partner site; final price there. / ऑर्डर, भुगतान व डिलीवरी साझेदार साइट पर पुष्ट होगी; अंतिम मूल्य वहीं।');
  return lines.join('\n')}
+function copyPartnerList(key){copyText(cartListText(key),stT('copied'))}
 function showCartList(){var box=document.getElementById('stCartList');if(!box)return;
  box.innerHTML='<div class="st-note">'+stT('copyListNote')+'</div>'
  +'<textarea class="st-cartListText" id="stCartListText" readonly>'+esc(cartListText())+'</textarea>'
@@ -276,10 +347,10 @@ document.addEventListener('DOMContentLoaded',function(){
  if(search){search.addEventListener('input',function(){ST.q=search.value.trim();
    if(ST.q.length<2){sug.hidden=true;renderStore();return}
    var q=ST.q.toLowerCase();
-   var hits=PRODUCTS.filter(function(p){return (p.en+' '+p.hi).toLowerCase().indexOf(q)>=0}).slice(0,6);
+   var hits=PRODUCTS.filter(function(p){return dgSellable(p)&&(p.en+' '+p.hi).toLowerCase().indexOf(q)>=0}).slice(0,6);
    sug.innerHTML=hits.map(function(p){return '<button type="button" onclick="openProduct(\''+p.id+'\');document.getElementById(\'storeSuggest\').hidden=true">'
     +(p.cat!=='books'&&p.img?'<img loading="lazy" decoding="async" src="'+p.img+'" alt="">':'<span style="width:40px;text-align:center">'+esc(p.glyph)+'</span>')
-    +'<span>'+esc(lang==='hi'?p.hi:p.en)+'<br><small>'+esc(lang==='hi'?p.en:p.hi)+' · '+fmtRs(p.price)+' ('+stT('sample')+')</small></span></button>'}).join('');
+    +'<span>'+esc(lang==='hi'?p.hi:p.en)+'<br><small>'+esc(lang==='hi'?p.en:p.hi)+' · '+fmtRs(p.price)+' · '+esc(dgPartnerName(p.partner))+'</small></span></button>'}).join('');
    sug.hidden=!hits.length;renderStore();});
   search.addEventListener('blur',function(){setTimeout(function(){sug.hidden=true},250)});}
  var sort=document.getElementById('storeSort');
@@ -289,6 +360,7 @@ document.addEventListener('DOMContentLoaded',function(){
  var det=document.getElementById('stDetail');
  if(det)det.addEventListener('click',function(e){if(e.target===det)closeDetail()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();closeDetail()}});
+ updateCartBadge();
 });
 
 function buildCredits(){

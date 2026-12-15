@@ -499,9 +499,9 @@ function buildSearchIndex(){
    kw:p.name+" "+p.deva+" "+p.hindi+" "+p.meaning+" "+p.type+" "+p.level+" "+(p.keywords||"")+" yoga practice dhyan",
    act:function(){goHash("yoga",function(){if(window.dg68YogaJump)window.dg68YogaJump(p.id)})}});
  });
- if(typeof PRODUCTS!=="undefined")PRODUCTS.forEach(function(p){
+ if(typeof PRODUCTS!=="undefined")PRODUCTS.filter(function(p){return typeof dgSellable==="function"&&dgSellable(p)}).forEach(function(p){
    add({kind:"store",glyph:p.glyph,title:(hi()?p.hi:p.en),deva:hi()?p.en:p.hi,langs:["hi","en"],level:null,dur:null,
-   sub:T("Sample price","नमूना मूल्य")+" · "+T("Gurukul Store","गुरुकुल स्टोर"),
+   sub:(typeof dgPartnerName==="function"?dgPartnerName(p.partner):"")+" · "+T("Gurukul Store","गुरुकुल स्टोर"),
    kw:p.en+" "+p.hi+" "+(p.desc?p.desc.en+" "+p.desc.hi:"")+" store shop dukaan buy kharid",
    act:function(){goHash("store",function(){if(typeof openProduct==="function")openProduct(p.id)})}});
  });

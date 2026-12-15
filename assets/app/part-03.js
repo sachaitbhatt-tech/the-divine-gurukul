@@ -218,7 +218,7 @@ function buildIndex(){
    kw:(c.en+" "+c.hi+" "+c.cat+" course pathshala कोर्स").toLowerCase(),
    act:function(){goSection("courses");setTimeout(function(){openCourse(c.id)},reduced?0:350)}});
  });
- if(typeof PRODUCTS!=="undefined")PRODUCTS.forEach(function(p){
+ if(typeof PRODUCTS!=="undefined")PRODUCTS.filter(function(p){return typeof dgSellable==="function"&&dgSellable(p)}).forEach(function(p){
   idx.push({type:e("store"),glyph:p.glyph,title:lang==="hi"?p.hi:p.en,sub:(lang==="hi"?p.en:p.hi),
    kw:(p.en+" "+p.hi+" "+p.desc.en+" "+p.desc.hi+" store स्टोर").toLowerCase(),
    act:function(){goSection("store");setTimeout(function(){openProduct(p.id)},reduced?0:350)}});
