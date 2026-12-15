@@ -151,22 +151,22 @@
 
   /* ================= PW-style homepage ================= */
   var SLIDES = [
-    { img: "assets/media-007.webp?v=20261215b", alt: "Bhagavad Gita manuscript art",
+    { img: "assets/media-007.webp?v=20261215h", alt: "Palm-leaf manuscript library with brass lamp",
       hEn: "Read the Bhagavad Gita, verse by verse", hHi: "भगवद्गीता पढ़ें, श्लोक दर श्लोक",
       sEn: "Sanskrit, transliteration and meaning — free to read, in your language.",
       sHi: "संस्कृत, लिप्यंतरण व अर्थ — आपकी भाषा में, मुफ़्त पढ़ने हेतु।",
       bEn: "Open the Books", bHi: "किताबें खोलें", href: "#books" },
-    { img: "assets/media-002.webp?v=20261215b", alt: "A great banyan tree at dawn",
+    { img: "assets/media-002.webp?v=20261215h", alt: "Ancient gurukul temple beside a forest river at dawn",
       hEn: "Lectures that explain, in your language", hHi: "आपकी भाषा में समझाने वाले व्याख्यान",
       sEn: "Watch with clear narration, or read the transcript at your pace.",
       sHi: "स्पष्ट वाचन के साथ देखें, या अपनी गति से पढ़ें।",
       bEn: "Watch Lectures", bHi: "व्याख्यान देखें", href: "#lectures" },
-    { img: "assets/media-006.webp?v=20261215b", alt: "Excavated ruins of Nalanda University, Bihar",
+    { img: "assets/media-006.webp?v=20261215g", alt: "Excavated ruins of Nalanda University, Bihar",
       hEn: "Pathshala — learn in a proper order", hHi: "पाठशाला — सही क्रम में सीखें",
       sEn: "Annual batches, courses, live classes, study material and tests.",
       sHi: "वार्षिक बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।",
       bEn: "Enter Pathshala", bHi: "पाठशाला में प्रवेश करें", href: "#adhyayan" },
-    { img: "assets/media-005.webp?v=20261215b", alt: "A lit brass diya",
+    { img: "assets/media-005.webp?v=20261215h", alt: "Ayurvedic herb garden with brass bowls",
       hEn: "Gurukul Store — sadhana essentials", hHi: "गुरुकुल स्टोर — साधना आवश्यक वस्तुएँ",
       sEn: "Granth, aushadhi, puja and yoga essentials from trusted partners.",
       sHi: "विश्वसनीय साझेदारों से ग्रन्थ, औषधि, पूजा व योग आवश्यक वस्तुएँ।",
@@ -177,7 +177,7 @@
       + escA(A("Highlights", "मुख्य आकर्षण")) + '"><div class="dgCarTrack">'
       + SLIDES.map(function (s, i) {
           return '<article class="dgCarSlide" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + SLIDES.length + '">'
-            + '<img src="' + s.img + '" alt="' + escA(s.alt) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'
+            + '<img src="' + s.img + '" srcset="' + s.img.replace('.webp?', '-768.webp?') + ' 768w, ' + s.img + ' 1280w" sizes="100vw" alt="' + escA(s.alt) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">'
             + '<div class="dgCarIn"><h2>' + escA(A(s.hEn, s.hHi)) + "</h2><p>" + escA(A(s.sEn, s.sHi)) + "</p>"
             + '<a class="dgCarBtn" href="' + s.href + '">' + escA(A(s.bEn, s.bHi)) + " →</a></div></article>";
         }).join("")
@@ -196,7 +196,7 @@
       + "<p>" + escA(A("Vedas, Upanishads, Gita, Puranas, Ayurveda, Yoga and Sanskrit — read, listen and learn, free for every seeker.",
                        "वेद, उपनिषद, गीता, पुराण, आयुर्वेद, योग व संस्कृत — पढ़ें, सुनें व सीखें, हर साधक हेतु मुफ़्त।")) + "</p>"
       + '<a class="dgGetStarted" href="#books">' + escA(A("Get Started", "शुरू करें")) + " →</a></div>"
-      + '<img src="assets/hero.webp?v=20261215b" sizes="(max-width:760px) 100vw, 46vw" alt="'
+      + '<img src="assets/hero.webp?v=20261215h" srcset="assets/hero-768.webp?v=20261215h 768w, assets/hero.webp?v=20261215h 1280w" sizes="(max-width:760px) 100vw, 46vw" alt="'
       + escA(A("Ancient gurukul buildings beside a river in Himalayan foothills at sunrise",
                "हिमालय की तलहटी में नदी किनारे प्राचीन गुरुकुल भवन, सूर्योदय")) + '" loading="lazy" decoding="async">'
       + "</div></section>";
