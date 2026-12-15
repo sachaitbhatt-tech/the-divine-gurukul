@@ -1,0 +1,2248 @@
+{
+ "veda": "Kavya · Pingala · Chhandas, a Vedanga",
+ "extentEn": "8 adhyayas · 308 numbered sutras · 309 reader entries",
+ "extentHi": "८ अध्याय · ३०८ क्रमांकित सूत्र · ३०९ पाठक-प्रविष्टियाँ",
+ "nounEn": "sutras",
+ "nounHi": "सूत्र",
+ "nounSEn": "Sutra",
+ "nounSHi": "सूत्र",
+ "noteEn": "Complete sutra text in eight adhyayas: Paribhasha (15 sutras), the classes of Vedic metres (16), Vaidika chhandas (66), Utkriti to the laukika matra-metres (53), sama-ardhasama-vishama vritta (44), yati and the sama metres of six to twelve syllables (43 numbered sutras), the sama metres of thirteen to twenty-six syllables and dandaka (36), and the Parishishta with prastara, nashta, uddishta, sankhya and adhva (35) — 308 numbered sutras in all, with one further sutra printed in brackets in the base edition at 6.7, Hamsaruta (haṃsarutaṃ mnau gau), given the Gurukul reader reference 6.7a so that reference-jump stays unambiguous; 309 reader entries in all. Base text: the Kavyamala edition, vol. 91 (Nirnaya Sagar Press, Bombay, 1938, third edition, edited by Pandit Kedarnath of Jaipur, revised by Vidyalankar Anant Yajneshvar Shastri Dhupkar), which prints Halayudha Bhatta's Mritasanjivani commentary and Madhusudana Vidyavachaspati's Chandonirukti, as transcribed in IAST by Anandajoti Bhikkhu (Ancient Buddhist Texts, 2004, updated 2007; the edition is listed there as public domain), cross-checked against a scanned reprint of the same Kavyamala edition (its sutra index and the sutras as quoted in the commentary), against the Bibliotheca Indica edition with Halayudha's commentary (Vishvanatha Shastri, Calcutta, 1874), against the sutra-list printed in Beniram Sharma's edition for adhyayas 1 to 4.7, and for 8.20–8.35 against Amba Kulkarni's reading (Indian Journal of History of Science, 2023). Commentary, honestly: Pingala's sutras are so terse that they are traditionally read only with a commentary, above all Halayudha's Mritasanjivani (10th century CE); neither Halayudha nor Madhusudana is reproduced in this reader — what is complete here is the sutra text itself, and meaning is given by section summaries only, labelled as such; no sutra-by-sutra translation is claimed. The transcription was proofread before this book was labelled complete: clear conversion slips were corrected in the Devanagari and the IAST together — for example purva restored to pūrva (3.27, 3.38, 4.6, 4.25, 4.26, 4.37, 4.50), iyādi-pūrṇa to iyādipūraṇa (3.2), utkapāda to uktapāda (3.7), dvāvatyalpaśaḥ to dvāv apy alpaśaḥ (3.45), dvītīyah with visarga and short i (3.28), ṣad to ṣaṭ (2.6), cāgata to jāgata (3.16), tripān to tripāt (3.17), pathyādhye, ādhyardha and ādhyaṃ to pathyādye, ādyardha and ādyaṃ (4.22, 4.28, 5.28), parayutkena to parayuktena (4.46), bgau to bhgau (5.34), puṣpitagrā to puṣpitāgrā (5.41), triṃdaśad to triṃśad (5.43), rāśyunam to rāśyūnam (5.5), śālini to śālinī (6.19), yatir vac-chedaḥ to yatir vicchedaḥ (6.1), gotrāṇi with short i (3.66), the svara list at 3.64 restored to ṣaḍjarṣabha-gāndhāra-madhyama-pañcama-dhaivata-niṣādāḥ, and in the closing reckoning vasuvas to vasavas (8.23), lardhe to l ardhe (8.24), pratiloma-gaṇaṃ to pratilomaguṇaṃ (8.26), tatogyekaṃ to tato 'py ekaṃ (8.27), tad-giṇitam to tadguṇitam (8.31) and dvir-dyūnaṃ to dvir dvyūnaṃ (8.32) — and the Devanagari was generated from the cleaned IAST so the two scripts agree. Genuine or doubtful readings are kept and recorded, not silently rewritten: 3.64 gives the seven notes in full as in the Kavyamala edition, where the 1874 and Beniram editions read simply svarāḥ ṣaḍjādayaḥ; 7.13 keeps maṇiguṇanikaro, 7.24 glitī vṛttam, 5.23 pratyāpīḍo gāvādau ca, 8.22 pṛthaglā miśrāḥ, 3.57 tripādaṇiṣṭha-madhyā, 2.16 ārṣya and 4.14 svarā ardha cāryārdham as printed; and the Kavyamala numbering of the close, 8.33 ekone 'dhvā, 8.34 pare pūrṇam, 8.35 pare pūrṇam iti, is kept, where the 1874 edition ends the adhyaya at 34 sutras with pareṇa pūrṇam — editions therefore differ by a sutra or two in total count, and the 308 numbered sutras here are the Kavyamala count, stated as such. The bracketed metre headings and laghu-guru schemes in the transcription are editorial and are not printed as sutras here; hyphens mark word-division, editorial semicolons are removed, and anusvara is normalised to ṃ. This is a cleaned reading text, not a critical edition.",
+ "noteHi": "आठ अध्यायों में सम्पूर्ण सूत्र-पाठ: परिभाषा (१५ सूत्र), वैदिक छन्दों के वर्ग (१६), वैदिक छन्द (६६), उत्कृति से लौकिक मात्रा-छन्द (५३), सम-अर्धसम-विषम वृत्त (४४), यति और छह से बारह अक्षरों के सम छन्द (४३ क्रमांकित सूत्र), तेरह से छब्बीस अक्षरों के सम छन्द और दण्डक (३६), तथा प्रस्तार, नष्ट, उद्दिष्ट, संख्या और अध्वा सहित परिशिष्ट (३५) — कुल ३०८ क्रमांकित सूत्र, और आधार-संस्करण में ६.७ पर कोष्ठक में मुद्रित एक और सूत्र, हंसरुत (हंसरुतं म्नौ गौ), जिसे गुरुकुल पाठक-क्रमांक 6.7a दिया गया है ताकि सन्दर्भ-जम्प असंदिग्ध रहे; कुल ३०९ पाठक-प्रविष्टियाँ। आधार-पाठ: काव्यमाला संस्करण, खण्ड ९१ (निर्णयसागर प्रेस, बम्बई, १९३८, तृतीय संस्करण, सम्पादक पण्डित केदारनाथ, जयपुर, संशोधक विद्यालङ्कार अनन्त यज्ञेश्वर शास्त्री धुपकर), जिसमें हलायुध भट्ट की मृतसञ्जीवनी टीका और मधुसूदन विद्यावाचस्पति की छन्दोनिरुक्ति मुद्रित है, जैसा आनन्दज्योति भिक्खु ने IAST में लिप्यन्तरित किया है (Ancient Buddhist Texts, २००४, अद्यतन २००७; वहाँ यह संस्करण सार्वजनिक क्षेत्र में सूचीबद्ध है), और उसी काव्यमाला संस्करण के स्कैन किए पुनर्मुद्रण (उसकी सूत्र-अनुक्रमणिका और टीका में उद्धृत सूत्रों), हलायुध-टीका सहित Bibliotheca Indica संस्करण (विश्वनाथ शास्त्री, कलकत्ता, १८७४), अध्याय १ से ४.७ तक वेणीराम शर्मा के संस्करण में मुद्रित सूत्र-पाठ, तथा ८.२०–८.३५ के लिए अम्बा कुलकर्णी के पाठ (Indian Journal of History of Science, २०२३) से मिलान किया गया है। टीका के विषय में ईमानदारी से: पिङ्गल के सूत्र इतने संक्षिप्त हैं कि परम्परा में वे टीका के साथ ही पढ़े जाते हैं, सबसे बढ़कर हलायुध की मृतसञ्जीवनी (दसवीं शताब्दी ई.) के साथ; इस पाठक में न हलायुध हैं न मधुसूदन — यहाँ जो सम्पूर्ण है वह स्वयं सूत्र-पाठ है, और अर्थ केवल खण्ड-सारों से दिया गया है, उसी रूप में चिह्नित; सूत्र-दर-सूत्र अनुवाद का दावा नहीं है। इस ग्रन्थ को सम्पूर्ण चिह्नित करने से पहले लिप्यन्तरण का प्रूफ-पठन किया गया: स्पष्ट रूपान्तरण-त्रुटियाँ देवनागरी और IAST दोनों में एक साथ सुधारी गईं — जैसे purva के स्थान पर दीर्घ ऊ वाला pūrva (३.२७, ३.३८, ४.६, ४.२५, ४.२६, ४.३७, ४.५०), iyādi-pūrṇa के स्थान पर iyādipūraṇa (३.२), utkapāda के स्थान पर uktapāda (३.७), dvāvatyalpaśaḥ के स्थान पर dvāv apy alpaśaḥ (३.४५), विसर्ग और ह्रस्व इ सहित dvitīyaḥ (३.२८), ṣad के स्थान पर ṣaṭ (२.६), cāgata के स्थान पर jāgata (३.१६), tripān के स्थान पर tripāt (३.१७), pathyādhye, ādhyardha और ādhyaṃ के स्थान पर pathyādye, ādyardha और ādyaṃ (४.२२, ४.२८, ५.२८), parayutkena के स्थान पर parayuktena (४.४६), bgau के स्थान पर bhgau (५.३४), puṣpitagrā के स्थान पर दीर्घ आ वाला puṣpitāgrā (५.४१), triṃdaśad के स्थान पर triṃśad (५.४३), rāśyunam के स्थान पर दीर्घ ऊ वाला rāśyūnam (५.५), śālini के स्थान पर दीर्घ ई वाला śālinī (६.१९), yatir vac-chedaḥ के स्थान पर yatir vicchedaḥ (६.१), ह्रस्व इ सहित gotrāṇi (३.६६), ३.६४ की स्वर-सूची ṣaḍjarṣabha-gāndhāra-madhyama-pañcama-dhaivata-niṣādāḥ के रूप में पुनःस्थापित, और अन्तिम गणना में vasuvas के स्थान पर vasavas (८.२३), lardhe के स्थान पर l ardhe (८.२४), pratiloma-gaṇaṃ के स्थान पर pratilomaguṇaṃ (८.२६), tatogyekaṃ के स्थान पर tato 'py ekaṃ (८.२७), tad-giṇitam के स्थान पर tadguṇitam (८.३१) और dvir-dyūnaṃ के स्थान पर dvir dvyūnaṃ (८.३२) — और देवनागरी स्वच्छ IAST से बनाई गई है ताकि दोनों लिपियाँ मेल खाएँ। वास्तविक या संदिग्ध पाठ रखे गए हैं और दर्ज किए गए हैं, चुपचाप बदले नहीं गए: ३.६४ में सात स्वर काव्यमाला संस्करण के अनुसार पूर्ण दिए गए हैं, जहाँ १८७४ और वेणीराम संस्करणों में केवल svarāḥ ṣaḍjādayaḥ है; ७.१३ में maṇiguṇanikaro, ७.२४ में glitī vṛttam, ५.२३ में pratyāpīḍo gāvādau ca, ८.२२ में pṛthaglā miśrāḥ, ३.५७ में tripādaṇiṣṭha-madhyā, २.१६ में ārṣya और ४.१४ में svarā ardha cāryārdham मुद्रित रूप में रखे गए हैं; और समापन का काव्यमाला क्रमाङ्कन, ८.३३ ekone 'dhvā, ८.३४ pare pūrṇam, ८.३५ pare pūrṇam iti, रखा गया है, जहाँ १८७४ संस्करण अध्याय को pareṇa pūrṇam सहित ३४ सूत्रों पर समाप्त करता है — अतः संस्करणों की कुल संख्या में एक-दो सूत्र का अन्तर है, और यहाँ के ३०८ क्रमांकित सूत्र काव्यमाला की गणना हैं, उसी रूप में कथित। लिप्यन्तरण के कोष्ठकबद्ध छन्द-शीर्षक और लघु-गुरु विन्यास सम्पादकीय हैं और यहाँ सूत्रों के रूप में मुद्रित नहीं हैं; हाइफ़न शब्द-विभाजन दर्शाते हैं, सम्पादकीय अर्धविराम हटाए गए हैं, और अनुस्वार ṃ के रूप में सामान्यीकृत है। यह स्वच्छ पठन-पाठ है, आलोचनात्मक संस्करण नहीं।",
+ "sections": [
+  {
+   "en": "Adhyaya 1 · Paribhasha — The Ganas, Laghu and Guru",
+   "hi": "अध्याय १ · परिभाषा — गण, लघु और गुरु",
+   "dev": "परिभाषा",
+   "sumEn": "English summary — Paribhasha, the definitions (sutras 1.1–1.15). Pingala opens not with a salutation but with three heavy syllables: dhi-shri-stri is the ma-gana (1.1), and in eight sutras the eight three-syllable ganas are fixed — ma, ya, ra, sa, ta, ja, bha, na (1.1–1.8) — each shown by a word whose syllables carry the pattern. Then laghu and guru: a short syllable such as gri is laghu, marked l (1.9); at a pada's end it counts as guru, marked g (1.10); a short before a conjunct beginning with dhra and the like is guru (1.11); a two-matra syllable is guru (1.12) and counts as two in reckoning (1.13). The pair g-l, guru and laghu, is then carried through the whole shastra (1.14), and number-words are fixed by example: the Vasus are eight (1.15), the convention by which samudra will mean four, indriya five, rasa six, rishi and svara seven, vasu eight, disha ten and aditya twelve in the metre definitions that follow.",
+   "sumHi": "हिन्दी सार — परिभाषा (सूत्र १.१–१.१५)। पिङ्गल मङ्गलाचरण से नहीं, तीन गुरु अक्षरों से आरम्भ करते हैं: धी-श्री-स्त्री मगण है (१.१), और आठ सूत्रों में आठ त्र्यक्षर गण निश्चित होते हैं — म, य, र, स, त, ज, भ, न (१.१–१.८) — प्रत्येक उस शब्द से दिखाया गया है जिसके अक्षर वह विन्यास धारण करते हैं। फिर लघु-गुरु: गृ जैसा ह्रस्व अक्षर लघु है, चिह्न ल् (१.९); पादान्त में वह गुरु गिना जाता है, चिह्न ग् (१.१०); ध्र आदि संयुक्ताक्षर से पूर्व ह्रस्व गुरु होता है (१.११); द्विमात्रिक अक्षर गुरु है (१.१२) और गणना में दो गिना जाता है (१.१३)। फिर ग-ल, गुरु-लघु की यह जोड़ी पूरे शास्त्र में अनुवृत्त होती है (१.१४), और संख्या-शब्द उदाहरण से निश्चित होते हैं: वसु आठ हैं (१.१५) — वही परिपाटी जिससे आगे के वृत्त-लक्षणों में समुद्र चार, इन्द्रिय पाँच, रस छह, ऋषि और स्वर सात, वसु आठ, दिशा दस और आदित्य बारह के अर्थ में आएँगे।",
+   "mantras": [
+    [
+     "1.1",
+     "धीश्रीस्त्री म्",
+     "dhī-śrī-strī m",
+     "",
+     ""
+    ],
+    [
+     "1.2",
+     "वरा सा य्",
+     "varā sā y",
+     "",
+     ""
+    ],
+    [
+     "1.3",
+     "का गुहा र्",
+     "kā guhā r",
+     "",
+     ""
+    ],
+    [
+     "1.4",
+     "वसुधा स्",
+     "vasudhā s",
+     "",
+     ""
+    ],
+    [
+     "1.5",
+     "सा ते क्व त्",
+     "sā te kva t",
+     "",
+     ""
+    ],
+    [
+     "1.6",
+     "कदा स ज्",
+     "kadā sa j",
+     "",
+     ""
+    ],
+    [
+     "1.7",
+     "किं वद भ्",
+     "kiṃ vada bh",
+     "",
+     ""
+    ],
+    [
+     "1.8",
+     "न हस न्",
+     "na hasa n",
+     "",
+     ""
+    ],
+    [
+     "1.9",
+     "गृ ल्",
+     "gṛ l",
+     "",
+     ""
+    ],
+    [
+     "1.10",
+     "गन्ते",
+     "gante",
+     "",
+     ""
+    ],
+    [
+     "1.11",
+     "ध्रादिपरः",
+     "dhrādi-paraḥ",
+     "",
+     ""
+    ],
+    [
+     "1.12",
+     "हे",
+     "he",
+     "",
+     ""
+    ],
+    [
+     "1.13",
+     "लौ सः",
+     "lau saḥ",
+     "",
+     ""
+    ],
+    [
+     "1.14",
+     "ग्लौ",
+     "glau",
+     "",
+     ""
+    ],
+    [
+     "1.15",
+     "अष्टौ वसव इति",
+     "aṣṭau vasava iti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 2 — The Classes of Vedic Metres",
+   "hi": "अध्याय २ · वैदिक छन्दों के वर्ग",
+   "dev": "छन्दः",
+   "sumEn": "English summary — The classes of Vedic metres (sutras 2.1–2.16). Chhandas is taken up (2.1) beginning with Gayatri (2.2), and the seven prime metres are built by syllable-count in four great classes: Daivi, beginning with one syllable (2.3); Asuri, with fifteen (2.4); Prajapatya, with eight (2.5); and the Arshi metres, counted from the Yajus, Sama and Rik traditions — six, twice and thrice in the steps of the reckoning (2.6–2.10), then by fours from the Prajapatya (2.11), one by one in the remainder (2.12), the Asuri being set aside (2.13). So arise Ushnik, Anushtubh, Brihati, Pankti, Trishtubh and Jagati after Gayatri (2.14), each in three forms of its own name with a fourth, Brahmi (2.15); the Arshi class, stated before the Yajushi, closes the chapter (2.16).",
+   "sumHi": "हिन्दी सार — वैदिक छन्दों के वर्ग (सूत्र २.१–२.१६)। छन्द का आरम्भ (२.१) गायत्री से होता है (२.२), और सात प्रधान छन्द अक्षर-संख्या से चार महावर्गों में बनते हैं: दैवी, एक अक्षर से आरम्भ (२.३); आसुरी, पन्द्रह से (२.४); प्राजापत्या, आठ से (२.५); और आर्षी छन्द, यजुः, साम और ऋक् परम्पराओं की गणना से — छह, दो गुना और तीन गुना के क्रम से (२.६–२.१०), फिर प्राजापत्या से चार-चार करके (२.११), शेष में एक-एक करके (२.१२), आसुरी को छोड़कर (२.१३)। इस प्रकार गायत्री के बाद उष्णिक्, अनुष्टुप्, बृहती, पङ्क्ति, त्रिष्टुप् और जगती बनते हैं (२.१४), प्रत्येक अपने नाम के तीन रूपों और चौथे ब्राह्मी रूप के साथ (२.१५); याजुषी से पूर्व कही गई आर्षी श्रेणी अध्याय का समापन करती है (२.१६)।",
+   "mantras": [
+    [
+     "2.1",
+     "छन्दः",
+     "chandaḥ",
+     "",
+     ""
+    ],
+    [
+     "2.2",
+     "गायत्री",
+     "gāyatrī",
+     "",
+     ""
+    ],
+    [
+     "2.3",
+     "दैव्येकम्",
+     "daivyekam",
+     "",
+     ""
+    ],
+    [
+     "2.4",
+     "आसुरी पञ्चदश",
+     "āsurī pañcadaśa",
+     "",
+     ""
+    ],
+    [
+     "2.5",
+     "प्राजापत्याष्टौ",
+     "prājāpatyāṣṭau",
+     "",
+     ""
+    ],
+    [
+     "2.6",
+     "यजुषां षट्",
+     "yajuṣāṃ ṣaṭ",
+     "",
+     ""
+    ],
+    [
+     "2.7",
+     "साम्नां द्विः",
+     "sāmnāṃ dviḥ",
+     "",
+     ""
+    ],
+    [
+     "2.8",
+     "ऋचां त्रिः",
+     "ṛcāṃ triḥ",
+     "",
+     ""
+    ],
+    [
+     "2.9",
+     "द्वौ द्वौ साम्नां वर्धेत",
+     "dvau dvau sāmnāṃ vardheta",
+     "",
+     ""
+    ],
+    [
+     "2.10",
+     "त्रींस् त्रीन् ऋचाम्",
+     "trīṃs trīn ṛcām",
+     "",
+     ""
+    ],
+    [
+     "2.11",
+     "चतुरश्चतुरः प्राजापत्यायाः",
+     "caturaś-caturaḥ prājāpatyāyāḥ",
+     "",
+     ""
+    ],
+    [
+     "2.12",
+     "एकैकं शेषे",
+     "ekaikaṃ śeṣe",
+     "",
+     ""
+    ],
+    [
+     "2.13",
+     "जह्यादासुरी",
+     "jahyādāsurī",
+     "",
+     ""
+    ],
+    [
+     "2.14",
+     "तान्युष्णिगनुष्टुब्बृहतीपङ्क्तित्रिष्टुब्जगत्यः",
+     "tāny-uṣṇig-anuṣṭub-bṛhatī-paṅkti-triṣṭub-jagatyaḥ",
+     "",
+     ""
+    ],
+    [
+     "2.15",
+     "तिस्रस्तिस्रः सनाम्न्य एकैका ब्राह्म्यः",
+     "tisrastisraḥ sanāmnya ekaikā brāhmyaḥ",
+     "",
+     ""
+    ],
+    [
+     "2.16",
+     "प्राग्यजुषामार्ष्य इति",
+     "prāgyajuṣāmārṣya iti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 3 · Vaidika Chhandas — Pada, Gayatri to Jagati, Deity, Note, Colour and Gotra",
+   "hi": "अध्याय ३ · वैदिक छन्द — पाद, गायत्री से जगती, देवता, स्वर, वर्ण और गोत्र",
+   "dev": "वैदिकच्छन्दः",
+   "sumEn": "English summary — Vaidika chhandas (sutras 3.1–3.66). The pada, quarter-verse, is defined and its filling by iya and the like (3.1–3.2); the pada-lengths are given by number-words — Gayatri eight, Jagati twelve, Viraj ten, Trishtubh eleven (3.3–3.6) — and a metre may have one to four padas of the stated measure, sometimes three (3.7–3.9), with nicrit and atipadanicrit falling short (3.10–3.11). Then the Vedic forms are defined pada by pada: Nagi, Varahi, Vardhamana and Pratishtha (3.12–3.15); the two- and three-pada Viraj (3.16–3.17); Ushnik with Kakubh, Pura-ushnik and Paroshnik (3.18–3.21); Anushtubh (3.22–3.25); Brihati with Pathya, Nyankusarini, Skandhogrivi, Urobrihati, Uparishtad- and Purastad-brihati, Mahabrihati and Satobrihati, the last two on the authority of Kraushtuki, Yaska and Tandin (3.26–3.36); Pankti and its many forms, Satah-pankti to Padapankti (3.37–3.49); Jyotishmati and the jyotis forms (3.50–3.54); Shankumati, Kakudmati, Pipilikamadhya and Yavamadhya (3.55–3.58); nicrit and bhurij by one syllable less or more, virat and svarat by two (3.59–3.60). The chapter closes with the assignments that accompany the metres in Vedic use: deities Agni, Savita, Soma, Brihaspati, Mitra-Varuna, Indra and the Vishvedevas (3.63); the seven notes shadja, rishabha, gandhara, madhyama, panchama, dhaivata and nishada (3.64); the colours white, variegated, tawny, black, blue, red and fair (3.65); and the gotras Agniveshya, Kashyapa, Gautama, Angirasa, Bhargava, Kaushika and Vasishtha (3.66), doubt being settled from the beginning and by the deity (3.61–3.62).",
+   "sumHi": "हिन्दी सार — वैदिक छन्द (सूत्र ३.१–३.६६)। पाद की परिभाषा और इय आदि से उसकी पूर्ति (३.१–३.२); पाद-परिमाण संख्या-शब्दों से दिए गए हैं — गायत्री आठ, जगती बारह, विराज् दस, त्रिष्टुप् ग्यारह (३.३–३.६) — और छन्द के कथित परिमाण के एक से चार पाद हो सकते हैं, कहीं तीन (३.७–३.९), निचृत् और अतिपादनिचृत् न्यून पड़ते हैं (३.१०–३.११)। फिर वैदिक रूप पाद-दर-पाद परिभाषित हैं: नागी, वाराही, वर्धमाना और प्रतिष्ठा (३.१२–३.१५); द्विपाद् और त्रिपाद् विराज् (३.१६–३.१७); उष्णिक् ककुभ्, पुरउष्णिक् और परोष्णिक् सहित (३.१८–३.२१); अनुष्टुप् (३.२२–३.२५); बृहती पथ्या, न्यङ्कुसारिणी, स्कन्धोग्रीवी, उरोबृहती, उपरिष्टाद्- और पुरस्ताद्-बृहती, महाबृहती और सतोबृहती सहित, अन्तिम रूप क्रौष्टुकि, यास्क और ताण्डिन् के मत से (३.२६–३.३६); पङ्क्ति और उसके अनेक रूप, सतःपङ्क्ति से पदपङ्क्ति तक (३.३७–३.४९); ज्योतिष्मती और ज्योतिः-रूप (३.५०–३.५४); शङ्कुमती, ककुद्मती, पिपीलिकामध्या और यवमध्या (३.५५–३.५८); एक अक्षर न्यून-अधिक से निचृत्-भुरिज्, दो से विराट्-स्वराट् (३.५९–३.६०)। अध्याय का समापन वैदिक प्रयोग में छन्दों के साथ चलने वाले विनियोगों से होता है: देवता अग्नि, सविता, सोम, बृहस्पति, मित्र-वरुण, इन्द्र और विश्वेदेव (३.६३); सात स्वर षड्ज, ऋषभ, गान्धार, मध्यम, पञ्चम, धैवत और निषाद (३.६४); वर्ण सित, सारङ्ग, पिशङ्ग, कृष्ण, नील, लोहित और गौर (३.६५); और गोत्र आग्निवेश्य, काश्यप, गौतम, आङ्गिरस, भार्गव, कौशिक और वासिष्ठ (३.६६), सन्देह का निर्णय आदि से और देवता से होता है (३.६१–३.६२)।",
+   "mantras": [
+    [
+     "3.1",
+     "पादः",
+     "pādaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.2",
+     "इयादिपूरणः",
+     "iyādipūraṇaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.3",
+     "गायत्र्या वसवः",
+     "gāyatryā vasavaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.4",
+     "जगत्या आदित्याः",
+     "jagatyā ādityāḥ",
+     "",
+     ""
+    ],
+    [
+     "3.5",
+     "विराजो दिशः",
+     "virājo diśaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.6",
+     "त्रिष्टुभो रुद्राः",
+     "triṣṭubho rudrāḥ",
+     "",
+     ""
+    ],
+    [
+     "3.7",
+     "एकद्वित्रिचतुष्पादुक्तपादम्",
+     "eka-dvi-tri-catuṣ-pād-uktapādam",
+     "",
+     ""
+    ],
+    [
+     "3.8",
+     "आद्यं चतुष्पादृतुभिः",
+     "ādyaṃ catuṣ-pād-ṛtubhiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.9",
+     "क्वचिन्त्रिपादृषिभिः",
+     "kvacin-tri-pād-ṛṣibhiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.10",
+     "सा पादनिचृत्",
+     "sā pādanicṛt",
+     "",
+     ""
+    ],
+    [
+     "3.11",
+     "षट्कसप्तकयोर् मध्ये ऽष्टावतिपादनिचृत्",
+     "ṣaṭka-saptakayor madhye 'ṣṭāv-atipādanicṛt",
+     "",
+     ""
+    ],
+    [
+     "3.12",
+     "द्वौ नवकौ षट्कश्च नागी",
+     "dvau navakau ṣaṭ-kaś-ca nāgī",
+     "",
+     ""
+    ],
+    [
+     "3.13",
+     "विपरीता वाराही",
+     "viparītā vārāhī",
+     "",
+     ""
+    ],
+    [
+     "3.14",
+     "षट्कसप्तकाष्टकैर् वर्धमाना",
+     "ṣaṭka-saptakāṣṭakair vardhamānā",
+     "",
+     ""
+    ],
+    [
+     "3.15",
+     "विपरीता प्रतिष्ठा",
+     "viparītā pratiṣṭhā",
+     "",
+     ""
+    ],
+    [
+     "3.16",
+     "तृतीयं द्विपाज् जागतगायत्राभ्याम्",
+     "tṛtīyaṃ dvipāj jāgata-gāyatrābhyām",
+     "",
+     ""
+    ],
+    [
+     "3.17",
+     "त्रिपात् त्रैष्टुभैः",
+     "tripāt traiṣṭubhaiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.18",
+     "उष्णिग्गायत्रौ जागतश्च",
+     "uṣṇig-gāyatrau jāgataś-ca",
+     "",
+     ""
+    ],
+    [
+     "3.19",
+     "ककुम्मध्ये चेदन्त्यः",
+     "kakum-madhye ced-antyaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.20",
+     "पुरौष्णिक्पुरः",
+     "pura-uṣṇik-puraḥ",
+     "",
+     ""
+    ],
+    [
+     "3.21",
+     "परोष्णिक्परः",
+     "paroṣṇik-paraḥ",
+     "",
+     ""
+    ],
+    [
+     "3.22",
+     "चतुष्पादृषिभीः",
+     "catuṣpād-ṛṣibhīḥ",
+     "",
+     ""
+    ],
+    [
+     "3.23",
+     "अनुष्टुभ्गायत्रैः",
+     "anuṣṭubh-gāyatraiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.24",
+     "त्रिपात् क्वचिज् जागताभ्यां च",
+     "tripāt kvacij jāgatābhyāṃ ca",
+     "",
+     ""
+    ],
+    [
+     "3.25",
+     "मध्ये ऽन्ते च",
+     "madhye 'nte ca",
+     "",
+     ""
+    ],
+    [
+     "3.26",
+     "बृहती जागतस्त्रयश्च गायत्राः",
+     "bṛhatī jāgatas-trayaś-ca gāyatrāḥ",
+     "",
+     ""
+    ],
+    [
+     "3.27",
+     "पथ्या पूर्वश् चेत् तृतीयः",
+     "pathyā pūrvaś cet tṛtīyaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.28",
+     "न्यङ्कुसारिणी द्वितीयः",
+     "nyaṅkusāriṇī dvitīyaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.29",
+     "स्कन्धोग्रीवी क्रौष्टुकेः",
+     "skandhogrīvī krauṣṭukeḥ",
+     "",
+     ""
+    ],
+    [
+     "3.30",
+     "उरोबृहती यास्कस्य",
+     "urobṛhatī yāskasya",
+     "",
+     ""
+    ],
+    [
+     "3.31",
+     "उपरिष्टाद् बृहत्य् अन्ते",
+     "upariṣṭād bṛhaty ante",
+     "",
+     ""
+    ],
+    [
+     "3.32",
+     "पुरस्ताद् बृहती पुरः",
+     "purastād bṛhatī puraḥ",
+     "",
+     ""
+    ],
+    [
+     "3.33",
+     "क्वचिन्नवकाश्चत्वारः",
+     "kvacin-navakāś-catvāraḥ",
+     "",
+     ""
+    ],
+    [
+     "3.34",
+     "वैराजौ गायत्रौ च",
+     "vairājau gāyatrau ca",
+     "",
+     ""
+    ],
+    [
+     "3.35",
+     "त्रिभिर्जागतैर्महाबृहती",
+     "tribhir-jāgatair-mahābṛhatī",
+     "",
+     ""
+    ],
+    [
+     "3.36",
+     "सतोबृहती ताण्डिनः",
+     "satobṛhatī tāṇḍinaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.37",
+     "पङ्क्तिर्जागतौ गायत्रौ च",
+     "paṅktir-jāgatau gāyatrau ca",
+     "",
+     ""
+    ],
+    [
+     "3.38",
+     "पूर्वौ चेद् अयुजौ सतः पङ्क्तिः",
+     "pūrvau ced ayujau sataḥ paṅktiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.39",
+     "विपरीतौ च",
+     "viparītau ca",
+     "",
+     ""
+    ],
+    [
+     "3.40",
+     "प्रस्तारपङ्क्तिः पुरतः",
+     "prastārapaṅktiḥ purataḥ",
+     "",
+     ""
+    ],
+    [
+     "3.41",
+     "आस्तारपङ्क्तिः परतः",
+     "āstārapaṅktiḥ parataḥ",
+     "",
+     ""
+    ],
+    [
+     "3.42",
+     "विष्णारपङ्क्तिरन्तः",
+     "viṣṇārapaṅktir-antaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.43",
+     "संस्तारपङ्क्तिर्बहिः",
+     "saṃstārapaṅktir-bahiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.44",
+     "अक्षरपङ्क्तिः पञ्चकाश्चत्वारः",
+     "akṣarapaṅktiḥ pañcakāś-catvāraḥ",
+     "",
+     ""
+    ],
+    [
+     "3.45",
+     "द्वाव् अप्य् अल्पशः",
+     "dvāv apy alpaśaḥ",
+     "",
+     ""
+    ],
+    [
+     "3.46",
+     "पदपङ्क्तिः पञ्च",
+     "padapaṅktiḥ pañca",
+     "",
+     ""
+    ],
+    [
+     "3.47",
+     "चतुष्कषट्कौ त्रयश् च",
+     "catuṣka-ṣaṭkau trayaś ca",
+     "",
+     ""
+    ],
+    [
+     "3.48",
+     "पथ्या पञ्चभिर्गायत्रैः",
+     "pathyā pañcabhir-gāyatraiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.49",
+     "जगती षड्भिः",
+     "jagatī ṣaḍbhiḥ",
+     "",
+     ""
+    ],
+    [
+     "3.50",
+     "एकेन त्रिष्टुब्ज्योतिष्मती",
+     "ekena triṣṭubjyotiṣmatī",
+     "",
+     ""
+    ],
+    [
+     "3.51",
+     "तथा जगती",
+     "tathā jagatī",
+     "",
+     ""
+    ],
+    [
+     "3.52",
+     "पुरस्ताज्ज्योतिः प्रथमेन",
+     "purastājjyotiḥ prathamena",
+     "",
+     ""
+    ],
+    [
+     "3.53",
+     "मध्येज्योतिर्मध्यमेन",
+     "madhyejyotir-madhyamena",
+     "",
+     ""
+    ],
+    [
+     "3.54",
+     "उपरिष्टाज्योतिरन्त्येन",
+     "upariṣṭājyotir-antyena",
+     "",
+     ""
+    ],
+    [
+     "3.55",
+     "एकस्मिन्पञ्चके छन्दः शङ्कुमती",
+     "ekasmin-pañcake chandaḥ śaṅkumatī",
+     "",
+     ""
+    ],
+    [
+     "3.56",
+     "षट्के ककुद्मती",
+     "ṣaṭke kakudmatī",
+     "",
+     ""
+    ],
+    [
+     "3.57",
+     "त्रिपादणिष्ठमध्या पिपीलिकमध्या",
+     "tripādaṇiṣṭha-madhyā pipīlikamadhyā",
+     "",
+     ""
+    ],
+    [
+     "3.58",
+     "विपरीता यवमध्या",
+     "viparītā yavamadhyā",
+     "",
+     ""
+    ],
+    [
+     "3.59",
+     "ऊनाधिकेनैकेन निचृद्भुरिजौ",
+     "ūnādhikenaikena nicṛdbhurijau",
+     "",
+     ""
+    ],
+    [
+     "3.60",
+     "द्वाभ्यां विराड्स्वराजौ",
+     "dvābhyāṃ virāḍ-svarājau",
+     "",
+     ""
+    ],
+    [
+     "3.61",
+     "आदितः संदिग्धे",
+     "āditaḥ saṃdigdhe",
+     "",
+     ""
+    ],
+    [
+     "3.62",
+     "देवतादितश्च",
+     "devatāditaś-ca",
+     "",
+     ""
+    ],
+    [
+     "3.63",
+     "अग्निः सविता सोमो बृहस्पतिर्मित्रावरुणाविन्द्रो विश्वेदेवा देवताः",
+     "agniḥ savitā somo bṛhaspatir-mitrā-varuṇāvindro viśvedevā devatāḥ",
+     "",
+     ""
+    ],
+    [
+     "3.64",
+     "स्वराः षड्जर्षभगान्धारमध्यमपञ्चमधैवतनिषादाः",
+     "svarāḥ ṣaḍjarṣabha-gāndhāra-madhyama-pañcama-dhaivata-niṣādāḥ",
+     "",
+     ""
+    ],
+    [
+     "3.65",
+     "सितसारङ्गपिशङ्गकृष्णनीललोहितगौरा वर्णाः",
+     "sita-sāraṅga-piśaṅga-kṛṣṇa-nīla-lohita-gaurā varṇāḥ",
+     "",
+     ""
+    ],
+    [
+     "3.66",
+     "आग्निवेष्यकाष्यपगौतमाङ्गिरसभार्गवकौशिकवासिष्ठानि गोत्राणि",
+     "āgniveṣya-kāṣyapa-gautamāṅgirasa-bhārgava-kauśika-vāsiṣṭhāni gotrāṇi",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 4 — Utkriti to Prakriti; Then the Laukika Metres: Arya, Giti, Vaitaliya and Matrasamaka",
+   "hi": "अध्याय ४ · उत्कृति से प्रकृति; फिर लौकिक छन्द — आर्या, गीति, वैतालीय और मात्रासमक",
+   "dev": "लौकिकच्छन्दः",
+   "sumEn": "English summary — From the longest Vedic metres to the laukika, secular, metres (sutras 4.1–4.53). Utkriti has a hundred syllables (4.1); taking away four at a time gives the descending series down to Kriti (4.2–4.3), Prakriti without its prefixes (4.4), and Dhriti, Ashti, Shakvari and Jagati in their places (4.5–4.7). Then, 'now the laukika' (4.8), all that is arsha as far as Trishtubh being included (4.9): the pada is a quarter of the verse, or as much as completes a vritta (4.10–4.11). The matra-metres follow, counted in ganas of four matras (4.12–4.13): the Arya half of thirty matras in seven ganas and a guru (4.14), with its rules for the sixth gana, the odd ganas and the pada-breaks (4.15–4.21), Pathya, Vipula and the four Chapalas (4.22–4.27); Giti, Upagiti, Udgiti and Aryagiti by the halves (4.28–4.31); Vaitaliya with its sixteen laghus in the even padas, Aupacchandasaka and Apatalika (4.32–4.34), and the Prachya- and Udichya-vritti forms, Pravrittaka, Charuhasini and Aparantika (4.35–4.41); then Matrasamaka and its family — Vanavasika, Vishloka, Chitra, Upachitra, Padakulaka, Gityarya, Shikha, Jyoti and Saumya (4.42–4.51) — closing with the Shikha of twenty-nine and thirty-one syllables (4.52) and the rule that a pada ending in guru, or in laghu and guru, is not sama (4.53).",
+   "sumHi": "हिन्दी सार — दीर्घतम वैदिक छन्दों से लौकिक छन्दों तक (सूत्र ४.१–४.५३)। उत्कृति सौ अक्षरों की है (४.१); चार-चार घटाने से कृति तक की अवरोही श्रेणी बनती है (४.२–४.३), उपसर्गरहित प्रकृति (४.४), और धृति, अष्टि, शक्वरी व जगती अपने स्थानों पर (४.५–४.७)। फिर 'अथ लौकिकम्' (४.८), त्रिष्टुप् तक का आर्ष भी सम्मिलित है (४.९): पाद श्लोक का चतुर्थांश है, अथवा जितने से वृत्त पूर्ण हो (४.१०–४.११)। फिर मात्रा-छन्द, चार मात्राओं के गणों में गिने गए (४.१२–४.१३): आर्या का अर्ध तीस मात्राओं का, सात गण और एक गुरु में (४.१४), षष्ठ गण, विषम गणों और पाद-विराम के नियमों सहित (४.१५–४.२१), पथ्या, विपुला और चार चपलाएँ (४.२२–४.२७); अर्धों के अनुसार गीति, उपगीति, उद्गीति और आर्यागीति (४.२८–४.३१); सम पादों में सोलह लघुओं वाला वैतालीय, औपच्छन्दसक और आपातलिका (४.३२–४.३४), और प्राच्य- व उदीच्य-वृत्ति रूप, प्रवृत्तक, चारुहासिनी व अपरान्तिका (४.३५–४.४१); फिर मात्रासमक और उसका परिवार — वानवासिका, विश्लोक, चित्रा, उपचित्रा, पादाकुलक, गीत्यार्या, शिखा, ज्योति और सौम्या (४.४२–४.५१) — समापन उनतीस-इकतीस अक्षरों की शिखा (४.५२) और इस नियम से कि गुरु में, अथवा लघु-गुरु में समाप्त पाद सम नहीं होता (४.५३)।",
+   "mantras": [
+    [
+     "4.1",
+     "चतुःशतमुत्कृतिः",
+     "catuḥ-śatam-utkṛtiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.2",
+     "चतुरश्चतुरस्त्यजेदुत्कृतेः",
+     "caturaś-caturas-tyajed-utkṛteḥ",
+     "",
+     ""
+    ],
+    [
+     "4.3",
+     "तान्यभिसंव्याप्रेभ्यः कृतिः",
+     "tānyabhisaṃvyāprebhyaḥ kṛtiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.4",
+     "प्रकृत्या चोपसर्गवर्जितः",
+     "prakṛtyā copasarga-varjitaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.5",
+     "धृत्यष्टिशक्वरीजगत्यः",
+     "dhṛtyaṣṭi-śakvarī-jagatyaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.6",
+     "पृथक्पृथक्पूर्वत एतान्य् एवैषाम्",
+     "pṛthak-pṛthak-pūrvata etāny evaiṣām",
+     "",
+     ""
+    ],
+    [
+     "4.7",
+     "द्वितीयं द्वितीयमतितः",
+     "dvitīyaṃ dvitīyam-atitaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.8",
+     "अथ लौकिकम्",
+     "atha laukikam",
+     "",
+     ""
+    ],
+    [
+     "4.9",
+     "आत्रैष्टुभाच्च यदार्षम्",
+     "ātraiṣṭubhāc-ca yadārṣam",
+     "",
+     ""
+    ],
+    [
+     "4.10",
+     "पादश्चतुर्भागः",
+     "pādaś-catur-bhāgaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.11",
+     "यथावृत्तसमाप्तिर्वा",
+     "yathā-vṛtta-samāptir-vā",
+     "",
+     ""
+    ],
+    [
+     "4.12",
+     "लः समुद्रा गणः",
+     "laḥ samudrā gaṇaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.13",
+     "गौ गन्तमध्यादिर् न्लश् च",
+     "gau ganta-madhyādir nlaś ca",
+     "",
+     ""
+    ],
+    [
+     "4.14",
+     "स्वरा अर्ध चार्यार्धम्",
+     "svarā ardha cāryārdham",
+     "",
+     ""
+    ],
+    [
+     "4.15",
+     "अत्रायुङ् न ज्",
+     "atrāyuṅ na j",
+     "",
+     ""
+    ],
+    [
+     "4.16",
+     "षष्टो ज्",
+     "ṣaṣṭo j",
+     "",
+     ""
+    ],
+    [
+     "4.17",
+     "न्लौ वा",
+     "nlau vā",
+     "",
+     ""
+    ],
+    [
+     "4.18",
+     "न्लौ चेत्पदं द्वितीयादि",
+     "nlau cet-padaṃ dvitīyādi",
+     "",
+     ""
+    ],
+    [
+     "4.19",
+     "सप्तमः प्रथमादि",
+     "saptamaḥ prathamādi",
+     "",
+     ""
+    ],
+    [
+     "4.20",
+     "अन्त्ये पञ्चमः",
+     "antye pañcamaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.21",
+     "षष्टश्च ल्",
+     "ṣaṣṭaś-ca l",
+     "",
+     ""
+    ],
+    [
+     "4.22",
+     "त्रिषु गणेषु पादः पथ्याद्ये च",
+     "triṣu gaṇeṣu pādaḥ pathyādye ca",
+     "",
+     ""
+    ],
+    [
+     "4.23",
+     "विपुलान्या",
+     "vipulānyā",
+     "",
+     ""
+    ],
+    [
+     "4.24",
+     "चपला द्वितीयचतुर्थौ ग्मध्ये जौ",
+     "capalā dvitīya-caturthau gmadhye jau",
+     "",
+     ""
+    ],
+    [
+     "4.25",
+     "पूर्वे मुखपूर्वा",
+     "pūrve mukha-pūrvā",
+     "",
+     ""
+    ],
+    [
+     "4.26",
+     "जघनपूर्वेतरत्र",
+     "jaghana-pūrvetaratra",
+     "",
+     ""
+    ],
+    [
+     "4.27",
+     "उभयोर्महाचपला",
+     "ubhayor-mahācapalā",
+     "",
+     ""
+    ],
+    [
+     "4.28",
+     "आद्यर्धसमा गीतिः",
+     "ādyardha-samā gītiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.29",
+     "अन्त्येनोपगीतिः",
+     "antyenopagītiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.30",
+     "उत्क्रमेणोद्गीतिः",
+     "utkrameṇodgītiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.31",
+     "अर्धे वसुगण आर्यागीतिः",
+     "ardhe vasugaṇa āryāgītiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.32",
+     "वैतालीयं द्विःस्वरा अयुक्पादे युग्वसवो ऽन्ते र्ल्गः",
+     "vaitālīyaṃ dviḥsvarā ayuk-pāde yug-vasavo 'nte rlgaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.33",
+     "गौपच्छन्दसकम्",
+     "gaupacchandasakam",
+     "",
+     ""
+    ],
+    [
+     "4.34",
+     "आपातलिका भ्गौ ग्",
+     "āpātalikā bhgau g",
+     "",
+     ""
+    ],
+    [
+     "4.35",
+     "शेषे परेण युङ् न साकम्",
+     "śeṣe pareṇa yuṅ na sākam",
+     "",
+     ""
+    ],
+    [
+     "4.36",
+     "षड् चामिश्रा युजि",
+     "ṣaḍ cāmiśrā yuji",
+     "",
+     ""
+    ],
+    [
+     "4.37",
+     "पञ्चमेन पूर्वः साकं प्राच्यवृत्तिः",
+     "pañcamena pūrvaḥ sākaṃ prācyavṛttiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.38",
+     "अयुक्तृतीयेनोदीच्यवृत्तिः",
+     "ayuk-tṛtīyenodīcyavṛttiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.39",
+     "आभ्यां युगपत्प्रवृत्तकम्",
+     "ābhyāṃ yugapat-pravṛttakam",
+     "",
+     ""
+    ],
+    [
+     "4.40",
+     "अयुक्चारुहासिनी",
+     "ayuk-cāruhāsinī",
+     "",
+     ""
+    ],
+    [
+     "4.41",
+     "युगपरान्तिका",
+     "yug-aparāntikā",
+     "",
+     ""
+    ],
+    [
+     "4.42",
+     "गन्ता द्विर्वसवो मात्रासमकं ल् नवमः",
+     "gantā dvir-vasavo mātrāsamakaṃ l navamaḥ",
+     "",
+     ""
+    ],
+    [
+     "4.43",
+     "द्वादशश्च वानवासिका",
+     "dvādaśaś-ca vānavāsikā",
+     "",
+     ""
+    ],
+    [
+     "4.44",
+     "विश्लोकः पञ्चमाष्टमौ",
+     "viślokaḥ pañcamāṣṭamau",
+     "",
+     ""
+    ],
+    [
+     "4.45",
+     "चित्रा नवमश्च",
+     "citrā navamaś-ca",
+     "",
+     ""
+    ],
+    [
+     "4.46",
+     "परयुक्तेनोपचित्रा",
+     "parayuktenopacitrā",
+     "",
+     ""
+    ],
+    [
+     "4.47",
+     "एभिः पादाकुलकम्",
+     "ebhiḥ pādākulakam",
+     "",
+     ""
+    ],
+    [
+     "4.48",
+     "गीत्यार्या लः",
+     "gītyāryā laḥ",
+     "",
+     ""
+    ],
+    [
+     "4.49",
+     "शिखा विपर्यस्तार्धा",
+     "śikhā viparyastārdhā",
+     "",
+     ""
+    ],
+    [
+     "4.50",
+     "लः पूर्वश् चेज् ज्योतिः",
+     "laḥ pūrvaś cej jyotiḥ",
+     "",
+     ""
+    ],
+    [
+     "4.51",
+     "गश्चेत्सौम्या",
+     "gaś-cet-saumyā",
+     "",
+     ""
+    ],
+    [
+     "4.52",
+     "चूलिकैकोनत्रिंशदेकत्रिंशदन्ते ग्",
+     "cūlikaikonatriṃśad-ekatriṃśad-ante g",
+     "",
+     ""
+    ],
+    [
+     "4.53",
+     "सा ग् येन न समा लां ग्ल इति",
+     "sā g yena na samā lāṃ gla iti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 5 — Sama, Ardhasama and Vishama Vritta; Vaktra and the Ardhasama Metres",
+   "hi": "अध्याय ५ · सम, अर्धसम और विषम वृत्त; वक्त्र और अर्धसम छन्द",
+   "dev": "वृत्तम्",
+   "sumEn": "English summary — Sama, ardhasama and vishama vritta (sutras 5.1–5.44). Vritta is defined (5.1) as sama, ardhasama and vishama — equal, half-equal and unequal in its padas (5.2–5.4), with rashyuna, the falling short of the total, provided for (5.5). Samani, Pramani and Vitana open the sama forms (5.6–5.8); then the Anushtubh family of the vaktra: the pada of Anushtubh is vaktra (5.9), with its prohibitions and permissions for the first, second and fourth padas (5.10–5.13), Pathyavaktra, Viparita, Chapala and Vipula with the light seventh in the even pada, Saitava's wider rule, and the bha-, ra-, na- and ta-vipulas (5.14–5.19). Padachatururdhva rises by four syllables pada by pada (5.20), with Apida, Pratyapida, Manjari, Lavali and Amritadhara (5.21–5.24); the vishama Udgata, Saurabhaka, Lalita, Upasthitaprachupita, Vardhamana and Shuddhavirad-rishabha (5.25–5.30). Then the ardhasama metres proper, odd and even padas defined separately: Upachitraka, Drutamadhya, Vegavati, Bhadravirat, Ketumati, Akhyanaki and Viparitakhyanaki, Harinapluta, Aparavaktra, Pushpitagra and Yavamati (5.32–5.42), closing with Shikha of twenty-nine and thirty-one syllables and Khanja, the same in the odd pada of the great metre (5.43–5.44).",
+   "sumHi": "हिन्दी सार — सम, अर्धसम और विषम वृत्त (सूत्र ५.१–५.४४)। वृत्त की परिभाषा (५.१) सम, अर्धसम और विषम है — पादों में समान, अर्धसमान और असमान (५.२–५.४), राश्यून, कुल संख्या की न्यूनता, का विधान सहित (५.५)। समानी, प्रमाणी और वितान सम रूपों का आरम्भ करते हैं (५.६–५.८); फिर अनुष्टुप्-परिवार का वक्त्र: अनुष्टुप् का पाद वक्त्र है (५.९), प्रथम, द्वितीय और चतुर्थ पाद के निषेध-विधानों सहित (५.१०–५.१३), पथ्यावक्त्र, विपरीत, चपला और सम पाद में लघु सप्तम वाली विपुला, सैतव का व्यापकतर नियम, और भ-, र-, न- व त-विपुलाएँ (५.१४–५.१९)। पदचतुरूर्ध्व पाद-दर-पाद चार अक्षर बढ़ता है (५.२०), आपीड, प्रत्यापीड, मञ्जरी, लवली और अमृतधारा सहित (५.२१–५.२४); विषम उद्गता, सौरभक, ललित, उपस्थितप्रचुपित, वर्धमान और शुद्धविराडृषभ (५.२५–५.३०)। फिर अर्धसम छन्द, विषम-सम पाद पृथक् परिभाषित: उपचित्रक, द्रुतमध्या, वेगवती, भद्रविराट्, केतुमती, आख्यानकी व विपरीताख्यानकी, हरिणप्लुता, अपरावक्त्र, पुष्पिताग्रा और यवमती (५.३२–५.४२), समापन उनतीस-इकतीस अक्षरों की शिखा और खञ्जा से, जो महाछन्द के विषम पाद में वही है (५.४३–५.४४)।",
+   "mantras": [
+    [
+     "5.1",
+     "वृत्तम्",
+     "vṛttam",
+     "",
+     ""
+    ],
+    [
+     "5.2",
+     "सममर्धसमं विषमं च",
+     "samam-ardhasamaṃ viṣamaṃ ca",
+     "",
+     ""
+    ],
+    [
+     "5.3",
+     "समं तावत्कृत्वः कृतमर्धसमम्",
+     "samaṃ tāvat-kṛtvaḥ kṛtam-ardhasamam",
+     "",
+     ""
+    ],
+    [
+     "5.4",
+     "विषमं च",
+     "viṣamaṃ ca",
+     "",
+     ""
+    ],
+    [
+     "5.5",
+     "राश्यूनम्",
+     "rāśyūnam",
+     "",
+     ""
+    ],
+    [
+     "5.6",
+     "ग्लिति समानी",
+     "gliti samānī",
+     "",
+     ""
+    ],
+    [
+     "5.7",
+     "ल्गिति प्रमाणी",
+     "lgiti pramāṇī",
+     "",
+     ""
+    ],
+    [
+     "5.8",
+     "वितानमन्यत्",
+     "vitānam-anyat",
+     "",
+     ""
+    ],
+    [
+     "5.9",
+     "पादस्यानुष्टुब्वक्त्रम्",
+     "pādasyānuṣṭub-vaktram",
+     "",
+     ""
+    ],
+    [
+     "5.10",
+     "न प्रथमात्स्नौ",
+     "na prathamātsnau",
+     "",
+     ""
+    ],
+    [
+     "5.11",
+     "द्वितीयचतुर्थयो रश्च",
+     "dvitīya-caturthayo raś-ca",
+     "",
+     ""
+    ],
+    [
+     "5.12",
+     "वान्यत्",
+     "vānyat",
+     "",
+     ""
+    ],
+    [
+     "5.13",
+     "य चतुर्थात्",
+     "ya caturthāt",
+     "",
+     ""
+    ],
+    [
+     "5.14",
+     "पथ्या युजो ज्",
+     "pathyā yujo j",
+     "",
+     ""
+    ],
+    [
+     "5.15",
+     "विपरीतैकीयम्",
+     "viparītaikīyam",
+     "",
+     ""
+    ],
+    [
+     "5.16",
+     "चपलायुजो न्",
+     "capalāyujo n",
+     "",
+     ""
+    ],
+    [
+     "5.17",
+     "विपुला युग् लः सप्तमः",
+     "vipulā yug laḥ saptamaḥ",
+     "",
+     ""
+    ],
+    [
+     "5.18",
+     "सर्वतः सैतवस्य",
+     "sarvataḥ saitavasya",
+     "",
+     ""
+    ],
+    [
+     "5.19",
+     "भ्रौ न्तौ च",
+     "bhrau ntau ca",
+     "",
+     ""
+    ],
+    [
+     "5.20",
+     "प्रतिपादं चतुर्वृद्ध्या पदचतुरूर्ध्वम्",
+     "pratipādaṃ catur-vṛddhyā padacaturūrdhvam",
+     "",
+     ""
+    ],
+    [
+     "5.21",
+     "गावन्त आपीडः",
+     "gāvanta āpīḍaḥ",
+     "",
+     ""
+    ],
+    [
+     "5.22",
+     "गावादौ चेत्प्रत्यापीडः",
+     "gāvādau cet-pratyāpīḍaḥ",
+     "",
+     ""
+    ],
+    [
+     "5.23",
+     "प्रत्यापीडो गावादौ च",
+     "pratyāpīḍo gāvādau ca",
+     "",
+     ""
+    ],
+    [
+     "5.24",
+     "प्रथमस्य विपर्यासे मञ्जरीलवल्यमृतधाराः",
+     "prathamasya viparyāse mañjarī-lavaly-amṛtadhārāḥ",
+     "",
+     ""
+    ],
+    [
+     "5.25",
+     "उद्गतामेकतः स्जौ स्लौ, न्सौ ज्गौ, भ्नौ ज्लौ ग्, स्जौ स्जौ ग्",
+     "udgatām-ekataḥ sjau slau, nsau jgau, bhnau jlau g, sjau sjau g",
+     "",
+     ""
+    ],
+    [
+     "5.26",
+     "तृतीयस्य सौरभकं र्नौ भ्गौ",
+     "tṛtīyasya saurabhakaṃ rnau bhgau",
+     "",
+     ""
+    ],
+    [
+     "5.27",
+     "ललितं नौ सौ",
+     "lalitaṃ nau sau",
+     "",
+     ""
+    ],
+    [
+     "5.28",
+     "उपस्थितप्रचुपितं पृथग् आद्यं म्सौ ज्भौ गौ, स्नौ ज्रौ ग्, नौ स्, नौ न् ज्यौ",
+     "upasthitapracupitaṃ pṛthag ādyaṃ msau jbhau gau, snau jrau g, nau s, nau n jyau",
+     "",
+     ""
+    ],
+    [
+     "5.29",
+     "वर्धमानं नौ स्नौ न्सौ",
+     "vardhamānaṃ nau snau nsau",
+     "",
+     ""
+    ],
+    [
+     "5.30",
+     "शुद्धविराडृषभं तज्राः",
+     "śuddhavirāḍṛṣabhaṃ tajrāḥ",
+     "",
+     ""
+    ],
+    [
+     "5.31",
+     "अर्धे",
+     "ardhe",
+     "",
+     ""
+    ],
+    [
+     "5.32",
+     "उपचित्रकं सौ स्लौ ग्, भौ भ्गौ ग्",
+     "upacitrakaṃ sau slau g, bhau bhgau g",
+     "",
+     ""
+    ],
+    [
+     "5.33",
+     "द्रुतमध्या भौ भ्गौ ग्, ज्गौ ज्यौ",
+     "drutamadhyā bhau bhgau g, jgau jyau",
+     "",
+     ""
+    ],
+    [
+     "5.34",
+     "वेगवती सौ स्गौ, भौ भ्गौ ग्",
+     "vegavatī sau sgau, bhau bhgau g",
+     "",
+     ""
+    ],
+    [
+     "5.35",
+     "भद्रविराड् त्जौ र्गौ, म्सौ ज्गौ ग्",
+     "bhadravirāḍ tjau rgau, msau jgau g",
+     "",
+     ""
+    ],
+    [
+     "5.36",
+     "केतुमती स्जौ स्गौ, भ्रौ न्गौ ग्",
+     "ketumatī sjau sgau, bhrau ngau g",
+     "",
+     ""
+    ],
+    [
+     "5.37",
+     "आख्यानकी तौ ज्गौ ग्, ज्तौ ज्गौ ग्",
+     "ākhyānakī tau jgau g, jtau jgau g",
+     "",
+     ""
+    ],
+    [
+     "5.38",
+     "विपरीताख्यानकी ज्तौ ज्गौ ग्, तौ ज्गौ ग्",
+     "viparītākhyānakī jtau jgau g, tau jgau g",
+     "",
+     ""
+    ],
+    [
+     "5.39",
+     "हरिणप्लुता सौ स्लौ ग्, न्भौ भ्रौ",
+     "hariṇaplutā sau slau g, nbhau bhrau",
+     "",
+     ""
+    ],
+    [
+     "5.40",
+     "अपरवक्त्रं नौ र्लौ ग्, न्जौ ज्रौ",
+     "aparavaktraṃ nau rlau g, njau jrau",
+     "",
+     ""
+    ],
+    [
+     "5.41",
+     "पुष्पिताग्रा नौ र्यौ, न्जौ ज्रौ ग्",
+     "puṣpitāgrā nau ryau, njau jrau g",
+     "",
+     ""
+    ],
+    [
+     "5.42",
+     "यवमती र्जौ र्जौ, ज्रौ ज्रौ ग्",
+     "yavamatī rjau rjau, jrau jrau g",
+     "",
+     ""
+    ],
+    [
+     "5.43",
+     "शिखैकोनत्रिंशदेकत्रिंशदन्ते ग्",
+     "śikhaikonatriṃśad-ekatriṃśad-ante g",
+     "",
+     ""
+    ],
+    [
+     "5.44",
+     "खञ्जा महत्ययुजीति",
+     "khañjā mahatyayujīti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 6 — Yati; the Sama Metres of Six to Twelve Syllables",
+   "hi": "अध्याय ६ · यति; छह से बारह अक्षरों के सम छन्द",
+   "dev": "यतिः",
+   "sumEn": "English summary — Yati and the sama metres of six to twelve syllables in the pada (sutras 6.1–6.43). Yati is the break, the resting-place in the pada (6.1), and from here the caesura numbers in the definitions are governed by it. The metres follow by pada-length, each defined by its ganas alone: Gayatri class, Tanumadhya (6.2); Ushnik, Kumaralalita (6.3); Anushtubh, Manavakakriditaka, Chitrapada and Vidyunmala (6.4–6.6), with the bracketed Hamsaruta printed in the Kavyamala edition beside Bhujagashishusrita of the Brihati class, Halamukhi, Shuddhavirat, Panava, Rukmavati, Mayurasarini, Matta and Upasthita (6.7–6.14); Trishtubh, Indravajra and Upendravajra, their mixture Upajati, Dodhaka, Shalini, Vatormi, Bhramaravilasita, Rathoddhata, Svagata, Vrintta, Shyeni and Vilasini (6.15–6.26); Jagati, Vamshastha, Indravamsha, Drutavilambita, Totaka, Puta, Jaloddhatagati, Tata, Kusumavichitra, Chanchalakshika, Bhujangaprayata, Sragvini, Pramitakshara, Kantotpida, Vaishvadevi, Vahini and Navamalini (6.27–6.43). A definition such as 'Indravajra: ta ta ja ga ga' is complete in five signs — this compression is the shastra's method.",
+   "sumHi": "हिन्दी सार — यति और पाद में छह से बारह अक्षरों के सम छन्द (सूत्र ६.१–६.४३)। यति विच्छेद है, पाद में विश्राम-स्थान (६.१), और यहाँ से लक्षणों की यति-संख्याएँ इसी के अधीन हैं। छन्द पाद-परिमाण के क्रम से आते हैं, प्रत्येक केवल अपने गणों से परिभाषित: गायत्री-वर्ग, तनुमध्या (६.२); उष्णिक्, कुमारललिता (६.३); अनुष्टुप्, माणवकाक्रीडितक, चित्रपदा और विद्युन्माला (६.४–६.६), काव्यमाला संस्करण में कोष्ठक में मुद्रित हंसरुत के साथ बृहती-वर्ग की भुजगशिशुसृता, हलमुखी, शुद्धविराट्, पणव, रुक्मवती, मयूरसारिणी, मत्ता और उपस्थिता (६.७–६.१४); त्रिष्टुप्, इन्द्रवज्रा व उपेन्द्रवज्रा, उनका मिश्रण उपजाति, दोधक, शालिनी, वातोर्मी, भ्रमरविलसित, रथोद्धता, स्वागता, वृन्ता, श्येनी और विलासिनी (६.१५–६.२६); जगती, वंशस्था, इन्द्रवंशा, द्रुतविलम्बित, तोटक, पुट, जलोद्धतगति, तत, कुसुमविचित्रा, चञ्चलाक्षिका, भुजङ्गप्रयात, स्रग्विणी, प्रमिताक्षरा, कान्तोत्पीडा, वैश्वदेवी, वाहिनी और नवमालिनी (६.२७–६.४३)। 'इन्द्रवज्रा तौ ज्गौ ग्' जैसा लक्षण पाँच चिह्नों में पूर्ण है — यही संकोच इस शास्त्र की पद्धति है।",
+   "mantras": [
+    [
+     "6.1",
+     "यतिर् विच्छेदः",
+     "yatir vicchedaḥ",
+     "",
+     ""
+    ],
+    [
+     "6.2",
+     "तनुमध्या त्यौ",
+     "tanumadhyā tyau",
+     "",
+     ""
+    ],
+    [
+     "6.3",
+     "कुमारललिता ज्सौ ग्",
+     "kumāralalitā jsau g",
+     "",
+     ""
+    ],
+    [
+     "6.4",
+     "माणवकाक्रीडितकं भ्तौ ल्गौ",
+     "māṇavakākrīḍitakaṃ bhtau lgau",
+     "",
+     ""
+    ],
+    [
+     "6.5",
+     "चित्रपदा भौ गौ",
+     "citrapadā bhau gau",
+     "",
+     ""
+    ],
+    [
+     "6.6",
+     "विद्युन्माला मौ गौ",
+     "vidyunmālā mau gau",
+     "",
+     ""
+    ],
+    [
+     "6.7a",
+     "हंसरुतं म्नौ गौ",
+     "haṃsarutaṃ mnau gau",
+     "",
+     ""
+    ],
+    [
+     "6.7",
+     "भुजगशिशुसृता नौ म्",
+     "bhujagaśiśusṛtā nau m",
+     "",
+     ""
+    ],
+    [
+     "6.8",
+     "हलमुखी र्नौ स्",
+     "halamukhī rnau s",
+     "",
+     ""
+    ],
+    [
+     "6.9",
+     "शुद्धविराड् म्सौ ज्गौ",
+     "śuddhavirāḍ msau jgau",
+     "",
+     ""
+    ],
+    [
+     "6.10",
+     "पणवो म्नौ य्गौ",
+     "paṇavo mnau ygau",
+     "",
+     ""
+    ],
+    [
+     "6.11",
+     "रुक्मवती भ्मौ स्गौ",
+     "rukmavatī bhmau sgau",
+     "",
+     ""
+    ],
+    [
+     "6.12",
+     "मयूरसारिणी र्जौ र्गौ",
+     "mayūrasāriṇī rjau rgau",
+     "",
+     ""
+    ],
+    [
+     "6.13",
+     "मत्ता म्भौ स्गौ",
+     "mattā mbhau sgau",
+     "",
+     ""
+    ],
+    [
+     "6.14",
+     "उपस्थिता त्जौ ज्गौ",
+     "upasthitā tjau jgau",
+     "",
+     ""
+    ],
+    [
+     "6.15",
+     "इन्द्रवज्रा तौ ज्गौ ग्",
+     "indravajrā tau jgau g",
+     "",
+     ""
+    ],
+    [
+     "6.16",
+     "उपेन्द्रवज्रा ज्तौ ज्गौ ग्",
+     "upendravajrā jtau jgau g",
+     "",
+     ""
+    ],
+    [
+     "6.17",
+     "आद्यन्तावुपजातयः",
+     "ādyantāvupajātayaḥ",
+     "",
+     ""
+    ],
+    [
+     "6.18",
+     "दोधकं भौ भ्गौ ग्",
+     "dodhakaṃ bhau bhgau g",
+     "",
+     ""
+    ],
+    [
+     "6.19",
+     "शालिनी म्तौ त्गौ ग् समुद्र ऋषयः",
+     "śālinī mtau tgau g samudra ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "6.20",
+     "वातोर्मी म्भौ त्गौ ग् च",
+     "vātormī mbhau tgau g ca",
+     "",
+     ""
+    ],
+    [
+     "6.21",
+     "भ्रमरविलसितं म्भौ न्लौ ग्",
+     "bhramaravilasitaṃ mbhau nlau g",
+     "",
+     ""
+    ],
+    [
+     "6.22",
+     "रथोद्धता र्नौ र्लौ ग्",
+     "rathoddhatā rnau rlau g",
+     "",
+     ""
+    ],
+    [
+     "6.23",
+     "स्वागता र्नौ भ्गौ ग्",
+     "svāgatā rnau bhgau g",
+     "",
+     ""
+    ],
+    [
+     "6.24",
+     "वृन्ता नौ स्गौ ग्",
+     "vṛntā nau sgau g",
+     "",
+     ""
+    ],
+    [
+     "6.25",
+     "श्येनी र्जौ र्लौ ग्",
+     "śyenī rjau rlau g",
+     "",
+     ""
+    ],
+    [
+     "6.26",
+     "विलासिनी ज्रौ ज्गौ ग्",
+     "vilāsinī jrau jgau g",
+     "",
+     ""
+    ],
+    [
+     "6.27",
+     "जगती",
+     "jagatī",
+     "",
+     ""
+    ],
+    [
+     "6.28",
+     "वंशस्था ज्तौ ज्रौ",
+     "vaṃśasthā jtau jrau",
+     "",
+     ""
+    ],
+    [
+     "6.29",
+     "इन्द्रवंशा तौ ज्रौ",
+     "indravaṃśā tau jrau",
+     "",
+     ""
+    ],
+    [
+     "6.30",
+     "द्रुतविलम्बितं न्भौ भ्रौ",
+     "drutavilambitaṃ nbhau bhrau",
+     "",
+     ""
+    ],
+    [
+     "6.31",
+     "तोटकं सः",
+     "toṭakaṃ saḥ",
+     "",
+     ""
+    ],
+    [
+     "6.32",
+     "पुटो नौ म्यौ वसुसमुद्राः",
+     "puṭo nau myau vasu-samudrāḥ",
+     "",
+     ""
+    ],
+    [
+     "6.33",
+     "जलोद्धतगतिर्ज्सौ ज्सौ रसर्तवः",
+     "jaloddhatagatir-jsau jsau rasartavaḥ",
+     "",
+     ""
+    ],
+    [
+     "6.34",
+     "ततं नौ म्रौ",
+     "tataṃ nau mrau",
+     "",
+     ""
+    ],
+    [
+     "6.35",
+     "कुसुमविचित्रा न्यौ न्यौ",
+     "kusumavicitrā nyau nyau",
+     "",
+     ""
+    ],
+    [
+     "6.36",
+     "चञ्चलाक्षिका नौ रौ",
+     "cañcalākṣikā nau rau",
+     "",
+     ""
+    ],
+    [
+     "6.37",
+     "भुजङ्गप्रयातं यः",
+     "bhujaṅgaprayātaṃ yaḥ",
+     "",
+     ""
+    ],
+    [
+     "6.38",
+     "स्रग्विणी रः",
+     "sragviṇī raḥ",
+     "",
+     ""
+    ],
+    [
+     "6.39",
+     "प्रमिताक्षरा स्जौ सौ",
+     "pramitākṣarā sjau sau",
+     "",
+     ""
+    ],
+    [
+     "6.40",
+     "कान्तोत्पीडा भ्मौ स्मौ",
+     "kāntotpīḍā bhmau smau",
+     "",
+     ""
+    ],
+    [
+     "6.41",
+     "वैश्वदेवी मौ, याविन्द्रियऋषयः",
+     "vaiśvadevī mau, yāv-indriya-ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "6.42",
+     "वाहिनी त्यौ म्यावृषिकामशराः",
+     "vāhinī tyau myāv-ṛṣikāmaśarāḥ",
+     "",
+     ""
+    ],
+    [
+     "6.43",
+     "नवमालिनी न्जौ भ्याविति",
+     "navamālinī njau bhyāv-iti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 7 — The Sama Metres of Thirteen to Twenty-six Syllables; Dandaka",
+   "hi": "अध्याय ७ · तेरह से छब्बीस अक्षरों के सम छन्द; दण्डक",
+   "dev": "दण्डकः",
+   "sumEn": "English summary — The sama metres of thirteen to twenty-six syllables in the pada, and the dandaka beyond (sutras 7.1–7.36). Atijagati: Praharshini, Ruchira, Mattamayura and Gauri (7.1–7.4); Shakvari: Asambadha, Aparajita, Prahanakalita and Vasantatilaka, with Sinhonnata on Kashyapa's authority and Uddharshini on Saitava's (7.5–7.10); Atishakvari: Chandravarta, the mala metres and Manigunanikara, Malini (7.11–7.14); Ashti: Rishabhajavilasita (7.15); Atyashti: Harini, Prithvi and Vamshapantrapatita (7.16–7.18); Dhriti: Mandakranta and Shikharini (7.19–7.20); Atidhriti: Kusumitalatavellita and Shardulavikridita (7.21–7.22); Kriti: Suvadanā, the gliti-vritta and Sragdhara (7.23–7.25); Prakriti: Madraka and Ashvalalita (7.26–7.27); Akriti: Mattakrida and Tanvi (7.28–7.29); Vikriti: Kraunchapada (7.30); Sankriti: Bhujangavijrimbhita (7.31); Abhikriti: Apavahaka (7.32). Beyond twenty-six syllables is dandaka, built of na and ra ganas (7.33), its first form Chandavrishtiprayata (7.34), the rest, except on the authority of Rata and Mandavya (7.35), being Prachita (7.36).",
+   "sumHi": "हिन्दी सार — पाद में तेरह से छब्बीस अक्षरों के सम छन्द, और उससे आगे दण्डक (सूत्र ७.१–७.३६)। अतिजगती: प्रहर्षिणी, रुचिरा, मत्तमयूर और गौरी (७.१–७.४); शक्वरी: असंबाधा, अपराजिता, प्रहणकलिता और वसन्ततिलका, काश्यप के मत से सिंहोन्नता और सैतव के मत से उद्धर्षिणी सहित (७.५–७.१०); अतिशक्वरी: चन्द्रावर्ता, माला-छन्द और मणिगुणनिकर, मालिनी (७.११–७.१४); अष्टि: ऋषभजविलसित (७.१५); अत्यष्टि: हरिणी, पृथ्वी और वंशपन्त्रपतित (७.१६–७.१८); धृति: मन्दाक्रान्ता और शिखरिणी (७.१९–७.२०); अतिधृति: कुसुमितलतावेल्लिता और शार्दूलविक्रीडित (७.२१–७.२२); कृति: सुवदना, ग्लितिवृत्त और स्रग्धरा (७.२३–७.२५); प्रकृति: मद्रक और अश्वललिता (७.२६–७.२७); आकृति: मत्ताक्रीडा और तन्वी (७.२८–७.२९); विकृति: क्रौञ्चपदा (७.३०); संस्कृति: भुजङ्गविजृम्भित (७.३१); अभिकृति: अपवाहक (७.३२)। छब्बीस अक्षरों से आगे दण्डक है, न और र गणों से बना (७.३३), उसका प्रथम रूप चण्डवृष्टिप्रयात (७.३४), शेष, रात और माण्डव्य के मत को छोड़कर (७.३५), प्रचित है (७.३६)।",
+   "mantras": [
+    [
+     "7.1",
+     "प्रहार्षिणी म्नौ ज्रौ ग् त्रिकदशकौ",
+     "prahārṣiṇī mnau jrau g trika-daśakau",
+     "",
+     ""
+    ],
+    [
+     "7.2",
+     "रुचिरा ज्भौ स्जौ ग् चतुर्नवकौ",
+     "rucirā jbhau sjau g catur-navakau",
+     "",
+     ""
+    ],
+    [
+     "7.3",
+     "मत्तमयूरं म्तौ य्सौ ग् समुद्रनवकौ",
+     "mattamayūraṃ mtau ysau g samudra-navakau",
+     "",
+     ""
+    ],
+    [
+     "7.4",
+     "गौरी नौ न्सौ ग्",
+     "gaurī nau nsau g",
+     "",
+     ""
+    ],
+    [
+     "7.5",
+     "असंबाधा म्तौ न्सौ गाविन्द्रियनवकौ",
+     "asaṃbādhā mtau nsau gāv-indriya-navakau",
+     "",
+     ""
+    ],
+    [
+     "7.6",
+     "अपराजिता नौ र्सौ ल्गौ स्वर ऋषयः",
+     "aparājitā nau rsau lgau svara ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.7",
+     "प्रहणकलिता नौ भ्नौ ल्गौ च",
+     "prahaṇakalitā nau bhnau lgau ca",
+     "",
+     ""
+    ],
+    [
+     "7.8",
+     "वसन्ततिलका त्भौ जौ गौ",
+     "vasantatilakā tbhau jau gau",
+     "",
+     ""
+    ],
+    [
+     "7.9",
+     "सिंहोन्नता काश्यपस्य",
+     "siṃhonnatā kāśyapasya",
+     "",
+     ""
+    ],
+    [
+     "7.10",
+     "उद्धर्षिणी सैतवस्य",
+     "uddharṣiṇī saitavasya",
+     "",
+     ""
+    ],
+    [
+     "7.11",
+     "चन्द्रावर्ता नौ नौ स्",
+     "candrāvartā nau nau s",
+     "",
+     ""
+    ],
+    [
+     "7.12",
+     "मालर्तुनवकौ चेत्",
+     "mālartunavakau cet",
+     "",
+     ""
+    ],
+    [
+     "7.13",
+     "मणिगुणनिकरो वस्वृषयः",
+     "maṇiguṇanikaro vasvṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.14",
+     "मालिनी नौ म्यौ य्",
+     "mālinī nau myau y",
+     "",
+     ""
+    ],
+    [
+     "7.15",
+     "ऋषभजविलसितं भ्रौ नौ न्गौ स्वरनवकौ",
+     "ṛṣabhajavilasitaṃ bhrau nau ngau svara-navakau",
+     "",
+     ""
+    ],
+    [
+     "7.16",
+     "हरिणी न्सौ म्रौ स्लौ ग् ऋतुसमुद्रऋषयः",
+     "hariṇī nsau mrau slau g ṛtu-samudra-ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.17",
+     "पृथ्वी ज्सौ ज्सौ यलौ ग् वसुनवकौ",
+     "pṛthvī jsau jsau yalau g vasu-navakau",
+     "",
+     ""
+    ],
+    [
+     "7.18",
+     "वंशपन्त्रपतितं भ्रौ न्भौ न्लौ ग् दिगृषयः",
+     "vaṃśapantrapatitaṃ bhrau nbhau nlau g dig-ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.19",
+     "मन्दाक्रान्ता म्भौ न्तौ त्गौ ग् समुद्रर्तुस्वराः",
+     "mandākrāntā mbhau ntau tgau g samudra-rtu-svarāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.20",
+     "शिखरिणी य्मौ न्सौ भ्लौ ग् ऋतुरुद्राः",
+     "śikhariṇī ymau nsau bhlau g ṛtu-rudrāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.21",
+     "कुसुमितलतावेल्लिता म्तौ न्यौ याविन्द्रियर्तुस्वराः",
+     "kusumitalatāvellitā mtau nyau yāv-indriya-rtu-svarāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.22",
+     "शार्दूलविक्रीडितं म्सौ ज्सौ तौ, ग् आदित्यऋषयः",
+     "śārdūlavikrīḍitaṃ msau jsau tau, g āditya-ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.23",
+     "सुवदना म्रौ भ्नौ य्भौ ल्गावृषिस्वरर्तवः",
+     "suvadanā mrau bhnau ybhau lgāv-ṛṣi-svara-rtavaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.24",
+     "ग्लिती वृत्तम्",
+     "glitī vṛttam",
+     "",
+     ""
+    ],
+    [
+     "7.25",
+     "स्रग्धरा म्रौ भ्नौ यौ य् त्रिःसप्तकाः",
+     "sragdharā mrau bhnau yau y triḥsaptakāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.26",
+     "मद्रकं भ्रौ न्रौ न्रौ न्गौ दिगादित्याः",
+     "madrakaṃ bhrau nrau nrau ngau dig-ādityāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.27",
+     "अश्वललिता न्जौ भ्जौ भ्जौ भ्लौ ग् रुद्रादित्याः",
+     "aśvalalitā njau bhjau bhjau bhlau g rudrādityāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.28",
+     "मत्ताक्रीडा मौ त्नौ नौ न्लौ ग् वसुपञ्चदशकौ",
+     "mattākrīḍā mau tnau nau nlau g vasu-pañca-daśakau",
+     "",
+     ""
+    ],
+    [
+     "7.29",
+     "तन्वी भ्तौ न्सौ भौ न्याविन्द्रियस्वरमासाः",
+     "tanvī bhtau nsau bhau nyāv-indriya-svara-māsāḥ",
+     "",
+     ""
+    ],
+    [
+     "7.30",
+     "क्रौञ्चपदा भ्मौ स्भौ नौ नौ ग् भूतेन्द्रियवस्वृषयः",
+     "krauñcapadā bhmau sbhau nau nau g bhūtendriya-vasvṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.31",
+     "भुजङ्गविजृम्भितं मौ त्नौ नौ र्सौ ल्गौ वसुरुद्र ऋषयः",
+     "bhujaṅgavijṛmbhitaṃ mau tnau nau rsau lgau vasu-rudra ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.32",
+     "अपवाहको म्नौ नौ नौ न्सौ गौ नवर्तुरसेन्द्रियाणि",
+     "apavāhako mnau nau nau nsau gau nava-rtu-rasendriyāṇi",
+     "",
+     ""
+    ],
+    [
+     "7.33",
+     "दण्डको नौ रः",
+     "daṇḍako nau raḥ",
+     "",
+     ""
+    ],
+    [
+     "7.34",
+     "प्रथमश्चण्डवृष्टिप्रयातः",
+     "prathamaś-caṇḍavṛṣṭiprayātaḥ",
+     "",
+     ""
+    ],
+    [
+     "7.35",
+     "अन्यत्र रातमाण्डव्याभ्याम्",
+     "anyatra rātamāṇḍavyābhyām",
+     "",
+     ""
+    ],
+    [
+     "7.36",
+     "शेषः प्रचित इति",
+     "śeṣaḥ pracita iti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "en": "Adhyaya 8 · Parishishta — Further Metres; Prastara, Nashta, Uddishta, Sankhya and Adhva",
+   "hi": "अध्याय ८ · परिशिष्ट — अन्य छन्द; प्रस्तार, नष्ट, उद्दिष्ट, संख्या और अध्वा",
+   "dev": "परिशिष्टम्",
+   "sumEn": "English summary — Parishishta, the supplement (sutras 8.1–8.35). What is not stated here is gatha (8.1), and a further set of metres is defined by ganas and yati: Kudmaladanti, Varatanu, Jaladharamala, Gauri, Lalana, Kanakaprabha, Kutilagati, Varasundari, Kutila, Shailashikha, Varayuvati, Atishayini, Avitatha, Kokilaka, Vibudhapriya, Narachaka, Vismita and Shashivadana (8.2–8.19). Then the shastra turns from naming metres to counting them. G and l are a pair (8.20); mixed (8.21); separately the l's mixed in (8.22) — the prastara, the spreading out of every laghu-guru pattern of a given length; the triplets are eight, the Vasus (8.23). Nashta, the lost pattern, is recovered from its number: l at the halving, g when one is added (8.24–8.25). Uddishta, the number of a given pattern, by the reverse reckoning, doubling from the l's (8.26–8.27). Sankhya, the total number of patterns, by halving and squaring, doubling at the odd step (8.28–8.31), and the count of those ending alike (8.32); adhva, the space the prastara needs, one less (8.33). The book ends with the rule of the meru-prastara in two words twice repeated: pare purnam, 'in the next, full' (8.34), pare purnam iti, 'in the next, full — so on' (8.35), from which Halayudha unfolds the triangle in which each number is the sum of the two above it.",
+   "sumHi": "हिन्दी सार — परिशिष्ट (सूत्र ८.१–८.३५)। जो यहाँ नहीं कहा गया वह गाथा है (८.१), और गणों व यति से छन्दों का एक और समूह परिभाषित है: कुड्मलदन्ती, वरतनु, जलधरमाला, गौरी, ललना, कनकप्रभा, कुटिलगति, वरसुन्दरी, कुटिला, शैलशिखा, वरयुवती, अतिशायिनी, अवितथ, कोकिलक, विबुधप्रिया, नाराचक, विस्मिता और शशिवदना (८.२–८.१९)। फिर शास्त्र छन्दों के नामकरण से उनकी गणना की ओर मुड़ता है। ग् और ल् द्विक हैं (८.२०); मिश्र भी (८.२१); पृथक् ल् मिश्रित (८.२२) — प्रस्तार, किसी परिमाण के समस्त लघु-गुरु विन्यासों का फैलाव; त्रिक आठ हैं, वसु (८.२३)। नष्ट, खोया विन्यास, उसकी संख्या से मिलता है: अर्ध करने पर ल्, एक जोड़ने पर ग् (८.२४–८.२५)। उद्दिष्ट, दिए विन्यास की संख्या, विपरीत गणना से, ल् से दुगुना करते हुए (८.२६–८.२७)। संख्या, विन्यासों का कुल योग, अर्ध करके वर्ग करने से, विषम चरण पर दुगुना करके (८.२८–८.३१), और समान अन्त वालों की गणना (८.३२); अध्वा, प्रस्तार के लिए आवश्यक स्थान, एक न्यून (८.३३)। ग्रन्थ का अन्त मेरुप्रस्तार के नियम से होता है, दो शब्द दो बार: परे पूर्णम्, 'अगले में पूर्ण' (८.३४), परे पूर्णमिति, 'अगले में पूर्ण — इसी प्रकार आगे' (८.३५), जिससे हलायुध वह त्रिकोण खोलते हैं जिसमें प्रत्येक संख्या अपने ऊपर की दो संख्याओं का योग है।",
+   "mantras": [
+    [
+     "8.1",
+     "अत्रानुक्तं गाथा",
+     "atrānuktaṃ gāthā",
+     "",
+     ""
+    ],
+    [
+     "8.2",
+     "कुड्मलदन्ती भ्तौ न्गौ ग् इन्द्रियरसाः",
+     "kuḍmaladantī bhtau ngau g indriya-rasāḥ",
+     "",
+     ""
+    ],
+    [
+     "8.3",
+     "वरतनुर्न्जौ ज्रौ, षड्रसाः",
+     "varatanur-njau jrau, ṣaḍ-rasāḥ",
+     "",
+     ""
+    ],
+    [
+     "8.4",
+     "जलधरमाला म्भौ स्मौ समुद्रवसुवः",
+     "jaladharamālā mbhau smau samudra-vasuvaḥ",
+     "",
+     ""
+    ],
+    [
+     "8.5",
+     "गौरी नौ रौ",
+     "gaurī nau rau",
+     "",
+     ""
+    ],
+    [
+     "8.6",
+     "ललना भ्तौ न्साव् इन्द्रिय ऋषयः",
+     "lalanā bhtau nsāv indriya ṛṣayaḥ",
+     "",
+     ""
+    ],
+    [
+     "8.7",
+     "कनकप्रभा स्जौ स्जौ ग्",
+     "kanakaprabhā sjau sjau g",
+     "",
+     ""
+    ],
+    [
+     "8.8",
+     "कुटिलगतिर्नौ तौ ग्, स्वरर्तवः",
+     "kuṭilagatir-nau tau g, svara-rtavaḥ",
+     "",
+     ""
+    ],
+    [
+     "8.9",
+     "वरसुन्दरी भ्जौ स्नौ गौ",
+     "varasundarī bhjau snau gau",
+     "",
+     ""
+    ],
+    [
+     "8.10",
+     "कुटिला म्भौ न्यौ गौ, वेदरससमुद्राः",
+     "kuṭilā mbhau nyau gau, veda-rasa-samudrāḥ",
+     "",
+     ""
+    ],
+    [
+     "8.11",
+     "शैलशिखा भ्रौ न्नौ भ्गौ, भूतरसेन्द्रियाणि",
+     "śailaśikhā bhrau nnau bhgau, bhūta-rasendriyāṇi",
+     "",
+     ""
+    ],
+    [
+     "8.12",
+     "वरयुवती भ्रौ य्नौ न्गौ",
+     "varayuvatī bhrau ynau ngau",
+     "",
+     ""
+    ],
+    [
+     "8.13",
+     "अतिशायिनी, सौ ज्भौ ज्गौ ग्, दिक्स्वराः",
+     "atiśāyinī, sau jbhau jgau g, dik-svarāḥ",
+     "",
+     ""
+    ],
+    [
+     "8.14",
+     "अवितथं न्जौ भ्जौ ज्लौ ग्",
+     "avitathaṃ njau bhjau jlau g",
+     "",
+     ""
+    ],
+    [
+     "8.15",
+     "वस्विन्द्रियसमुद्राश्चेत्कोकिलकम्",
+     "vasv-indriya-samudrāś-cet-kokilakam",
+     "",
+     ""
+    ],
+    [
+     "8.16",
+     "विबुधप्रिया र्सौ जौ भ्रौ, वसुदिशः",
+     "vibudhapriyā rsau jau bhrau, vasu-diśaḥ",
+     "",
+     ""
+    ],
+    [
+     "8.17",
+     "नाराचकं नौ रौ रौ",
+     "nārācakaṃ nau rau rau",
+     "",
+     ""
+    ],
+    [
+     "8.18",
+     "विस्मिता य्मौ न्सौ रौ ग्, रसर्तुस्वरः",
+     "vismitā ymau nsau rau g, rasa-rtu-svaraḥ",
+     "",
+     ""
+    ],
+    [
+     "8.19",
+     "शशिवदना न्जौ भ्जौ ज् ज्रौ, रुद्रदिशः",
+     "śaśivadanā njau bhjau j jrau, rudra-diśaḥ",
+     "",
+     ""
+    ],
+    [
+     "8.20",
+     "द्विकौ ग्लौ",
+     "dvikau glau",
+     "",
+     ""
+    ],
+    [
+     "8.21",
+     "मिश्रौ च",
+     "miśrau ca",
+     "",
+     ""
+    ],
+    [
+     "8.22",
+     "पृथग्ला मिश्राः",
+     "pṛthaglā miśrāḥ",
+     "",
+     ""
+    ],
+    [
+     "8.23",
+     "वसवस् त्रिकाः",
+     "vasavas trikāḥ",
+     "",
+     ""
+    ],
+    [
+     "8.24",
+     "ल् अर्धे",
+     "l ardhe",
+     "",
+     ""
+    ],
+    [
+     "8.25",
+     "सैके ग्",
+     "saike g",
+     "",
+     ""
+    ],
+    [
+     "8.26",
+     "प्रतिलोमगुणं द्विर् लाद्यम्",
+     "pratilomaguṇaṃ dvir lādyam",
+     "",
+     ""
+    ],
+    [
+     "8.27",
+     "ततो ऽप्य् एकं जह्यात्",
+     "tato 'py ekaṃ jahyāt",
+     "",
+     ""
+    ],
+    [
+     "8.28",
+     "द्विरर्धे",
+     "dvir-ardhe",
+     "",
+     ""
+    ],
+    [
+     "8.29",
+     "रूपे शून्यम्",
+     "rūpe śūnyam",
+     "",
+     ""
+    ],
+    [
+     "8.30",
+     "द्विः शून्ये",
+     "dviḥ śūnye",
+     "",
+     ""
+    ],
+    [
+     "8.31",
+     "तावद् अर्धे तद्गुणितम्",
+     "tāvad ardhe tadguṇitam",
+     "",
+     ""
+    ],
+    [
+     "8.32",
+     "द्विर् द्व्यूनं तदन्तानाम्",
+     "dvir dvyūnaṃ tadantānām",
+     "",
+     ""
+    ],
+    [
+     "8.33",
+     "एकोने ऽध्वा",
+     "ekone 'dhvā",
+     "",
+     ""
+    ],
+    [
+     "8.34",
+     "परे पूर्णम्",
+     "pare pūrṇam",
+     "",
+     ""
+    ],
+    [
+     "8.35",
+     "परे पूर्णमिति",
+     "pare pūrṇam-iti",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
