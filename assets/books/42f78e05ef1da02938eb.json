@@ -1,0 +1,904 @@
+{
+ "veda": "Bhasa (attributed) · Sanskrit Nataka",
+ "extentEn": "1 anka (ekanka) · 25 verses · 126 entries with prose & Prakrit dialogue · complete",
+ "extentHi": "1 अंक (एकाङ्क) · 25 श्लोक · गद्य व प्राकृत संवाद सहित 126 प्रविष्टियाँ · संपूर्ण",
+ "nounEn": "Anka",
+ "nounHi": "अंक",
+ "nounSEn": "Ankas",
+ "nounSHi": "अंक",
+ "noteEn": "Complete text: the single act (ekanka), 126 reader entries comprising 25 numbered verses (1.1-1.25, gapless) and 101 prose, dialogue and stage-direction segments (referenced 1.P1, 1.P2, ...). 12 entries carry the labelled Sanskrit chaya after Shakra's Prakrit (the offstage voice and the brahmana-disguised Indra; 21 chaya sentences in all). Shakra's first speech, dismissing the clouds (1.P49), is Sanskrit in the witnesses, as is every other character's speech. Base readings follow Matthias Ahlborn's Bhasa Index e-text of the play (Bhasa Projekt, Universitat Wurzburg, 2004-07), which presents the full text word by word with speaker, stage-direction, Sanskrit, Prakrit and chaya markup and manuscript folio markers; only the ancient Sanskrit/Prakrit text and its traditional chaya are reproduced, none of Ahlborn's translation or annotation, and the folio markers are not imported. Cross-checked against T. Ganapati Sastri's public-domain editio princeps (Trivandrum Sanskrit Series No. XXII, 1912, the volume of five one-act plays, archive.org digitisation, without his notes), whose verse numbers run 1-25 agreeing with the e-text, though its digitised OCR is too corrupt for letter-by-letter collation; and against T. K. Ramachandra Iyer's edition as a numbering, sense and variant witness, its verses likewise running 1-25 gapless, nothing of his translation or notes reproduced. No GRETIL e-text of this play was found. Variance, stated plainly: the base witnesses close '(karnabharam avasitam)' with '(shubham bhuyat)'; Iyer instead closes 'karnabharam samaptam' without the auspicious line, and Ganapati Sastri's apparatus records a manuscript without the bharatavakya (1.25) and another closing 'karnabharam samaptam' — the bharatavakya and the base closing stand here as the base witnesses give them. The printed heading '(shrih) (shriganeshaya namah) (mahakavishribhasapranitam karnabharam)' and the prastavana marker stand as the witnesses give them. Smaller variant readings not followed include kshatajaplutah for kshatajokshitah (1.10, the base reading being the one Ganapati Sastri records from his kha manuscript), yathanirdishtah for yathoktarupah (1.P12), and arjunah at 1.P44 where the base witnesses read arjunas there and arjunah at 1.P96, both kept as they stand. No verse is invented and none is silently dropped. Editorial handling: word links, compound hyphens and sandhi markers are joined into reading text, sentence references removed, prose sentences joined with dandas supplied editorially, the speaker rubric stands at the head of every verse entry except the bharatavakya (1.25) so a verse found by search carries its speaker, entrance and exit directions are their own entries, small stage directions stand inline, verse 1.17 is lineated in four padas as the printed editions give it, and the gold offer (1.P63) is punctuated as its own sentence. Obvious e-text slips corrected and disclosed: bramanarupena to brahmanarupena (1.P48), the chaya dadati dadatu to dadatu dadatu (1.P72), avasitam with long i to avasitam (1.P100), kshattriya and kshattriyavamshyaih to kshatriya and kshatriyavamshyaih and verse 1.9 kshattrantakam to kshatrantakam, and bho to bhoh before a consonant in the offstage calls (1.P3, 1.P8) and the chaya (1.P45, 1.P50), as the printed witnesses read. Devanagari is generated deterministically from the transliteration, Prakrit via read as vi-a as spoken and Prakrit l written with the retroflex lateral. The Hindi saar and English summary in the contents are the Gurukul's own, clearly labelled as summaries, not a translation of the play.",
+ "noteHi": "संपूर्ण पाठ: एकमात्र अंक (एकाङ्क), 126 पाठक-प्रविष्टियाँ, जिनमें 25 संख्यांकित श्लोक (1.1–1.25, बिना अन्तर के) और 101 गद्य, संवाद व रंग-निर्देश खण्ड (1.P1, 1.P2 ...) हैं। 12 प्रविष्टियों में शक्र के प्राकृत के बाद चिह्नित संस्कृत छाया है (नेपथ्य-स्वर और ब्राह्मणरूपधारी इन्द्र; कुल 21 छाया-वाक्य)। शक्र का प्रथम वचन, मेघों को विदा (1.P49), साक्षियों में संस्कृत है, अन्य सब पात्रों के वचन की तरह। मूल पाठ Matthias Ahlborn के Bhasa Index ई-पाठ (Bhasa Projekt, Universitat Wurzburg, 2004-07) के अनुसार है, जो सम्पूर्ण नाटक को वक्ता, रंग-निर्देश, संस्कृत, प्राकृत व छाया चिह्नों और पाण्डुलिपि-पत्र चिह्नों सहित प्रस्तुत करता है; यहाँ केवल प्राचीन संस्कृत/प्राकृत पाठ और उसकी पारम्परिक छाया है, Ahlborn का अनुवाद या टिप्पणी नहीं, और पत्र-चिह्न नहीं लिए गए। मिलान T. Ganapati Sastri के सार्वजनिक-क्षेत्र प्रथम संस्करण (Trivandrum Sanskrit Series XXII, 1912, पाँच एकाङ्कों का खण्ड, archive.org डिजिटलीकरण) से उनकी टिप्पणियों के बिना किया गया, जिनकी श्लोक-संख्या 1–25 ई-पाठ से मिलती है, यद्यपि वह डिजिटल OCR अक्षरशः मिलान के लिए अत्यन्त भ्रष्ट है; और T. K. Ramachandra Iyer के संस्करण से संख्या, अर्थ व पाठ-भेद के साक्षी के रूप में, जिनके श्लोक भी 1–25 बिना अन्तर के हैं, उनका अनुवाद या टिप्पणी कुछ उद्धृत नहीं। इस नाटक का कोई GRETIL ई-पाठ नहीं मिला। संख्या-अन्तर स्पष्ट रूप से: मूल साक्षी '(कर्णभारम् अवसितम्)' और '(शुभं भूयात्)' से समाप्त करते हैं; Iyer इसके स्थान पर 'कर्णभारं समाप्तम्' से समाप्त करते हैं, शुभ-वचन के बिना, और गणपति शास्त्री की टिप्पणी-परम्परा में भरतवाक्य (1.25) रहित एक पाण्डुलिपि और 'कर्णभारं समाप्तम्' से समाप्त होती दूसरी दर्ज है — भरतवाक्य और मूल समापन यहाँ मूल साक्षियों के अनुसार हैं। मुद्रित शीर्षक '(श्रीः) (श्रीगणेशाय नमः) (महाकविश्रीभासप्रणीतं कर्णभारम्)' तथा प्रस्तावना चिह्न साक्षियों के अनुसार हैं। छोटे पाठ-भेद जो नहीं लिए गए: क्षतजोक्षितः के स्थान पर क्षतजाप्लुतः (1.10, मूल पाठ वही है जो गणपति शास्त्री अपनी ख-पाण्डुलिपि से दर्ज करते हैं), यथोक्तरूपः के स्थान पर यथानिर्दिष्टः (1.P12), और 1.P44 में अर्जुनः जहाँ मूल साक्षी वहाँ अर्जुनस् और 1.P96 में अर्जुनः पढ़ते हैं, दोनों यथावत् रखे गए। कोई श्लोक गढ़ा नहीं गया और कोई चुपचाप छोड़ा नहीं गया। सम्पादकीय व्यवस्था: शब्द-कड़ियाँ, समास-चिह्न और सन्धि-चिह्न पाठ्य रूप में जोड़े गए, वाक्य-सन्दर्भ हटाए गए, गद्य-वाक्य सम्पादकीय दण्डों सहित जोड़े गए, भरतवाक्य (1.25) को छोड़कर प्रत्येक श्लोक-प्रविष्टि के आरम्भ में वक्ता-चिह्न है ताकि खोज से मिला श्लोक वक्ता सहित आए, प्रवेश-निर्गम निर्देश अपनी प्रविष्टियाँ हैं, छोटे रंग-निर्देश पंक्ति में हैं, श्लोक 1.17 मुद्रित संस्करणों के अनुसार चार पादों में है, और कनक-प्रस्ताव (1.P63) अपना वाक्य है। स्पष्ट ई-पाठ त्रुटियाँ सुधारकर घोषित: ब्रामणरूपेण से ब्राह्मणरूपेण (1.P48), छाया ददाति ददातु से ददातु ददातु (1.P72), दीर्घ ई वाला अवसीतम् से अवसितम् (1.P100), क्षत्त्रिय व क्षत्त्रियवंश्यैः से क्षत्रिय व क्षत्रियवंश्यैः और श्लोक 1.9 क्षत्त्रान्तकम् से क्षत्रान्तकम्, तथा नेपथ्य-स्वरों (1.P3, 1.P8) और छाया (1.P45, 1.P50) में व्यञ्जन से पूर्व भो से भोः, जैसा मुद्रित साक्षी पढ़ते हैं। देवनागरी लिप्यन्तरण से निश्चित रूप से उत्पन्न है, प्राकृत विअ उच्चारण अनुसार और प्राकृत ल मूर्धन्य पार्श्विक से लिखा है। विषय-सूची का हिन्दी सार और English summary गुरुकुल के अपने हैं, सार के रूप में स्पष्ट चिह्नित, नाटक का अनुवाद नहीं।",
+ "sections": [
+  {
+   "en": "Anka 1 — The Burden of Karna",
+   "hi": "अंक 1 — कर्णभार",
+   "dev": "कर्णभारम्",
+   "sumHi": "हिन्दी सार — नान्दी नरसिंह श्रीधर की स्तुति करती है, जिन्होंने नख-वज्रों से दैत्येन्द्र का वक्ष चीरा (1.1)। नेपथ्य से अङ्गेश्वर को सूचना देने का स्वर आता है (1.P3); सूत्रधार समझता है: तुमुल संग्राम में सेवक हाथ जोड़कर दुर्योधन की आज्ञा कर्ण तक लाता है (1.2)। भट युद्धकाल उपस्थित होने की सूचना देता है (1.P8) और अर्जुन के केतु के सामने राजसिंहों का सिंहनाद सुनता है, जब नागकेतु दुर्योधन प्रस्थित है (1.3)। कर्ण शल्य सहित आता है, तेजस्वी फिर भी सशोक, जैसे निदाघ में घनराशि से रुका सूर्य अपने स्वभाव की रुचि से भासता है (1.4)। कर्ण पूछता है कि उसके शरमार्ग के लक्ष्य राजा क्या सजीव शेष प्राप्त हुए, और कहता है कि रणशिर पर कुरुओं का प्रिय कर्तव्य है यदि धनञ्जय उसे दिखे (1.5); वह रथ वहीं चलाने को कहता है जहाँ अर्जुन है (1.P13)। फिर भी क्रुद्ध अन्तक-प्रतिम विक्रम वाले उसमें भी युद्धकाल में चित्त में वैधुर्य आ पड़ता है (1.6)। वह स्मरण करता है: पहले कुन्ती में उत्पन्न, राधेय विख्यात, युधिष्ठिर आदि पाण्डव उसके यवीयांस भाई हैं (1.7); गुणप्रकर्ष का दिवस आया है, अस्त्र निरर्थक सीखा, और माता के वचन ने फिर वारित किया (1.8)। शल्य को वह अस्त्र का वृत्तान्त सुनाता है: वह जामदग्न्य परशुराम के पास गया, विद्युल्लता-कपिल जटा, परशुधारी, क्षत्रान्तक (1.9); पूछे जाने पर उसने सब अस्त्रों का उपदेश माँगा, और उत्तर मिला कि उपदेश ब्राह्मणों को होगा, क्षत्रियों को नहीं, क्षत्रियवंशों से पूर्ववैर के कारण (1.P25–1.P28); 'मैं क्षत्रिय नहीं' कहकर उसने ग्रहण आरम्भ किया (1.P29)। फल-मूल-समित्-कुश-कुसुमाहरण में गुरु उसकी गोद में सो गया (1.P31); वज्रमुख नामक कृमि ने उसकी दोनों ऊरु काटीं, और निद्राच्छेद के भय से उसने धैर्य से वेदना सही, जब तक परशुराम जागा, उसे क्षतजोक्षित देखा और शाप दिया कि अस्त्र काल में विफल होंगे (1.10)। कर्ण अस्त्रों की परीक्षा करता है: वे निर्वीर्य से लगते हैं (1.P35); दैन्य से निमीलितेक्षण घोड़े विवश लड़खड़ाते हैं, और सप्तच्छद-दानगन्धी हाथी रण में निवर्तन निवेदित करते से हैं (1.11); शङ्ख-दुन्दुभि निःशब्द हैं (1.P36)। वह विषाद को रोकता है: हत स्वर्ग पाता है, जीतकर यश पाता है; दोनों लोक में बहुमत हैं, रण में निष्फलता नहीं (1.12)। उसके काम्बोज घोड़े, सुपर्ण-समान वेग वाले, रक्षितव्य की रक्षा करेंगे (1.13); वह गो-ब्राह्मणों, पतिव्रताओं, रण में अपराङ्मुख योद्धाओं और प्राप्तकाल अपने को अक्षय कहता है (1.P40), और प्रतिज्ञा करता है कि पाण्डवों के समरमुख में प्रवेशकर धर्मराज को बाँधकर, शरों से अर्जुन को पातितकर, हतसिंह वन सा सुप्रवेश करेगा (1.14)। रथारोहण के बाद कर्ण फिर रथ अर्जुन की ओर चलाने को कहता है (1.P44), तभी नेपथ्य से प्राकृत स्वर महत्तर भिक्षा माँगता है (1.P45)। कर्ण वीर्यवान् शब्द सुनता है (1.P46): केवल द्विजवर नहीं, प्रभाव महान् है; धीर-मधुर स्वर सुनकर घोड़े चित्रार्पिताङ्ग से खड़े हैं, उत्कर्ण, वलितग्रीव, अस्ववशाङ्गयष्टि (1.15)। वह विप्र को स्वयं बुलाएगा (1.P47)। शक्र ब्राह्मणरूप में प्रवेशकर संस्कृत में मेघों को सूर्य के साथ लौटने को कहता है (1.P49), फिर प्राकृत में भिक्षा माँगता है (1.P50)। कर्ण दृढ प्रीत है: कृतार्थगणना को प्राप्त, विप्रेन्द्रपादरज से पवित्रमौलि, वह नमस्कार करता है (1.16)। शक्र आत्मगत में 'दीर्घायु हो' नहीं कहेगा, कहीं दीर्घायु हो जाए, न चुप रहकर मूढ कहलाएगा; प्रकाश में प्राकृत में वह कर्ण का यश सूर्य, चन्द्र, हिमवान् और सागर सा स्थिर चाहता है (1.P52–1.P53)। कर्ण 'दीर्घायु हो' का अभाव लक्ष्यकर उसे शोभन कहता है: धर्म यत्न से साध्य है, नृपश्री भुजङ्गजिह्वा-चपला हैं, देह हत होने पर गुण धरते हैं (1.17)। पूछने पर शक्र प्राकृत में दोहराता है, 'महत्तर भिक्षा याचता हूँ' (1.P56)। कर्ण कनकशृङ्ग गोसहस्र देता है, अमृतकल्प क्षीरधारा, तृप्तवत्सानुपात (1.18); शक्र प्राकृत में अस्वीकार करता है — मुहूर्तक क्षीरपान (1.P58)। वह बहुसहस्र काम्बोज वाजी देता है, अनिलवेग, युद्धदृष्टापदान (1.19); शक्र अस्वीकार करता है — मुहूर्तक आरोहण (1.P60)। वह मदसरितकपोल, षट्पदसेव्य, गिरिनिचयाभ, मेघगम्भीरघोष वारणवृन्द देता है (1.20); शक्र फिर अस्वीकार करता है (1.P62)। अपर्याप्त कनक कुछ दूर जाकर अस्वीकृत होता है (1.P63–1.P64); जित्वा पृथिवी — 'पृथिवी से क्या करूँगा?' (1.P65–1.P66); अग्निष्टोमफल — 'उस फल से क्या कार्य?' (1.P67–1.P68); अपना शिर भी अविहा का क्रन्दन लाता है (1.P69–1.P70)। तब कर्ण वह देता है जो अङ्गों के साथ जनित, देहरक्षा, देवासुरों से भी सहास्त्र अभेद्य है: कुण्डलों सहित कवच, यदि भगवत् को रुचित हो (1.21)। शक्र सहर्ष प्राकृत में कहता है, 'देदु देदु' (1.P72)। कर्ण आत्मगत में कामना पहचानता है — क्या यह अनेककपटबुद्धि कृष्ण का उपाय है? — और अनुशोच को धिक् कहता है; प्रकाश में, 'गृह्यताम्' (1.P73)। शल्य पुकारता है, 'न दातव्यम्' (1.P74); कर्ण उत्तर देता है कि शिक्षा कालपर्यय से क्षय जाती है, पादप गिरते हैं, जल सूखता है, हुत और दत्त तथैव तिष्ठता है (1.22), और निकृत्य दान करता है (1.P76)। शक्र आत्मगत में अर्जुनविजयार्थ देवों की समर्थित योजना पूर्ण पाकर ऐरावत से युद्धविशेष देखेगा (1.P77)। शल्य कहता है कर्ण वञ्चित हुआ; कर्ण कहता है शक्र उससे वञ्चित हुआ: अनेकयज्ञाहुतितर्पित, किरीटिमान्, दानवसङ्घमर्दन, सुरद्विपास्फालनकर्कशाङ्गुलि पाकशासन कर्ण से कृतार्थ हुआ (1.P79–1.23)। देवदूत ब्राह्मणरूप में प्रवेश करता है: कवचकुण्डलग्रहणपश्चात्ताप से पुरन्दर ने अनुग्रह किया है, पाण्डवों में एकपुरुषवधार्थ अमोघ विमला शक्ति गृह्यताम् (1.P84)। कर्ण दत्त का प्रतिग्रहण अस्वीकार करता है (1.P85), किन्तु ब्राह्मणवचन उसने कभी अतिक्रान्त नहीं किया; स्मरण करने पर लभेगा (1.P86–1.P88)। फिर रथारोहणकर वह प्रलयसागरघोषतुल्य शब्द सुनता है: कृष्ण का नहीं, फल्गुन का शङ्ख, युधिष्ठिरपराजय से कोपित पार्थ यथाबल युद्ध करेगा (1.P95–1.24)। 'शल्यराज, जहाँ अर्जुन है वहीं मेरा रथ चोद्यताम्' (1.P96)। भरतवाक्य प्रार्थना करता है कि सर्वत्र सम्पदा हों, विपदा नष्ट हों, और राजगुणोपेत राजा भूमि का एक प्रशास्ता हो (1.25)।",
+   "sumEn": "English summary — The nandi praises Shridhara, Narasimha, who tore the demon-king's chest with nail-thunderbolts (1.1). A voice offstage calls for the king of Anga to be informed (1.P3); the sutradhara understands: in the tumult of battle a servant, hands folded, brings Duryodhana's order to Karna (1.2). A soldier announces that the hour of battle has come (1.P8) and hears the lion-roar of kings before Arjuna's banner while Duryodhana, the Naga-bannered, sets out (1.3). Karna enters with Shalya, glorious yet sorrowful, like the sun in summer covered by cloud-masses and still shining with its own splendour (1.4). Karna asks whether the kings who were targets of his arrows are still alive, and says the Kauravas' dear wish must be done in battle if Dhananjaya can be seen by him (1.5); he orders his chariot driven where Arjuna is (1.P13). Yet even in him, whose valour is like angry Antaka's, a despondency falls on the heart at the hour of battle (1.6). He remembers: born first to Kunti, famed as Radheya, Yudhishthira and the Pandavas are his younger brothers (1.7); the day of excellence has come, his weapon was learnt in vain, and his mother's word has checked him again (1.8). To Shalya he tells the story of his weapon: he went to Jamadagnya, Parashurama, lightning-haired, axe in hand, ender of kshatriyas (1.9); asked who he was, he begged instruction in all weapons, and was told instruction would be given to brahmanas, not kshatriyas, because of the old enmity with kshatriya houses (1.P25-1.P28); saying 'I am no kshatriya', he began to learn (1.P29). Gathering fruit, roots, fuel, kusha and flowers, the guru slept on his lap (1.P31); a worm named Vajramukha bored into both his thighs, and for fear of breaking the guru's sleep he bore the pain with fortitude, until Parashurama woke, saw him sprinkled with blood, and cursed his weapons to be fruitless in time (1.10). Karna tests the weapons: they seem powerless (1.P35); the horses, eyes closed in dejection, stumble helplessly, and the elephants, fragrant with saptachhada ichor, seem to announce retreat in battle (1.11); conch and drums are silent (1.P36). He rebukes despair: slain, one gains heaven; victorious, one gains fame; both are honoured in the world, there is no failure in battle (1.12). His Kamboja horses, swift as Garuda, will guard what must be guarded (1.13); he blesses cows and brahmanas, faithful wives, warriors who do not turn back, and himself whose hour has come (1.P40), and vows to enter the Pandava battle-front, bind Dharmaraja, fell Arjuna with his arrows and make the field easy to enter like a forest whose lion is slain (1.14). As the chariot is mounted and Karna again orders it toward Arjuna (1.P44), a Prakrit voice offstage begs a very great alms (1.P45). Karna hears a mighty voice (1.P46): not only a brahmana, for his power is great; at its deep, sweet sound the horses stand as if painted, ears pricked, necks turned, bodies not their own (1.15). He will invite the brahmana himself (1.P47). Shakra enters in brahmana form, sends the clouds away with the sun in Sanskrit (1.P49), then begs in Prakrit (1.P50). Karna is deeply pleased: counted among the fulfilled, his crest purified by the dust of the brahmana's feet, he bows (1.16). Shakra, aside, will not say 'live long', lest Karna live long, nor stay silent and be despised as a fool; aloud in Prakrit he wishes Karna's fame to stand like sun, moon, Himalaya and ocean (1.P52-1.P53). Karna notes the missing 'live long' and approves: dharma is won by effort, royal fortunes are fickle as a serpent's tongue, and when bodies are slain virtues endure (1.17). Asked what he wishes, Shakra repeats in Prakrit, 'a very great alms' (1.P56). Karna offers a thousand cows with gilded horns, milk like nectar, calves following (1.18); Shakra refuses in Prakrit — a moment's milk-drinking (1.P58). He offers many thousands of Kamboja horses, swift as wind, proven in battle (1.19); Shakra refuses — a moment's riding (1.P60). He offers a herd of elephants, cheeks streaming, bee-attended, mountain-like, thunder-voiced (1.20); Shakra refuses again (1.P62). Boundless gold is refused after a few steps (1.P63-1.P64); the conquered earth — 'what shall I do with the earth?' (1.P65-1.P66); the fruit of the Agnishtoma — 'what use is that fruit?' (1.P67-1.P68); even Karna's head draws a cry of horror (1.P69-1.P70). Then Karna offers what was born with his limbs, his body's guard, unbreakable by gods and asuras even with their weapons: the armour with the earrings, if it pleases the brahmana (1.21). Shakra, delighted, says in Prakrit, 'Give, give' (1.P72). Karna, aside, sees the design — is it Krishna's stratagem? — and dismisses regret: there is no doubt; aloud, 'Take it' (1.P73). Shalya cries, 'Do not give' (1.P74); Karna answers that learning perishes with time, trees fall, water dries, but what is offered and given stands as it is (1.22), and cutting it off, gives (1.P76). Shakra, aside, has what the gods planned for Arjuna's victory, and will watch the fight from Airavata (1.P77). Shalya says Karna has been cheated; Karna replies that Shakra has been cheated by him: Indra, honoured by a thousand sacrifices, slayer of demon hosts, fingers hardened by patting the celestial elephant, has been made fulfilled by Karna (1.P79-1.23). A divine messenger enters in brahmana form: Indra, repenting the taking of armour and earrings, sends the unfailing spear Vimala to kill one of the Pandavas (1.P84). Karna refuses a return for what was given (1.P85), but a brahmana's word he has never disregarded; he will have it when he remembers it (1.P86-1.P88). Mounting the chariot again, he hears a sound like the ocean of dissolution: not Krishna's conch but Arjuna's, enraged at Yudhishthira's defeat, about to fight with all his might (1.P95-1.24). 'Shalya, where Arjuna is, there drive my chariot' (1.P96). The bharatavakya prays that prosperity be everywhere, calamities perish, and the king endowed with royal virtues rule the earth alone (1.25).",
+   "mantras": [
+    [
+     "1.P1",
+     "(श्रीः) (श्रीगणेशाय नमः) (महाकविश्रीभासप्रणीतं कर्णभारम्) (नान्द्यन्ते ततः प्रविशति सूत्रधारः)",
+     "(śrīḥ) (śrīgaṇeśāya namaḥ) (mahākaviśrībhāsapraṇītaṃ karṇabhāram) (nāndyante tataḥ praviśati sūtradhāraḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.1",
+     "सूत्रधारः — \nनरमृगपतिवर्ष्मालोकनभ्रान्तनारी\nनरदनुजसुपर्वव्रातपाताललोकः\nकरजकुलिशपालीभिन्नदैत्येन्द्रवक्षाः\nसुररिपुबलहन्ता श्रीधरो ऽस्तु श्रिये वः ॥ १ ॥",
+     "sūtradhāraḥ — \nnaramṛgapativarṣmālokanabhrāntanārī\nnaradanujasuparvavrātapātālalokaḥ\nkarajakuliśapālībhinnadaityendravakṣāḥ\nsuraripubalahantā śrīdharo 'stu śriye vaḥ ॥ 1 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P2",
+     "सूत्रधारः — एवम् आर्यमिश्रान् विज्ञापयामि। अये किन् नु खलु मयि विज्ञापनव्यग्रे शब्द इव श्रूयते। अङ्ग पश्यामि।",
+     "sūtradhāraḥ — evam āryamiśrān vijñāpayāmi। aye kin nu khalu mayi vijñāpanavyagre śabda iva śrūyate। aṅga paśyāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P3",
+     "नेपथ्ये — भो भोः निवेद्यतां निवेद्यतां महाराजायाङ्गेश्वराय।",
+     "nepathye — bho bhoḥ nivedyatāṃ nivedyatāṃ mahārājāyāṅgeśvarāya।",
+     "",
+     ""
+    ],
+    [
+     "1.P4",
+     "सूत्रधारः — भवतु विज्ञातम्।",
+     "sūtradhāraḥ — bhavatu vijñātam।",
+     "",
+     ""
+    ],
+    [
+     "1.2",
+     "सूत्रधारः — \nसङ्ग्रामे तुमुले जाते कर्णाय कलिताञ्जलिः\nनिवेदयति संभ्रान्तो भृत्यो दुर्योधनाज्ञया ॥ २ ॥",
+     "sūtradhāraḥ — \nsaṅgrāme tumule jāte karṇāya kalitāñjaliḥ\nnivedayati saṃbhrānto bhṛtyo duryodhanājñayā ॥ 2 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P5",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P6",
+     "(प्रस्तावना)",
+     "(prastāvanā)",
+     "",
+     ""
+    ],
+    [
+     "1.P7",
+     "(ततः प्रविशति भटः)",
+     "(tataḥ praviśati bhaṭaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P8",
+     "भटः — भो भोः निवेद्यतां निवेद्यतां महाराजायाङ्गेश्वराय युद्धकाल उपस्थित इति।",
+     "bhaṭaḥ — bho bhoḥ nivedyatāṃ nivedyatāṃ mahārājāyāṅgeśvarāya yuddhakāla upasthita iti।",
+     "",
+     ""
+    ],
+    [
+     "1.3",
+     "भटः — \nकरितुरगरथस्थैः पार्थकेतोः पुरस्ताद्\nमुदितनृपतिसिंहैः सिंहनादः कृतो ऽद्य\nत्वरितम् अरिनिनादैर् दुःसहं लोकवीरः\nसमरम् अधिगतार्थः प्रस्थितो नागकेतुः ॥ ३ ॥",
+     "bhaṭaḥ — \nkarituragarathasthaiḥ pārthaketoḥ purastād\nmuditanṛpatisiṃhaiḥ siṃhanādaḥ kṛto 'dya\ntvaritam arininādair duḥsahaṃ lokavīraḥ\nsamaram adhigatārthaḥ prasthito nāgaketuḥ ॥ 3 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P9",
+     "भटः — (परिक्रम्यावलोक्य) अये एषो ऽङ्गराजः समरपरिच्छदपरिवृतः शल्यराजसहितः स्वभवनान् निष्क्रम्येत एवाभिवर्तते। भोः किन् नु खलु युद्धोत्सवप्रमुखस्य दृष्टपराक्रमस्याऽभूतपूर्वो हृदयपरितापः। एष हि।",
+     "bhaṭaḥ — (parikramyāvalokya) aye eṣo 'ṅgarājaḥ samaraparicchadaparivṛtaḥ śalyarājasahitaḥ svabhavanān niṣkramyeta evābhivartate। bhoḥ kin nu khalu yuddhotsavapramukhasya dṛṣṭaparākramasyā'bhūtapūrvo hṛdayaparitāpaḥ। eṣa hi।",
+     "",
+     ""
+    ],
+    [
+     "1.4",
+     "भटः — \nअत्युग्रदीप्तिविशदः समरे ऽग्रगण्यः\nशौर्ये च सम्प्रति सशोकम् उपैति धीमान्\nप्राप्ते निदाघसमये घनराशिरुद्धः\nसूर्यः स्वभावरुचिमान् इव भाति कर्णः ॥ ४ ॥",
+     "bhaṭaḥ — \natyugradīptiviśadaḥ samare 'gragaṇyaḥ\nśaurye ca samprati saśokam upaiti dhīmān\nprāpte nidāghasamaye ghanarāśiruddhaḥ\nsūryaḥ svabhāvarucimān iva bhāti karṇaḥ ॥ 4 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P10",
+     "भटः — यावद् अपसर्पामि।",
+     "bhaṭaḥ — yāvad apasarpāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P11",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P12",
+     "(ततः प्रविशति यथोक्तरूपः कर्णः शल्यश् च)",
+     "(tataḥ praviśati yathoktarūpaḥ karṇaḥ śalyaś ca)",
+     "",
+     ""
+    ],
+    [
+     "1.5",
+     "कर्णः — \nमा तावन् मम शरमार्गलक्षभूताः\nकिं प्राप्ताः क्षितिपतयः सजीवशेषाः\nकर्तव्यं रणशिरसि प्रियं कुरूणां\nद्रष्टव्यो यदि स भवेद् धनञ्जयो मे ॥ ५ ॥",
+     "karṇaḥ — \nmā tāvan mama śaramārgalakṣabhūtāḥ\nkiṃ prāptāḥ kṣitipatayaḥ sajīvaśeṣāḥ\nkartavyaṃ raṇaśirasi priyaṃ kurūṇāṃ\ndraṣṭavyo yadi sa bhaved dhanañjayo me ॥ 5 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P13",
+     "कर्णः — शल्यराज यत्रासाव् अर्जुनस् तत्रैव चोद्यतां मम रथः।",
+     "karṇaḥ — śalyarāja yatrāsāv arjunas tatraiva codyatāṃ mama rathaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P14",
+     "शल्यः — बाढम्। (चोदयति)",
+     "śalyaḥ — bāḍham। (codayati)",
+     "",
+     ""
+    ],
+    [
+     "1.P15",
+     "कर्णः — अहो तु खलु।",
+     "karṇaḥ — aho tu khalu।",
+     "",
+     ""
+    ],
+    [
+     "1.6",
+     "कर्णः — \nअन्योन्यशस्त्रविनिपातनिकृत्तगात्र\nयौधाश्ववारणरथेषु महाहवेषु\nक्रुद्धान्तकप्रतिमविक्रमिणो ममापि\nवैधुर्यम् आपतति चेतसि युद्धकाले ॥ ६ ॥",
+     "karṇaḥ — \nanyonyaśastravinipātanikṛttagātra\nyaudhāśvavāraṇaratheṣu mahāhaveṣu\nkruddhāntakapratimavikramiṇo mamāpi\nvaidhuryam āpatati cetasi yuddhakāle ॥ 6 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P16",
+     "कर्णः — भोः कष्टम्।",
+     "karṇaḥ — bhoḥ kaṣṭam।",
+     "",
+     ""
+    ],
+    [
+     "1.7",
+     "कर्णः — \nपूर्वं कुन्त्यां समुत्पन्नो राधेय इति विश्रुतः\nयुधिष्ठिरादयस् ते मे यवीयांसस् तु पाण्डवाः ॥ ७ ॥",
+     "karṇaḥ — \npūrvaṃ kuntyāṃ samutpanno rādheya iti viśrutaḥ\nyudhiṣṭhirādayas te me yavīyāṃsas tu pāṇḍavāḥ ॥ 7 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.8",
+     "कर्णः — \nअयं स कालः क्रमलब्धशोभनो\nगुणप्रकर्षो दिवसो ऽयम् आगतः\nनिरर्थम् अस्त्रं च मया हि शिक्षितं\nपुनश् च मातुर् वचनेन वारितः ॥ ८ ॥",
+     "karṇaḥ — \nayaṃ sa kālaḥ kramalabdhaśobhano\nguṇaprakarṣo divaso 'yam āgataḥ\nnirartham astraṃ ca mayā hi śikṣitaṃ\npunaś ca mātur vacanena vāritaḥ ॥ 8 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P17",
+     "कर्णः — भो मद्रराज श्रूयतां ममास्त्रस्य वृत्तान्तः।",
+     "karṇaḥ — bho madrarāja śrūyatāṃ mamāstrasya vṛttāntaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P18",
+     "शल्यः — ममाप्य् अस्ति कौतूहलम् एनं वृत्तान्तं श्रोतुम्।",
+     "śalyaḥ — mamāpy asti kautūhalam enaṃ vṛttāntaṃ śrotum।",
+     "",
+     ""
+    ],
+    [
+     "1.P19",
+     "कर्णः — पूर्वम् एव चाहं जामदग्न्यस्य सकाशं गतवान् अस्मि।",
+     "karṇaḥ — pūrvam eva cāhaṃ jāmadagnyasya sakāśaṃ gatavān asmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P20",
+     "शल्यः — ततस् ततः।",
+     "śalyaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P21",
+     "कर्णः — ततः।",
+     "karṇaḥ — tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.9",
+     "कर्णः — \nविद्युल्लताकपिलतुङ्गजटाकलापम्\nउद्यत्प्रभावलयिनं परशुं दधानम्\nक्षत्रान्तकं मुनिवरं भृगुवंशकेतुं\nगत्वा प्रणम्य निकटे निभृतः स्थितो ऽस्मि ॥ ९ ॥",
+     "karṇaḥ — \nvidyullatākapilatuṅgajaṭākalāpam\nudyatprabhāvalayinaṃ paraśuṃ dadhānam\nkṣatrāntakaṃ munivaraṃ bhṛguvaṃśaketuṃ\ngatvā praṇamya nikaṭe nibhṛtaḥ sthito 'smi ॥ 9 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P22",
+     "शल्यः — ततस् ततः।",
+     "śalyaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P23",
+     "कर्णः — ततस् तेन जामदग्न्येन ममाशीर्वचनं दत्त्वा पृष्टो ऽस्मि। को भवान् किम् अर्थम् इहागत इति।",
+     "karṇaḥ — tatas tena jāmadagnyena mamāśīrvacanaṃ dattvā pṛṣṭo 'smi। ko bhavān kim artham ihāgata iti।",
+     "",
+     ""
+    ],
+    [
+     "1.P24",
+     "शल्यः — ततस् ततः।",
+     "śalyaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P25",
+     "कर्णः — भगवन् अखिलान्य् अस्त्राण्य् उपशिक्षितुम् इच्छामीत्य् उक्तवान् अस्मि।",
+     "karṇaḥ — bhagavan akhilāny astrāṇy upaśikṣitum icchāmīty uktavān asmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P26",
+     "शल्यः — ततस् ततः।",
+     "śalyaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P27",
+     "कर्णः — तत उक्तो ऽहं भगवता ब्राह्मणेषूपदेशं करिष्यामि न क्षत्रियाणाम् इति।",
+     "karṇaḥ — tata ukto 'haṃ bhagavatā brāhmaṇeṣūpadeśaṃ kariṣyāmi na kṣatriyāṇām iti।",
+     "",
+     ""
+    ],
+    [
+     "1.P28",
+     "शल्यः — अस्ति खलु भगवतः क्षत्रियवंश्यैः पूर्ववैरम्। ततस् ततः।",
+     "śalyaḥ — asti khalu bhagavataḥ kṣatriyavaṃśyaiḥ pūrvavairam। tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P29",
+     "कर्णः — ततो नाहं क्षत्रिय इत्य् अस्त्रोपदेशं ग्रहीतुम् आरब्धः।",
+     "karṇaḥ — tato nāhaṃ kṣatriya ity astropadeśaṃ grahītum ārabdhaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P30",
+     "शल्यः — ततस् ततः।",
+     "śalyaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P31",
+     "कर्णः — ततः कतिपयकालातिक्रमे कदाचित् फलमूलसमित्कुशकुसुमाहरणाय गतवता गुरुणा सहानुगतो ऽस्मि। ततः स गुरुर् वनभ्रमणपरिश्रमान् मदङ्के निद्रावशम् उपगतः।",
+     "karṇaḥ — tataḥ katipayakālātikrame kadācit phalamūlasamitkuśakusumāharaṇāya gatavatā guruṇā sahānugato 'smi। tataḥ sa gurur vanabhramaṇapariśramān madaṅke nidrāvaśam upagataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P32",
+     "शल्यः — ततस् ततः।",
+     "śalyaḥ — tatas tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P33",
+     "कर्णः — ततः।",
+     "karṇaḥ — tataḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.10",
+     "कर्णः — \nकृत्ते वज्रमुखेन नाम कृमिणा दैवान् ममोरुद्वये\nनिद्राच्छेदभयाद् असह्यत गुरोर् धैर्यात् तदा वेदना\nउत्थाय क्षतजोक्षितः स सहसा रोषानलोद्दीपितो\nबुद्ध्वा मां च शशाप कालविफलान्य् अस्त्राणि ते सन्त्व् इति ॥ १० ॥",
+     "karṇaḥ — \nkṛtte vajramukhena nāma kṛmiṇā daivān mamorudvaye\nnidrācchedabhayād asahyata guror dhairyāt tadā vedanā\nutthāya kṣatajokṣitaḥ sa sahasā roṣānaloddīpito\nbuddhvā māṃ ca śaśāpa kālaviphalāny astrāṇi te santv iti ॥ 10 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P34",
+     "शल्यः — अहो कष्टम् अभिहितं तत्रभवता।",
+     "śalyaḥ — aho kaṣṭam abhihitaṃ tatrabhavatā।",
+     "",
+     ""
+    ],
+    [
+     "1.P35",
+     "कर्णः — परीक्षामहे तावद् अस्त्रस्य वृत्तान्तम्। (तथा कृत्वा) एतान्य् अस्त्राणि निर्वीर्याणीव लक्ष्यन्ते। अपि च।",
+     "karṇaḥ — parīkṣāmahe tāvad astrasya vṛttāntam। (tathā kṛtvā) etāny astrāṇi nirvīryāṇīva lakṣyante। api ca।",
+     "",
+     ""
+    ],
+    [
+     "1.11",
+     "कर्णः — \nइमे हि दैन्येन निमीलितेक्षणा\nमुहुः स्खलन्तो विवशास् तुरङ्गमाः\nगजाश् च सप्तच्छददानगन्धिनो\nनिवेदयन्तीव रणे निवर्तनम् ॥ ११ ॥",
+     "karṇaḥ — \nime hi dainyena nimīlitekṣaṇā\nmuhuḥ skhalanto vivaśās turaṅgamāḥ\ngajāś ca saptacchadadānagandhino\nnivedayantīva raṇe nivartanam ॥ 11 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P36",
+     "कर्णः — शङ्खदुन्दुभयश् च निःशब्दाः।",
+     "karṇaḥ — śaṅkhadundubhayaś ca niḥśabdāḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P37",
+     "शल्यः — भोः कष्टं खल्व् इदम्।",
+     "śalyaḥ — bhoḥ kaṣṭaṃ khalv idam।",
+     "",
+     ""
+    ],
+    [
+     "1.P38",
+     "कर्णः — शल्यराज अलम् अलं विषादेन।",
+     "karṇaḥ — śalyarāja alam alaṃ viṣādena।",
+     "",
+     ""
+    ],
+    [
+     "1.12",
+     "कर्णः — \nहतो ऽपि लभते स्वर्गं जित्वा तु लभते यशः\nउभे बहुमते लोके नास्ति निष्फलता रणे ॥ १२ ॥",
+     "karṇaḥ — \nhato 'pi labhate svargaṃ jitvā tu labhate yaśaḥ\nubhe bahumate loke nāsti niṣphalatā raṇe ॥ 12 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P39",
+     "कर्णः — अपि च।",
+     "karṇaḥ — api ca।",
+     "",
+     ""
+    ],
+    [
+     "1.13",
+     "कर्णः — \nइमे हि युद्धेष्व् अनिवर्तिताशा\nहयाः सुपर्णेन समानवेगाः\nश्रीमत्सु काम्बोजकुलेषु जाता\nरक्षन्त्य् अमी यद्य् अपि रक्षितव्यम् ॥ १३ ॥",
+     "karṇaḥ — \nime hi yuddheṣv anivartitāśā\nhayāḥ suparṇena samānavegāḥ\nśrīmatsu kāmbojakuleṣu jātā\nrakṣanty amī yady api rakṣitavyam ॥ 13 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P40",
+     "कर्णः — अक्षयो ऽस्तु गोब्राह्मणानाम्। अक्षयो ऽस्तु पतिव्रतानाम्। अक्षयो ऽस्तु रणेष्व् अपराङ्मुखानां यौधपुरुषाणाम्। अक्षयो ऽस्तु मम प्राप्तकालस्य। एष भो प्रसन्नो ऽस्मि।",
+     "karṇaḥ — akṣayo 'stu gobrāhmaṇānām। akṣayo 'stu pativratānām। akṣayo 'stu raṇeṣv aparāṅmukhānāṃ yaudhapuruṣāṇām। akṣayo 'stu mama prāptakālasya। eṣa bho prasanno 'smi।",
+     "",
+     ""
+    ],
+    [
+     "1.14",
+     "कर्णः — \nसमरमुखम् असह्यं पाण्डवानां प्रविश्य\nप्रथितगुणगणाढ्यं धर्मराजं च बद्ध्वा\nमम शरवरवेगैर् अर्जुनं पातयित्वा\nवनम् इव हतसिंहं सुप्रवेशं करोमि ॥ १४ ॥",
+     "karṇaḥ — \nsamaramukham asahyaṃ pāṇḍavānāṃ praviśya\nprathitaguṇagaṇāḍhyaṃ dharmarājaṃ ca baddhvā\nmama śaravaravegair arjunaṃ pātayitvā\nvanam iva hatasiṃhaṃ supraveśaṃ karomi ॥ 14 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P41",
+     "कर्णः — शल्यराज यावद् रथम् आरोहावः।",
+     "karṇaḥ — śalyarāja yāvad ratham ārohāvaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P42",
+     "शल्यः — बाढम्।",
+     "śalyaḥ — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "1.P43",
+     "(उभौ रथारोहणं नाटयतः)",
+     "(ubhau rathārohaṇaṃ nāṭayataḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P44",
+     "कर्णः — शल्यराज यत्रासाव् अर्जुनस् तत्रैव चोद्यतां मम रथः।",
+     "karṇaḥ — śalyarāja yatrāsāv arjunas tatraiva codyatāṃ mama rathaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P45",
+     "नेपथ्ये — भो कण्ण महत्तरं भिक्खं याचेमि।\n\nसंस्कृतच्छाया — भोः कर्ण महत्तरां भिक्षां याचे।",
+     "nepathye — bho kaṇṇa mahattaraṃ bhikkhaṃ yācemi।\n\nsaṃskṛtacchāyā — bhoḥ karṇa mahattarāṃ bhikṣāṃ yāce।",
+     "",
+     ""
+    ],
+    [
+     "1.P46",
+     "कर्णः — (आकर्ण्य) अये वीर्यवान् शब्दः।",
+     "karṇaḥ — (ākarṇya) aye vīryavān śabdaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.15",
+     "कर्णः — \nश्रीमान् एव न केवलं द्विजवरो यस्मात् प्रभावो महान्\nआकर्ण्य स्वरम् अस्य धीरमधुरं चित्रार्पिताङ्गा इव\nउत्कर्णस्तिमिताञ्चिताक्ष वलितग्रीवार्पिताग्राननास्\nतिष्ठन्त्य् अस्ववशाङ्गयष्टि सहसा यान्तो ममैते हयाः ॥ १५ ॥",
+     "karṇaḥ — \nśrīmān eva na kevalaṃ dvijavaro yasmāt prabhāvo mahān\nākarṇya svaram asya dhīramadhuraṃ citrārpitāṅgā iva\nutkarṇastimitāñcitākṣa valitagrīvārpitāgrānanās\ntiṣṭhanty asvavaśāṅgayaṣṭi sahasā yānto mamaite hayāḥ ॥ 15 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P47",
+     "कर्णः — आहूयतां स विप्रः। न न। अहम् एवाह्वयामि। भगवन् इत इतः।",
+     "karṇaḥ — āhūyatāṃ sa vipraḥ। na na। aham evāhvayāmi। bhagavan ita itaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P48",
+     "(ततः प्रविशति ब्राह्मणरूपेण शक्रः)",
+     "(tataḥ praviśati brāhmaṇarūpeṇa śakraḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P49",
+     "शक्रः — भो मेघाः सूर्येणैव निवर्त्य गच्छन्तु भवन्तः।",
+     "śakraḥ — bho meghāḥ sūryeṇaiva nivartya gacchantu bhavantaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P50",
+     "शक्रः — (कर्णम् उपगम्य) भो कण्ण महत्तरं भिक्खं याचेमि।\n\nसंस्कृतच्छाया — भोः कर्ण महत्तरां भिक्षां याचे।",
+     "śakraḥ — (karṇam upagamya) bho kaṇṇa mahattaraṃ bhikkhaṃ yācemi।\n\nsaṃskṛtacchāyā — bhoḥ karṇa mahattarāṃ bhikṣāṃ yāce।",
+     "",
+     ""
+    ],
+    [
+     "1.P51",
+     "कर्णः — दृढं प्रीतो ऽस्मि भगवन्।",
+     "karṇaḥ — dṛḍhaṃ prīto 'smi bhagavan।",
+     "",
+     ""
+    ],
+    [
+     "1.16",
+     "कर्णः — \nयातः कृतार्थगणनाम् अहम् अद्य लोके\nराजेन्द्रमौलिमणिरञ्जितपादपद्मः\nविप्रेन्द्रपादरजसा तु पवित्रमौलिः\nकर्णो भवन्तम् अहम् एष नमस्करोमि ॥ १६ ॥",
+     "karṇaḥ — \nyātaḥ kṛtārthagaṇanām aham adya loke\nrājendramaulimaṇirañjitapādapadmaḥ\nviprendrapādarajasā tu pavitramauliḥ\nkarṇo bhavantam aham eṣa namaskaromi ॥ 16 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P52",
+     "शक्रः — (आत्मगतम्) किन् नु खलु मया वक्तव्यम्। यदि दीर्घायुर् भवेति वक्ष्ये दीर्घायुर् भविष्यति। यदि न वक्ष्ये मूढ इति मां परिभवति। तस्माद् उभयं परिहृत्य किन् नु खलु वक्ष्यामि। भवतु दृष्टम्।",
+     "śakraḥ — (ātmagatam) kin nu khalu mayā vaktavyam। yadi dīrghāyur bhaveti vakṣye dīrghāyur bhaviṣyati। yadi na vakṣye mūḍha iti māṃ paribhavati। tasmād ubhayaṃ parihṛtya kin nu khalu vakṣyāmi। bhavatu dṛṣṭam।",
+     "",
+     ""
+    ],
+    [
+     "1.P53",
+     "शक्रः — (प्रकाशम्) भो कण्ण सुय्ये विअ चन्दे विअ हिमवन्ते विअ सागळे विअ चिट्ठदु दे जसो।\n\nसंस्कृतच्छाया — भोः कर्ण सूर्य इव चन्द्र इव हिमवान् इव सागर इव तिष्ठतु ते यशः।",
+     "śakraḥ — (prakāśam) bho kaṇṇa suyye via cande via himavante via sāgaḷe via ciṭṭhadu de jaso।\n\nsaṃskṛtacchāyā — bhoḥ karṇa sūrya iva candra iva himavān iva sāgara iva tiṣṭhatu te yaśaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P54",
+     "कर्णः — भगवन् किं न वक्तव्यं दीर्घायुर् भवेति। अथवा एतद् एव शोभनम्। कुतः।",
+     "karṇaḥ — bhagavan kiṃ na vaktavyaṃ dīrghāyur bhaveti। athavā etad eva śobhanam। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.17",
+     "कर्णः — \nधर्मो हि यत्नैः पुरुषेण साध्यो\nभुजङ्गजिह्वाचपला नृपश्रियः\nतस्मात् प्रजापालनमात्रबुद्ध्या\nहतेषु देहेषु गुणा धरन्ते ॥ १७ ॥",
+     "karṇaḥ — \ndharmo hi yatnaiḥ puruṣeṇa sādhyo\nbhujaṅgajihvācapalā nṛpaśriyaḥ\ntasmāt prajāpālanamātrabuddhyā\nhateṣu deheṣu guṇā dharante ॥ 17 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P55",
+     "कर्णः — भगवन् किम् इच्छसि किम् अहं ददामि।",
+     "karṇaḥ — bhagavan kim icchasi kim ahaṃ dadāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P56",
+     "शक्रः — महत्तरं भिक्खं याचेमि।\n\nसंस्कृतच्छाया — महत्तरां भिक्षां याचे।",
+     "śakraḥ — mahattaraṃ bhikkhaṃ yācemi।\n\nsaṃskṛtacchāyā — mahattarāṃ bhikṣāṃ yāce।",
+     "",
+     ""
+    ],
+    [
+     "1.P57",
+     "कर्णः — महत्तरां भिक्षां भवते प्रदास्ये। श्रूयन्तां मद्विभवाः।",
+     "karṇaḥ — mahattarāṃ bhikṣāṃ bhavate pradāsye। śrūyantāṃ madvibhavāḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.18",
+     "कर्णः — \nगुणवदमृतकल्पक्षीरधाराभिवर्षि\nद्विजवर रुचितं ते तृप्तवत्सानुपातम्\nतरुणम् अधिकम् अर्थिप्रार्थनीयं पवित्रं\nविहितकनकशृङ्गं गोसहस्रं ददामि ॥ १८ ॥",
+     "karṇaḥ — \nguṇavadamṛtakalpakṣīradhārābhivarṣi\ndvijavara rucitaṃ te tṛptavatsānupātam\ntaruṇam adhikam arthiprārthanīyaṃ pavitraṃ\nvihitakanakaśṛṅgaṃ gosahasraṃ dadāmi ॥ 18 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P58",
+     "शक्रः — गोसहस्सं त्ति। मुहुत्तअं खिरं पिबामि। णेच्छामि कण्ण णेच्छामि।\n\nसंस्कृतच्छाया — गोसहस्रम् इति। मुहूर्तकं क्षीरं पिबामि। नेच्छामि कर्ण नेच्छामि।",
+     "śakraḥ — gosahassaṃ tti। muhuttaaṃ khiraṃ pibāmi। ṇecchāmi kaṇṇa ṇecchāmi।\n\nsaṃskṛtacchāyā — gosahasram iti। muhūrtakaṃ kṣīraṃ pibāmi। necchāmi karṇa necchāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P59",
+     "कर्णः — किं नेच्छति भगवान्। इदम् अपि श्रूयताम्।",
+     "karṇaḥ — kiṃ necchati bhagavān। idam api śrūyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.19",
+     "कर्णः — \nरवितुरगसमानं साधनं राजलक्ष्म्याः\nसकलनृपतिमान्यं मान्यकाम्बोजजातम्\nसुगुणम् अनिलवेगं युद्धदृष्टापदानं\nसपदि बहुसहस्रं वाजिनां ते ददामि ॥ १९ ॥",
+     "karṇaḥ — \nravituragasamānaṃ sādhanaṃ rājalakṣmyāḥ\nsakalanṛpatimānyaṃ mānyakāmbojajātam\nsuguṇam anilavegaṃ yuddhadṛṣṭāpadānaṃ\nsapadi bahusahasraṃ vājināṃ te dadāmi ॥ 19 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P60",
+     "शक्रः — अस्स त्ति। मुहुत्तअं आळुहामि। णेच्छामि कण्ण णेच्छामि।\n\nसंस्कृतच्छाया — अश्व इति। मुहूर्तकम् आरोहामि। नेच्छामि कर्ण नेच्छामि।",
+     "śakraḥ — assa tti। muhuttaaṃ āḷuhāmi। ṇecchāmi kaṇṇa ṇecchāmi।\n\nsaṃskṛtacchāyā — aśva iti। muhūrtakam ārohāmi। necchāmi karṇa necchāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P61",
+     "कर्णः — किं नेच्छति भगवान्। अन्यद् अपि श्रूयताम्।",
+     "karṇaḥ — kiṃ necchati bhagavān। anyad api śrūyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.20",
+     "कर्णः — \nमदसरितकपोलं षट्पदैः सेव्यमानं\nगिरिवरनिचयाभं मेघगम्भीरघोषम्\nसितनखदशनानां वारणानाम् अनेकं\nरिपुसमरविमर्दं वृन्दम् एतद् ददामि ॥ २० ॥",
+     "karṇaḥ — \nmadasaritakapolaṃ ṣaṭpadaiḥ sevyamānaṃ\ngirivaranicayābhaṃ meghagambhīraghoṣam\nsitanakhadaśanānāṃ vāraṇānām anekaṃ\nripusamaravimardaṃ vṛndam etad dadāmi ॥ 20 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P62",
+     "शक्रः — गअ त्ति। मुहुत्तअं आळुहामि। णेच्छामि कण्ण। णेच्छामि।\n\nसंस्कृतच्छाया — गज इति। मुहूर्तकम् आरोहामि। नेच्छामि कर्ण। नेच्छामि।",
+     "śakraḥ — gaa tti। muhuttaaṃ āḷuhāmi। ṇecchāmi kaṇṇa। ṇecchāmi।\n\nsaṃskṛtacchāyā — gaja iti। muhūrtakam ārohāmi। necchāmi karṇa। necchāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P63",
+     "कर्णः — किं नेच्छति भगवान्। अन्यद् अपि श्रूयताम्। अपर्याप्तं कनकं ददामि।",
+     "karṇaḥ — kiṃ necchati bhagavān। anyad api śrūyatām। aparyāptaṃ kanakaṃ dadāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P64",
+     "शक्रः — गह्णिअ गच्छामि। (किञ्चिद् गत्वा) णेच्छामि कण्ण। णेच्छामि।\n\nसंस्कृतच्छाया — गृहीत्वा गच्छामि। नेच्छामि कर्ण। नेच्छामि।",
+     "śakraḥ — gahṇia gacchāmi। (kiñcid gatvā) ṇecchāmi kaṇṇa। ṇecchāmi।\n\nsaṃskṛtacchāyā — gṛhītvā gacchāmi। necchāmi karṇa। necchāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P65",
+     "कर्णः — तेन हि जित्वा पृथिवीं ददामि।",
+     "karṇaḥ — tena hi jitvā pṛthivīṃ dadāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P66",
+     "शक्रः — पुहुवीए किं करिस्सं।\n\nसंस्कृतच्छाया — पृथिव्या किं करिष्यामि।",
+     "śakraḥ — puhuvīe kiṃ karissaṃ।\n\nsaṃskṛtacchāyā — pṛthivyā kiṃ kariṣyāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P67",
+     "कर्णः — तेन ह्य् अग्निष्टोमफलं ददामि।",
+     "karṇaḥ — tena hy agniṣṭomaphalaṃ dadāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P68",
+     "शक्रः — अग्गिट्ठोमफळेण किं कय्यं।\n\nसंस्कृतच्छाया — अग्निष्टोमफलेन किं कार्यम्।",
+     "śakraḥ — aggiṭṭhomaphaḷeṇa kiṃ kayyaṃ।\n\nsaṃskṛtacchāyā — agniṣṭomaphalena kiṃ kāryam।",
+     "",
+     ""
+    ],
+    [
+     "1.P69",
+     "कर्णः — तेन हि मच्छिरो ददामि।",
+     "karṇaḥ — tena hi macchiro dadāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P70",
+     "शक्रः — अविहा अविहा।\n\nसंस्कृतच्छाया — अविहा अविहा।",
+     "śakraḥ — avihā avihā।\n\nsaṃskṛtacchāyā — avihā avihā।",
+     "",
+     ""
+    ],
+    [
+     "1.P71",
+     "कर्णः — न भेतव्यं न भेतव्यम्। प्रसीदतु भगवान्। अन्यद् अपि श्रूयताम्।",
+     "karṇaḥ — na bhetavyaṃ na bhetavyam। prasīdatu bhagavān। anyad api śrūyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.21",
+     "कर्णः — \nअङ्गैः सहैव जनितं मम देहरक्षा\nदेवासुरैर् अपि न भेद्यम् इदं सहास्त्रैः\nदेयं तथापि कवचं सह कुण्डलाभ्यां\nप्रीत्या मया भगवतो रुचितं यदि स्यात् ॥ २१ ॥",
+     "karṇaḥ — \naṅgaiḥ sahaiva janitaṃ mama deharakṣā\ndevāsurair api na bhedyam idaṃ sahāstraiḥ\ndeyaṃ tathāpi kavacaṃ saha kuṇḍalābhyāṃ\nprītyā mayā bhagavato rucitaṃ yadi syāt ॥ 21 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P72",
+     "शक्रः — (सहर्षम्) देदु देदु।\n\nसंस्कृतच्छाया — ददातु ददातु।",
+     "śakraḥ — (saharṣam) dedu dedu।\n\nsaṃskṛtacchāyā — dadātu dadātu।",
+     "",
+     ""
+    ],
+    [
+     "1.P73",
+     "कर्णः — (आत्मगतम्) एष एवास्य कामः। किन् नु खल्व् अनेककपटबुद्धेः कृष्णस्योपायः। सो ऽपि च भवतु। धिग् अयुक्तम् अनुशोचितुम्। नास्ति संशयः। (प्रकाशम्) गृह्यताम्।",
+     "karṇaḥ — (ātmagatam) eṣa evāsya kāmaḥ। kin nu khalv anekakapaṭabuddheḥ kṛṣṇasyopāyaḥ। so 'pi ca bhavatu। dhig ayuktam anuśocitum। nāsti saṃśayaḥ। (prakāśam) gṛhyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.P74",
+     "शल्यः — अङ्गराज न दातव्यं न दातव्यम्।",
+     "śalyaḥ — aṅgarāja na dātavyaṃ na dātavyam।",
+     "",
+     ""
+    ],
+    [
+     "1.P75",
+     "कर्णः — शल्यराज अलम् अलं वारयितुम्। पश्य।",
+     "karṇaḥ — śalyarāja alam alaṃ vārayitum। paśya।",
+     "",
+     ""
+    ],
+    [
+     "1.22",
+     "कर्णः — \nशिक्षा क्षयं गच्छति कालपर्ययात्\nसुबद्धमूला निपतन्ति पादपाः\nजलं जलस्थानगतं च शुष्यति\nहुतं च दत्तं च तथैव तिष्ठति ॥ २२ ॥",
+     "karṇaḥ — \nśikṣā kṣayaṃ gacchati kālaparyayāt\nsubaddhamūlā nipatanti pādapāḥ\njalaṃ jalasthānagataṃ ca śuṣyati\nhutaṃ ca dattaṃ ca tathaiva tiṣṭhati ॥ 22 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P76",
+     "कर्णः — तस्माद् गृह्यताम्। (निकृत्य ददाति)",
+     "karṇaḥ — tasmād gṛhyatām। (nikṛtya dadāti)",
+     "",
+     ""
+    ],
+    [
+     "1.P77",
+     "शक्रः — (गृहीत्वा आत्मगतम्) गृहीते एते। पूर्वम् एवार्जुनविजयार्थं सर्वदेवैर् यत् समर्थितं तद् इदानीं मयानुष्ठितम्। तस्माद् अहम् अप्य् ऐरावतम् आरुह्यार्जुनकर्णयोर् युद्धविशेषं पश्यामि।",
+     "śakraḥ — (gṛhītvā ātmagatam) gṛhīte ete। pūrvam evārjunavijayārthaṃ sarvadevair yat samarthitaṃ tad idānīṃ mayānuṣṭhitam। tasmād aham apy airāvatam āruhyārjunakarṇayor yuddhaviśeṣaṃ paśyāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P78",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P79",
+     "शल्यः — अङ्गराज वञ्चितः खलु भवान्।",
+     "śalyaḥ — aṅgarāja vañcitaḥ khalu bhavān।",
+     "",
+     ""
+    ],
+    [
+     "1.P80",
+     "कर्णः — केन।",
+     "karṇaḥ — kena।",
+     "",
+     ""
+    ],
+    [
+     "1.P81",
+     "शल्यः — शक्रेण।",
+     "śalyaḥ — śakreṇa।",
+     "",
+     ""
+    ],
+    [
+     "1.P82",
+     "कर्णः — न खलु। शक्रः खलु मया वञ्चितः। कुतः।",
+     "karṇaḥ — na khalu। śakraḥ khalu mayā vañcitaḥ। kutaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.23",
+     "कर्णः — \nअनेकयज्ञाहुतितर्पितो द्विजैः\nकिरीटिमान् दानवसङ्घमर्दनः\nसुरद्विपास्फालनकर्कशाङ्गुलिर्\nमया कृतार्थः खलु पाकशासनः ॥ २३ ॥",
+     "karṇaḥ — \nanekayajñāhutitarpito dvijaiḥ\nkirīṭimān dānavasaṅghamardanaḥ\nsuradvipāsphālanakarkaśāṅgulir\nmayā kṛtārthaḥ khalu pākaśāsanaḥ ॥ 23 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P83",
+     "(प्रविश्य ब्राह्मणरूपेण)",
+     "(praviśya brāhmaṇarūpeṇa)",
+     "",
+     ""
+    ],
+    [
+     "1.P84",
+     "देवदूतः — भोः कर्ण कवचकुण्डलग्रहणपश्चात्तापेन पुरन्दरेणानुगृहीतो ऽसि। पाण्डवेष्व् एकपुरुषवधार्थम् अमोघम् अस्त्रं विमला नाम शक्तिर् इयं गृह्यताम्।",
+     "devadūtaḥ — bhoḥ karṇa kavacakuṇḍalagrahaṇapaścāttāpena purandareṇānugṛhīto 'si। pāṇḍaveṣv ekapuruṣavadhārtham amogham astraṃ vimalā nāma śaktir iyaṃ gṛhyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.P85",
+     "कर्णः — धिग् दत्तस्य न प्रतिगृह्णामि।",
+     "karṇaḥ — dhig dattasya na pratigṛhṇāmi।",
+     "",
+     ""
+    ],
+    [
+     "1.P86",
+     "देवदूतः — ननु ब्राह्मणवचनाद् गृह्यताम्।",
+     "devadūtaḥ — nanu brāhmaṇavacanād gṛhyatām।",
+     "",
+     ""
+    ],
+    [
+     "1.P87",
+     "कर्णः — ब्राह्मणवचनम् इति। न मयातिक्रान्तपूर्वम्। कदा लभेय।",
+     "karṇaḥ — brāhmaṇavacanam iti। na mayātikrāntapūrvam। kadā labheya।",
+     "",
+     ""
+    ],
+    [
+     "1.P88",
+     "देवदूतः — यदा स्मरसि तदा लभस्व।",
+     "devadūtaḥ — yadā smarasi tadā labhasva।",
+     "",
+     ""
+    ],
+    [
+     "1.P89",
+     "कर्णः — बाढम्। अनुगृहीतो ऽस्मि। प्रतिनिवर्ततां भवान्।",
+     "karṇaḥ — bāḍham। anugṛhīto 'smi। pratinivartatāṃ bhavān।",
+     "",
+     ""
+    ],
+    [
+     "1.P90",
+     "देवदूतः — बाढम्।",
+     "devadūtaḥ — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "1.P91",
+     "(निष्क्रान्तः)",
+     "(niṣkrāntaḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P92",
+     "कर्णः — शल्यराज यावद् रथम् आरोहावः।",
+     "karṇaḥ — śalyarāja yāvad ratham ārohāvaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P93",
+     "शल्यः — बाढम्।",
+     "śalyaḥ — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "1.P94",
+     "(रथारोहणं नाटयतः)",
+     "(rathārohaṇaṃ nāṭayataḥ)",
+     "",
+     ""
+    ],
+    [
+     "1.P95",
+     "कर्णः — अये शब्द इव श्रूयते। किन् नु खल्व् इदम्।",
+     "karṇaḥ — aye śabda iva śrūyate। kin nu khalv idam।",
+     "",
+     ""
+    ],
+    [
+     "1.24",
+     "कर्णः — \nशङ्खध्वनिः प्रलयसागरघोषतुल्यः\nकृष्णस्य वा न तु भवेत् स तु फल्गुनस्य\nनूनं युधिष्ठिरपराजयकोपितात्मा\nपार्थः करिष्यति यथाबलम् अद्य युद्धम् ॥ २४ ॥",
+     "karṇaḥ — \nśaṅkhadhvaniḥ pralayasāgaraghoṣatulyaḥ\nkṛṣṇasya vā na tu bhavet sa tu phalgunasya\nnūnaṃ yudhiṣṭhiraparājayakopitātmā\npārthaḥ kariṣyati yathābalam adya yuddham ॥ 24 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P96",
+     "कर्णः — शल्यराज यत्रासाव् अर्जुनः तत्रैव चोद्यतां मम रथः।",
+     "karṇaḥ — śalyarāja yatrāsāv arjunaḥ tatraiva codyatāṃ mama rathaḥ।",
+     "",
+     ""
+    ],
+    [
+     "1.P97",
+     "शल्यः — बाढम्।",
+     "śalyaḥ — bāḍham।",
+     "",
+     ""
+    ],
+    [
+     "1.P98",
+     "(भरतवाक्यम्)",
+     "(bharatavākyam)",
+     "",
+     ""
+    ],
+    [
+     "1.25",
+     "सर्वत्र सम्पदः सन्तु नश्यन्तु विपदः सदा\nराजा राजगुणोपेतो भूमिम् एकः प्रशास्तु नः ॥ २५ ॥",
+     "sarvatra sampadaḥ santu naśyantu vipadaḥ sadā\nrājā rājaguṇopeto bhūmim ekaḥ praśāstu naḥ ॥ 25 ॥",
+     "",
+     ""
+    ],
+    [
+     "1.P99",
+     "(निष्क्रान्तौ)",
+     "(niṣkrāntau)",
+     "",
+     ""
+    ],
+    [
+     "1.P100",
+     "(कर्णभारम् अवसितम्)",
+     "(karṇabhāram avasitam)",
+     "",
+     ""
+    ],
+    [
+     "1.P101",
+     "(शुभं भूयात्)",
+     "(śubhaṃ bhūyāt)",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
