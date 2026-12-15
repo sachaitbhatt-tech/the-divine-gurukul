@@ -52,7 +52,7 @@ Object.keys(ROUTES).forEach(function(path){
  if(sec&&!SEC2PATH[sec])SEC2PATH[sec]=path;
 });
 SEC2PATH["photo-credits"]="/photo-credits";
-var STATIC_POLICY={"/terms":1,"/refund":1,"/contact":1,"/shipping":1};
+var STATIC_POLICY={"/terms":1,"/refund":1,"/contact":1,"/shipping":1,"/privacy":1};
 var ROUTE_META={
  "/books":["Books","किताबें","Read the Vedas, Upanishads, Bhagavad Gita, Ramayana, Mahabharata, Puranas and more — free, with Sanskrit, Hindi and English meaning.","वेद, उपनिषद, भगवद्गीता, रामायण, महाभारत, पुराण और अधिक पढ़ें — निःशुल्क, संस्कृत, हिन्दी व अंग्रेज़ी अर्थ सहित।"],
  "/scriptures":["Scriptures","शास्त्र","The scriptures of Bharat — Vedas, Gita, Upanishads and Puranas, open to read with meaning.","भारत के शास्त्र — वेद, गीता, उपनिषद व पुराण, अर्थ सहित पढ़ने के लिए खुले।"],
@@ -485,22 +485,44 @@ if(typeof closeBook==="function"){
  };
 }
 function openBookRoute(id){
- /* BOOKS is completed by later chunks, so a direct deep link waits
-    for DOMContentLoaded (all sync + deferred scripts done). */
+ /* Direct deep link: open as soon as this book is in the catalogue.
+    Waiting for DOMContentLoaded meant waiting for every deferred
+    script (10-20s on a slow phone), so the reader appeared broken
+    and visitors/Google saw only the Books list. BOOKS grows as
+    later chunks push into it, so poll briefly; an id is only
+    judged unknown once the document has finished loading (all
+    chunks in) — then fall back to /books. Mahabharata additionally
+    waits for its special reader (chunk-11, dgMb) so it does not
+    open in the generic reader. */
+ pendingBook=id;
+ var tries=0;
  var go=function(){
-  if(!bookByIdRoute(id)){
-   try{history.replaceState(null,"","/books"+location.search)}catch(e){}
-   showPage("books","books",false);return;
+  if(pendingBook!==id)return;
+  var ready=!!bookByIdRoute(id)&&(id!=="mahabharata"||typeof dgMb!=="undefined");
+  if(ready){
+   pendingBook=null;
+   bookRouteId=id;applyBookMeta(id);
+   routingBook=true;
+   try{openBook(id)}finally{routingBook=false}
+   return;
   }
+  if(document.readyState!=="loading"||++tries>600){
+   pendingBook=null;
+   if(bookByIdRoute(id)){go2()}else{
+    bookRouteId=null;removeBookLd();
+    try{history.replaceState(null,"","/books"+location.search)}catch(e){}
+    showPage("books","books",false);
+   }
+   return;
+  }
+  setTimeout(go,100);
+ };
+ var go2=function(){ /* catalogue has it but special reader never came */
+  bookRouteId=id;applyBookMeta(id);
   routingBook=true;
   try{openBook(id)}finally{routingBook=false}
  };
- if(document.readyState==="loading"){
-  pendingBook=id;
-  document.addEventListener("DOMContentLoaded",function(){
-   if(pendingBook===id){pendingBook=null;go()}
-  });
- }else go();
+ go();
 }
 function route(smooth){
  var path=(location.pathname||"/").replace(/\/+$/,"")||"/";

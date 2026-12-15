@@ -168,7 +168,7 @@ function productCard(p){
  +'<span class="st-priceRow"><span class="st-price">'+fmtRs(p.price)+'</span><span class="st-del">'+stT('sampleTag')+'</span></span>'
  +'<span class="st-hi">'+stT('catalogueTag')+'</span>'
  +'<span class="st-actions"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',\'\',1)">'+stT('addCart')+'</button>'
- +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></span></div></article>';
+ +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></span></div></article>';
 }
 function filteredProducts(){
  var list=PRODUCTS.filter(function(p){
@@ -256,11 +256,11 @@ function openProduct(id,keep){var p=prodById(id);if(!dgSellable(p))return;
  +'<h4>'+stT('highlights')+'</h4><p>'+esc(su(p.hl))+'</p>'
  +'<h4>'+stT('specs')+'</h4><p>'+esc(su(p.desc))+'<br>'+stT('sampleTag')+': '+fmtRs(p.price)+'</p>'
  +'<div class="st-actions"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+'</button>'
- +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a>'
+ +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a>'
  +'<button type="button" class="tab" onclick="toggleWish(\''+p.id+'\')">'+(ST.wish[p.id]?'♥':'♡')+'</button>'
  +'<button type="button" class="tab" onclick="shareProduct(\''+p.id+'\')">'+stT('share')+'</button></div>'
  +'</div></div>'
-+'<div class="st-stickyBar"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+' · '+fmtRs(p.price)+'</button><a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></div>'
++'<div class="st-stickyBar"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+' · '+fmtRs(p.price)+'</button><a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></div>'
  +(related.length?'<h3 style="font-family:Cormorant Garamond,serif;font-size:1.6rem;margin:26px 0 4px">'+stT('related')+'</h3><div class="st-related">'+related.map(productCard).join('')+'</div>':'');
  document.getElementById('stDetailSheet').innerHTML=html;
  document.getElementById('stDetail').classList.add('open');
@@ -304,7 +304,7 @@ function cartLineHTML(k,line,later){var p=prodById(line.id);if(!p)return '';
  :'<br><span class="st-qty"><button type="button" onclick="changeQty(\''+k+'\',-1)" aria-label="Less">−</button><b>'+line.qty+'</b><button type="button" onclick="changeQty(\''+k+'\',1)" aria-label="More">+</button></span> '
  +'<button type="button" class="st-linkBtn" onclick="saveForLater(\''+k+'\')">'+stT('saveLater')+'</button>'
  +'<button type="button" class="st-linkBtn" onclick="removeLine(\''+k+'\')">'+stT('remove')+'</button>'
- +(dgLineUrl(line)?'<br><a class="st-buy dgLineBuyBtn" style="display:inline-block;margin-top:6px;padding:7px 16px" href="'+esc(dgLineUrl(line))+'" target="_blank" rel="sponsored noopener">'
+ +(dgLineUrl(line)?'<br><a class="st-buy dgLineBuyBtn" style="display:inline-block;margin-top:6px;padding:7px 16px" href="'+esc(dgLineUrl(line))+'" target="_blank" rel="sponsored nofollow noopener">'
    +(lang==='hi'?dgPartnerName(dgLinePartner(line))+' पर यह खरीदें ↗':'Buy this on '+dgPartnerName(dgLinePartner(line))+' ↗')+'</a>':''))
  +'</div></div>'}
 function dgPartnerDisclosure(name){
@@ -319,15 +319,11 @@ function renderCart(){var d=document.getElementById('stCartDrawer');var keys=Obj
   dgCartGroups().forEach(function(g){
    var name=dgPartnerName(g.key);
    var sub=g.keys.reduce(function(sum,k){var p=prodById(ST.cart[k].id);return sum+(p?p.price*ST.cart[k].qty:0)},0);
-   var urls=[];g.keys.forEach(function(k){var u=dgLineUrl(ST.cart[k]);if(u&&urls.indexOf(u)<0)urls.push(u)});
-   var href=urls.length===1?urls[0]:'';
    html+='<div class="dgCartGroup" data-partner="'+esc(g.key)+'"><h4 style="margin:18px 0 4px">'
     +(lang==='hi'?'यहाँ से ऑर्डर: ':'Order from: ')+esc(name)+'</h4>'
     +g.keys.map(function(k){return cartLineHTML(k,ST.cart[k],false)}).join('')
     +'<div class="st-break"><div class="tot"><span>'+(lang==='hi'?'उप-योग (सांकेतिक)':'Subtotal (indicative)')+'</span><span>'+fmtRs(sub)+'</span></div></div>'
-    +(href?'<a class="st-buy dgConfirmBtn" style="display:block;text-align:center;width:100%" href="'+esc(href)+'" target="_blank" rel="sponsored noopener">'
-    +(lang==='hi'?name+' पर खरीदें — ऑर्डर पुष्ट करें ↗':'Buy on '+name+' — confirm order ↗')+'</a>'
-    :'<p class="dgFkDisc">'+(lang==='hi'?'हर वस्तु के "यह खरीदें" बटन से उसी वस्तु का पृष्ठ खुलेगा — '+name+' पर फिर से खोजना नहीं पड़ेगा।':'Each item\'s "Buy this" button opens that exact product page — you will not have to search for it again on '+name+'.')+'</p>')
+    +'<p class="dgFkDisc">'+(lang==='hi'?'हर वस्तु के "यह खरीदें" बटन से उसी वस्तु का पृष्ठ खुलेगा — '+name+' पर फिर से खोजना नहीं पड़ेगा।':'Each item\'s "Buy this" button opens that exact product page — you will not have to search for it again on '+name+'.')+'</p>'
     +'<p><button type="button" class="st-linkBtn" onclick="copyPartnerList(\''+esc(g.key)+'\')">'+(lang==='hi'?'इस साझेदार की सूची कॉपी करें':'Copy list for this partner')+'</button></p>'
     +'<p class="dgFkDisc">'+esc(dgPartnerDisclosure(name))+'</p></div>';
   });

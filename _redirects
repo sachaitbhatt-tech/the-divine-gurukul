@@ -1,6 +1,6 @@
 # Clean-URL migration (2026-12-15): SPA fallback for section and
 # /books/<book-id> routes. Cloudflare Pages serves real static files
-# (policy pages /terms /refund /contact /shipping, /assets/*,
+# (policy pages /terms /refund /contact /shipping /privacy, /assets/*,
 # /ads.txt, /sitemap.xml, /robots.txt, /sw.js, /manifest.webmanifest,
 # /icons/*) before redirect rules, so only non-file paths fall back
 # to the app shell. Legacy #hash routes never reach the server and

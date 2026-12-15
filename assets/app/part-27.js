@@ -59,7 +59,7 @@
     var x = PARTNERS[key];
     return '<article class="dgPartnerCard"><h3>' + escA(x.name) + "</h3><p>"
       + escA(A(x.en, x.hi)) + '</p><a class="dgPartnerBtn" href="' + x.url
-      + '" target="_blank" rel="sponsored noopener">' + escA(A(x.buyEn, x.buyHi)) + "</a></article>";
+      + '" target="_blank" rel="sponsored nofollow noopener">' + escA(A(x.buyEn, x.buyHi)) + "</a></article>";
   }
   function mountPartners() {
     var store = document.getElementById("store");
@@ -418,7 +418,7 @@
       + linkRow(ICON.info, A("Contact", "संपर्क"), "contact@thedivinegurukul.in",
           "mailto:contact@thedivinegurukul.in")
       + linkRow(ICON.shield, A("Terms & Conditions", "नियम व शर्तें"), "", "#terms")
-      + linkRow(ICON.shield, A("Privacy Policy", "गोपनीयता नीति"), "", "#privacy")
+      + linkRow(ICON.shield, A("Privacy Policy", "गोपनीयता नीति"), "", "/privacy")
       + linkRow(ICON.shield, A("Refund/Cancellation Policy", "धनवापसी/रद्द नीति"), "", "#refund")
       + linkRow(ICON.share, A("Share App", "ऐप साझा करें"), "thedivinegurukul.in", null, "share")
       + "</div>";
