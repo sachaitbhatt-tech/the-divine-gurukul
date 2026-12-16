@@ -66,14 +66,14 @@
     var play = document.getElementById("lecVidPlay");
     var back = document.createElement("button");
     back.type = "button"; back.className = "tab dgSkipBack";
-    back.textContent = "⏪ 15s";
-    back.setAttribute("aria-label", A("Back 15 seconds", "15 सेकंड पीछे"));
-    back.addEventListener("click", function () { skipBy(-15); });
+    back.textContent = "⏪ 10s";
+    back.setAttribute("aria-label", A("Back 10 seconds", "10 सेकंड पीछे"));
+    back.addEventListener("click", function () { skipBy(-10); });
     var fwd = document.createElement("button");
     fwd.type = "button"; fwd.className = "tab dgSkipFwd";
-    fwd.textContent = "30s ⏩";
-    fwd.setAttribute("aria-label", A("Forward 30 seconds", "30 सेकंड आगे"));
-    fwd.addEventListener("click", function () { skipBy(30); });
+    fwd.textContent = "10s ⏩";
+    fwd.setAttribute("aria-label", A("Forward 10 seconds", "10 सेकंड आगे"));
+    fwd.addEventListener("click", function () { skipBy(10); });
     if (play && play.parentNode === controls) {
       controls.insertBefore(back, play);
       if (play.nextSibling) controls.insertBefore(fwd, play.nextSibling);
@@ -81,24 +81,7 @@
     } else {
       controls.appendChild(back); controls.appendChild(fwd);
     }
-    var sleepWrap = document.createElement("span");
-    sleepWrap.className = "dgSleepWrap";
-    sleepWrap.setAttribute("role", "group");
-    sleepWrap.setAttribute("aria-label", A("Sleep timer", "स्लीप टाइमर"));
-    sleepWrap.innerHTML = '<span class="dgSleepLabel">🌙 '
-      + escA(A("Sleep", "निद्रा")) + "</span>"
-      + [15, 30, 60].map(function (m) {
-          return '<button type="button" class="chip dgSleepBtn" data-sleep="' + m
-            + '" aria-pressed="false">' + m + "m</button>";
-        }).join("")
-      + '<button type="button" class="chip dgSleepBtn" data-sleep="0" aria-pressed="false">'
-      + escA(A("Off", "बंद")) + "</button>";
-    controls.appendChild(sleepWrap);
-    sleepWrap.querySelectorAll(".dgSleepBtn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        setSleep(parseInt(b.getAttribute("data-sleep"), 10) || 0, b);
-      });
-    });
+    /* z63: sleep timer lives in the player controls (one timer only) */
     /* Up next line under the controls */
     var player = document.getElementById("lecVidPlayer");
     if (player && !player.querySelector(".dgUpNext") &&
@@ -123,7 +106,7 @@
     new MutationObserver(function () {
       clearTimeout(playerTimer);
       playerTimer = setTimeout(enhancePlayer, 150);
-    }).observe(document.body, { childList: true, subtree: false });
+    }).observe(document.body, { childList: true, subtree: true });
   }
   setInterval(enhancePlayer, 2500);
 

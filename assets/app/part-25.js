@@ -125,12 +125,12 @@
     });
     act("previoustrack", function () {
       if (typeof lecVidSeek === "function" && typeof lecVid !== "undefined" && lecVid.total) {
-        lecVidSeek(Math.max(0, (lecVid.t - 30) / lecVid.total * 1000));
+        lecVidSeek(Math.max(0, (lecVid.t - 10) / lecVid.total * 1000));
       }
     });
     act("nexttrack", function () {
       if (typeof lecVidSeek === "function" && typeof lecVid !== "undefined" && lecVid.total) {
-        lecVidSeek(Math.min(1000, (lecVid.t + 30) / lecVid.total * 1000));
+        lecVidSeek(Math.min(1000, (lecVid.t + 10) / lecVid.total * 1000));
       }
     });
   }

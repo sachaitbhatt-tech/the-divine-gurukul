@@ -36,6 +36,8 @@ var DG={
  speakOnState:null,     /* its button-state callback ('playing'|'stopped') */
  voiceRefreshTimer:null,
  sleepLeftSec:0,        /* sleep timer: seconds of listening left */
+ capSize:1,             /* caption size step 0 small, 1 normal, 2 large */
+ tapTimer:null,tapSide:0,
  sleepInt:null
 };
 lecVid.pitch=1; /* never pitch-shifted */
@@ -46,7 +48,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -56,9 +58,11 @@ function dgSavePrefs(){
   if(saved.narrUserSet&&saved.narrLang){lecVid.narrLang=saved.narrLang;DG.narrUserSet=true}
   if(saved.quality==="normal"||saved.quality==="clear")DG.quality=saved.quality;
   if(saved.speed)lecVid.speed=saved.speed;
+  if(saved.capSize===0||saved.capSize===1||saved.capSize===2)DG.capSize=saved.capSize;
  }catch(e){}
 })();
 lecVid.rate=dgQualityRate(); /* steady base rate; Clear is the default */
+if([0.85,1,1.15,1.25].indexOf(lecVid.speed)<0)lecVid.speed=1;
 
 function dgPref(code){
  if(!DG.prefs[code])DG.prefs[code]={gender:"female",voiceName:""};
@@ -98,6 +102,11 @@ var DGT={
  clear:{en:"Clear",hi:"स्पष्ट",sa:"स्पष्टम्",mr:"स्पष्ट",bn:"স্পষ্ট",ta:"தெளிவு",te:"స్పష్టం",gu:"સ્પષ્ટ",kn:"ಸ್ಪಷ್ಟ",ml:"വ്യക്തം",pa:"ਸਪੱਸ਼ਟ"},
  normal:{en:"Normal",hi:"सामान्य",sa:"सामान्यम्",mr:"सामान्य",bn:"সাধারণ",ta:"சாதாரணம்",te:"సాధారణం",gu:"સામાન્ય",kn:"ಸಾಮಾನ್ಯ",ml:"സാധാരണ",pa:"ਆਮ"},
  sleepTimer:{en:"Sleep timer",hi:"स्लीप टाइमर"},
+ capSize:{en:"Caption size",hi:"उपशीर्षक आकार"},
+ settings:{en:"Lecture settings",hi:"व्याख्यान सेटिंग"},
+ deviceVoiceNote:{en:"Device voice — narration uses the voice installed on your phone, so quality depends on your device.",hi:"डिवाइस की आवाज़ — वाचन आपके फोन में लगी आवाज़ से होता है, इसलिए गुणवत्ता डिवाइस पर निर्भर है।"},
+ back10:{en:"Back 10 seconds",hi:"10 सेकंड पीछे"},
+ fwd10:{en:"Forward 10 seconds",hi:"10 सेकंड आगे"},
  sleepOff:{en:"Off",hi:"बंद"},
  sleepLeft:{en:"left",hi:"शेष"},
  sleepDone:{en:"Paused by the sleep timer. Press Play to continue from here.",hi:"स्लीप टाइमर से रोका गया। यहीं से जारी रखने के लिए Play दबाएँ।"},
@@ -190,11 +199,12 @@ function dgVoiceScore(v,code){
  if(/enhanced|premium/.test(n))score+=34;
  if(/\bonline\b/.test(n))score+=24;
  if(/\bsiri\b/.test(n))score+=18;
+ if(/swara|neerja|kalpana|lekha|veena|pallavi|shruti|madhur|prabhat|aarohi|dhwani/.test(n))score+=18;
  if(/compact/.test(n))score-=45;
- if(/espeak|robot|synthetic|festival|flite/.test(n))score-=55;
+ if(/espeak|robot|synthetic|festival|flite|eloquence|sapi/.test(n))score-=55;
  if(/\bdesktop\b/.test(n))score-=6;
  if(v&&v.default)score+=4;
- if(v&&v.localService)score+=3;
+ if(v&&v.localService)score+=8; /* on-device: no network stutter */
  return score;
 }
 function dgRankedVoices(code){
@@ -549,18 +559,18 @@ function dgCleanSpeechText(text,code){
  var DIG="[0-9०-९]";
  t=t.replace(new RegExp("("+DIG+")\\.("+DIG+")","g"),
     "$1 "+(deva?"दशमलव":"point")+" $2")
-  .replace(new RegExp("("+DIG+")\\s*[-]\\s*("+DIG+")","g"),
+  .replace(new RegExp("("+DIG+")\s*[-]\s*("+DIG+")","g"),
     "$1 "+(deva?"से":"to")+" $2")
-  .replace(new RegExp("("+DIG+")\\s*\\+\\s*("+DIG+")","g"),
+  .replace(new RegExp("("+DIG+")\s*\\+\s*("+DIG+")","g"),
     "$1 "+(deva?"जोड़":"plus")+" $2")
   .replace(new RegExp("("+DIG+")\\+(?![0-9०-९])","g"),
     "$1 "+(deva?"से अधिक":"plus"))
-  .replace(new RegExp("~\\s*("+DIG+")","g"),
+  .replace(new RegExp("~\s*("+DIG+")","g"),
     (deva?"लगभग ":"approximately ")+"$1");
  var frac={"1/2":deva?"आधा":"one half","1/3":deva?"एक तिहाई":"one third",
   "1/4":deva?"एक चौथाई":"one quarter","3/4":deva?"तीन चौथाई":"three quarters",
   "१/२":"आधा","१/३":"एक तिहाई","१/४":"एक चौथाई","३/४":"तीन चौथाई"};
- t=t.replace(new RegExp("("+DIG+"+)\\s*/\\s*("+DIG+"+)","g"),
+ t=t.replace(new RegExp("("+DIG+"+)\s*/\s*("+DIG+"+)","g"),
   function(m,a,b){return frac[a+"/"+b]||(a+" "+(deva?"बटा":"by")+" "+b)});
  t=t.replace(/\bBCE\b/g,deva?"ईसा पूर्व":"before the common era")
   .replace(/\bCE\b/g,deva?"ईस्वी":"of the common era")
@@ -647,25 +657,25 @@ function dgPackPhrases(parts,maxLen){
 function dgSplitLongSentence(sentence){
  var m=String(sentence).match(/^(.*?)([.!?।])?$/);
  var body=(m?m[1]:sentence).trim(),term=(m&&m[2])?m[2]:".";
- if(body.length<=160)return [body+term];
- var parts=dgPackPhrases(body.split(/,\s+/),140);
+ if(body.length<=120)return [body+term];
+ var parts=dgPackPhrases(body.split(/,\s+/),105);
  var finer=[];
  parts.forEach(function(part){
-  if(part.length<=160){finer.push(part);return}
+  if(part.length<=120){finer.push(part);return}
   var bits=part.split(/\s+(and|but|because|which|when|while|so that|yet|और|लेकिन|क्योंकि|जब|ताकि|इसलिए|अर्थात्|फिर)\s+/);
   var rebuilt=[];
   for(var i=0;i<bits.length;i++){
    if(i%2===1&&i+1<bits.length)rebuilt.push(bits[i]+" "+bits[i+1]),i++;
    else if(bits[i])rebuilt.push(bits[i]);
   }
-  dgPackPhrases(rebuilt,140).forEach(function(x){finer.push(x)});
+  dgPackPhrases(rebuilt,105).forEach(function(x){finer.push(x)});
  });
  var out=[];
  finer.forEach(function(part){
-  while(part.length>160){ /* last resort: break at a word boundary */
-   var cut=part.lastIndexOf(" ",150);
-   if(cut<60)cut=part.indexOf(" ",80);
-   if(cut<1)cut=160; /* one very long word: hard cut, never over-long */
+  while(part.length>120){ /* last resort: break at a word boundary */
+   var cut=part.lastIndexOf(" ",110);
+   if(cut<50)cut=part.indexOf(" ",70);
+   if(cut<1)cut=120; /* one very long word: hard cut, never over-long */
    out.push(part.slice(0,cut).trim());
    part=part.slice(cut+1).trim();
   }
@@ -896,6 +906,54 @@ window.dgSleepState=function(){
  return {leftSec:DG.sleepLeftSec,running:!!DG.sleepInt,playing:dgSleepPlaying()};
 };
 
+
+/* ---------- z64 (ChatGPT salah): descriptive chapters + Gita pilot ----------
+   One Gita lecture rebuilt as a pilot: hook -> learning goal -> main
+   teaching -> example -> practical meaning -> three-point summary ->
+   reflection / next lecture. Other lectures keep their own text. */
+var DG_CHAPTERS={
+ title:{en:"Title",hi:"शीर्षक"},teaching:{en:"Teaching",hi:"शिक्षा"},
+ takeaways:{en:"Key takeaways",hi:"मुख्य बिंदु"},closing:{en:"Closing reflection",hi:"समापन चिंतन"},
+ hook:{en:"The question",hi:"प्रश्न"},goal:{en:"What we will learn",hi:"आज क्या सीखेंगे"},
+ main:{en:"The main teaching",hi:"मुख्य शिक्षा"},example:{en:"An example",hi:"एक उदाहरण"},
+ practice:{en:"In daily life",hi:"दैनिक जीवन में"},summary:{en:"Three points to remember",hi:"तीन बातें याद रखें"},
+ reflection:{en:"Reflection & next lecture",hi:"मनन और अगला व्याख्यान"}
+};
+function dgChapterLabel(ch){
+ var d=DG_CHAPTERS[ch];
+ if(d)return (typeof lang!=="undefined"&&d[lang])?d[lang]:d.en;
+ return lv(ch);
+}
+var _dgLecScenes=lecScenes;
+lecScenes=function(l){
+ if(!l||l.id!==1)return _dgLecScenes(l);
+ var rows=[
+  ["hook","Karma Yoga: Action Without Attachment","कर्म योग: आसक्ति के बिना कर्म","गी"],
+  ["hook","Why does hard work still leave us anxious?","कड़ी मेहनत के बाद भी मन चिंतित क्यों रहता है?","?"],
+  ["goal","Today we will learn one teaching of Gita 2.47.","आज हम गीता 2.47 की एक शिक्षा सीखेंगे।","2.47"],
+  ["goal","Work fully. Hold the result lightly.","कर्म पूरा करें। परिणाम को हल्के से थामें।","2.47"],
+  ["main","“You have a right to action alone, never to its fruits.”","“कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।”","कर्म"],
+  ["main","Effort is yours. The outcome is shared with circumstance.","प्रयास आपका है। परिणाम परिस्थितियों के साथ साझा है।","कर्म"],
+  ["main","This is not indifference. It is precision.","यह उदासीनता नहीं है। यह सटीकता है।","ध्यान"],
+  ["example","A farmer sows with full care. Rain is not in his hands.","किसान पूरी देखभाल से बोता है। वर्षा उसके हाथ में नहीं है।","उदाहरण"],
+  ["example","He still sows well. Worry does not make the crop grow.","फिर भी वह अच्छे से बोता है। चिंता से फसल नहीं बढ़ती।","उदाहरण"],
+  ["practice","Before a task, name your duty in one line.","कार्य से पहले, अपना कर्तव्य एक पंक्ति में कहें।","अभ्यास"],
+  ["practice","Do the work completely. Then release the scoreboard for one hour.","कर्म पूर्ण करें। फिर एक घंटे के लिए परिणाम की चिंता छोड़ दें।","अभ्यास"],
+  ["summary","One: effort is yours.","एक: प्रयास आपका है।","१"],
+  ["summary","Two: detachment improves focus. It does not reduce care.","दो: वैराग्य ध्यान बढ़ाता है। देखभाल कम नहीं करता।","२"],
+  ["summary","Three: release the scoreboard. Keep the standard.","तीन: परिणाम की चिंता छोड़ें। स्तर बनाए रखें।","३"],
+  ["reflection","Sit quietly for one minute. Which result are you gripping today?","एक मिनट शांत बैठें। आज आप किस परिणाम को पकड़े हुए हैं?","मनन"],
+  ["reflection","Next, we meet the Self that cannot be cut.","अगले व्याख्यान में हम उस आत्मा से मिलेंगे जो कट नहीं सकती।","अगला"]
+ ];
+ var scenes=rows.map(function(r){
+  var words=Math.max(r[1].split(/\s+/).length,r[2].split(/\s+/).length);
+  return {chapter:r[0],en:r[1],hi:r[2],big:r[3],
+   dur:Math.min(15,Math.max(5,2.6+words*0.42))};
+ });
+ var acc=0;scenes.forEach(function(x){x.start=acc;acc+=x.dur;x.end=acc});
+ return {scenes:scenes,total:acc};
+};
+
 /* ---------- player HTML (billboard/rails/chapters/seek/speed/fullscreen kept) ---------- */
 lecVideoHTML=function(l,idx){
  var built=lecScenes(l);
@@ -906,16 +964,17 @@ lecVideoHTML=function(l,idx){
  }
  lecVid.scenes=built.scenes;lecVid.total=built.total;
  DG.currentIdx=lecVidSceneAt(lecVid.t);
- var chapters=["title","teaching","takeaways","closing"];
+ var chapters=[];
+ built.scenes.forEach(function(x){if(chapters.indexOf(x.chapter)<0)chapters.push(x.chapter)});
  var markers=chapters.map(function(ch){
   var s=built.scenes.filter(function(x){return x.chapter===ch})[0];if(!s)return "";
   return '<button type="button" class="lecVidMark" style="left:'+(s.start/built.total*100)
-   +'%" onclick="lecVidJumpChapter(\''+ch+'\')" aria-label="'+dgEscA(lv("chapter")+": "+lv(ch))
+   +'%" onclick="lecVidJumpChapter(\''+ch+'\')" aria-label="'+dgEscA(lv("chapter")+": "+dgChapterLabel(ch))
    +'" title="'+dgEscA(lv(ch))+'"></button>';
  }).join("");
  var next=idx<LECTURES.length-1?LECTURES[idx+1]:null;
- return '<div class="lecVidPlayer" id="lecVidPlayer">'
-  +'<div class="lecVidStage" id="lecVidStage"></div>'
+ return '<div class="lecVidPlayer dgLec63" id="lecVidPlayer">'
+  +'<div class="lecVidStage" id="lecVidStage" onclick="dgStageTap(event)" role="button" aria-label="'+dgEscA(lv("play")+" / "+lv("pause"))+'"></div>'
   +'<div class="lecVidEnd" id="lecVidEnd" style="display:none"><p>'+esc(lv("completedVideo"))+'</p>'
   +'<div class="btnRow" style="justify-content:center"><button type="button" class="cta" onclick="lecVidRestart()">'+esc(lv("replay"))+'</button>'
   +(next?'<button type="button" class="tab" onclick="openLectureVideo('+next.id+')">'+esc(lv("nextVideo"))+'</button>':"")
@@ -926,29 +985,31 @@ lecVideoHTML=function(l,idx){
   +'<span class="lecVidTime" id="lecVidTime">0:00 / '+lecFmt(built.total)+'</span>'
   +'<span class="lecVidPct" id="lecVidPct">0%</span>'
   +'<label class="lecVidSpeed">'+esc(lv("speed"))+' <select onchange="lecVidSetSpeed(this.value)" aria-label="'+dgEscA(lv("speed"))+'">'
-  +[0.75,1,1.25,1.5,2].map(function(v){return '<option value="'+v+'"'+(v===lecVid.speed?" selected":"")+">"+v+"×</option>"}).join("")
+  +[0.85,1,1.15,1.25].map(function(v){return '<option value="'+v+'"'+(v===lecVid.speed?" selected":"")+">"+v+"×</option>"}).join("")
   +'</select></label>'
+  +'<span class="lecVidCc" role="group" aria-label="'+dgEscA(lv("captions"))+'">'
+  +'<button type="button" id="lecCcEN" class="chip'+(lecVid.ccEn?" on":"")+'" aria-pressed="'+lecVid.ccEn+'" onclick="lecVidToggleCC(\'en\')">CC EN</button>'
+  +'<button type="button" id="lecCcHI" class="chip'+(lecVid.ccHi?" on":"")+'" aria-pressed="'+lecVid.ccHi+'" onclick="lecVidToggleCC(\'hi\')">CC हिन्दी</button></span>'
+  +'<button type="button" class="chip" id="dgCapSizeBtn" onclick="dgCycleCapSize()" aria-label="'+dgEscA(dgT("capSize"))+'" title="'+dgEscA(dgT("capSize"))+'">Aa</button>'
+  +'<button type="button" class="tab" id="lecVidFsBtn" onclick="lecVidFullscreen()" aria-label="'+dgEscA(lv("fullscreen"))+'">⛶ '+esc(lv("fullscreen"))+'</button>'
+  +'</div>'
+  +'<div class="lecVidSeekWrap"><span class="dgSeekBubble" id="dgSeekBubble" hidden></span><input type="range" id="lecVidSeek" min="0" max="1000" value="0" step="1" oninput="dgSeekPreview(this.value)" onchange="dgSeekCommit(this.value)" aria-label="'+dgEscA(lv("seek"))+'">'+markers+'</div>'
+  +'<div class="lecVidChapters">'+chapters.map(function(ch){
+     return '<button type="button" class="chip" onclick="lecVidJumpChapter(\''+ch+'\')">'+esc(dgChapterLabel(ch))+'</button>';
+    }).join("")+'</div>'
+  +'<details class="dgLecSettings"><summary>'+esc(dgT("settings"))+'</summary>'
+  +'<label class="lecVidVoice"><input type="checkbox" id="lecVoiceToggle" '+(lecVid.voice?"checked ":"")
+  +'onchange="lecVidToggleVoice(this.checked)"> '+esc(lv("narration"))+'</label>'
   +'<label class="lecVidSpeed">'+esc(dgT("sleepTimer"))+' <select id="dgSleepSel" onchange="dgSetSleepTimer(this.value)" aria-label="'+dgEscA(dgT("sleepTimer"))+'">'
   +'<option value="0">'+esc(dgT("sleepOff"))+'</option>'
   +[5,10,15,30,45,60].map(function(v){return '<option value="'+v+'">'+v+' min</option>'}).join("")
   +'</select> <span id="dgSleepLeft" aria-live="off"></span></label>'
-  +'<span class="lecVidCc" role="group" aria-label="'+dgEscA(lv("captions"))+'">'
-  +'<button type="button" id="lecCcEN" class="chip'+(lecVid.ccEn?" on":"")+'" aria-pressed="'+lecVid.ccEn+'" onclick="lecVidToggleCC(\'en\')">CC EN</button>'
-  +'<button type="button" id="lecCcHI" class="chip'+(lecVid.ccHi?" on":"")+'" aria-pressed="'+lecVid.ccHi+'" onclick="lecVidToggleCC(\'hi\')">CC हिन्दी</button></span>'
-  +'<button type="button" class="tab" id="lecVidFsBtn" onclick="lecVidFullscreen()" aria-label="'+dgEscA(lv("fullscreen"))+'">⛶ '+esc(lv("fullscreen"))+'</button>'
-  +'<span class="dgStreak" id="dgStreak">'+esc(dgT("streak"))+": "+DG.streak+'</span>'
-  +'</div>'
-  +'<div class="lecVidSeekWrap"><input type="range" id="lecVidSeek" min="0" max="1000" value="0" step="1" oninput="lecVidSeek(this.value)" aria-label="'+dgEscA(lv("seek"))+'">'+markers+'</div>'
-  +'<div class="lecVidChapters">'+chapters.map(function(ch){
-     return '<button type="button" class="chip" onclick="lecVidJumpChapter(\''+ch+'\')">'+esc(lv(ch))+'</button>';
-    }).join("")+'</div>'
-  +'<label class="lecVidVoice"><input type="checkbox" id="lecVoiceToggle" '+(lecVid.voice?"checked ":"")
-  +'onchange="lecVidToggleVoice(this.checked)"> '+esc(lv("narration"))+'</label>'
   +narrControlsHTML()
+  +'<p class="note">'+esc(dgT("deviceVoiceNote"))+'</p></details>'
   +'<p class="note" id="lecVidVoiceNote">'+esc(lv(lecVid.voice?"narrationOn":"narrationOff"))+'</p>'
   +'<div class="dgTranscript" id="dgTranscript"></div>'
   +'<p class="note">'+esc(lv("videoNote"))+'</p>'
-  +'<p class="note">Keyboard: K play/pause · J/L back/forward · F fullscreen · M narration · C captions</p>'
+  +'<p class="note">Keyboard: K play/pause · J/L or ←/→ 10s · F fullscreen · M narration · C captions · [ ] speed · 0–9 seek</p>'
   +'</div>';
 };
 
@@ -956,9 +1017,40 @@ lecVideoHTML=function(l,idx){
 function dgSceneImage(idx){
  var l=dgLecture();if(!l)return "";
  var imgs=[LECTURE_PHOTOS[l.id],"himalaya","manuscript","temple","lotus","river"];
- var key=imgs[idx%imgs.length];
+ /* z64: the visual changes when the concept changes (about every
+    two sentences / 8-15s, and at chapter turns), not on every
+    sentence; a quoted shloka keeps the screen steady. */
+ var scenes=lecVid.scenes||[],concept=0,run=0;
+ for(var i=1;i<=idx&&i<scenes.length;i++){
+  run++;
+  if(scenes[i].chapter!==scenes[i-1].chapter||run>=2){concept++;run=0}
+ }
+ var key=imgs[concept%imgs.length];
  return SITE_PHOTOS[key]?SITE_PHOTOS[key].src:IMG[l.img];
 }
+function dgCapHTML(text){
+ /* Sanskrit (Devanagari) words in gold inside the ivory subtitle */
+ return esc(text).replace(/[\u0900-\u097F][\u0900-\u097F\s।॥]*/g,
+  function(m){return '<span class="dgSans">'+m+'</span>'});
+}
+function dgSetLoading(on){
+ var stage=document.getElementById("lecVidStage");if(!stage)return;
+ var el=stage.querySelector(".dgLecLoading");
+ if(on&&!el){
+  el=document.createElement("div");el.className="dgLecLoading";
+  el.setAttribute("role","status");
+  el.innerHTML='<span class="dgLecSpin" aria-hidden="true"></span>'+esc(dgT("preparing"));
+  stage.appendChild(el);
+ }else if(!on&&el)el.remove();
+}
+function dgCapSizeClass(){return DG.capSize===0?"dgCapS":DG.capSize===2?"dgCapL":"dgCapM"}
+window.dgCycleCapSize=function(){
+ DG.capSize=(DG.capSize+1)%3;dgSavePrefs();
+ var caps=document.querySelector(".lecVidCaps");
+ if(caps)caps.className="lecVidCaps "+dgCapSizeClass();
+ var b=document.getElementById("dgCapSizeBtn");
+ if(b)b.textContent=DG.capSize===0?"Aa−":DG.capSize===2?"Aa+":"Aa";
+};
 function dgRenderScene(idx){
  var stage=document.getElementById("lecVidStage");
  if(!stage||!lecVid.scenes.length)return;
@@ -972,21 +1064,80 @@ function dgRenderScene(idx){
  var showMain=(lecVid.ccEn||lecVid.ccHi);
  var showSub=(spokenCode==="hi")?lecVid.ccEn:lecVid.ccHi;
  if(main===sub)showSub=false;
- stage.innerHTML='<img class="lecVidImg" src="'+dgSceneImage(idx)+'" alt="'+esc(l?L(l.title):"Lecture")+'">'
-  +'<div class="lecVidShade"></div><div class="lecVidMandala" aria-hidden="true"></div>'
-  +'<div class="lecVidOverlay"><span class="lecVidKicker">'+esc(l?l.cat:"")+" · "+esc(lv(s.chapter))
+ var src=dgSceneImage(idx);
+ var img=stage.querySelector("img.lecVidImg");
+ var overlay=stage.querySelector(".lecVidOverlay");
+ var caps=stage.querySelector(".lecVidCaps");
+ if(!img||!overlay||!caps){
+  stage.innerHTML='<img class="lecVidImg" src="'+src+'" alt="'+esc(l?L(l.title):"Lecture")+'" decoding="async">'
+   +'<div class="lecVidShade"></div><div class="lecVidMandala" aria-hidden="true"></div>'
+   +'<div class="lecVidOverlay"></div><div class="lecVidCaps" aria-live="polite"></div>';
+  img=stage.querySelector("img.lecVidImg");
+  overlay=stage.querySelector(".lecVidOverlay");
+  caps=stage.querySelector(".lecVidCaps");
+ }else if(img.getAttribute("src")!==src){
+  /* smooth crossfade: new visual fades in over the old, no blank cut */
+  var old=img,nu=document.createElement("img");
+  nu.className="lecVidImg dgLecFadeIn";nu.src=src;nu.alt=old.alt;
+  nu.decoding="async";
+  old.parentNode.insertBefore(nu,old.nextSibling);
+  setTimeout(function(){if(old.parentNode)old.remove()},650);
+  img=nu;
+ }
+ overlay.innerHTML='<span class="lecVidKicker">'+esc(l?l.cat:"")+" · "+esc(dgChapterLabel(s.chapter))
   +" · "+(idx+1)+" / "+lecVid.scenes.length+'</span>'
   +'<div class="lecVidBig dev">'+esc(s.big)+'</div>'
-  +"<h4>"+esc(l?L(l.title):"")+"</h4></div>"
-  +'<div class="lecVidCaps" aria-live="polite">'
-  +(showMain?'<p class="capMain">'+esc(main)+"</p>":"")
-  +(showSub?'<p class="capSub dev">'+esc(sub)+"</p>":"")
-  +"</div>";
+  +"<h4>"+esc(l?L(l.title):"")+"</h4>";
+ caps.className="lecVidCaps "+dgCapSizeClass();
+ caps.innerHTML=(showMain?'<p class="capMain">'+dgCapHTML(main)+"</p>":"")
+  +(showSub?'<p class="capSub dev">'+dgCapHTML(sub)+"</p>":"");
  /* preload the next visual so it changes under continuous speech */
  if(idx+1<lecVid.scenes.length){var im=new Image();im.src=dgSceneImage(idx+1)}
  dgHighlightTranscript();
  dgUpdateBar();
 }
+/* Tap the stage to play/pause; double-tap left/right to seek 10s
+   (the pattern every video app teaches), with a small ripple label. */
+window.dgStageTap=function(ev){
+ var stage=document.getElementById("lecVidStage");if(!stage)return;
+ var r=stage.getBoundingClientRect();
+ var side=(ev.clientX-r.left)<r.width/3?-1:(ev.clientX-r.left)>r.width*2/3?1:0;
+ if(DG.tapTimer&&side!==0&&side===DG.tapSide){
+  clearTimeout(DG.tapTimer);DG.tapTimer=null;
+  dgSeekBy(side*10);
+  var rip=document.createElement("div");
+  rip.className="dgLecRipple "+(side<0?"dgRipL":"dgRipR");
+  rip.textContent=(side<0?"⏪ ":"⏩ ")+"10s";
+  stage.appendChild(rip);
+  setTimeout(function(){if(rip.parentNode)rip.remove()},650);
+  return;
+ }
+ DG.tapSide=side;
+ if(DG.tapTimer)clearTimeout(DG.tapTimer);
+ DG.tapTimer=setTimeout(function(){
+  DG.tapTimer=null;lecVidPlayPause();
+ },side===0?0:280);
+};
+function dgSeekBy(sec){
+ var t=Math.max(0,Math.min(lecVid.total-0.1,dgCurrentTime()+sec));
+ dgJumpTo(lecVidSceneAt(t));
+}
+window.dgSeekPreview=function(v){
+ var t=lecVid.total*(+v)/1000;
+ var idx=lecVidSceneAt(t),sc=lecVid.scenes[idx];
+ var b=document.getElementById("dgSeekBubble");
+ if(b){
+  b.hidden=false;
+  b.textContent=lecFmt(t)+(sc?" · "+dgChapterLabel(sc.chapter):"");
+  b.style.left=Math.max(4,Math.min(96,(+v)/10))+"%";
+ }
+ var time=document.getElementById("lecVidTime");
+ if(time)time.textContent=lecFmt(t)+" / "+lecFmt(lecVid.total);
+};
+window.dgSeekCommit=function(v){
+ var b=document.getElementById("dgSeekBubble");if(b)b.hidden=true;
+ lecVidSeek(v);
+};
 lecVidRenderScene=function(force){
  if(!lecVid.scenes||!lecVid.scenes.length)return;
  if(force||lecVid.scene!==DG.currentIdx)dgRenderScene(DG.currentIdx);
@@ -1000,7 +1151,7 @@ function dgRenderTranscript(){
  host.innerHTML="<h5>"+esc(dgT("transcript"))+'</h5><div class="dgTrList" id="dgTrList">'
   +lecVid.scenes.map(function(s,i){
     return '<button type="button" data-dgtr="'+i+'" onclick="dgTranscriptJump('+i+')">'
-     +'<span class="dgTrChap">'+esc(lv(s.chapter))+" · "+(i+1)+"</span>"
+     +'<span class="dgTrChap">'+esc(dgChapterLabel(s.chapter))+" · "+(i+1)+"</span>"
      +esc(dgSpokenText(i))+"</button>";
    }).join("")
   +"</div>";
@@ -1036,7 +1187,7 @@ function dgUpdateBar(){
  if(seek&&document.activeElement!==seek)
   seek.value=lecVid.total?Math.round(lecVid.t/lecVid.total*1000):0;
  var time=document.getElementById("lecVidTime");
- if(time)time.textContent=lecFmt(lecVid.t)+" / "+lecFmt(lecVid.total);
+ if(time)time.textContent=lecFmt(lecVid.t)+" / "+lecFmt(lecVid.total)+" · −"+lecFmt(Math.max(0,lecVid.total-lecVid.t));
  var btn=document.getElementById("lecVidPlay");
  if(btn){
   btn.textContent=lecVid.playing?"⏸ "+lv("pause"):"▶ "+lv("play");
@@ -1063,13 +1214,26 @@ function dgStopProgress(){
  if(DG.progressTimer){clearInterval(DG.progressTimer);DG.progressTimer=null}
 }
 
-/* ---------- ZERO AIR GAP engine ----------
-   A rolling window of the next few chunks sits in speechSynthesis at
-   all times, refilled the moment a chunk ends, so the next phrase is
-   already queued before the current one finishes — with no air gap,
-   and without the whole-lecture queue Android TTS drops. There are no
-   pause timers between sentences and visuals never wait: each
-   utterance's onstart swaps scene + subtitle under continuous speech. */
+/* ---------- narration engine: natural breath, never a cut ----------
+   z64 (ChatGPT salah, Sachait ko batakar): pure zero-air-gap speech
+   can sound robotic, so a lecture now breathes — a short pause after
+   a comma phrase, a longer one after a full sentence, and 0.5-1s
+   after an important line (scene/chapter end, shloka, takeaway).
+   Pauses stay small; the voice never cuts mid-phrase, and the old
+   continuous manner can be restored if Sachait prefers it.
+   Other speech (reader, voice test) keeps the rolling window. */
+function dgPauseAfterMs(run,pos){
+ if(!run||run.kind!=="lecture")return 0;
+ var entry=run.plan[pos],next=run.plan[pos+1];
+ if(!entry||!next)return 0;
+ var t=String(entry.text||"").trim();
+ var ms;
+ if(next.idx!==entry.idx)ms=650;              /* scene / important line */
+ else if(/[!?।.]$/.test(t))ms=420;            /* full sentence */
+ else if(/[,;:]$/.test(t))ms=180;             /* comma phrase */
+ else ms=120;
+ return Math.round(ms/Math.max(0.6,run.rate||1));
+}
 function dgClearCaptionTimer(){
  if(DG.captionTimer){clearTimeout(DG.captionTimer);DG.captionTimer=null}
 }
@@ -1101,7 +1265,8 @@ function dgClearRunTimers(run){
    Every callback checks the run token (DG.seq): seek / speed /
    language / voice changes cancel first and bump the token, so stale
    callbacks from the old voice can never overlap, repeat or skip. */
-var DG_WINDOW=3;
+var DG_WINDOW=4;
+function dgWindowFor(run){return run&&run.kind==="lecture"?1:DG_WINDOW}
 function dgRunIsLive(run){return DG.run===run&&run.seq===DG.seq&&!run.paused}
 function dgArmWatchdog(run,pos){
  if(run.watchdogTimer)clearTimeout(run.watchdogTimer);
@@ -1156,11 +1321,18 @@ function dgChunkDone(run,pos,failed){
   }
   dgArmWatchdog(run,pos+1);
  }
- dgRefillRun(run);
+ var pauseMs=dgPauseAfterMs(run,pos);
+ if(pauseMs>0&&run.next<run.plan.length){
+  run.chunkStartedAt=Date.now(); /* breath is not a stuck queue */
+  if(run.refillTimer)clearTimeout(run.refillTimer);
+  run.refillTimer=setTimeout(function(){
+   if(dgRunIsLive(run))dgRefillRun(run);
+  },pauseMs);
+ }else dgRefillRun(run);
 }
 function dgRefillRun(run){
  if(!dgRunIsLive(run))return;
- while(Object.keys(run.queued).length<DG_WINDOW&&run.next<run.plan.length){
+ while(Object.keys(run.queued).length<dgWindowFor(run)&&run.next<run.plan.length){
   dgEnqueueChunk(run,run.next);
   run.next++;
  }
@@ -1320,7 +1492,7 @@ function dgQueueVoice(fromIdx,isRetry){
   return;
  }
  dgClearCaptionTimer();dgClearWatchdog();
- DG.mode="voice";if(!isRetry)DG.watchdogRetries=0;
+ DG.mode="voice";if(!isRetry)DG.watchdogRetries=0;dgSetLoading(false);
  DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
  dgRenderScene(fromIdx);
  var plan=[];
@@ -1349,7 +1521,7 @@ function dgQueueVoice(fromIdx,isRetry){
  });
 }
 function dgStartCaptionMode(fromIdx){
- DG.mode="caption";DG.queueActive=false;
+ DG.mode="caption";DG.queueActive=false;dgSetLoading(false);
  dgCancelSpeech();dgClearCaptionTimer();
  DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
  dgRenderScene(fromIdx);
@@ -1381,6 +1553,7 @@ function dgStartFrom(idx){
  var seq=++DG.seq;
  var note=document.getElementById("lecVidVoiceNote");
  if(note)note.textContent=dgT("preparing");
+ dgSetLoading(true);
  dgPrepare(lec,dgCode()).then(function(){
   if(seq!==DG.seq||!lecVid.playing)return;
   var n=document.getElementById("lecVidVoiceNote");
@@ -1390,6 +1563,7 @@ function dgStartFrom(idx){
  });
 }
 function dgFinishLecture(){
+ dgSetLoading(false);
  lecVid.playing=false;lecVid.ended=true;DG.mode=null;DG.queueActive=false;
  dgClearCaptionTimer();dgClearWatchdog();dgStopProgress();
  if(lecVid.id){
@@ -1403,6 +1577,7 @@ function dgFinishLecture(){
  dgUpdateBar();
 }
 function dgPauseLecture(){
+ dgSetLoading(false);
  DG.sceneBaseElapsed=dgSceneElapsed();
  lecVid.playing=false;
  dgClearCaptionTimer();dgStopProgress();
@@ -1455,6 +1630,10 @@ lecVidJumpChapter=function(ch){
 };
 lecVidSetSpeed=function(v){
  lecVid.speed=+v||1;dgSavePrefs();dgInvalidatePausedQueue();
+ if(lecVid.playing&&DG.mode==="voice"&&DG.run&&DG.run.kind==="lecture"){
+  /* same phrase, new speed — no scene restart, no repeated sentence */
+  if(dgPauseRun()){DG.run.rate=dgSpeechRate(true);dgResumeRun();return}
+ }
  if(lecVid.playing)dgStartFrom(DG.currentIdx);
 };
 lecVidToggleCC=function(which){
@@ -1806,6 +1985,10 @@ if(window.speechSynthesis&&speechSynthesis.addEventListener){
   },250);
  });
 }
+function dgSyncSpeedSel(){
+ var sel=document.querySelector(".lecVidSpeed select");
+ if(sel)sel.value=String(lecVid.speed);
+}
 document.addEventListener("keydown",function(e){
  if(e.metaKey||e.ctrlKey||e.altKey)return;
  if(typeof curLec==="undefined"||curLec==null)return;
@@ -1819,6 +2002,9 @@ document.addEventListener("keydown",function(e){
  else if(k==="l"||k==="arrowright"){e.preventDefault();dgJumpTo(lecVidSceneAt(Math.min(lecVid.total-0.1,dgCurrentTime()+10)))}
  else if(k==="f"){e.preventDefault();lecVidFullscreen()}
  else if(k==="m"){e.preventDefault();var cb=document.getElementById("lecVoiceToggle");if(cb){cb.checked=!cb.checked;lecVidToggleVoice(cb.checked)}}
+ else if(k==="["){e.preventDefault();var sp=[0.85,1,1.15,1.25],i=sp.indexOf(lecVid.speed);lecVidSetSpeed(sp[Math.max(0,(i<0?1:i)-1)]);dgSyncSpeedSel()}
+ else if(k==="]"){e.preventDefault();var sp2=[0.85,1,1.15,1.25],j=sp2.indexOf(lecVid.speed);lecVidSetSpeed(sp2[Math.min(sp2.length-1,(j<0?1:j)+1)]);dgSyncSpeedSel()}
+ else if(/^[0-9]$/.test(k)){e.preventDefault();dgJumpTo(lecVidSceneAt(lecVid.total*(+k)/10))}
  else if(k==="c"){e.preventDefault();var on=!(lecVid.ccEn||lecVid.ccHi);lecVid.ccEn=on;lecVid.ccHi=on;
   ["EN","HI"].forEach(function(w){var b=document.getElementById("lecCc"+w);if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}});
   dgRenderScene(DG.currentIdx)}
@@ -1846,7 +2032,8 @@ window.dgVoiceDebug={
   var r=DG.run;if(!r)return null;
   return {kind:r.kind,plan:r.plan.length,next:r.next,current:r.current,
    queued:Object.keys(r.queued).length,paused:r.paused,
-   startedAny:r.startedAny,window:DG_WINDOW};
+   startedAny:r.startedAny,window:dgWindowFor(r),
+   pauses:r.plan.map(function(_,i){return dgPauseAfterMs(r,i)})};
  }
 };
 /* warm the voice list so the first Play never waits for it */

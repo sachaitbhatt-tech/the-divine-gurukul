@@ -991,15 +991,19 @@ function downloadLecture(id){
  else if(typeof copyText==='function'){copyText(text)}
 }
 function clearLecSearch(){var i=$('#lecSearch');if(i)i.value='';catFilter='All';renderLectures()}
+/* z64 thumbnail template: one strong photo, 3-5 word title,
+   small Gurukul identity, green/ivory/gold (ChatGPT salah) */
+var DG_THUMB={1:{en:'Action Without Attachment',hi:'आसक्ति बिना कर्म'},2:{en:'The Undying Self',hi:'अमर आत्मा'},3:{en:'Dharma in Hard Times',hi:'कठिन समय में धर्म'},4:{en:'Surrender and Strength',hi:'शरणागति और शक्ति'},5:{en:'What Is a Gurukul?',hi:'गुरुकुल क्या है?'},6:{en:'Four Vedas, Simply',hi:'चार वेद, सरल भाषा'},7:{en:'Who Am I?',hi:'मैं कौन हूँ?'},8:{en:'Architecture of Sound',hi:'ध्वनि की वास्तुकला'},9:{en:'Vata Pitta Kapha',hi:'वात पित्त कफ'},10:{en:'The Ayurvedic Day',hi:'आयुर्वेदिक दिन'},11:{en:'Eight Limbs of Yoga',hi:'योग के आठ अंग'},12:{en:'Sitting With Mind',hi:'मन के साथ बैठना'}};
 function poster(l,rank,note){
  var pct=lecProgressPct(l);
  var started=lecPos[l.id]&&lecPos[l.id]>2&&!done[l.id];
  return '<button type="button" class="poster" onclick="openLectureVideo('+l.id+')" aria-label="'+esc(lv('watchVideo')+': '+L(l.title))+'">'
-  +'<span class="art" style="display:block"><img loading="lazy" decoding="async" src="'+(SITE_PHOTOS[LECTURE_PHOTOS[l.id]]?SITE_PHOTOS[LECTURE_PHOTOS[l.id]].src:IMG[l.img])+'" alt="'+esc(L(l.title))+'" loading="lazy" decoding="async">'
+  +'<span class="art" style="display:block"><img loading="lazy" decoding="async" fetchpriority="low" width="436" height="256" src="'+(SITE_PHOTOS[LECTURE_PHOTOS[l.id]]?SITE_PHOTOS[LECTURE_PHOTOS[l.id]].src:IMG[l.img])+'" alt="">'
   +'<span class="lecVidBadge">▶ '+esc(lv('video'))+' · '+lecDuration(l)+'</span>'
   +(rank?'<span class="rank">'+rank+'</span>':'')
   +(myList[l.id]?'<span class="dg2ListBadge" aria-label="'+esc(t('inList'))+'">♥</span>':'')
-  +'<span class="glyph">'+l.glyph+'</span></span>'
+  +'<span class="dgThumbBrand">ॐ The Divine Gurukul</span>'
+  +'<span class="dgThumbTitle">'+esc((DG_THUMB[l.id]&&(lang==='hi'?DG_THUMB[l.id].hi:DG_THUMB[l.id].en))||L(l.title))+'</span></span>'
   +'<span class="meta" style="display:block"><span class="tag">'+esc(l.cat)+' · '+l.mins+' '+t('mins')+(done[l.id]?' · ✓ '+dg2('completedWord'):'')+'</span>'
   +'<h4>'+esc(L(l.title))+'</h4><p>'+esc(L(l.desc))+'</p>'
   +(note?'<p class="tag dg2Note">'+esc(note)+'</p>':'')
@@ -1076,7 +1080,7 @@ function openLecture(id,keep,mode){
   +'<button type="button" class="chip'+(lecMode==='read'?' on':'')+'" aria-pressed="'+(lecMode==='read')+'" onclick="setLecMode(\'read\')">'+esc(lv('read'))+'</button></div>';
  var body=lecMode==='video'?lecVideoHTML(l,idx)
   :'<div class="narrBar"><button type="button" class="cta" id="readListenBtn" onclick="readListenToggle('+id+')">'+esc(nv('listen'))+'</button><button type="button" class="tab" onclick="readListenStop()">'+esc(nv('stopVoice'))+'</button></div>'+narrControlsHTML()+'<p>'+esc(L(l.body))+'</p><div class="take"><b>'+t('takeaways')+'</b><ul>'+L(l.take).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
- $('#sheet').innerHTML='<button class="closeX" onclick="closeReader()" aria-label="'+t('close')+'">✕</button><span class="tag" style="color:var(--saffron)">'+esc(l.cat)+' · '+(lang==='hi'?'एपिसोड ':'Episode ')+(idx+1)+' / '+LECTURES.length+' · '+l.mins+' '+t('mins')+' · ▶ '+esc(lv('video'))+' '+lecDuration(l)+'</span><h3>'+esc(L(l.title))+'</h3><p class="dev" style="font-size:1.2rem;color:var(--saffron)">'+l.glyph+'</p>'+tabs+body+'<div class="btnRow"><button type="button" class="tab" onclick="copyLecture('+id+',this)">'+esc(eg('copy'))+'</button><button type="button" class="tab" onclick="shareLecture('+id+')">↗ '+esc(dg2('shareLecture'))+'</button><button type="button" class="tab" onclick="downloadLecture('+id+')">⬇ '+esc(dg2('downloadTranscript'))+'</button></div>'+relatedLecturesHTML(l)+'<div class="progress"><i style="width:'+pct+'%"></i></div><p style="color:var(--muted)">'+pct+'% · '+LECTURES.filter(function(x){return done[x.id]}).length+'/'+LECTURES.length+'</p><div class="btnRow"><button class="cta" onclick="markDone('+id+')">'+(done[id]?t('completed'):t('complete'))+'</button><button class="tab" onclick="toggleList('+id+')">'+(myList[id]?t('inList'):t('myList'))+'</button>'+(idx>0?'<button class="tab" onclick="openLecture('+LECTURES[idx-1].id+',false,lecMode)">'+t('prev')+'</button>':'')+(idx<LECTURES.length-1?'<button class="tab" onclick="openLecture('+LECTURES[idx+1].id+',false,lecMode)">'+t('next')+'</button>':'')+'</div>';
+ $('#sheet').innerHTML='<button class="closeX" onclick="closeReader()" aria-label="'+t('close')+'">✕</button><span class="tag" style="color:var(--saffron)">'+esc(l.cat)+' · '+l.mins+' '+t('mins')+' · ▶ '+esc(lv('video'))+' '+lecDuration(l)+'</span><h3>'+esc(L(l.title))+'</h3><p class="dev" style="font-size:1.2rem;color:var(--saffron)">'+l.glyph+'</p>'+tabs+body+'<div class="btnRow"><button type="button" class="tab" onclick="copyLecture('+id+',this)">'+esc(eg('copy'))+'</button><button type="button" class="tab" onclick="shareLecture('+id+')">↗ '+esc(dg2('shareLecture'))+'</button><button type="button" class="tab" onclick="downloadLecture('+id+')">⬇ '+esc(dg2('downloadTranscript'))+'</button></div>'+relatedLecturesHTML(l)+'<div class="progress"><i style="width:'+pct+'%"></i></div><p style="color:var(--muted)">'+pct+'% · '+LECTURES.filter(function(x){return done[x.id]}).length+'/'+LECTURES.length+'</p><div class="btnRow"><button class="cta" onclick="markDone('+id+')">'+(done[id]?t('completed'):t('complete'))+'</button><button class="tab" onclick="toggleList('+id+')">'+(myList[id]?t('inList'):t('myList'))+'</button>'+(idx>0?'<button class="tab" onclick="openLecture('+LECTURES[idx-1].id+',false,lecMode)">'+t('prev')+'</button>':'')+(idx<LECTURES.length-1?'<button class="tab" onclick="openLecture('+LECTURES[idx+1].id+',false,lecMode)">'+t('next')+'</button>':'')+'</div>';
  $('#reader').classList.add('open');if(!keep)$('#sheet').scrollTop=0;
  if(lecMode==='video')lecVidRenderScene(true);
 }
