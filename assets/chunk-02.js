@@ -1702,6 +1702,10 @@ function renderUpReader(){
 var BOOK_CATS=['All','Gita','Veda','Upanishad','Itihasa & Purana','Yoga & Darshana','Ayurveda','Language & Arts','Bhakti & Stotra'];
 var bookFilter='All',curBook=null,curPage=-1,readPages={};
 var bookSort='featured',bookLastPage={},bookVisitOrder=[];
+/* Library sort choice is remembered on this device only
+   (dgBookSortV1), like Kindle/Apple Books keep your sort. */
+try{var _dgSort=localStorage.getItem('dgBookSortV1');
+ if(['featured','title','complete','category','recent'].indexOf(_dgSort)>=0)bookSort=_dgSort;}catch(e){}
 /* Reading progress + bookmarks persist on this device only
    (dgReadingV1): per book last chapter, chapters read, order.
    Website and installed app share the same store; Privacy page
@@ -1748,14 +1752,14 @@ function coverHTML(b,foot){
  return '<span class="cover" style="display:flex;background:linear-gradient(160deg,'+b.color+','+b.color+'cc 55%,#0d281c)"><span class="bCat">'+esc(b.cat)+'</span><span class="mandala">'+b.glyph+'</span><h3>'+esc(L(b.t))+'</h3><span class="bDev">'+b.dev+'</span><span class="bRule"></span><span class="bFoot">'+foot+'</span><span class="bPub">THE DIVINE GURUKUL</span></span>';
 }
 var DG2={
- en:{sort:'Sort',featured:'Shelf order',title:'Title A–Z',complete:'Complete texts first',category:'By category',
+ en:{sort:'Sort',featured:'Shelf order',title:'Title A–Z',complete:'Complete texts first',category:'By category',recent:'Recently opened',
   continueShelf:'Continue Reading',myBooks:'Your bookmarks',visitNote:'Saved on this device.',
   open:'Open',continueBtn:'Continue',download:'Download',share:'Share',save:'Save',saved:'Saved',
   results:'granthas',result:'grantha',clear:'Clear search',opened:'Opened',read:'read',
   transcript:'Found in the transcript',continueWatching:'Paused in this visit',myListShelf:'Saved for this visit',
   resume:'Resume',completedWord:'Completed',shareLecture:'Copy lecture text',downloadTranscript:'Download transcript',
   lectureResults:'lectures',lectureResult:'lecture'},
- hi:{sort:'क्रम',featured:'शेल्फ़ क्रम',title:'शीर्षक अ–ज्ञ',complete:'संपूर्ण पाठ पहले',category:'श्रेणी अनुसार',
+ hi:{sort:'क्रम',featured:'शेल्फ़ क्रम',title:'शीर्षक अ–ज्ञ',complete:'संपूर्ण पाठ पहले',category:'श्रेणी अनुसार',recent:'हाल में खोली गई',
   continueShelf:'पढ़ना जारी रखें',myBooks:'आपके बुकमार्क',visitNote:'इस डिवाइस पर सहेजा गया।',
   open:'खोलें',continueBtn:'जारी रखें',download:'डाउनलोड',share:'साझा करें',save:'सहेजें',saved:'सहेजा गया',
   results:'ग्रन्थ',result:'ग्रन्थ',clear:'खोज साफ़ करें',opened:'खोला गया',read:'पढ़ा',
@@ -1806,7 +1810,7 @@ function bookShelfHTML(title,list,note){
  return '<div class="dg2ShelfHead"><h3>'+esc(title)+'</h3>'+(note?'<span class="dg2Count">'+esc(note)+'</span>':'')+'</div>'
   +'<div class="shelf">'+list.map(bookCardHTML).join('')+'</div>';
 }
-function setBookSort(v){bookSort=v;renderBooks()}
+function setBookSort(v){bookSort=v;try{localStorage.setItem('dgBookSortV1',v)}catch(e){}renderBooks()}
 function clearBookSearch(){var i=$('#bookSearch');if(i)i.value='';bookFilter='All';renderBooks()}
 function renderBooks(){
  var q=dgFold(($('#bookSearch')||{}).value||'').trim();
@@ -1818,13 +1822,15 @@ function renderBooks(){
  var sortSel=$('#bookSort');
  if(sortSel){
   $('#bookSortLabel').textContent=dg2('sort');
-  sortSel.innerHTML=['featured','title','complete','category'].map(function(v){return '<option value="'+v+'"'+(v===bookSort?' selected':'')+'>'+dg2(v)+'</option>'}).join('');
+  sortSel.innerHTML=['featured','recent','title','complete','category'].map(function(v){return '<option value="'+v+'"'+(v===bookSort?' selected':'')+'>'+dg2(v)+'</option>'}).join('');
   sortSel.value=bookSort;
  }
  var qToks=q?q.split(/\s+/).filter(Boolean):[];
  var list=BOOKS.filter(function(b){if(bookFilter!=='All'&&b.cat!==bookFilter)return false;if(!qToks.length)return true;var tx=bookSearchText(b);return qToks.every(function(w){return tx.indexOf(w)>-1})});
  if(bookSort==='title')list=list.slice().sort(function(a,b){return L(a.t).localeCompare(L(b.t),lang==='hi'?'hi':'en')});
  else if(bookSort==='complete')list=list.slice().sort(function(a,b){return (bookIsCompleteShelf(b)?1:0)-(bookIsCompleteShelf(a)?1:0)});
+ else if(bookSort==='recent'){var _rank={};bookVisitOrder.forEach(function(id,i){_rank[id]=i});
+  list=list.slice().sort(function(a,b){var ra=(a.id in _rank)?_rank[a.id]:-1,rb=(b.id in _rank)?_rank[b.id]:-1;return rb-ra})}
  else if(bookSort==='category')list=list.slice().sort(function(a,b){return a.cat.localeCompare(b.cat)||L(a.t).localeCompare(L(b.t),lang==='hi'?'hi':'en')});
  var html='';
  var grouped=(bookFilter==='All'&&!q&&bookSort==='featured');

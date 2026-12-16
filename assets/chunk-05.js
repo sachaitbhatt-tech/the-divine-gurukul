@@ -154,21 +154,17 @@ function stCoverTile(p){var cols={books:'#7a3418'};return '<span class="st-cover
 function stPhoto(p,cls){if(p.cat==='books')return stCoverTile(p);
  if(p.img)return '<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+esc(p.en)+'" loading="lazy" decoding="async">';
  return '<span class="st-phTile '+(cls||'')+'"><span class="g" aria-hidden="true">'+esc(p.glyph)+'</span><small>'+esc(lang==='hi'?p.hi:p.en)+'</small></span>'}
+/* Compact card (Sachait, 2026-12-16): photo, name, price only.
+   Whole card opens the detail; partner/safety/notes/buttons live there. */
+function stCardPhoto(p){
+ if(p.img)return '<img loading="lazy" decoding="async" src="'+p.img+'" alt="">';
+ return '<span class="st-phTile"><span class="g" aria-hidden="true">'+esc(p.glyph)+'</span></span>'}
 function productCard(p){
- var wish=ST.wish[p.id]?' on':'';
- return '<article class="st-card">'
- +'<button type="button" class="st-heart'+wish+'" aria-label="Wishlist: '+esc(p.en)+'" onclick="toggleWish(\''+p.id+'\')">'+(ST.wish[p.id]?'♥':'♡')+'</button>'
- +'<button type="button" class="ph" onclick="openProduct(\''+p.id+'\')" aria-label="'+esc(p.en)+'">'+stPhoto(p)+'</button>'
- +'<div class="st-body"><button type="button" class="st-title" onclick="openProduct(\''+p.id+'\')">'+esc(lang==='hi'?p.hi:p.en)+'</button>'
- +'<span class="st-hi">'+esc(lang==='hi'?p.en:p.hi)+'</span>'
- +'<span class="dg45Badges"><span class="dg45Badge">'+esc(dgPartnerName(p.partner))+'</span>'
- +(p.cat==='essentials'?'<span class="dg45Badge warn">'+(lang==='hi'?'सुरक्षा लेबल · चिकित्सा दावा नहीं':'Safety labelling · no medical claims')+'</span>':'')
- +(p.cat==='plants'?'<span class="dg45Badge">'+(lang==='hi'?'जीवित पौधा':'Living plant')+'</span>':'')
- +(p.cat==='books'?'<span class="dg45Badge">'+(lang==='hi'?'मुद्रित ग्रन्थ':'Printed granth')+'</span>':'')+'</span>'
- +'<span class="st-priceRow"><span class="st-price">'+fmtRs(p.price)+'</span><span class="st-del">'+stT('sampleTag')+'</span></span>'
- +'<span class="st-hi">'+stT('catalogueTag')+'</span>'
- +'<span class="st-actions"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',\'\',1)">'+stT('addCart')+'</button>'
- +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></span></div></article>';
+ var name=lang==='hi'?p.hi:p.en;
+ return '<button type="button" class="st-card st-cardBtn" onclick="openProduct(\''+p.id+'\')" aria-label="'+esc(name)+' · '+fmtRs(p.price)+'">'
+ +'<span class="ph">'+stCardPhoto(p)+'</span>'
+ +'<span class="st-body"><span class="st-title">'+esc(name)+'</span>'
+ +'<span class="st-price">'+fmtRs(p.price)+'</span></span></button>';
 }
 function filteredProducts(){
  var list=PRODUCTS.filter(function(p){
@@ -239,27 +235,36 @@ function openProduct(id,keep){var p=prodById(id);if(!dgSellable(p))return;
  var img=p.imgs[ST.detailImg]||p.img;
  var related=PRODUCTS.filter(function(x){return dgSellable(x)&&x.cat===p.cat&&x.id!==p.id}).slice(0,4);
  var catObj=ST_CATS.filter(function(c){return c.id===p.cat})[0];
+ var name=lang==='hi'?p.hi:p.en, otherName=lang==='hi'?p.en:p.hi;
+ var safety=p.cat==='essentials'?(lang==='hi'?'सुरक्षा लेबल · चिकित्सा दावा नहीं':'Safety labelling · no medical claims')
+  :p.cat==='plants'?(lang==='hi'?'जीवित पौधा':'Living plant')
+  :p.cat==='books'?(lang==='hi'?'मुद्रित ग्रन्थ':'Printed granth'):'';
+ /* Main viewer content first (Sachait, 2026-12-16): large photo, name,
+    price, Buy Now + Add to Cart. Everything else sits below. */
  var html='<button class="closeX" onclick="closeDetail()" aria-label="'+stT('close')+'">✕</button>'
- +'<nav class="dg45Crumb" aria-label="Breadcrumb"><button type="button" onclick="closeDetail();document.getElementById(\'store\').scrollIntoView({behavior:\'smooth\'})">'+stT('storeName')+'</button><span aria-hidden="true">›</span><button type="button" onclick="closeDetail();setStoreCat(\''+p.cat+'\');document.getElementById(\'store\').scrollIntoView({behavior:\'smooth\'})">'+esc(su(catObj))+'</button><span aria-hidden="true">›</span><b>'+esc(lang==='hi'?p.hi:p.en)+'</b></nav>'
  +'<div class="st-detailGrid"><div>'
- +(p.cat==='books'||!img||ST.detailView==='tile'?'<div style="height:340px;border-radius:16px;overflow:hidden">'+(p.cat==='books'?stCoverTile(p):'<span class="st-phTile" style="height:340px"><span class="g">'+esc(p.glyph)+'</span><small>'+esc(lang==='hi'?p.hi:p.en)+'</small></span>')+'</div>':'<img loading="lazy" decoding="async" class="st-mainImg" src="'+img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">')
- +(p.cat!=='books'&&img?'<div class="st-thumbs"><button type="button" class="'+(ST.detailView!=='tile'?'on':'')+'" onclick="setDetailView(\'photo\')" aria-label="'+(lang==='hi'?'तस्वीर देखें':'Show photograph')+'"><img src="'+img+'" alt=""></button><button type="button" class="dg45TileThumb'+(ST.detailView==='tile'?' on':'')+'" onclick="setDetailView(\'tile\')" aria-label="'+(lang==='hi'?'नाम-पट्ट देखें':'Show name plate')+'">'+esc(p.glyph)+'</button></div>':'')
+ +(img?'<img loading="lazy" decoding="async" class="st-mainImg" src="'+img+'" alt="'+esc(name)+'">'
+      :'<div style="height:340px;border-radius:16px;overflow:hidden"><span class="st-phTile" style="height:340px"><span class="g">'+esc(p.glyph)+'</span></span></div>')
  +'</div><div>'
- +'<span class="tag">'+esc(su(catObj))+'</span>'
- +'<h3 style="font-family:Cormorant Garamond,serif;font-size:2rem;margin:6px 0">'+esc(lang==='hi'?p.hi:p.en)+'</h3>'
- +'<p class="st-hi" style="font-size:1rem">'+esc(lang==='hi'?p.en:p.hi)+'</p>'
- +'<p class="st-priceRow"><span class="st-price" style="font-size:1.9rem">'+fmtRs(p.price)+'</span><span class="st-del">'+stT('sampleTag')+'</span></p>'
- +'<p>'+esc(su(p.desc))+'</p>'
+ +'<h3 style="font-family:Cormorant Garamond,serif;font-size:2rem;line-height:1.2;margin:2px 0 6px">'+esc(name)+'</h3>'
+ +'<p class="st-priceRow" style="margin:0 0 14px"><span class="st-price" style="font-size:1.9rem">'+fmtRs(p.price)+'</span></p>'
  +(p.vars?'<b>'+esc(lang==='hi'?p.vars[1]:p.vars[0])+'</b><div class="st-varRow">'+p.vars.slice(2).map(function(o){return '<button type="button" class="st-var'+(ST.detailVar===o?' on':'')+'" onclick="setDetailVar(\''+esc(o)+'\')">'+esc(o)+'</button>'}).join('')+'</div>':'')
- +'<p><b>'+stT('qty')+':</b> <span class="st-qty"><button type="button" onclick="setDetailQty(-1)" aria-label="Less">−</button><b>'+ST.detailQty+'</b><button type="button" onclick="setDetailQty(1)" aria-label="More">+</button></span></p>'
- +'<p class="st-del">'+stT('sampleTag')+' · '+stT('catalogueTag')+'</p>'
- +'<h4>'+stT('highlights')+'</h4><p>'+esc(su(p.hl))+'</p>'
- +'<h4>'+stT('specs')+'</h4><p>'+esc(su(p.desc))+'<br>'+stT('sampleTag')+': '+fmtRs(p.price)+'</p>'
- +'<div class="st-actions"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+'</button>'
- +'<a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a>'
- +'<button type="button" class="tab" onclick="toggleWish(\''+p.id+'\')">'+(ST.wish[p.id]?'♥':'♡')+'</button>'
- +'<button type="button" class="tab" onclick="shareProduct(\''+p.id+'\')">'+stT('share')+'</button></div>'
+ +'<div class="st-actions st-detailActions"><a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a>'
+ +'<button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+'</button></div>'
+ +'<p style="margin:14px 0 0"><b>'+stT('qty')+':</b> <span class="st-qty"><button type="button" onclick="setDetailQty(-1)" aria-label="Less">−</button><b>'+ST.detailQty+'</b><button type="button" onclick="setDetailQty(1)" aria-label="More">+</button></span>'
+ +' <button type="button" class="tab" onclick="toggleWish(\''+p.id+'\')" aria-label="Wishlist">'+(ST.wish[p.id]?'♥':'♡')+'</button>'
+ +' <button type="button" class="tab" onclick="shareProduct(\''+p.id+'\')">'+stT('share')+'</button></p>'
  +'</div></div>'
+ +'<div class="st-detailMore">'
+ +'<p class="st-hi" style="font-size:1rem;margin:0 0 8px">'+esc(otherName)+'</p>'
+ +'<p class="dg45Badges"><span class="dg45Badge">'+esc(dgPartnerName(p.partner))+'</span>'
+ +(safety?'<span class="dg45Badge'+(p.cat==='essentials'?' warn':'')+'">'+esc(safety)+'</span>':'')
+ +'<span class="dg45Badge">'+esc(su(catObj))+'</span></p>'
+ +'<p>'+esc(su(p.desc))+'</p>'
+ +'<h4>'+stT('highlights')+'</h4><p>'+esc(su(p.hl))+'</p>'
+ +'<p class="st-del">'+stT('sampleTag')+' · '+stT('catalogueTag')+'</p>'
+ +'<p class="dgFkDisc">'+esc(dgPartnerDisclosure(dgPartnerName(p.partner)))+'</p>'
+ +'</div>'
 +'<div class="st-stickyBar"><button type="button" class="st-add" onclick="addToCart(\''+p.id+'\',ST.detailVar,ST.detailQty)">'+stT('addCart')+' · '+fmtRs(p.price)+'</button><a class="st-buy" href="'+esc(p.url)+'" target="_blank" rel="sponsored nofollow noopener">'+stT('buy')+' · '+esc(dgPartnerName(p.partner))+' ↗</a></div>'
  +(related.length?'<h3 style="font-family:Cormorant Garamond,serif;font-size:1.6rem;margin:26px 0 4px">'+stT('related')+'</h3><div class="st-related">'+related.map(productCard).join('')+'</div>':'');
  document.getElementById('stDetailSheet').innerHTML=html;

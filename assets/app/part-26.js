@@ -3612,3 +3612,146 @@
   window.dgHerbShareDebug = { payload: payload, shareEntry: shareEntry,
                               inject: inject };
 })();
+
+/* ---------- Aushadhi: private study note on each entry ----------
+   Materia-medica study apps (e.g. Similia's My Notes) let a learner
+   keep a private note linked to the entry being read, shown beside
+   it on return and never shown to anyone else. Gurukul books already
+   have saved-verse notes, but an aushadhi entry had nowhere for the
+   reader's own study words. This guarded module adds "My study note"
+   under the Copy/Share row in the herb detail: one note per entry,
+   keyed by the entry's stable slug, auto-saved on this device only
+   (dgHerbNotesV1). The note is private by design — it is not added
+   to Copy summary, Share, Print or the study-sheet download, and no
+   medical claim is made or suggested; the placeholder invites study
+   observations only. EN/HI, clear button, saved-status line. */
+(function () {
+  "use strict";
+  if (window.__dgHerbNote) return;
+  window.__dgHerbNote = true;
+  var KEY = "dgHerbNotesV1", MAX = 2000;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "{}");
+      return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+    } catch (e) { return {}; }
+  }
+  function saveAll(map) {
+    try { localStorage.setItem(KEY, JSON.stringify(map)); return true; }
+    catch (e) { return false; }
+  }
+  function slugOf(i) {
+    if (typeof HERBS === "undefined" || !HERBS[i]) return "";
+    var h = HERBS[i];
+    return (typeof herbSlug === "function") ? herbSlug(h)
+      : String(h.n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+  }
+  function style() {
+    if (document.getElementById("dgHerbNoteStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbNoteStyle";
+    st.textContent =
+      ".dgHerbNote{margin:16px 0 4px;padding:14px 16px;border:1px solid var(--line,#ddd);" +
+      "border-left:3px solid #C5A15A;border-radius:12px;background:var(--card,#fff)}" +
+      ".dgHerbNote h4{margin:0 0 4px;font-size:.95rem;color:var(--green,#173D2C)}" +
+      ".dgHerbNote p{margin:0 0 10px;color:var(--muted,#555);font-size:.85rem;line-height:1.5}" +
+      ".dgHerbNote textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;" +
+      "padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;" +
+      "background:transparent;color:var(--ink,#222);font:inherit;line-height:1.55}" +
+      ".dgHerbNote textarea:focus-visible{outline:3px solid #c5a15a55;outline-offset:2px;border-color:#C5A15A}" +
+      ".dgHerbNoteRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}" +
+      ".dgHerbNoteStatus{color:var(--muted,#666);font-size:.82rem}" +
+      ".dgHerbNoteClear{margin-left:auto;background:none;border:none;color:var(--muted,#666);" +
+      "text-decoration:underline;cursor:pointer;min-height:40px}";
+    document.head.appendChild(st);
+  }
+  function build(i, slug) {
+    style();
+    var box = document.createElement("section");
+    box.className = "dgHerbNote";
+    box.setAttribute("data-dg-slug", slug);
+    box.setAttribute("data-dg-lang", hi() ? "hi" : "en");
+    var title = document.createElement("h4");
+    title.textContent = A("✎ My study note", "✎ मेरी अध्ययन टिप्पणी");
+    var note = document.createElement("p");
+    note.textContent = A(
+      "Private — saved on this device only, and never included when you copy, share, print or download this entry.",
+      "निजी — केवल इस डिवाइस पर सहेजी जाती है, और इस प्रविष्टि को कॉपी, साझा, छापने या डाउनलोड करने पर कभी शामिल नहीं होती।");
+    var ta = document.createElement("textarea");
+    ta.maxLength = MAX;
+    ta.value = load()[slug] || "";
+    ta.placeholder = A(
+      "Your own study words — what you noticed, a shastra reference to revisit, a question for your teacher…",
+      "आपके अपने अध्ययन-शब्द — जो आपने देखा, फिर देखने योग्य शास्त्र-संदर्भ, गुरु से पूछने का प्रश्न…");
+    ta.setAttribute("aria-label",
+      A("My private study note for this aushadhi",
+        "इस औषधि के लिए मेरी निजी अध्ययन टिप्पणी"));
+    var row = document.createElement("div");
+    row.className = "dgHerbNoteRow";
+    var status = document.createElement("span");
+    status.className = "dgHerbNoteStatus";
+    status.setAttribute("role", "status");
+    var clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "dgHerbNoteClear";
+    clear.textContent = A("Clear note", "टिप्पणी हटाएँ");
+    clear.style.display = ta.value ? "" : "none";
+    var timer = null;
+    function persist() {
+      var map = load();
+      var v = ta.value.slice(0, MAX);
+      if (v.trim()) map[slug] = v; else delete map[slug];
+      var ok = saveAll(map);
+      clear.style.display = ta.value ? "" : "none";
+      status.textContent = ok
+        ? (v.trim()
+            ? A("✓ Saved on this device", "✓ इस डिवाइस पर सहेजा गया")
+            : "")
+        : A("Could not save on this device.", "इस डिवाइस पर सहेजा नहीं जा सका।");
+    }
+    ta.addEventListener("input", function () {
+      status.textContent = A("Saving…", "सहेजा जा रहा है…");
+      clearTimeout(timer);
+      timer = setTimeout(persist, 500);
+    });
+    ta.addEventListener("blur", function () {
+      clearTimeout(timer); persist();
+    });
+    clear.addEventListener("click", function () {
+      ta.value = ""; clearTimeout(timer); persist(); ta.focus();
+    });
+    row.appendChild(status);
+    row.appendChild(clear);
+    box.appendChild(title);
+    box.appendChild(note);
+    box.appendChild(ta);
+    box.appendChild(row);
+    return box;
+  }
+  function inject() {
+    var btns = document.querySelectorAll('button[onclick^="copyHerb("]');
+    for (var k = 0; k < btns.length; k++) {
+      var row = btns[k].parentNode;
+      if (!row || !row.parentNode) continue;
+      var m = /copyHerb\((\d+)/.exec(btns[k].getAttribute("onclick") || "");
+      if (!m) continue;
+      var idx = parseInt(m[1], 10);
+      var slug = slugOf(idx);
+      if (!slug) continue;
+      var old = row.parentNode.querySelector(".dgHerbNote");
+      if (old && old.getAttribute("data-dg-slug") === slug &&
+          old.getAttribute("data-dg-lang") === (hi() ? "hi" : "en")) continue;
+      /* Do not rebuild while the reader is typing in the note. */
+      if (old && old.contains(document.activeElement)) continue;
+      var box = build(idx, slug);
+      if (old) old.replaceWith(box);
+      else row.parentNode.insertBefore(box, row.nextSibling);
+    }
+  }
+  setInterval(inject, 700);
+  setTimeout(inject, 600);
+  window.dgHerbNoteDebug = { load: load, slugOf: slugOf, inject: inject };
+})();
