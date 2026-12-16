@@ -111,22 +111,22 @@
 
   /* ================= PW-style homepage ================= */
   var SLIDES = [
-    { img: "assets/slide-gita.webp?v=20261217z51", alt: "Krishna teaching Arjuna, with their chariot, white horses and armies behind",
+    { img: "assets/slide-gita.webp?v=20261217z52", alt: "Krishna teaching Arjuna, with their chariot, white horses and armies behind",
       hEn: "Read the Bhagavad Gita, verse by verse", hHi: "भगवद्गीता पढ़ें, श्लोक दर श्लोक",
       sEn: "Sanskrit, transliteration and meaning — free to read, in your language.",
       sHi: "संस्कृत, लिप्यंतरण व अर्थ — आपकी भाषा में, मुफ़्त पढ़ने हेतु।",
       bEn: "Open the Books", bHi: "किताबें खोलें", href: "#books" },
-    { img: "assets/slide-lectures.webp?v=20261217z47", alt: "A guru teaching students under a banyan tree at a forest gurukul",
+    { img: "assets/slide-lectures.webp?v=20261217z52", alt: "A guru teaching students under a banyan tree at a forest gurukul",
       hEn: "Lectures that explain, in your language", hHi: "आपकी भाषा में समझाने वाले व्याख्यान",
       sEn: "Watch with clear narration, or read the transcript at your pace.",
       sHi: "स्पष्ट वाचन के साथ देखें, या अपनी गति से पढ़ें।",
       bEn: "Watch Lectures", bHi: "व्याख्यान देखें", href: "#lectures" },
-    { img: "assets/slide-pathshala.webp?v=20261217z47", alt: "Students with books arriving at the gurukul pathshala at sunrise",
+    { img: "assets/slide-pathshala.webp?v=20261217z52", alt: "Students with books arriving at the gurukul pathshala at sunrise",
       hEn: "Pathshala — learn in a proper order", hHi: "पाठशाला — सही क्रम में सीखें",
       sEn: "Annual batches, courses, live classes, study material and tests.",
       sHi: "वार्षिक बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।",
       bEn: "Enter Pathshala", bHi: "पाठशाला में प्रवेश करें", href: "#adhyayan" },
-    { img: "assets/slide-store.webp?v=20261217z47", alt: "Ayurvedic herbs, tulsi and brass bowls with a lit diya",
+    { img: "assets/slide-store.webp?v=20261217z52", alt: "Ayurvedic herbs, tulsi and brass bowls with a lit diya",
       hEn: "Gurukul Store — sadhana essentials", hHi: "गुरुकुल स्टोर — साधना आवश्यक वस्तुएँ",
       sEn: "Granth, aushadhi, puja and yoga essentials from trusted partners.",
       sHi: "विश्वसनीय साझेदारों से ग्रन्थ, औषधि, पूजा व योग आवश्यक वस्तुएँ।",
@@ -137,7 +137,7 @@
       + escA(A("Highlights", "मुख्य आकर्षण")) + '"><div class="dgCarTrack">'
       + SLIDES.map(function (s, i) {
           return '<article class="dgCarSlide" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + SLIDES.length + '">'
-            + '<img src="' + s.img + '" srcset="' + s.img.replace('.webp?', '-768.webp?') + ' 768w, ' + s.img + ' 1280w" sizes="100vw" alt="' + escA(s.alt) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">'
+            + '<img src="' + s.img + '" srcset="' + s.img.replace('.webp?', '-768.webp?') + ' 800w, ' + s.img + ' 1600w" sizes="100vw" alt="' + escA(s.alt) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">'
             + '<div class="dgCarIn"><h2>' + escA(A(s.hEn, s.hHi)) + "</h2><p>" + escA(A(s.sEn, s.sHi)) + "</p>"
             + '<a class="dgCarBtn" href="' + s.href + '">' + escA(A(s.bEn, s.bHi)) + " →</a></div></article>";
         }).join("")
