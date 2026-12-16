@@ -111,22 +111,22 @@
 
   /* ================= PW-style homepage ================= */
   var SLIDES = [
-    { img: "assets/media-007.webp?v=20261215h", alt: "Palm-leaf manuscript library with brass lamp",
+    { img: "assets/slide-gita.webp?v=20261217z47", alt: "Krishna as charioteer with Arjuna in their chariot at Kurukshetra at dawn",
       hEn: "Read the Bhagavad Gita, verse by verse", hHi: "भगवद्गीता पढ़ें, श्लोक दर श्लोक",
       sEn: "Sanskrit, transliteration and meaning — free to read, in your language.",
       sHi: "संस्कृत, लिप्यंतरण व अर्थ — आपकी भाषा में, मुफ़्त पढ़ने हेतु।",
       bEn: "Open the Books", bHi: "किताबें खोलें", href: "#books" },
-    { img: "assets/media-002.webp?v=20261215h", alt: "Ancient gurukul temple beside a forest river at dawn",
+    { img: "assets/slide-lectures.webp?v=20261217z47", alt: "A guru teaching students under a banyan tree at a forest gurukul",
       hEn: "Lectures that explain, in your language", hHi: "आपकी भाषा में समझाने वाले व्याख्यान",
       sEn: "Watch with clear narration, or read the transcript at your pace.",
       sHi: "स्पष्ट वाचन के साथ देखें, या अपनी गति से पढ़ें।",
       bEn: "Watch Lectures", bHi: "व्याख्यान देखें", href: "#lectures" },
-    { img: "assets/media-006.webp?v=20261215g", alt: "Excavated ruins of Nalanda University, Bihar",
+    { img: "assets/slide-pathshala.webp?v=20261217z47", alt: "Students with books arriving at the gurukul pathshala at sunrise",
       hEn: "Pathshala — learn in a proper order", hHi: "पाठशाला — सही क्रम में सीखें",
       sEn: "Annual batches, courses, live classes, study material and tests.",
       sHi: "वार्षिक बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।",
       bEn: "Enter Pathshala", bHi: "पाठशाला में प्रवेश करें", href: "#adhyayan" },
-    { img: "assets/media-005.webp?v=20261215h", alt: "Ayurvedic herb garden with brass bowls",
+    { img: "assets/slide-store.webp?v=20261217z47", alt: "Ayurvedic herbs, tulsi and brass bowls with a lit diya",
       hEn: "Gurukul Store — sadhana essentials", hHi: "गुरुकुल स्टोर — साधना आवश्यक वस्तुएँ",
       sEn: "Granth, aushadhi, puja and yoga essentials from trusted partners.",
       sHi: "विश्वसनीय साझेदारों से ग्रन्थ, औषधि, पूजा व योग आवश्यक वस्तुएँ।",
@@ -171,7 +171,8 @@
     var slides = root.querySelectorAll(".dgCarSlide");
     function go(i) {
       idx = (i + SLIDES.length) % SLIDES.length;
-      track.style.transform = "translateX(-" + (idx * 100) + "%)";
+      /* fade: exactly one slide visible, no overlapping text */
+      track.style.transform = "";
       dots.forEach(function (d, j) { d.classList.toggle("on", j === idx); });
       slides.forEach(function (sl, j) {
         var on = j === idx;
@@ -181,22 +182,30 @@
         if (link) link.tabIndex = on ? 0 : -1;
       });
     }
+    var paused = false;
     function auto() {
       clearInterval(timer);
-      if (!reduced) timer = setInterval(function () { go(idx + 1); }, 5200);
+      if (!reduced && !paused) timer = setInterval(function () {
+        if (!document.hidden) go(idx + 1);
+      }, 5200);
     }
+    function setPaused(v) { paused = v; auto(); }
+    root.addEventListener("mouseenter", function () { setPaused(true); });
+    root.addEventListener("mouseleave", function () { setPaused(false); });
+    root.addEventListener("focusin", function () { setPaused(true); });
+    root.addEventListener("focusout", function () { setPaused(false); });
     root.querySelector(".dgCarPrev").addEventListener("click", function () { go(idx - 1); auto(); });
     root.querySelector(".dgCarNext").addEventListener("click", function () { go(idx + 1); auto(); });
     dots.forEach(function (d) {
       d.addEventListener("click", function () { go(parseInt(d.dataset.slide, 10) || 0); auto(); });
     });
     var startX = null;
-    root.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; setPaused(true); }, { passive: true });
     root.addEventListener("touchend", function (e) {
       if (startX === null) return;
       var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 42) { go(idx + (dx < 0 ? 1 : -1)); auto(); }
-      startX = null;
+      if (Math.abs(dx) > 42) go(idx + (dx < 0 ? 1 : -1));
+      startX = null; setPaused(false);
     }, { passive: true });
     go(0); auto();
   }
