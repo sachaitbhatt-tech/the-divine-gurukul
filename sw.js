@@ -3,7 +3,7 @@
    successful navigation, and /assets/ (scripts + opened book JSON) are
    cache-first, so a book opened once can be reopened with no network.
    Policy pages are never stored as the app shell. */
-const C = "dg-v20261217z60";
+const C = "dg-v20261217z62";
 const POLICY = ["/contact", "/terms", "/refund", "/shipping", "/privacy", "/offline.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(

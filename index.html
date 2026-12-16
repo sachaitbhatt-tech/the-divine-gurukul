@@ -1598,7 +1598,7 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <!-- Day 4: part-02 defines CHAPTERS/HERBS/VEDAS/LIBRARY used by chunk-04;
      deferring it left Scriptures/Library/Aushadhi empty. -->
 <script src="/assets/app/part-02.js?v=20261215l"></script>
-<script src="assets/chunk-02.js?v=20261217z46"></script>
+<script src="assets/chunk-02.js?v=20261217z59"></script>
 <script src="assets/chunk-03.js?v=20261215f"></script>
 
 <script src="assets/chunk-04.js?v=20261217z57"></script>
@@ -2378,7 +2378,7 @@ html[data-read-theme="night"] .bookPage h3{color:#f3d58b}
 </div>
 <script defer src="/assets/app/part-24.js?v=20261215f"></script>
 <script defer src="/assets/app/part-25.js?v=20261215f"></script>
-<script defer src="/assets/app/part-26.js?v=20261217z54"></script>
+<script defer src="/assets/app/part-26.js?v=20261217z61"></script>
 <style>
 /* ===== Part 81: PW-style home, Settings, Login, partners ===== */
 :root{--readLineHeight:1.8}
@@ -2659,4 +2659,91 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
 .coverPage>.cover{order:12}
 @media(max-width:640px){.shelf{grid-template-columns:repeat(3,1fr);gap:16px 10px}.dgBookName{font-size:.92rem}.cover h3{font-size:.95rem}}
 .dgCompactBook .cover h3,.dgCompactBook .cover .bDev{display:none}.dgCompactBook .cover .mandala{width:64px;height:64px;font-size:1.7rem;margin:auto}.dgCompactBook .cover .bCat{padding-right:24px;font-size:.55rem;letter-spacing:.08em;white-space:nowrap}
+</style><style id="dg-design-z62">/* ===== Divine Gurukul design layer z62 — style sheet (Sachait approved 2026-12-17) ===== */
+:root{--green:#173D2C;--green2:#0F2B1F;--gold:#C5A15A;--gold-d:#9A7C3F;--saffron:#D97706;
+--ivory:#F4F0E5;--bg:#F4F0E5;--card:#FBF8F0;--surface:#FBF8F0;--ink:#1C2A22;--muted:#5C6A60;
+--line:#E2D9C4;--sand:#E9DFC6;--dg-r:12px;--dg-shadow:0 2px 10px rgba(23,61,44,.08)}
+body{background:var(--ivory);color:var(--ink);font-family:"Noto Sans","Noto Sans Devanagari",Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.serif,.secHead h2,.homeSecHead h2{font-family:"Noto Serif","Noto Serif Devanagari",Georgia,serif;font-weight:600;color:var(--green);letter-spacing:.01em}
+::selection{background:#C5A15A55}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kicker,.eyebrow,.dgLab{letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
+/* header / nav */
+header,.dgHead{background:rgba(244,240,229,.97)!important;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand,.brand b{font-family:"Noto Serif",Georgia,serif;color:var(--green)}
+header nav a{color:var(--ink)}header nav a.active,header nav a.on{color:var(--gold-d);border-bottom:2px solid var(--gold)}
+/* buttons — primary green, gold one main action, ghost outline */
+.cta,.primary,.dgGetStarted,.bookBtn,.st-buy,.dgFkBuy,.dgAuthSubmit,.sabBtn{border-radius:9px;font-weight:600;box-shadow:var(--dg-shadow);transition:transform .2s ease,box-shadow .2s ease}
+.cta:hover,.primary:hover,.st-buy:hover{transform:translateY(-1px)}
+.ghost,.dgAuthGhost,.dgFkBtnGhost{border-radius:9px;border:1px solid var(--gold);color:var(--green);background:transparent}
+button{font-family:inherit}
+/* chips — pill, card, chosen green */
+.chip,.gChip,.dgHerbChip,.dgAutoChip,.dg68Chip,.cr-chip,.subChips button,.dgTabs button,.tabs button{border-radius:999px!important;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:38px}
+.chip.active,.chip.on,.gChip.active,.dgHerbChip.active,.subChips button.active,.dgTabs button.active,.tabs button.active{background:var(--green)!important;color:var(--ivory)!important;border-color:var(--green)!important}
+/* search / inputs */
+input[type=search],input[type=text],input[type=email],input[type=password],select,textarea{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+input[type=search]{border-radius:999px;min-height:50px;padding-left:18px}
+.gSearch,.dgAppSearch,.search{border-radius:999px;border:1px solid var(--line);background:var(--card)}
+/* cards — hairline, soft shadow, one radius */
+.card,.panel,.catCard,.herbCard,.st-card,.kalaTile,.wCard,.dgWisdomCard,.verseCard,.dgSetCard,
+.dg9Path,.dgBigCard,.dgPartnerCard,.dgAutoGrid>*,.cr-card,.dg911Card,.dg68Card,.dg2Card,.sheet,.qpSheet{
+ background:var(--card);border:1px solid var(--line);border-radius:var(--dg-r);box-shadow:var(--dg-shadow)}
+.catCard h3,.herbCard h3,.st-card .st-title{color:var(--green)}
+.st-price,.dgFkAmt{color:var(--gold-d);font-weight:600}
+/* book covers stay typographic green; name clear below */
+.dgCompactBook .cover,.bookCard .cover,.libCover{border-radius:10px;background:linear-gradient(160deg,var(--green),var(--green2));color:#F1E7CC}
+.dgBookName{font-weight:600;color:var(--ink);line-height:1.35}
+.dgBookDev{color:var(--muted)}
+/* section heads — editorial, hairline */
+.secHead,.homeSecHead,.dg2ShelfHead,.gGroupHead{border-top:1px solid var(--line);padding-top:22px}
+.secHead p,.homeSecHead p{color:var(--muted)}
+/* books page: dark panel -> ivory editorial (style sheet preview) */
+.booksSec{background:transparent!important;color:var(--ink)}
+.booksSec .secHead h2{color:var(--green)}
+.booksSec .secHead p{color:var(--muted)}
+.booksSec .kicker{color:var(--gold-d)}
+/* hero / slider — photo, soft radius, no video */
+.hero{color:#F7F2E4}
+.dgCarousel{border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(23,61,44,.16)}
+.dgCarSlide img{object-fit:cover}
+.dgCarDot.active,.dgCarDot.on{background:var(--gold)}
+/* reader — paper page, fixed bar green */
+.bookPage,.dgAutoPage,.coverPage{background:#FFFDF6;border:1px solid var(--line);border-radius:14px;box-shadow:var(--dg-shadow)}
+.bookReader .verse,.dgShloka{font-family:"Noto Serif Devanagari","Noto Serif",serif;color:var(--green)}
+.verseNav,.dgVoiceBar,.narrBar{background:var(--green);color:var(--ivory)}
+/* aushadhi safety stays clear */
+.herbSafetyBox,.dg68Warn,.herbWarnBox{border:1px solid #D9770666;background:#FDF6E9;border-radius:var(--dg-r)}
+.herbDisclaimer{color:var(--muted);border-top:1px solid var(--line)}
+/* store detail / cart */
+.st-detailGrid .st-mainImg{border-radius:14px;border:1px solid var(--line)}
+.dgFkDisc,.st-note{color:var(--muted)}
+/* lectures / rows */
+.row,.dgFinRow,.dg911Row{border-bottom:1px solid var(--line)}
+/* auth box */
+.dgAuthBox{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(23,61,44,.18)}
+.dgAuthHead h2,.dgAuthBrand{color:var(--green)}
+/* footer / bottom nav */
+footer{background:var(--green);color:#E9E2CE}
+footer a{color:#F1E7CC}
+#bottomNav,.bottomNav{background:var(--green);color:var(--ivory);border-top:1px solid #C5A15A55}
+#bottomNav .active,.bottomNav .active{color:var(--gold)}
+/* policy / about */
+.dgPolicy,.dgPolicyBody{max-width:760px;margin:auto;line-height:1.75}
+.dgPolicy h2{border-top:1px solid var(--line);padding-top:20px}
+/* tables */
+table{border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+img{max-width:100%}
+@media(max-width:640px){
+ .secHead h2,.homeSecHead h2{font-size:26px;line-height:1.25}
+ .dgCarousel{border-radius:14px}
+ section{scroll-margin-top:70px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.dg45Count{display:none}
+.st-searchWrap input,.st-search input{padding-left:46px}
+.subChips a,.subChips button{border-radius:999px!important;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:38px;display:inline-flex;align-items:center;padding:0 16px;text-decoration:none}
+.subChips a.active,.subChips a.on{background:var(--green);color:var(--ivory);border-color:var(--green)}
+.st-cat{border-radius:var(--dg-r);border:1px solid var(--line);background:var(--card)}
+header button,header select,header input,header .lang select{color:var(--ink)!important}
+header .dgAuthBtn{color:var(--green2)!important}
 </style></body></html>
