@@ -697,6 +697,83 @@ var HERB_ALIASES={
  "Gunja":"ratti","Kupilu / Vishamushti":"kuchla","Langali":"kalihari","Arka":"aak madar",
  "Snuhi":"thuhar sehund","Bhallataka":"bhilava"
 };
+
+/* Forgiving Aushadhi search (2026-12-15 z16): verified common-name
+   synonyms merged into HERB_ALIASES (every key checked against the
+   HERBS data; absent herbs such as badam, akhrot, kapoor, pudina,
+   sarson, kela and imli are deliberately not mapped), plus loose
+   Hinglish transliteration folding applied to both query and fields
+   in herbScore below. Displayed names/facts are never altered. */
+var HERB_EXTRA_ALIASES = {
+    "Tulsi": "tulasi", "Neem": "nimba",
+    "Ashwagandha": "asgand", "Brahmi": "brahami",
+    "Shatavari": "satawari satavar", "Pippali": "pippal",
+    "Shankhpushpi": "shankhapushpi sankhpushpi",
+    "Mandukaparni": "gotu kola", "Bala": "bariyara",
+    "Varuna": "barna", "Kanchanara": "kachnar",
+    "Shigru": "munga", "Musta": "nagarmotha",
+    "Kutaja": "indrajau", "Kalmegha": "bhunimb",
+    "Kantakari": "kateri", "Brihati": "badi kateri",
+    "Nirgundi": "sambhalu", "Devadaru": "devdar",
+    "Agnimantha": "arani", "Patala": "padal",
+    "Gambhari": "khamer", "Shyonaka": "sonapatha",
+    "Shalaparni": "sarivan", "Prishniparni": "pithvan",
+    "Atibala": "kanghi", "Kapikacchu": "kewanch",
+    "Kapittha": "kaitha", "Bijapura": "bijora",
+    "Shatapushpa": "soya", "Kankola": "kabab chini sheetal chini",
+    "Nagakeshara": "nagkesar", "Agaru": "ood",
+    "Durva": "doob", "Madayantika": "mehendi",
+    "Bakuchi": "babchi", "Daruharidra": "daruhaldi",
+    "Shirisha": "siris", "Karanja": "karanj",
+    "Saptaparni": "chhativan", "Ativisha": "atis",
+    "Parpata": "pittapapda", "Asana / Vijayasara": "vijaysar",
+    "Shalmali": "semal", "Dhataki": "dhay ke phool",
+    "Karkatashringi": "kakdasingi", "Talisha": "talispatra",
+    "Shati": "kachri", "Kushtha": "kuth",
+    "Jyotishmati": "malkangni", "Kushmanda": "petha kumhada",
+    "Trivrit": "nishoth", "Apamarga": "chirchita",
+    "Asthishrinkhala": "hadjod", "Sahachara": "piyabasa",
+    "Jayapala": "jamalgota"
+  };
+Object.keys(HERB_EXTRA_ALIASES).forEach(function(k){
+ HERB_ALIASES[k]=((HERB_ALIASES[k]||"")+" "+HERB_EXTRA_ALIASES[k]).trim();
+});
+var HERB_WORD_VARIANTS = {
+    brahami: "brahmi", shankhapushpi: "shankhpushpi",
+    sankhpushpi: "shankhpushpi", dhania: "dhaniya",
+    giloe: "giloy", amlaki: "amalaki", mulathi: "mulethi",
+    lasun: "lahsun", sonf: "saunf", pippal: "pippali",
+    mehendi: "mehndi", tulasi: "tulsi", satavar: "shatavari",
+    pashanbhed: "pashanabheda", yastimadhu: "yashtimadhu",
+    guduchi: "guduchi", haridra: "haridra", nimba: "nimba"
+  };
+function dgHerbLoose(s){
+ s=fold(s);
+ s=s.replace(/\b[a-z]+\b/g,function(w){return HERB_WORD_VARIANTS[w]||w});
+ s=s.replace(/ee/g,"i").replace(/oo/g,"u").replace(/aa/g,"a");
+ s=s.replace(/chh/g,"ch").replace(/sh/g,"s").replace(/ph/g,"f");
+ s=s.replace(/ksh/g,"x").replace(/jna/g,"gya");
+ s=s.replace(/kh/g,"k").replace(/gh/g,"g").replace(/jh/g,"j")
+    .replace(/th/g,"t").replace(/dh/g,"d").replace(/bh/g,"b")
+    .replace(/ch/g,"c");
+ s=s.replace(/w/g,"v").replace(/z/g,"j");
+ s=s.replace(/([a-z])\1+/g,"$1");
+ s=s.replace(/\b([a-z]{4,})a\b/g,"$1");
+ return s;
+}
+function dgHerbTokenHit(fieldText,tok){
+ if(!tok)return false;
+ if(tok.length>=5)return fieldText.indexOf(tok)>-1;
+ var words=fieldText.split(" ");
+ for(var i=0;i<words.length;i++){
+  if(words[i]===tok)return true;
+  if(tok.length===3&&/[a-z]/.test(tok)&&words[i].indexOf(tok)===0)return true;
+  if(tok.length===4&&words[i].indexOf(tok)===0)return true;
+ }
+ return false;
+}
+window.dgHerbAliases=HERB_ALIASES;
+window.dgHerbLoose=dgHerbLoose;
 var herbFavOnly=false,herbToxicOnly=false;
 var herbVirya="all",herbRasa="all";
 var HERB_VIRYA_OPTS=[["Sheeta","शीत"],["Ushna","उष्ण"]];
@@ -728,25 +805,26 @@ function dgHerbViryaRasaControls(){
  if(clr&&!clr.dataset.dgBound){clr.dataset.dgBound="1";clr.addEventListener("click",function(){herbVirya="all";herbRasa="all";var v=$("#herbVirya"),r=$("#herbRasa");if(v)v.value="all";if(r)r.value="all";if(typeof clearHerbFilters==="function")clearHerbFilters()})}
 })();
 function herbScore(h,q){
- var tokens=fold(q).split(" ").filter(Boolean);
+ var fq=dgHerbLoose(q);
+ var tokens=fq.split(" ").filter(Boolean);
  if(!tokens.length)return 0;
  var fields=[
-  {text:fold(h.n+" "+h.sa+" "+h.hi),w:8},
-  {text:fold(h.en+" "+(HERB_ALIASES[h.n]||"")),w:6},
-  {text:fold(h.s),w:5},
-  {text:fold(h.fam+" "+herbCatLabel(h.cat)+" "+h.parts.join(" ")),w:3},
-  {text:fold((h.u?h.u.en+" "+h.u.hi:"")+" "+(h.refs||[]).join(" ")+" "+h.rasa+" "+h.guna+" "+h.virya+" "+h.vipaka+" ayurveda herb aushadhi औषधि दवाई"),w:1}
+  {text:dgHerbLoose(h.n+" "+h.sa+" "+h.hi),w:8},
+  {text:dgHerbLoose(h.en+" "+(HERB_ALIASES[h.n]||"")),w:6},
+  {text:dgHerbLoose(h.s),w:5},
+  {text:dgHerbLoose(h.fam+" "+herbCatLabel(h.cat)+" "+h.parts.join(" ")),w:3},
+  {text:dgHerbLoose((h.u?h.u.en+" "+h.u.hi:"")+" "+(h.refs||[]).join(" ")+" "+h.rasa+" "+h.guna+" "+h.virya+" "+h.vipaka+" ayurveda herb aushadhi औषधि दवाई"),w:1}
  ];
  var score=0;
  for(var i=0;i<tokens.length;i++){
   var best=0;
-  for(var j=0;j<fields.length;j++)if(fields[j].text.indexOf(tokens[i])>-1)best=Math.max(best,fields[j].w);
+  for(var j=0;j<fields.length;j++)if(dgHerbTokenHit(fields[j].text,tokens[i]))best=Math.max(best,fields[j].w);
   if(!best)return -1;
   score+=best;
  }
- var fq=fold(q);
- if(fold(h.n)===fq||fold(h.hi)===fq||fold(HERB_ALIASES[h.n]||"")===fq)score+=24;
- else if(fold(h.n).indexOf(fq)===0)score+=10;
+ var aliasWords=dgHerbLoose(HERB_ALIASES[h.n]||"").split(" ").filter(Boolean);
+ if(dgHerbLoose(h.n)===fq||dgHerbLoose(h.hi)===fq||aliasWords.indexOf(fq)>-1||dgHerbLoose(HERB_ALIASES[h.n]||"")===fq)score+=24;
+ else if(dgHerbLoose(h.n).indexOf(fq)===0)score+=10;
  return score;
 }
 if(typeof herbHay==="function"){
@@ -1199,7 +1277,7 @@ if(typeof renderWisdom==="function"){
    +'<span class="tag">'+esc(T("Today's Shloka","आज का श्लोक"))+'</span><p class="dev">'+esc(w.shloka)+"</p><p>"
    +esc(hi()?w.hi:w.en)+"</p>"
    +'<div class="btnRow" style="margin-top:12px">'
-   +'<button type="button" class="dg68WisBtn" onclick="dg68WisListen()" aria-label="'+esc(T("Listen to today's shloka","आज का श्लोक सुनें"))+'">▶ '
+   +'<button type="button" class="dg68WisBtn" id="dg68WisListenBtn" aria-pressed="false" onclick="dg68WisListen(this)" aria-label="'+esc(T("Listen to today's shloka","आज का श्लोक सुनें"))+'">▶ '
    +esc(T("Listen","सुनें"))+"</button>"
    +'<button type="button" class="dg68WisBtn copyBtn" onclick="dg68WisShare(this)">↗ '+esc(T("Share shloka","श्लोक साझा करें"))+"</button>"
    +"</div></div>"
@@ -1271,11 +1349,40 @@ window.dg68WisGita=function(ch,ref){
   setTimeout(function(){goGitaVerse(+p[0],+p[1])},80);
  }
 };
-window.dg68WisListen=function(){
+window.dg68WisListen=function(btn){
  var w=wisEntryFor(wisAddDays(wisTodayIST(),wisOffset));
+ /* Shloka first (Hindi voice, slow and clear), then its meaning in the
+    site language — through the ranked women's-default voice engine
+    with cleaned short phrases. Tap again to stop. */
+ var meaning=hi()?w.hi:w.en;
+ function setBtn(state){
+  var b=btn||document.getElementById("dg68WisListenBtn");
+  if(!b)return;
+  if(state==="playing"){
+   b.textContent="■ "+T("Stop","बंद करें");
+   b.setAttribute("aria-pressed","true");
+   b.setAttribute("aria-label",T("Stop listening","सुनना बंद करें"));
+  }else{
+   b.textContent="▶ "+T("Listen","सुनें");
+   b.setAttribute("aria-pressed","false");
+   b.setAttribute("aria-label",T("Listen to today's shloka","आज का श्लोक सुनें"));
+   if(state==="novoice"&&typeof nv==="function"){
+    var n=document.getElementById("narrNote");
+    if(n)n.textContent=nv("noVoice");
+   }
+  }
+ }
+ if(typeof window.dgSpeakText==="function"){
+  /* meaning in English still follows the Sanskrit shloka in one run;
+     the Hindi voice reads both cleanly, an English voice would mangle
+     the shloka, so the run stays Hindi unless the meaning is Hindi */
+  window.dgSpeakText(w.shloka+". "+meaning,"hi",
+   {id:"wisdom",rate:0.85,onState:setBtn});
+  return;
+ }
  if(!window.speechSynthesis)return;
  speechSynthesis.cancel();
- var u=new SpeechSynthesisUtterance(w.shloka);
+ var u=new SpeechSynthesisUtterance(String(w.shloka).replace(/॥\s*[०-९0-9]+(?:\s*[.\-–—:/]\s*[०-९0-9]+)*\s*[.]?\s*॥/g,". ").replace(/।\s*[०-९0-9]+(?:\s*[.\-–—:/]\s*[०-९0-9]+)*\s*[.]?\s*।/g,"। ").replace(/॥/g,". "));
  u.lang="hi-IN";u.rate=0.85;
  speechSynthesis.speak(u);
 };

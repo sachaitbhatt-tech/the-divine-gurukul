@@ -404,7 +404,11 @@
           "बुकमार्क व आपका पठन-स्थान यहाँ दिखेगा।")) + "</span></span></div>";
     }
     html += '<h3 class="dgSetGroup">' + escA(A("My Library", "मेरा पुस्तकालय")) + '</h3><div class="dgSetCard">'
-      + libRows + "</div>";
+      + libRows
+      + linkRow(ICON.shield, A("Sync across devices", "सभी डिवाइस पर सिंक"),
+          A("Bookmarks & Continue Reading with your account", "खाते के साथ बुकमार्क व Continue Reading"),
+          null, "syncAccount")
+      + "</div>";
     html += '<h3 class="dgSetGroup">' + escA(A("Privacy & Data", "गोपनीयता व डेटा")) + '</h3><div class="dgSetCard">'
       + '<div class="dgSetRow"><span class="dgSetIco">' + ICON.shield + '</span><span class="dgSetMain">'
       + "<b>" + escA(A("Saved data on this device", "इस डिवाइस पर सहेजा डेटा")) + '</b><span class="dgSetVal">'
@@ -519,6 +523,14 @@
     else if (attr && attr.indexOf("openLecture:") === 0) {
       closeSettings();
       if (typeof openLectureVideo === "function") openLectureVideo(parseInt(attr.slice(12), 10));
+      return;
+    }
+    else if (attr === "syncAccount") {
+      closeSettings();
+      dgRequireLogin("sync", function () {
+        toast(A("You are logged in — your library stays with your account.",
+                "आप लॉगिन हैं — आपका पुस्तकालय आपके खाते के साथ रहता है।"));
+      });
       return;
     }
     else if (attr === "share") {
@@ -644,7 +656,9 @@
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (!r.ok) {
           var msg = (data && (data.msg || data.message || data.error_description || data.error)) || ("HTTP " + r.status);
-          throw new Error(msg);
+          var err = new Error(msg); err.status = r.status;
+          err.code = (data && (data.error_code || data.code)) || "";
+          throw err;
         }
         return data;
       });
@@ -661,7 +675,84 @@
       ? A("Account", "खाता") + ": " + email
       : A("Login or Register", "लॉगिन या रजिस्टर करें"));
   }
-  var authEl = null, authMode = "login";
+  var authEl = null, authMode = "login", authReturn = "", authBusy = false;
+  var authReasonKey = "", authPending = null;
+  /* Sachait, 2026-12-16: login is asked ONLY at these five actions.
+     Reading is always free; opening a book never shows a wall. */
+  var AUTH_REASONS = {
+    "download-pack": ["Login to buy the download pack — your downloads are credited to your account, so they stay yours on every device. Reading is always free.",
+                      "डाउनलोड पैक खरीदने हेतु लॉगिन करें — आपके डाउनलोड आपके खाते में जमा होते हैं, ताकि हर डिवाइस पर आपके रहें। पढ़ना हमेशा मुफ़्त है।"],
+    "sync": ["Login to keep your bookmarks and Continue Reading on all your devices. On this device they already work without login, and reading is always free.",
+             "अपने बुकमार्क व Continue Reading सभी डिवाइस पर रखने हेतु लॉगिन करें। इस डिवाइस पर ये बिना लॉगिन भी चलते हैं, और पढ़ना हमेशा मुफ़्त है।"],
+    "course": ["Login to save your course progress and test results in your account. Reading and lectures stay free without login.",
+               "अपनी कोर्स प्रगति व परीक्षा परिणाम खाते में सहेजने हेतु लॉगिन करें। पढ़ना व व्याख्यान बिना लॉगिन मुफ़्त रहते हैं।"],
+    "vamsha": ["Your Vamsha family tree is private, so login is needed to open it. Everything else — reading included — stays free without login.",
+               "आपका वंश-वृक्ष निजी है, इसलिए उसे खोलने हेतु लॉगिन चाहिए। बाकी सब — पढ़ना सहित — बिना लॉगिन मुफ़्त रहता है।"],
+    "daan": ["Login so your Daan receipt can be saved to your account and sent to you. Reading is always free.",
+             "लॉगिन करें ताकि आपकी दान-रसीद खाते में सहेजी व आपको भेजी जा सके। पढ़ना हमेशा मुफ़्त है।"]
+  };
+  function dgRequireLogin(reasonKey, after) {
+    var sess = authSession();
+    if (sess && sess.user && sess.user.email) { if (after) after(); return true; }
+    authPending = after || null;
+    authMode = "login";
+    openAuth(reasonKey);
+    return false;
+  }
+  window.dgRequireLogin = dgRequireLogin;
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.5M6 8.5A16.4 16.4 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.3 3.3-.7"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>';
+  function authHead(subEn, subHi) {
+    return '<div class="dgAuthHead"><span class="dgAuthOm" aria-hidden="true">ॐ</span>'
+      + '<div><p class="dgAuthBrand">The Divine Gurukul</p>'
+      + '<p class="dgAuthSub">' + escA(A(subEn, subHi)) + "</p></div></div>";
+  }
+  function setAuthMsg(text, kind) {
+    var msg = document.getElementById("dgAuthMsg");
+    if (!msg) return;
+    msg.textContent = text || "";
+    msg.className = "dgAuthMsg" + (kind ? " dgAuthMsg-" + kind : "");
+    msg.hidden = !text;
+  }
+  function friendlyAuthError(err, login) {
+    var m = String((err && err.message) || "").toLowerCase();
+    var code = String((err && err.code) || "").toLowerCase();
+    if (m.indexOf("invalid login credentials") >= 0 || code === "invalid_credentials")
+      return A("That email and password do not match. Please check and try again — or use “Forgot password?” below.",
+               "यह ईमेल व पासवर्ड मेल नहीं खाते। जाँचकर फिर प्रयास करें — या नीचे “पासवर्ड भूल गए?” चुनें।");
+    if (m.indexOf("already registered") >= 0 || m.indexOf("already exists") >= 0 || code === "user_already_exists")
+      return A("This email is already registered. Please log in instead — or use “Forgot password?” if you do not remember it.",
+               "यह ईमेल पहले से पंजीकृत है। कृपया लॉगिन करें — पासवर्ड याद न हो तो “पासवर्ड भूल गए?” चुनें।");
+    if (m.indexOf("password") >= 0 && (m.indexOf("least") >= 0 || m.indexOf("weak") >= 0 || m.indexOf("short") >= 0))
+      return A("Please choose a stronger password — at least 6 characters, with letters and numbers.",
+               "कृपया मज़बूत पासवर्ड चुनें — कम से कम 6 अक्षर, अक्षरों व अंकों के साथ।");
+    if (m.indexOf("email not confirmed") >= 0 || code === "email_not_confirmed")
+      return A("Please confirm your email first — open the confirmation link we sent to your inbox, then log in.",
+               "कृपया पहले ईमेल पुष्टि करें — इनबॉक्स में भेजा पुष्टि लिंक खोलें, फिर लॉगिन करें।");
+    if (m.indexOf("invalid email") >= 0 || m.indexOf("unable to validate email") >= 0)
+      return A("That email address does not look right. Please check it and try again.",
+               "यह ईमेल पता सही नहीं लगता। जाँचकर फिर प्रयास करें।");
+    if (m.indexOf("rate limit") >= 0 || (err && err.status === 429))
+      return A("Too many attempts just now. Please wait a minute and try again.",
+               "अभी बहुत अधिक प्रयास हुए हैं। कृपया एक मिनट प्रतीक्षा करके फिर प्रयास करें।");
+    if (m.indexOf("failed to fetch") >= 0 || m.indexOf("network") >= 0)
+      return A("No connection right now. Please check your internet and try again.",
+               "अभी कनेक्शन नहीं है। कृपया इंटरनेट जाँचकर फिर प्रयास करें।");
+    if (m.indexOf("signups not allowed") >= 0)
+      return A("New registrations are paused right now. Please try again later.",
+               "नए पंजीकरण अभी रुके हैं। कृपया बाद में प्रयास करें।");
+    return (err && err.message) || A("Something went wrong. Please try again.",
+      "कुछ गलत हुआ। कृपया फिर प्रयास करें।");
+  }
+  function passStrength(pw) {
+    var score = 0;
+    if (pw.length >= 6) score++;
+    if (pw.length >= 10) score++;
+    if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+    if (/\d/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    return score; /* 0..5 */
+  }
   function buildAuth() {
     if (authEl) return authEl;
     authEl = document.createElement("div");
@@ -671,25 +762,47 @@
     authEl.setAttribute("aria-label", A("Login or Register", "लॉगिन या रजिस्टर करें"));
     authEl.hidden = true;
     document.body.appendChild(authEl);
-    authEl.addEventListener("click", function (e) { if (e.target === authEl) closeAuth(); });
+    authEl.addEventListener("click", function (e) { if (e.target === authEl && !authBusy) closeAuth(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && authEl && !authEl.hidden) closeAuth();
+      if (!authEl || authEl.hidden) return;
+      if (e.key === "Escape" && !authBusy) closeAuth();
+      if (e.key === "Tab") { /* keep focus inside the card */
+        var f = authEl.querySelectorAll("button:not([disabled]), input:not([disabled]), a[href]");
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
     return authEl;
   }
-  function renderAuth() {
+  function renderAuth(keepEmail) {
     buildAuth();
     var s = authSession();
     var email = s && s.user && s.user.email;
     if (email) {
+      var meta = (s.user && s.user.user_metadata) || {};
+      var name = meta.full_name || meta.name || "";
+      var initial = (name || email).trim().charAt(0).toUpperCase();
+      var since = "";
+      if (s.user.created_at) {
+        try { since = new Date(s.user.created_at).toLocaleDateString(
+          curLang() === "hi" ? "hi-IN" : "en-IN", { month: "long", year: "numeric" }); } catch (e) {}
+      }
       authEl.innerHTML = '<div class="dgAuthBox"><button type="button" class="dgAuthClose" aria-label="'
-        + escA(A("Close", "बंद करें")) + '">✕</button><h2>' + escA(A("Your account", "आपका खाता")) + "</h2>"
-        + '<p class="dgAuthNote">' + escA(A("Logged in as", "लॉगिन है")) + " <b>" + escA(email) + "</b></p>"
-        + '<p class="dgAuthNote">' + escA(A("Reading stays open for everyone, with or without an account.",
-          "पढ़ना सबके लिए खुला है, खाते के साथ या बिना।")) + "</p>"
-        + '<button type="button" class="dgAuthSubmit" id="dgAuthLogout">'
+        + escA(A("Close", "बंद करें")) + '">✕</button>'
+        + authHead("Your account", "आपका खाता")
+        + '<div class="dgAuthWho"><span class="dgAuthAvatar" aria-hidden="true">' + escA(initial) + "</span>"
+        + "<div>" + (name ? "<b>" + escA(name) + "</b>" : "")
+        + '<p class="dgAuthWhoMail">' + escA(email) + "</p>"
+        + (since ? '<p class="dgAuthWhoSince">' + escA(A("Seeker since", "साधक")) + " " + escA(since) + "</p>" : "")
+        + "</div></div>"
+        + '<button type="button" class="dgAuthSubmit" id="dgAuthContinue">'
+        + escA(A("Continue reading", "पढ़ना जारी रखें")) + "</button>"
+        + '<button type="button" class="dgAuthGhost" id="dgAuthLogout">'
         + escA(A("Log out", "लॉग आउट")) + "</button></div>";
       authEl.querySelector(".dgAuthClose").addEventListener("click", closeAuth);
+      document.getElementById("dgAuthContinue").addEventListener("click", closeAuth);
       document.getElementById("dgAuthLogout").addEventListener("click", function () {
         var sess = authSession();
         var done = function () { saveAuth(null); closeAuth(); toast(A("Logged out.", "लॉग आउट हो गया।")); };
@@ -702,74 +815,179 @@
     }
     var login = authMode === "login";
     authEl.innerHTML = '<div class="dgAuthBox"><button type="button" class="dgAuthClose" aria-label="'
-      + escA(A("Close", "बंद करें")) + '">✕</button><h2>'
-      + escA(login ? A("Login", "लॉगिन") : A("Register", "रजिस्टर")) + "</h2>"
-      + '<div class="dgSeg dgAuthTabs" role="group">'
-      + '<button type="button" class="' + (login ? "on" : "") + '" data-auth-tab="login">'
-      + escA(A("Login", "लॉगिन")) + '</button><button type="button" class="' + (login ? "" : "on")
+      + escA(A("Close", "बंद करें")) + '">✕</button>'
+      + authHead(login ? "Welcome back, seeker" : "Begin your journey",
+                 login ? "पुनः स्वागत है, साधक" : "अपनी यात्रा शुरू करें")
+      + '<div class="dgAuthTabs" role="tablist" aria-label="' + escA(A("Login or Register", "लॉगिन या रजिस्टर")) + '">'
+      + '<button type="button" role="tab" aria-selected="' + login + '" class="' + (login ? "on" : "")
+      + '" data-auth-tab="login">' + escA(A("Login", "लॉगिन")) + "</button>"
+      + '<button type="button" role="tab" aria-selected="' + (!login) + '" class="' + (login ? "" : "on")
       + '" data-auth-tab="register">' + escA(A("Register", "रजिस्टर")) + "</button></div>"
-      + '<form id="dgAuthForm"><label>' + escA(A("Email", "ईमेल"))
-      + '<input type="email" id="dgAuthEmail" required autocomplete="email" inputmode="email"></label>'
-      + "<label>" + escA(A("Password", "पासवर्ड"))
-      + '<input type="password" id="dgAuthPass" required minlength="6" autocomplete="'
-      + (login ? "current-password" : "new-password") + '"></label>'
-      + '<p class="dgAuthMsg" id="dgAuthMsg" role="status"></p>'
+      + (authReasonKey && AUTH_REASONS[authReasonKey]
+          ? '<p class="dgAuthReason">' + escA(A(AUTH_REASONS[authReasonKey][0], AUTH_REASONS[authReasonKey][1])) + "</p>" : "")
+      + '<form id="dgAuthForm" novalidate>'
+      + (login ? "" : '<label class="dgAuthField"><span>' + escA(A("Your name", "आपका नाम"))
+          + ' <small>(' + escA(A("optional", "वैकल्पिक")) + ')</small></span>'
+          + '<input type="text" id="dgAuthName" autocomplete="name" maxlength="60" placeholder="'
+          + escA(A("e.g. Aarav Sharma", "जैसे आरव शर्मा")) + '"></label>')
+      + '<label class="dgAuthField"><span>' + escA(A("Email", "ईमेल")) + "</span>"
+      + '<input type="email" id="dgAuthEmail" required autocomplete="email" inputmode="email"'
+      + ' autocapitalize="none" spellcheck="false" placeholder="you@example.com" value="'
+      + escA(keepEmail || "") + '"></label>'
+      + '<label class="dgAuthField"><span>' + escA(A("Password", "पासवर्ड")) + "</span>"
+      + '<span class="dgAuthPassWrap"><input type="password" id="dgAuthPass" required minlength="6" autocomplete="'
+      + (login ? "current-password" : "new-password") + '" placeholder="'
+      + escA(login ? A("Your password", "आपका पासवर्ड") : A("At least 6 characters", "कम से कम 6 अक्षर")) + '">'
+      + '<button type="button" class="dgAuthEye" id="dgAuthEye" aria-label="'
+      + escA(A("Show password", "पासवर्ड दिखाएँ")) + '" aria-pressed="false">' + EYE + "</button></span></label>"
+      + (login ? "" : '<div class="dgAuthStrength" id="dgAuthStrength" hidden>'
+          + '<span class="dgAuthStrengthBar"><i></i></span><span id="dgAuthStrengthTxt"></span></div>')
+      + '<p class="dgAuthCaps" id="dgAuthCaps" hidden>'
+      + escA(A("Caps Lock is on.", "Caps Lock चालू है।")) + "</p>"
+      + '<p class="dgAuthMsg" id="dgAuthMsg" role="status" aria-live="polite" hidden></p>'
       + '<button type="submit" class="dgAuthSubmit" id="dgAuthSubmit">'
-      + escA(login ? A("Login", "लॉगिन") : A("Create account", "खाता बनाएँ")) + "</button></form>"
-      + (login ? '<button type="button" class="dgAuthLink" id="dgAuthForgot">'
-          + escA(A("Forgot password?", "पासवर्ड भूल गए?")) + "</button>" : "")
-      + '<p class="dgAuthNote">' + escA(A("Reading stays open for everyone — an account is only for your own saved place across devices.",
-        "पढ़ना सबके लिए खुला है — खाता केवल आपके अपने सहेजे स्थान हेतु है।")) + "</p></div>";
+      + escA(login ? A("Login", "लॉगिन") : A("Create my account", "मेरा खाता बनाएँ")) + "</button></form>"
+      + (login ? '<div class="dgAuthRow"><button type="button" class="dgAuthLink" id="dgAuthForgot">'
+          + escA(A("Forgot password?", "पासवर्ड भूल गए?")) + "</button></div>" : "")
+      + "</div>";
     authEl.querySelector(".dgAuthClose").addEventListener("click", closeAuth);
     authEl.querySelectorAll("[data-auth-tab]").forEach(function (b) {
-      b.addEventListener("click", function () { authMode = b.dataset.authTab; renderAuth(); });
+      b.addEventListener("click", function () {
+        if (authBusy) return;
+        var em = document.getElementById("dgAuthEmail");
+        authMode = b.dataset.authTab;
+        renderAuth(em ? em.value.trim() : "");
+        var em2 = document.getElementById("dgAuthEmail");
+        if (em2 && !em2.value) em2.focus();
+      });
     });
+    var eye = document.getElementById("dgAuthEye");
+    var passEl = document.getElementById("dgAuthPass");
+    eye.addEventListener("click", function () {
+      var show = passEl.type === "password";
+      passEl.type = show ? "text" : "password";
+      eye.innerHTML = show ? EYE_OFF : EYE;
+      eye.setAttribute("aria-pressed", String(show));
+      eye.setAttribute("aria-label", show ? A("Hide password", "पासवर्ड छिपाएँ")
+                                         : A("Show password", "पासवर्ड दिखाएँ"));
+      passEl.focus();
+    });
+    passEl.addEventListener("keyup", function (e) {
+      var caps = document.getElementById("dgAuthCaps");
+      if (caps && e.getModifierState) caps.hidden = !e.getModifierState("CapsLock");
+    });
+    if (!login) {
+      passEl.addEventListener("input", function () {
+        var box = document.getElementById("dgAuthStrength");
+        var pw = passEl.value;
+        if (!pw) { box.hidden = true; return; }
+        box.hidden = false;
+        var sc = passStrength(pw);
+        var bar = box.querySelector(".dgAuthStrengthBar i");
+        bar.style.width = Math.max(12, sc * 20) + "%";
+        bar.className = sc <= 1 ? "weak" : sc <= 3 ? "ok" : "strong";
+        document.getElementById("dgAuthStrengthTxt").textContent =
+          sc <= 1 ? A("Weak — add letters and numbers", "कमज़ोर — अक्षर व अंक जोड़ें")
+          : sc <= 3 ? A("Good", "अच्छा") : A("Strong", "मज़बूत");
+      });
+    }
     var forgot = document.getElementById("dgAuthForgot");
     if (forgot) forgot.addEventListener("click", function () {
+      if (authBusy) return;
       var em = document.getElementById("dgAuthEmail").value.trim();
-      var msg = document.getElementById("dgAuthMsg");
-      if (!em) { msg.textContent = A("Enter your email first.", "पहले अपना ईमेल लिखें।"); return; }
-      sbFetch("/auth/v1/recover", { method: "POST", body: JSON.stringify({ email: em }) })
-        .then(function () { msg.textContent = A("Password reset email sent — check your inbox.", "पासवर्ड रीसेट ईमेल भेजा गया — इनबॉक्स देखें।"); })
-        .catch(function (err) { msg.textContent = err.message; });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        setAuthMsg(A("Enter your email above first, then tap “Forgot password?”.",
+                     "पहले ऊपर अपना ईमेल लिखें, फिर “पासवर्ड भूल गए?” दबाएँ।"), "error");
+        document.getElementById("dgAuthEmail").focus();
+        return;
+      }
+      authBusy = true; forgot.disabled = true;
+      setAuthMsg(A("Sending reset email…", "रीसेट ईमेल भेजा जा रहा है…"), "info");
+      sbFetch("/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname),
+              { method: "POST", body: JSON.stringify({ email: em }) })
+        .then(function () {
+          setAuthMsg(A("Password reset email sent to " + em + " — please check your inbox (and spam folder).",
+                       em + " पर पासवर्ड रीसेट ईमेल भेजा गया — कृपया इनबॉक्स (और स्पैम फ़ोल्डर) देखें।"), "success");
+        })
+        .catch(function (err) { setAuthMsg(friendlyAuthError(err, true), "error"); })
+        .then(function () { authBusy = false; forgot.disabled = false; });
     });
     document.getElementById("dgAuthForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var em = document.getElementById("dgAuthEmail").value.trim();
-      var pw = document.getElementById("dgAuthPass").value;
-      var msg = document.getElementById("dgAuthMsg");
+      if (authBusy) return;
+      var em = document.getElementById("dgAuthEmail").value.trim().toLowerCase();
+      var pw = passEl.value;
+      var nameEl = document.getElementById("dgAuthName");
+      var nm = nameEl ? nameEl.value.trim() : "";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        setAuthMsg(A("Please enter a valid email address.", "कृपया सही ईमेल पता लिखें।"), "error");
+        document.getElementById("dgAuthEmail").focus(); return;
+      }
+      if (!pw) {
+        setAuthMsg(A("Please enter your password.", "कृपया अपना पासवर्ड लिखें।"), "error");
+        passEl.focus(); return;
+      }
+      if (!login && pw.length < 6) {
+        setAuthMsg(A("Password must be at least 6 characters — letters and numbers make it stronger.",
+                     "पासवर्ड कम से कम 6 अक्षरों का हो — अक्षर व अंक उसे मज़बूत बनाते हैं।"), "error");
+        passEl.focus(); return;
+      }
       var submit = document.getElementById("dgAuthSubmit");
+      var submitLabel = submit.textContent;
+      authBusy = true;
       submit.disabled = true;
-      msg.textContent = A("Please wait…", "कृपया प्रतीक्षा करें…");
+      submit.innerHTML = '<span class="dgAuthSpin" aria-hidden="true"></span>'
+        + escA(login ? A("Logging in…", "लॉगिन हो रहा है…") : A("Creating account…", "खाता बन रहा है…"));
+      setAuthMsg("", "");
+      var back = location.origin + location.pathname;
       var req = login
         ? sbFetch("/auth/v1/token?grant_type=password", { method: "POST",
             body: JSON.stringify({ email: em, password: pw }) })
-        : sbFetch("/auth/v1/signup", { method: "POST",
-            body: JSON.stringify({ email: em, password: pw }) });
+        : sbFetch("/auth/v1/signup?redirect_to=" + encodeURIComponent(back), { method: "POST",
+            body: JSON.stringify({ email: em, password: pw,
+              data: nm ? { full_name: nm } : {} }) });
       req.then(function (data) {
-        submit.disabled = false;
+        authBusy = false;
         if (data && data.access_token) {
           saveAuth(data);
           closeAuth();
-          toast(A("Welcome to The Divine Gurukul.", "द डिवाइन गुरुकुल में स्वागत है।"));
+          /* Stay exactly where the seeker was reading. */
+          if (authReturn && (location.pathname + location.hash) !== authReturn
+              && authReturn.charAt(0) === "/") {
+            history.replaceState(null, "", authReturn);
+            window.dispatchEvent(new HashChangeEvent("hashchange"));
+          }
+          var pending = authPending; authPending = null; authReasonKey = "";
+          if (pending) setTimeout(pending, 80);
+          var nm2 = data.user && data.user.user_metadata && data.user.user_metadata.full_name;
+          toast(nm2 ? A("Welcome, " + nm2 + ".", "स्वागत है, " + nm2 + "।")
+                    : A("Welcome to The Divine Gurukul.", "द डिवाइन गुरुकुल में स्वागत है।"));
+        } else if (data && data.user && Array.isArray(data.user.identities)
+                   && data.user.identities.length === 0) {
+          /* Supabase hides duplicate signups: no identity means already registered. */
+          submit.disabled = false; submit.textContent = submitLabel;
+          setAuthMsg(A("This email is already registered. Please log in instead — or use “Forgot password?” after switching to Login.",
+                       "यह ईमेल पहले से पंजीकृत है। कृपया लॉगिन करें — पासवर्ड याद न हो तो लॉगिन में “पासवर्ड भूल गए?” चुनें।"), "error");
         } else {
           authMode = "login";
-          renderAuth();
-          var m2 = document.getElementById("dgAuthMsg");
-          if (m2) m2.textContent = A(
-            "Account created — please confirm your email from the link we sent, then log in.",
-            "खाता बन गया — भेजे गए लिंक से ईमेल पुष्टि करें, फिर लॉगिन करें।");
-          var emEl = document.getElementById("dgAuthEmail");
-          if (emEl) emEl.value = em;
+          renderAuth(em);
+          setAuthMsg(A("Account created — please confirm your email from the link we sent to " + em + ", then log in.",
+                       "खाता बन गया — " + em + " पर भेजे गए लिंक से ईमेल पुष्टि करें, फिर लॉगिन करें।"), "success");
+          var pw2 = document.getElementById("dgAuthPass");
+          if (pw2) pw2.focus();
         }
       }).catch(function (err) {
+        authBusy = false;
         submit.disabled = false;
-        msg.textContent = err.message || A("Something went wrong. Please try again.",
-          "कुछ गलत हुआ। कृपया फिर प्रयास करें।");
+        submit.textContent = submitLabel;
+        setAuthMsg(friendlyAuthError(err, login), "error");
       });
     });
   }
-  function openAuth() {
+  function openAuth(reasonKey) {
+    authReasonKey = (typeof reasonKey === "string" && AUTH_REASONS[reasonKey]) ? reasonKey : "";
+    if (!authReasonKey) authPending = null;
+    authReturn = location.pathname + location.hash;
     renderAuth();
     authEl.hidden = false;
     document.body.style.overflow = "hidden";
@@ -780,6 +998,8 @@
     if (!authEl) return;
     authEl.hidden = true;
     document.body.style.overflow = "";
+    var btn = document.getElementById("dgAuthBtn");
+    if (btn) btn.focus();
   }
   window.dgOpenAuth = openAuth;
   /* Email-confirmation links return with tokens in the hash: accept the
@@ -807,6 +1027,13 @@
     mountHome();
     mountSettingsEntries();
     renderAuthBtn();
+    /* Gate 1: download-pack purchase asks login first, then continues
+       to the same purchase step. First/free download and reading: no gate. */
+    if (typeof window.dg9Unlock === "function" && !window.dg9Unlock._dgGated) {
+      var _unlock = window.dg9Unlock;
+      window.dg9Unlock = function () { dgRequireLogin("download-pack", _unlock); };
+      window.dg9Unlock._dgGated = true;
+    }
     var authBtn = document.getElementById("dgAuthBtn");
     if (authBtn && !authBtn.dataset.wired) {
       authBtn.dataset.wired = "1";
@@ -819,6 +1046,16 @@
       setTimeout(showWisdomNotification, 2500);
     }
   }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-dg-gate]") : null;
+    if (!el || el._dgGatePass) return;
+    var sess = authSession();
+    if (sess && sess.user && sess.user.email) return;
+    e.preventDefault(); e.stopPropagation();
+    dgRequireLogin(el.getAttribute("data-dg-gate"), function () {
+      el._dgGatePass = true; el.click(); el._dgGatePass = false;
+    });
+  }, true);
   boot81();
   var authResizeTimer = null;
   window.addEventListener("resize", function () {

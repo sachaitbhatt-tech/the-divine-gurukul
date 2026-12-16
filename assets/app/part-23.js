@@ -32,6 +32,8 @@ var DG={
  completed:{},
  lastVoiceCount:-1,
  run:null,              /* rolling-window speech run (see engine below) */
+ speakId:null,          /* id of the short dgSpeakText item now speaking */
+ speakOnState:null,     /* its button-state callback ('playing'|'stopped') */
  voiceRefreshTimer:null
 };
 lecVid.pitch=1; /* never pitch-shifted */
@@ -272,9 +274,17 @@ function dgCleanSpeechText(text,code){
  var deva=(code==="hi"||code==="sa"||code==="mr");
  var t=String(text||"");
  t=t.replace(/!\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1");
+ /* bare web addresses are print furniture (source notes); a listener
+    cannot use a percent-encoded URL, so it is not spoken. An email
+    address is spoken in words so it can be noted down. */
+ t=t.replace(/\b(?:https?:\/\/|www\.)[^\s<>"')\]]+/gi," ");
+ t=t.replace(/\b([\w.+-]+)@([\w-]+(?:\.[\w-]+)+)\b/g,function(m,user,host){
+  host=host.replace(/thedivinegurukul/i,"the divine gurukul");
+  return user.replace(/[._+-]+/g," ")+" at "+host.replace(/\./g," dot ")});
+ t=t.replace(/\bthedivinegurukul\.in\b/gi,"the divine gurukul dot in");
  t=t.replace(/\[\s*\d+\s*\]/g," ");                 /* citation markers */
  t=t.replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g," "); /* emoji */
- t=t.replace(/[•·▪◦●○◆◇■□★☆✓✔✕✖→←↑↓↔⇒\uFE0F]/g," ");
+ t=t.replace(/[•·▪◦●○◆◇■□★☆✓✔✕✖✗→←↑↓↔⇒▶⏸⏹♥♡⚠❧⬇⧉↺⛶⌕▾›\uFE0F]/g," ");
  t=t.replace(/ॐ/g,deva?"ओम्":"Om");
  /* IAST diacritics (Rāma, Gītā, Kṛṣṇa) are mangled or skipped by most
     device voices; speak them as plain letters with long vowels kept:
@@ -282,11 +292,11 @@ function dgCleanSpeechText(text,code){
     Devanagari text is untouched (different codepoints). */
  var iast={"ā":"aa","ī":"ee","ū":"oo","ṛ":"ri","ṝ":"ree","ḷ":"li",
   "ṅ":"n","ñ":"n","ṭ":"t","ḍ":"d","ṇ":"n","ś":"sh","ṣ":"sh",
-  "ḥ":"h","ṃ":"m","Ā":"Aa","Ī":"Ee","Ū":"Oo","Ṛ":"Ri","Ṝ":"Ree",
-  "Ḷ":"Li","Ṅ":"N","Ñ":"N","Ṭ":"T","Ḍ":"D","Ṇ":"N","Ś":"Sh",
+  "ḥ":"h","ṃ":"m","ṁ":"m","ḹ":"lee","ē":"e","ō":"o","Ā":"Aa","Ī":"Ee","Ū":"Oo","Ṛ":"Ri","Ṝ":"Ree",
+  "Ḷ":"Li","Ḹ":"Lee","Ṁ":"M","Ē":"E","Ō":"O","Ṅ":"N","Ñ":"N","Ṭ":"T","Ḍ":"D","Ṇ":"N","Ś":"Sh",
   "Ṣ":"Sh","Ḥ":"H","Ṃ":"M","é":"e","è":"e","ê":"e","á":"a",
   "à":"a","í":"i","ó":"o","ú":"u"};
- t=t.replace(/[āīūṛṝḷṅñṭḍṇśṣḥṃĀĪŪṚṜḶṄÑṬḌṆŚṢḤṂéèêáàíóú]/g,
+ t=t.replace(/[āīūṛṝḷḹṅñṭḍṇśṣḥṃṁēōĀĪŪṚṜḶḸṀĒŌṄÑṬḌṆŚṢḤṂéèêáàíóú]/g,
   function(c){return iast[c]||c});
  /* common abbreviations, expanded so they are spoken as words */
  t=t.replace(/\be\.g\./gi,"for example").replace(/\bi\.e\./gi,"that is")
@@ -297,6 +307,214 @@ function dgCleanSpeechText(text,code){
   .replace(/\bSr\./g,"Senior").replace(/\bJr\./g,"Junior")
   .replace(/\bNo\.(?=\s*\d)/g,"Number").replace(/\bfig\./gi,"figure")
   .replace(/डॉ\./g,"डॉक्टर").replace(/प्रो\./g,"प्रोफेसर");
+ /* scholarly abbreviations found in the book source notes: pp./vol./
+    viz. would otherwise be spelled letter by letter or split the
+    sentence at the dot */
+ t=t.replace(/\bpp\.(?=\s*[0-9०-९])/gi,deva?"पृष्ठ":"pages")
+  .replace(/\bp\.(?=\s*[0-9०-९])/gi,deva?"पृष्ठ":"page")
+  .replace(/\bvol\.(?=\s*[0-9०-९])/gi,deva?"खंड":"volume")
+  .replace(/\bch\.(?=\s*[0-9०-९])/gi,deva?"अध्याय":"chapter")
+  .replace(/\bviz\./gi,deva?"अर्थात":"namely")
+  .replace(/\bcf\./gi,deva?"तुलना करें":"compare");
+ /* author initials, ISO dates, grouped numbers, units and licence
+    strings in spoken form: "T. Ganapati" and "M. M. Pathak" must not
+    split into one-letter sentences at each dot, 2026-12-15 is a date
+    not a range, 3,983 / 1,00,000 is one number the phrase splitter
+    must never cut at its comma, and 500g / 30 ml are words. */
+ t=t.replace(/\bed\.\s*(?=[A-Z(])/gi,deva?"संपादक ":"edited by ")
+  .replace(/(\d(?:st|nd|rd|th))\s+ed\./gi,"$1 edition")
+  .replace(/\btrans\.\s*(?=[A-Z(])/gi,deva?"अनुवादक ":"translated by ")
+  .replace(/\b(?:c|ca)\.\s*(?=[0-9०-९])/gi,deva?"लगभग ":"about ");
+ t=t.replace(/\b([A-Z])\.\s*(?=[A-Z]\.)/g,"$1 ")
+  .replace(/\b([A-Z])\.\s+(?=[A-Z][a-z]{2,})/g,function(m,ini,off,str){
+   var next=str.slice(off+m.length);
+   return /^(The|This|That|Then|There|It|In|On|For|And|But|He|She|They|We|You|His|Her|Its)\b/.test(next)?m:ini+" "});
+ var dgMonths=deva?["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"]
+  :["January","February","March","April","May","June","July","August","September","October","November","December"];
+ t=t.replace(/\b((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/g,
+  function(m,y,mo,d){return (+d)+" "+dgMonths[+mo-1]+" "+y});
+ t=t.replace(/(?<![0-9०-९,])[0-9०-९]{1,3}(?:,[0-9०-९]{2,3})+(?![0-9०-९,])/g,
+  function(m){return m.replace(/,/g,"")});
+ /* math symbols and per-unit rates in spoken form, before the unit
+    expansion below can break them: 60 km/h is "60 kilometres per
+    hour" (never "kilometres or h"), 0.75x speed labels and 2 x 3 are
+    "times", Rosa x centifolia keeps only the names, Rs 10/- drops
+    the print slash, -5 and +91 keep their sign as a word, and
+    comparisons keep their meaning instead of being stripped with
+    the brackets further down. */
+ var dgPerUnit=deva?{km:"किलोमीटर",m:"मीटर",cm:"सेंटीमीटर",mm:"मिलीमीटर",
+   kg:"किलोग्राम",g:"ग्राम",mg:"मिलीग्राम",ml:"मिलीलीटर",l:"लीटर",
+   hr:"घंटा",h:"घंटा",min:"मिनट",s:"सेकंड",day:"दिन"}
+  :{km:"kilometres",m:"metres",cm:"centimetres",mm:"millimetres",
+   kg:"kilograms",g:"grams",mg:"milligrams",ml:"millilitres",l:"litres",
+   hr:"hour",h:"hour",min:"minute",s:"second",day:"day"};
+ t=t.replace(/([0-9०-९]+(?:\.[0-9]+)?)\s*(km|cm|mm|kg|mg|ml|hr|min|m|g|l|h|s)\s*\/\s*(km|cm|mm|kg|mg|ml|hr|min|day|m|g|l|h|s)\b/gi,
+  function(m,n,a,b){
+   var wa=dgPerUnit[a.toLowerCase()],wb=dgPerUnit[b.toLowerCase()];
+   if(!deva){if(+n===1)wa=wa.replace(/s$/,"");wb=wb.replace(/s$/,"")}
+   return n+" "+wa+" "+(deva?"प्रति":"per")+" "+wb});
+ t=t.replace(/\b([A-Za-z]+)\/(day|hour|week|month|year)\b/gi,
+   "$1 "+(deva?"प्रति":"per")+" $2");
+ t=t.replace(/\/-/g," ");
+ t=t.replace(/([0-9०-९]+)\s*×\s*([0-9०-९]+)/g,
+    "$1 "+(deva?"गुणा":"times")+" $2")
+  .replace(/([0-9]+)\s*x\s*([0-9]+)/g,function(m,a,b){
+    /* 192x192 is a size ("by"), 2x3 a sum ("times") */
+    var w=(a.length>1||b.length>1)?(deva?"बाय":"by"):(deva?"गुणा":"times");
+    return a+" "+w+" "+b})
+  .replace(/([0-9०-९])\s*×(?![0-9०-९A-Za-z])/g,
+    "$1 "+(deva?"गुणा":"times"))
+  .replace(/([A-Za-z])\s*×\s*([A-Za-z])/g,"$1 $2")
+  .replace(/([0-9०-९]+)\s*÷\s*([0-9०-९]+)/g,
+    "$1 "+(deva?"बटा":"divided by")+" $2");
+ if(deva){
+  t=t.replace(/([0-9०-९]+|[A-Za-z])\s*≤\s*([0-9०-९]+|[A-Za-z])/g,"$1, $2 से कम या बराबर")
+   .replace(/([0-9०-९]+|[A-Za-z])\s*≥\s*([0-9०-९]+|[A-Za-z])/g,"$1, $2 से अधिक या बराबर")
+   .replace(/([0-9०-९]+|[A-Za-z])\s*≠\s*([0-9०-९]+|[A-Za-z])/g,"$1, $2 के बराबर नहीं")
+   .replace(/([0-9०-९]+|[A-Za-z])\s*<\s*([0-9०-९]+|[A-Za-z])/g,"$1, $2 से कम")
+   .replace(/([0-9०-९]+|[A-Za-z])\s*>\s*([0-9०-९]+|[A-Za-z])/g,"$1, $2 से अधिक");
+ }else{
+  t=t.replace(/([0-9]+|[A-Za-z])\s*≤\s*([0-9]+|[A-Za-z])/g,"$1 less than or equal to $2")
+   .replace(/([0-9]+|[A-Za-z])\s*≥\s*([0-9]+|[A-Za-z])/g,"$1 greater than or equal to $2")
+   .replace(/([0-9]+|[A-Za-z])\s*≠\s*([0-9]+|[A-Za-z])/g,"$1 not equal to $2")
+   .replace(/([0-9]+|[A-Za-z])\s*<\s*([0-9]+|[A-Za-z])/g,"$1 less than $2")
+   .replace(/([0-9]+|[A-Za-z])\s*>\s*([0-9]+|[A-Za-z])/g,"$1 greater than $2");
+ }
+ t=t.replace(/≈\s*/g,deva?"लगभग ":"approximately ")
+  .replace(/√\s*/g,deva?"वर्गमूल ":"square root of ")
+  .replace(/∞/g,deva?" अनंत ":" infinity ")
+  .replace(/[½]/g,deva?" आधा ":" one half ")
+  .replace(/[¼]/g,deva?" एक चौथाई ":" one quarter ")
+  .replace(/[¾]/g,deva?" तीन चौथाई ":" three quarters ")
+  .replace(/[⅓]/g,deva?" एक तिहाई ":" one third ")
+  .replace(/[⅔]/g,deva?" दो तिहाई ":" two thirds ")
+  .replace(/[₀₁₂₃₄₅₆₇₈₉]/g,function(c){
+    return "₀₁₂₃₄₅₆₇₈₉".indexOf(c)});
+ t=t.replace(/(^|[\s(,])[-−](?=[0-9०-९₹$])/g,
+    "$1"+(deva?"ऋण ":"minus "))
+  .replace(/([A-Za-z])−(?![0-9०-९])/g,"$1 "+(deva?"ऋण":"minus"))
+  .replace(/([A-Za-z])\+(?![0-9A-Za-z])/g,"$1 "+(deva?"धन":"plus"))
+  .replace(/(^|[\s(,])\+(?=[0-9०-९])/g,
+    "$1"+(deva?"धन ":"plus "))
+  .replace(/([0-9A-Za-z])\s*=\s*([0-9A-Za-z])/g,
+    "$1 "+(deva?"बराबर":"equals")+" $2");
+ var dgUnits=deva?{ml:"मिलीलीटर",mg:"मिलीग्राम",kg:"किलोग्राम",km:"किलोमीटर",
+   cm:"सेंटीमीटर",mm:"मिलीमीटर",g:"ग्राम"}
+  :{ml:"millilitres",mg:"milligrams",kg:"kilograms",km:"kilometres",
+   cm:"centimetres",mm:"millimetres",g:"grams"};
+ t=t.replace(/([0-9०-९]+(?:\.[0-9]+)?)\s*(ml|mg|kg|km|cm|mm|g)\b/gi,
+  function(m,n,u){var w=dgUnits[u.toLowerCase()];
+   if(!deva&&+n===1)w=w.replace(/s$/,"");return n+" "+w});
+ /* remaining measures, Hindi dotted units, the era mark and the
+    acronyms a listener actually meets: 6 ft and 4.5 m are words
+    (m/l need the space, so version strings stay untouched), a Hindi
+    voice says इंच for inch, 30 मि.ली. must not split at its dots,
+    शताब्दी ई. is ईस्वी, and PDF/UPI/MRP are spelled letter by letter
+    instead of guessed as words. Displayed text is untouched. */
+ t=t.replace(/([0-9०-९]+(?:\.[0-9]+)?)\s*ft\b/gi,function(m,n){
+   return n+" "+(deva?"फ़ीट":(+n===1?"foot":"feet"))})
+  .replace(/([0-9०-९]+(?:\.[0-9]+)?)\s+(m|l)\b/gi,function(m,n,u){
+   var w=u.toLowerCase()==="m"?(deva?"मीटर":"metres"):(deva?"लीटर":"litres");
+   if(!deva&&+n===1)w=w.replace(/s$/,"");return n+" "+w});
+ if(deva)t=t.replace(/([0-9०-९]+(?:\.[0-9]+)?)\s*inch(?:es)?\b/gi,"$1 इंच");
+ t=t.replace(/मि\.ली\./g,"मिलीलीटर").replace(/मि\.ग्रा\./g,"मिलीग्राम")
+  .replace(/से\.मी\./g,"सेंटीमीटर").replace(/कि\.मी\./g,"किलोमीटर")
+  .replace(/कि\.ग्रा\./g,"किलोग्राम")
+  .replace(/ई\.पू\./g,"ईसा पूर्व")
+  .replace(/(शताब्दी|सदी|[0-9०-९])\s*ई\.(?![\u0900-\u097F])/g,"$1 ईस्वी");
+ t=t.replace(/\bPDF\b/g,"P D F").replace(/\bUPI\b/g,"U P I")
+  .replace(/\bMRP\b/g,"M R P");
+ t=t.replace(/\bCC\s+BY(-NC)?(-SA)?\b/g,function(m,nc,sa){
+  return "C C B Y"+(nc?" N C":"")+(sa?" S A":"")});
+ /* money is spoken amount-first: ₹10 is "10 rupees" (never "rupees
+    10"), $1 is "1 dollar", ₹89.75 is rupees and paise, $18.40 is
+    dollars and cents, and a scale word keeps the decimal spoken as
+    a point (₹1.5 crore). Runs after grouped numbers are ungrouped
+    and before the decimal-point rule below. */
+ var dgCurNum=function(s){return +String(s).replace(/[०-९]/g,
+  function(d){return "०१२३४५६७८९".indexOf(d)})};
+ var dgMoney=function(sym,whole,frac,scale){
+  var rupee=(sym==="₹"||/^rs/i.test(sym)||/^inr$/i.test(sym));
+  var unit=rupee?(deva?"रुपये":"rupees"):(deva?"डॉलर":"dollars");
+  var one=rupee?(deva?"रुपया":"rupee"):(deva?"डॉलर":"dollar");
+  var sub=rupee?(deva?"पैसे":"paise"):(deva?"सेंट":"cents");
+  var and=deva?"और":"and";
+  if(scale)return whole+(frac?"."+frac:"")+" "+scale+" "+unit;
+  var subVal=frac?dgCurNum((frac+"0").slice(0,2)):0;
+  if(dgCurNum(whole)===0&&subVal)return subVal+" "+sub;
+  var main=whole+" "+(dgCurNum(whole)===1&&!subVal?one:unit);
+  return subVal?main+" "+and+" "+subVal+" "+sub:main};
+ t=t.replace(/(₹|\$|\bRs\.?|\bINR)\s*([0-9०-९]+)\s*[-–—]\s*(?:₹|\$)?\s*([0-9०-९]+)\b/gi,
+   function(m,sym,a,b){return a+" "+(deva?"से":"to")+" "+
+    dgMoney(sym,b,null,null)});
+ t=t.replace(/(₹|\$|\bRs\.?|\bINR)\s*([0-9०-९]+)(?:\.([0-9०-९]{1,2}))?(?:\s+(lakh|crore|thousand|million|billion)\b)?/gi,
+   function(m,sym,whole,frac,scale){
+    return dgMoney(sym,whole,frac,scale?scale.toLowerCase():null)});
+ /* Roman numerals are read as letters ("Aksharachandas eye eye");
+    speak the number instead. Multi-letter numerals convert anywhere,
+    single I/V/X only after a division word so the pronoun I and
+    versus stay untouched. Digits let each language voice say the
+    number in its own tongue. */
+ var roman={II:2,III:3,IV:4,VI:6,VII:7,VIII:8,IX:9,XI:11,XII:12,
+  XIII:13,XIV:14,XV:15,XVI:16,XVII:17,XVIII:18,XIX:19,XX:20};
+ t=t.replace(/\b(Part|Chapter|Book|Volume|Canto|Adhyaya|Section)\s+(I|V|X)\b/g,
+   function(m,w,r){return w+" "+({I:1,V:5,X:10}[r])});
+ t=t.replace(/\b(II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)\b/g,
+   function(m){return String(roman[m])});
+ /* print symbols: degrees and powers are words, footnote daggers and
+    section/paragraph marks are furniture and are not spoken */
+ t=t.replace(/°\s*C\b/g,deva?" डिग्री सेल्सियस":" degrees Celsius")
+  .replace(/°\s*F\b/g,deva?" डिग्री फ़ारेनहाइट":" degrees Fahrenheit")
+  .replace(/°/g,deva?" डिग्री ":" degrees ")
+  .replace(/²/g,deva?" वर्ग ":" squared ")
+  .replace(/³/g,deva?" घन ":" cubed ")
+  .replace(/[¹⁴⁵⁶⁷⁸⁹⁰]/g," ")
+  .replace(/±/g,deva?" धन या ऋण ":" plus or minus ")
+  .replace(/[†‡§¶]/g," ")
+  .replace(/\u00a0/g," ").replace(/\u00ad/g,"");
+ /* clock times, durations, abbreviated months and IST in spoken
+    form: the daily timeline (04:30 Brahma Muhurta ... 19:30), the
+    panchanga (~19:16 IST, 14 Dec 2026) and the timer buttons
+    (5 min) must not be left for the voice to guess at. A bare
+    H:MM with hour 1-12 is left alone — it may be a verse reference
+    (Gita 2:47) — unless am/pm, IST or बजे marks it as a clock. */
+ var dgClock=function(h24,min,sec){
+  var period=deva?(h24>=4&&h24<12?"सुबह":h24>=12&&h24<17?"दोपहर":
+    h24>=17&&h24<21?"शाम":"रात")
+   :(h24>=4&&h24<12?"in the morning":h24>=12&&h24<17?"in the afternoon":
+    h24>=17&&h24<21?"in the evening":"at night");
+  var h12=h24%12;if(h12===0)h12=12;
+  if(deva)return period+" "+h12+(min===0?" बजे":" बजकर "+min+" मिनट")+
+   (sec?" "+sec+" सेकंड":"");
+  var spoken=h12+(min===0?" o'clock":min<10?" oh "+min:" "+min)+
+   (sec?" and "+sec+" seconds":"");
+  return spoken+" "+period};
+ t=t.replace(/\b(0?\d|1\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?\s*([ap])\.?m\.?\b/gi,
+   function(m,h,min,sec,ap){
+    var h24=(+h)%12;if(ap.toLowerCase()==="p")h24+=12;
+    return dgClock(h24,+min,sec?+sec:0)});
+ t=t.replace(/\b(0\d|1[3-9]|2[0-3]):([0-5]\d)(?::([0-5]\d))?\b/g,
+   function(m,h,min,sec){return dgClock(+h,+min,sec?+sec:0)});
+ t=t.replace(/\b(1[0-2]|[1-9]):([0-5]\d)(?=\s*(?:IST\b|बजे))/g,
+   function(m,h,min){return dgClock(+h,+min,0)});
+ t=t.replace(/\b(1[0-2]|0?[1-9])\s*([ap])\.?m\.?\b/gi,function(m,h,ap){
+   var h24=(+h)%12;if(ap.toLowerCase()==="p")h24+=12;
+   return dgClock(h24,0,0)});
+ t=t.replace(/\bIST\b/g,deva?"भारतीय मानक समय":"Indian Standard Time");
+ var dgMonthAbbr={jan:0,feb:1,mar:2,apr:3,jun:5,jul:6,aug:7,sep:8,
+  sept:8,oct:9,nov:10,dec:11};
+ t=t.replace(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{4})\b/gi,
+   function(m,d,mo,y){return d+" "+dgMonths[dgMonthAbbr[mo.toLowerCase()]]+" "+y})
+  .replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/gi,
+   function(m,mo,d,y){return d+" "+dgMonths[dgMonthAbbr[mo.toLowerCase()]]+" "+y});
+ t=t.replace(/\b(\d+)\s*(hrs?|mins?|secs?)\b/gi,function(m,n,u){
+   var kind=u.toLowerCase().charAt(0);
+   var w=deva?(kind==="h"?"घंटे":kind==="m"?"मिनट":"सेकंड")
+    :(kind==="h"?"hours":kind==="m"?"minutes":"seconds");
+   if(!deva&&+n===1)w=w.replace(/s$/,"");
+   return n+" "+w})
+  .replace(/\b(\d{1,3})s\b/g,function(m,n){
+   return n+" "+(deva?"सेकंड":(+n===1?"second":"seconds"))});
  /* symbols spoken as words */
  t=t.replace(/&/g,deva?" और ":" and ")
   .replace(/%/g,deva?" प्रतिशत ":" percent ")
@@ -307,25 +525,101 @@ function dgCleanSpeechText(text,code){
  t=t.replace(/[\[\]{}【】「」<>]/g," ")
   .replace(/\(/g,", ").replace(/\)/g,", ");
  t=t.replace(/[“”"]/g," ").replace(/’/g,"'");
+ /* verse-number markers first, before dashes become commas:
+    ॥१॥, ॥ 1 ॥, ॥१.२॥, ॥१–२॥ and ।१। / । १ । forms are print
+    furniture, never spoken; meaningful prose numbers stay */
+ t=t.replace(/॥\s*[०-९0-9]+(?:\s*[.,\-–—:/]\s*[०-९0-9]+)*\s*[.]?\s*॥/g,". ")
+  .replace(/।\s*[०-९0-9]+(?:\s*[.,\-–—:/]\s*[०-९0-9]+)*\s*[.]?\s*।/g,"। ");
+ t=t.replace(/॥/g,". ");
+ /* a numeric range with an en/em dash is "to", not a comma pause */
+ t=t.replace(/([0-9०-९])\s*[–—]\s*([0-9०-९])/g,
+   "$1 "+(deva?"से":"to")+" $2");
  t=t.replace(/[—–]/g,", ").replace(/\s-\s/g,", ");
  t=t.replace(/\.{3,}|…/g,". ");
- t=t.replace(/॥/g,". ");
+ /* numbers in spoken form, after verse markers are gone: a reference
+    like 2.47 must not split into two sentences at the dot, a range
+    1-3 is "1 to 3" (never "1 minus 3"), 24+44 is a sum, 1/2 a half,
+    and era marks are words. Displayed text is untouched. */
+ var DIG="[0-9०-९]";
+ t=t.replace(new RegExp("("+DIG+")\\.("+DIG+")","g"),
+    "$1 "+(deva?"दशमलव":"point")+" $2")
+  .replace(new RegExp("("+DIG+")\\s*[-]\\s*("+DIG+")","g"),
+    "$1 "+(deva?"से":"to")+" $2")
+  .replace(new RegExp("("+DIG+")\\s*\\+\\s*("+DIG+")","g"),
+    "$1 "+(deva?"जोड़":"plus")+" $2")
+  .replace(new RegExp("("+DIG+")\\+(?![0-9०-९])","g"),
+    "$1 "+(deva?"से अधिक":"plus"))
+  .replace(new RegExp("~\\s*("+DIG+")","g"),
+    (deva?"लगभग ":"approximately ")+"$1");
+ var frac={"1/2":deva?"आधा":"one half","1/3":deva?"एक तिहाई":"one third",
+  "1/4":deva?"एक चौथाई":"one quarter","3/4":deva?"तीन चौथाई":"three quarters",
+  "१/२":"आधा","१/३":"एक तिहाई","१/४":"एक चौथाई","३/४":"तीन चौथाई"};
+ t=t.replace(new RegExp("("+DIG+"+)\\s*/\\s*("+DIG+"+)","g"),
+  function(m,a,b){return frac[a+"/"+b]||(a+" "+(deva?"बटा":"by")+" "+b)});
+ t=t.replace(/\bBCE\b/g,deva?"ईसा पूर्व":"before the common era")
+  .replace(/\bCE\b/g,deva?"ईस्वी":"of the common era")
+  .replace(/\bBC\b/g,deva?"ईसा पूर्व":"before Christ")
+  .replace(/\bAD\b/g,deva?"ईस्वी":"anno Domini")
+  .replace(/पृ\.(?=\s*[0-9०-९])/g,"पृष्ठ");
  t=t.replace(/(\d):(\d)/g,"$1\u2236$2").replace(/[:;]/g,", ").replace(/\u2236/g,":");
  t=t.replace(/([A-Za-z\u0900-\u097F])\/([A-Za-z\u0900-\u097F])/g,
    "$1 "+(deva?"या":"or")+" $2").replace(/\//g," ");
  t=t.replace(/[*_`#~^|\\]/g," ");
- /* ordinals and shouted words are read as plain words */
- var ord={1:"first",2:"second",3:"third",4:"fourth",5:"fifth",6:"sixth",
-  7:"seventh",8:"eighth",9:"ninth",10:"tenth"};
- t=t.replace(/\b(10|[1-9])(?:st|nd|rd|th)\b/gi,function(m,n){return ord[+n]||m})
-  .replace(/\b(\d+)(?:st|nd|rd|th)\b/gi,"$1")
+ /* ordinals and shouted words are read as plain words: every ordinal
+    keeps its ordinal sound (11th eleventh, 21st twenty-first, 101st
+    one hundred first), Hindi ordinals in Hindi speech */
+ var dgOrdEn=function(n){
+  var o=["","first","second","third","fourth","fifth","sixth","seventh",
+   "eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth",
+   "fifteenth","sixteenth","seventeenth","eighteenth","nineteenth"],
+  c=["","one","two","three","four","five","six","seven","eight","nine",
+   "ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen",
+   "seventeen","eighteen","nineteen"],
+  tensO=["","","twentieth","thirtieth","fortieth","fiftieth","sixtieth",
+   "seventieth","eightieth","ninetieth"],
+  tensC=["","","twenty","thirty","forty","fifty","sixty","seventy",
+   "eighty","ninety"];
+  if(n<20)return o[n];
+  if(n<100){var r=n%10;return r?tensC[(n-r)/10]+"-"+o[r]:tensO[n/10]}
+  if(n<1000){var h=Math.floor(n/100),m=n%100;
+   return c[h]+" hundred"+(m?" "+dgOrdEn(m):"th")}
+  if(n<10000){var k=Math.floor(n/1000),q=n%1000;
+   return c[k]+" thousand"+(q?" "+dgOrdEn(q):"th")}
+  return null};
+ var dgOrdHi={1:"पहला",2:"दूसरा",3:"तीसरा",4:"चौथा",5:"पाँचवाँ",6:"छठा",
+  7:"सातवाँ",8:"आठवाँ",9:"नौवाँ",10:"दसवाँ",11:"ग्यारहवाँ",12:"बारहवाँ",
+  13:"तेरहवाँ",14:"चौदहवाँ",15:"पंद्रहवाँ",16:"सोलहवाँ",17:"सत्रहवाँ",
+  18:"अठारहवाँ",19:"उन्नीसवाँ",20:"बीसवाँ",21:"इक्कीसवाँ",22:"बाईसवाँ",
+  23:"तेईसवाँ",24:"चौबीसवाँ",25:"पच्चीसवाँ",26:"छब्बीसवाँ",27:"सत्ताईसवाँ",
+  28:"अट्ठाईसवाँ",29:"उनतीसवाँ",30:"तीसवाँ",31:"इकतीसवाँ",40:"चालीसवाँ",
+  50:"पचासवाँ",60:"साठवाँ",70:"सत्तरवाँ",80:"अस्सीवाँ",90:"नब्बेवाँ",
+  100:"सौवाँ",1000:"हज़ारवाँ"};
+ t=t.replace(/\b(\d{1,4})(?:st|nd|rd|th)\b/gi,function(m,n){
+   n=+n;if(!n)return m;
+   if(deva)return dgOrdHi[n]||(n+"वाँ");
+   return dgOrdEn(n)||m})
+  /* Hindi digit-ordinals (11वीं शताब्दी, १ला अध्याय) are read digit
+     by digit plus a stray suffix; speak the ordinal word, keeping
+     the gender/oblique form the suffix carries */
+  .replace(/([0-9०-९]{1,4})(ला|ली|ले|रा|री|रे|था|थी|थे|वाँ|वीं|वें|वा|वी|वे)(?![\u0900-\u097F])/g,
+   function(m,num,suf){
+    var n=+String(num).replace(/[०-९]/g,function(d){
+     return "०१२३४५६७८९".indexOf(d)});
+    if(!n)return m;
+    if(!deva)return dgOrdEn(n)||m;
+    var base=dgOrdHi[n];
+    if(!base)return n+suf;
+    if(/ीं?$/.test(suf))return base.replace(/ाँ$/,"ीं").replace(/ा$/,"ी");
+    if(/ें?$/.test(suf))return base.replace(/ाँ$/,"ें").replace(/ा$/,"े");
+    return base})
   .replace(/\b[A-Z]{4,}\b/g,function(w){
     return w.charAt(0)+w.slice(1).toLowerCase()});
  /* tidy punctuation so the voice never trips on it */
  t=t.replace(/([.!?,।])\1+/g,"$1").replace(/\?!|!\?/g,"?")
+  .replace(/।\s*\./g,"।").replace(/\.\s*।/g,"।")
   .replace(/\s+([,.!?।])/g,"$1").replace(/,\s*,/g,",")
   .replace(/,\s*([.!?।])/g,"$1").replace(/([.!?।])\s*,/g,"$1 ")
-  .replace(/\s+/g," ").replace(/^[\s,]+/,"").replace(/[\s,]+$/,"").trim();
+  .replace(/\s+/g," ").replace(/^[\s,.!?।]+/,"").replace(/[\s,]+$/,"").trim();
  return t;
 }
 function dgPackPhrases(parts,maxLen){
@@ -727,6 +1021,12 @@ function dgClearWatchdog(){
 function dgCancelSpeech(){
  DG.queueActive=false;DG.utterances=[];
  if(DG.run){dgClearRunTimers(DG.run);DG.run=null}
+ /* a short dgSpeakText item (Daily Wisdom, varnamala) ends here too:
+    its button must fall back from Stop to Listen, never stay stuck */
+ if(DG.speakOnState){
+  var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;
+  try{cb("stopped")}catch(e){}
+ }
  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
 }
 function dgClearRunTimers(run){
@@ -1251,6 +1551,66 @@ readListenToggle=function(id){
 readListenStop=function(){
  DG.seq++;dgCancelSpeech();
  readSpeak.on=false;readSpeak.paused=false;readListenBtn();
+};
+
+/* ---------- short spoken items: Daily Wisdom, varnamala ----------
+   These used to speak one raw utterance with the device default voice
+   (often a male English voice mangling Devanagari) or the first voice
+   in the list, with no way to stop. They now share the lecture path:
+   ranked clearest voice for the language, women's voice by default,
+   men's only when chosen, pitch never shifted, cleaned short phrases
+   in the rolling queue. Tapping the same item again stops it; tapping
+   a different item speaks that one. Returns true when speech started,
+   false when it stopped or no voice exists for the language (the
+   caller then shows the honest no-voice note — never a wrong-language
+   voice). opts: {id, rate, onState('playing'|'stopped'|'novoice')} */
+window.dgSpeakText=function(text,code,opts){
+ opts=opts||{};
+ var id=opts.id||"speak";
+ if(!window.speechSynthesis){
+  if(opts.onState)opts.onState("novoice");
+  return false;
+ }
+ if(DG.speakId===id&&DG.run&&DG.run.kind==="speak"){
+  DG.seq++;dgCancelSpeech(); /* toggle: same item again = stop */
+  return false;
+ }
+ var pref=dgPref(code);
+ var pick=dgPickVoice(code,pref.gender,pref.voiceName);
+ if(!pick.voice){
+  if(opts.onState)opts.onState("novoice");
+  return false;
+ }
+ var chunks=dgSpeechChunks(text,code);
+ if(!chunks.length){
+  if(opts.onState)opts.onState("stopped");
+  return false;
+ }
+ if(lecVid.playing&&DG.mode==="voice")dgPauseLecture();
+ if(typeof readSpeak!=="undefined"&&readSpeak.on){
+  readSpeak.on=false;readSpeak.paused=false;readListenBtn();
+ }
+ dgStartRun({
+  kind:"speak",
+  plan:chunks.map(function(c){return {idx:-1,text:c,firstOfScene:false}}),
+  voice:pick.voice,lang:dgBcpFor(code),
+  rate:opts.rate||dgSpeechRate(false),renderedIdx:-1,scenes:1,
+  onDone:function(){
+   if(DG.speakId===id){
+    var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;
+    if(cb)cb("stopped");
+   }
+  },
+  onNeverStarted:function(){
+   if(DG.speakId===id){
+    var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;
+    if(cb)cb("novoice");
+   }
+  }
+ });
+ DG.speakId=id;DG.speakOnState=opts.onState||null;
+ if(opts.onState)opts.onState("playing");
+ return true;
 };
 
 /* ---------- wiring: open/close, site language, device voices arriving ---------- */

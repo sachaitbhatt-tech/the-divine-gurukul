@@ -343,6 +343,7 @@ function markActive(){
 var SITE="https://thedivinegurukul.in";
 var HOME_DESC=(document.querySelector('meta[name="description"]')||{}).content||"";
 var curPath="/",bookRouteId=null,bookPushed=false,routingBook=false,popClosingBook=false,pendingBook=null;
+var herbRouteId=null,herbPushed=false,routingHerb=false,popClosingHerb=false,pendingHerb=null;
 function setMetaTag(sel,attr,val){
  var el=document.querySelector(sel);
  if(el)el.setAttribute(attr,val);
@@ -418,7 +419,7 @@ function showPage(page,sectionId,smooth){
   if(crumbBars[p])crumbBars[p].classList.toggle("layerOn",p===page);
  });
  curPath=page==="home"?"/":pathForSection(sectionId||PAGES[page].secs[0]);
- if(!bookRouteId)metaForPath(curPath);
+ if(!bookRouteId&&!herbRouteId)metaForPath(curPath);
  markActive();
  var target=sectionId&&document.getElementById(sectionId);
  if(target&&PAGES[page].secs.indexOf(sectionId)>0){
@@ -484,6 +485,157 @@ if(typeof closeBook==="function"){
   }else metaForPath(curPath);
  };
 }
+
+/* ===== Aushadhi herb URL sync (2026-12-15) =====
+   Every herb monograph gets a stable shareable URL /ayurveda/<slug>
+   (slug from the Sanskrit name, e.g. tulsi, vatsanabha), the same
+   pattern books use at /books/<id> and herb references use for each
+   monograph (Kew POWO taxon pages, DRAVYA). Opening a herb pushes
+   the URL once; prev/next/related replace it so one Back always
+   returns to the list; closing restores /ayurveda. Share text is
+   educational-only and carries the safety line, never dosage or
+   cure claims. */
+function herbSlug(h){
+ return String((h&&h.n)||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+function herbIndexBySlug(slug){
+ if(typeof HERBS==="undefined")return -1;
+ for(var i=0;i<HERBS.length;i++)if(herbSlug(HERBS[i])===slug)return i;
+ return -1;
+}
+function herbReaderIsOpen(){
+ var hr=document.getElementById("herbReader");
+ return !!(hr&&hr.classList.contains("open"));
+}
+function removeHerbLd(){
+ var el=document.getElementById("dgHerbLd");
+ if(el)el.remove();
+}
+function applyHerbMeta(slug){
+ var i=herbIndexBySlug(slug);if(i<0)return false;
+ var h=HERBS[i],hi=(typeof lang!=="undefined"&&lang==="hi");
+ var name=hi?(h.n+" · "+h.sa):(h.n+" ("+h.en+")");
+ var desc=(h.u&&((hi&&h.u.hi)||h.u.en))||"";
+ desc=desc+(hi?" शैक्षणिक जानकारी मात्र — चिकित्सा सलाह नहीं।":" Educational information only — not medical advice.");
+ if(desc.length>300)desc=desc.slice(0,297).replace(/\s+\S*$/,"")+"…";
+ applyMeta("/ayurveda/"+slug,name+" · "+(hi?"आयुर्वेद व औषधि":"Ayurveda & Aushadhi")+" · The Divine Gurukul",desc);
+ removeHerbLd();
+ var ld=document.createElement("script");
+ ld.type="application/ld+json";ld.id="dgHerbLd";
+ ld.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
+  {"@type":"WebPage","@id":SITE+"/ayurveda/"+slug+"#herb",
+   "name":h.n+" · "+h.sa,"alternateName":[h.en,h.s],
+   "description":desc,"url":SITE+"/ayurveda/"+slug,
+   "inLanguage":["sa","hi","en"],"isPartOf":{"@id":SITE+"/#website"},
+   "publisher":{"@id":SITE+"/#organization"}},
+  {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},
+   {"@type":"ListItem","position":2,"name":"Ayurveda & Aushadhi","item":SITE+"/ayurveda"},
+   {"@type":"ListItem","position":3,"name":h.n,"item":SITE+"/ayurveda/"+slug}]}
+ ]});
+ document.head.appendChild(ld);
+ return true;
+}
+function shareHerb(slug,btn){
+ var i=herbIndexBySlug(slug);if(i<0)return;
+ var h=HERBS[i],hi=(typeof lang!=="undefined"&&lang==="hi");
+ var url=SITE+"/ayurveda/"+slug;
+ var safety=hi?"शैक्षणिक जानकारी मात्र — यह चिकित्सा सलाह नहीं है; उपयोग से पहले योग्य चिकित्सक से सलाह लें।"
+  :"Educational information only — not medical advice; consult a qualified practitioner before use.";
+ if(h.toxic)safety=(hi?"⚠ विषैला पौधा — केवल ऐतिहासिक जानकारी; घर पर प्रयोग न करें। ":"⚠ Poisonous plant — historical knowledge only; do not use at home. ")+safety;
+ var text=h.n+" · "+h.sa+" ("+h.s+")\n"+((h.u&&((hi&&h.u.hi)||h.u.en))||"")
+  +"\n"+safety+"\n— The Divine Gurukul · "+(hi?"आयुर्वेद व औषधि":"Ayurveda & Aushadhi")+"\n"+url;
+ if(navigator.share){navigator.share({title:h.n+" · "+h.sa,text:text,url:url}).catch(function(){})}
+ else if(typeof copyText==="function"){
+  copyText(text,btn||(hi?"लिंक कॉपी हो गया":"Link copied"));
+  if(btn){var old=btn.textContent;btn.textContent=hi?"लिंक कॉपी हो गया ✓":"Link copied ✓";
+   setTimeout(function(){btn.textContent=old},1800)}
+ }
+}
+function injectHerbShareBtn(slug){
+ var sheet=document.getElementById("herbSheet");if(!sheet)return;
+ if(sheet.querySelector(".dgShareHerbBtn"))return;
+ var close=sheet.querySelector(".closeX");if(!close)return;
+ var btn=document.createElement("button");
+ btn.type="button";btn.className="dgShareHerbBtn";
+ btn.textContent=(typeof lang!=="undefined"&&lang==="hi")?"↗ औषधि साझा करें":"↗ Share herb";
+ btn.setAttribute("aria-label",btn.textContent);
+ btn.style.cssText="float:right;margin:2px 10px 0 0;background:transparent;color:var(--gold,#c9a227);border:1px solid var(--gold,#c9a227);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;max-width:60%";
+ btn.addEventListener("click",function(){shareHerb(slug,btn)});
+ close.parentNode.insertBefore(btn,close);
+}
+if(typeof renderHerbDetail==="function"){
+ var _renderHerbDetailRoute=renderHerbDetail;
+ renderHerbDetail=function(){
+  _renderHerbDetailRoute();
+  if(typeof curHerb!=="undefined"&&curHerb!==null&&typeof HERBS!=="undefined"&&HERBS[curHerb])
+   injectHerbShareBtn(herbSlug(HERBS[curHerb]));
+ };
+}
+if(typeof openHerb==="function"){
+ var _openHerbRoute=openHerb;
+ openHerb=function(i){
+  var wasOpen=herbReaderIsOpen();
+  var out=_openHerbRoute.apply(this,arguments);
+  if(typeof HERBS!=="undefined"&&HERBS[i]){
+   var slug=herbSlug(HERBS[i]);
+   herbRouteId=slug;
+   applyHerbMeta(slug);
+   injectHerbShareBtn(slug);
+   if(!routingHerb&&location.pathname!=="/ayurveda/"+slug){
+    try{
+     if(wasOpen||herbPushed)history.replaceState({dgHerb:slug},"","/ayurveda/"+slug+location.search);
+     else{history.pushState({dgHerb:slug},"","/ayurveda/"+slug+location.search);herbPushed=true}
+    }catch(e){}
+   }
+  }
+  return out;
+ };
+}
+if(typeof closeHerb==="function"){
+ var _closeHerbRoute=closeHerb;
+ closeHerb=function(){
+  var wasHerb=herbRouteId;
+  _closeHerbRoute();
+  if(!wasHerb)return;
+  herbRouteId=null;removeHerbLd();herbPushed=false;
+  if(popClosingHerb){metaForPath(curPath);return}
+  if(location.pathname==="/ayurveda/"+wasHerb){
+   /* replaceState, not history.back(): closeHerbIfOpen() is followed
+      synchronously by openBook() for the Brihat Trayi links, and a
+      queued back() would pop the book URL it just pushed. */
+   try{history.replaceState(null,"","/ayurveda"+location.search)}catch(e){}
+   curPath="/ayurveda";metaForPath("/ayurveda");
+  }else metaForPath(curPath);
+ };
+}
+function openHerbRoute(slug){
+ /* Direct deep link, same approach as books: HERBS is defined by a
+    sync chunk before this router, but poll briefly anyway and only
+    judge a slug unknown once the document has finished loading. */
+ pendingHerb=slug;
+ var tries=0;
+ var go=function(){
+  if(pendingHerb!==slug)return;
+  var i=herbIndexBySlug(slug);
+  if(i>=0&&typeof openHerb==="function"){
+   pendingHerb=null;
+   herbRouteId=slug;applyHerbMeta(slug);
+   routingHerb=true;
+   try{openHerb(i)}finally{routingHerb=false}
+   return;
+  }
+  if(document.readyState!=="loading"||++tries>600){
+   pendingHerb=null;
+   herbRouteId=null;removeHerbLd();
+   try{history.replaceState(null,"","/ayurveda"+location.search)}catch(e){}
+   showPage("ayurveda","ayurveda",false);
+   return;
+  }
+  setTimeout(go,100);
+ };
+ go();
+}
 function openBookRoute(id){
  /* Direct deep link: open as soon as this book is in the catalogue.
     Waiting for DOMContentLoaded meant waiting for every deferred
@@ -531,12 +683,36 @@ function route(smooth){
  if(bookMatch){
   var id=bookMatch[1];
   if(bookRouteId===id&&readerIsOpen())return;
+  if(herbReaderIsOpen()&&typeof closeHerb==="function"){
+   popClosingHerb=true;try{closeHerb()}finally{popClosingHerb=false}
+  }
+  herbRouteId=null;removeHerbLd();herbPushed=false;
   showPage("books","books",false);
   bookRouteId=id;applyBookMeta(id);
   openBookRoute(id);
   return;
  }
+ var herbMatch=path.match(/^\/ayurveda\/([a-z0-9-]+)$/);
+ if(herbMatch){
+  var hslug=herbMatch[1];
+  if(herbRouteId===hslug&&herbReaderIsOpen())return;
+  if(readerIsOpen()&&typeof closeBook==="function"){
+   popClosingBook=true;try{closeBook()}finally{popClosingBook=false}
+  }
+  bookRouteId=null;removeBookLd();
+  showPage("ayurveda","ayurveda",false);
+  herbRouteId=hslug;applyHerbMeta(hslug);
+  openHerbRoute(hslug);
+  return;
+ }
  var h=(location.hash||"").replace(/^#/,"");
+ var hashHerb=h.match(/^(?:herb|ayurveda)\/([a-z0-9-]+)$/);
+ if(hashHerb){
+  /* #herb/<slug> share form: normalise to /ayurveda/<slug>
+     (invalid slugs fall back to /ayurveda in openHerbRoute). */
+  try{history.replaceState(null,"","/ayurveda/"+hashHerb[1]+location.search)}catch(e){}
+  route(smooth);return;
+ }
  var hashBook=h.match(/^book\/([a-z0-9-]+)$/);
  if(hashBook){
   /* #book/<id> share form: normalise to the clean /books/<id> URL
@@ -555,6 +731,10 @@ function route(smooth){
   if(readerIsOpen()&&typeof closeBook==="function"){
    popClosingBook=true;try{closeBook()}finally{popClosingBook=false}
   }
+  if(herbReaderIsOpen()&&typeof closeHerb==="function"){
+   popClosingHerb=true;try{closeHerb()}finally{popClosingHerb=false}
+  }
+  herbRouteId=null;removeHerbLd();herbPushed=false;
   showPage(hr[0],hr[1],smooth);
   return;
  }
@@ -562,7 +742,11 @@ function route(smooth){
  if(readerIsOpen()&&typeof closeBook==="function"){
   popClosingBook=true;try{closeBook()}finally{popClosingBook=false}
  }
+ if(herbReaderIsOpen()&&typeof closeHerb==="function"){
+  popClosingHerb=true;try{closeHerb()}finally{popClosingHerb=false}
+ }
  bookRouteId=null;removeBookLd();
+ herbRouteId=null;removeHerbLd();herbPushed=false;
  if(path==="/photo-credits"){
   var pc2=document.getElementById("photoCredits");if(pc2)pc2.hidden=false;
  }
@@ -589,12 +773,12 @@ document.addEventListener("click",function(ev){
  }else if(href.charAt(0)==="/"&&href.charAt(1)!=="/"){
   path=href.split(/[?#]/)[0].replace(/\/+$/,"")||"/";
   if(STATIC_POLICY[path])return; /* static policy file: real load */
-  if(!ROUTES[path]&&!/^\/books\/[a-z0-9-]+$/.test(path))return;
+  if(!ROUTES[path]&&!/^\/books\/[a-z0-9-]+$/.test(path)&&!/^\/ayurveda\/[a-z0-9-]+$/.test(path))return;
  }else return;
  ev.preventDefault();closeMenu();
  var samePage=false;
  var r=ROUTES[path];
- if(r)samePage=curPage===r[0]&&!bookRouteId;
+ if(r)samePage=curPage===r[0]&&!bookRouteId&&!herbRouteId;
  var url=path+location.search;
  if(location.pathname+location.search!==url){
   try{history.pushState(null,"",url)}catch(e){}
@@ -621,5 +805,5 @@ route(false);
 
 
 var _applyLang2=applyLang;
-applyLang=function(code){_applyLang2(code);renderAll();if(bookRouteId)applyBookMeta(bookRouteId);else metaForPath(curPath)};
+applyLang=function(code){_applyLang2(code);renderAll();if(bookRouteId)applyBookMeta(bookRouteId);else if(herbRouteId)applyHerbMeta(herbRouteId);else metaForPath(curPath)};
 })();
