@@ -2382,7 +2382,7 @@
     "#bookReader.dgClean .bookSide{display:none}" +
     "#bookReader.dgClean.dgTocOpen .bookSide{display:block;position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);z-index:65;box-shadow:0 0 60px #0009}" +
     "#bookReader.dgClean .bookPage{padding-bottom:118px}" +
-    "#bookReader.dgClean .crumb,#bookReader.dgClean .dlPanel{display:none}" +
+    "#bookReader.dgClean .crumb{display:none}" +
     "#bookReader.dgClean .readTools{display:none}" +
     "#bookReader.dgNoMeaning .meaning{display:none}" +
     ".dgReaderBar[hidden],.dgLangPop[hidden]{display:none!important}" +
@@ -2610,41 +2610,67 @@
   btn("", "Aa", "Text", "अक्षर", function () { textPop.hidden = !textPop.hidden; pop.hidden = true; });
   btn("", "अA", "Translate", "अनुवाद", function () { pop.hidden = !pop.hidden; textPop.hidden = true; relabel(); });
   voiceBtn = btn("", "🔊", "Voice", "आवाज़", function () {
-    if (typeof dgSpeakText !== "function") return;
+    if (typeof dgSpeakSegments !== "function" && typeof dgSpeakText !== "function") return;
     ensurePagination();
-    var parts = [];
-    if (pg) {
-      /* ONLY the open page is read; it stops at the page end and
-         never continues to the next page on its own. */
-      if (pg.at === 0) pg.head.forEach(function (el) { parts.push(el); });
-      pg.groups[pg.at].forEach(function (el) { parts.push(el); });
-    } else {
-      var page = document.querySelector("#bookPage .pageIn") || document.getElementById("bookPage");
-      if (!page) return;
-      parts = [page];
-    }
-    var text = parts.map(function (el) {
-      var clone = el.cloneNode(true);
-      /* read the meaning in the reader's language only */
-      clone.querySelectorAll(".meaning").forEach(function (m) {
+    /* Sachait 2026-12-17: Voice on a page speaks ONLY the shloka,
+       then the meaning — no chapter title, intro summary, verse
+       label, transliteration or heading. Shloka in the best
+       Sanskrit/Hindi voice, slow and clear; meaning in the best
+       voice for the reader's language. Stops at the page end. */
+    var group = pg ? pg.groups[pg.at] : [];
+    var segments = [];
+    var verses = [];
+    group.forEach(function (el) {
+      if (el.classList && el.classList.contains("verseItem")) verses.push(el);
+      else if (el.querySelectorAll) el.querySelectorAll(".verseItem").forEach(function (v) { verses.push(v); });
+    });
+    var noMeaning = reader.classList.contains("dgNoMeaning");
+    verses.forEach(function (v) {
+      var dev = [];
+      v.querySelectorAll(".dev").forEach(function (d) {
+        if (!d.closest(".meaning")) dev.push((d.textContent || "").trim());
+      });
+      var shloka = dev.filter(Boolean).join(" ");
+      if (shloka) segments.push({ text: shloka, code: "sa", rate: 0.82 });
+      if (!noMeaning) v.querySelectorAll(".meaning").forEach(function (m) {
         var tag = (m.querySelector(".tag") || {}).textContent || "";
         var isHi = /हिंदी|हिन्दी/.test(tag);
-        if (reader.classList.contains("dgNoMeaning") || isHi !== hi()) m.remove();
+        if (isHi !== hi()) return;
+        var clone = m.cloneNode(true);
+        clone.querySelectorAll(".tag,button").forEach(function (n) { n.remove(); });
+        var meaning = (clone.textContent || "").replace(/\s+/g, " ").trim();
+        if (meaning) segments.push({ text: meaning, code: hi() ? "hi" : "en" });
       });
-      clone.querySelectorAll("button,.pageNav,.verseNav,.dlPanel,script,.dgVerseActs,.dgPageFoot,.gitaTools,.searchRes,.progress,.dgPgHide,.vHead,.tag").forEach(function (n) { n.remove(); });
-      clone.querySelectorAll("*").forEach(function (n) {
-        if (!n.children.length && /^(Original Sanskrit|Transliteration|मूल संस्कृत|लिप्यन्तरण|English meaning|हिन्दी अर्थ|हिंदी अर्थ)$/.test((n.textContent || "").trim())) n.remove();
-      });
-      return clone.innerText || "";
-    }).join("\n").replace(/\s+/g, " ").trim().slice(0, 6000);
-    if (!text) return;
-    dgSpeakText(text, hi() ? "hi" : "en", {
-      id: "dgReaderVoice",
-      onState: function (s) {
-        voicePlaying = (s === "playing");
-        voiceBtn.querySelector(".ic").textContent = voicePlaying ? "⏹" : "🔊";
-      }
     });
+    if (!segments.length) {
+      /* shanti invocation page / prose chapter: page text only,
+         never the chapter head; shloka (.dev) in Sanskrit voice */
+      group.forEach(function (el) {
+        var devs = el.querySelectorAll ? el.querySelectorAll(".dev") : [];
+        if (devs.length && el.classList.contains("shantiBox")) {
+          devs.forEach(function (d) {
+            var t = (d.textContent || "").trim();
+            if (t) segments.push({ text: t, code: "sa", rate: 0.82 });
+          });
+          return;
+        }
+        var clone = el.cloneNode(true);
+        clone.querySelectorAll("button,.pageNav,.verseNav,.dlPanel,script,.dgVerseActs,.dgPageFoot,.gitaTools,.searchRes,.progress,.dgPgHide,.vHead,.tag,.translit").forEach(function (n) { n.remove(); });
+        var text = (clone.innerText || "").replace(/\s+/g, " ").trim();
+        if (text) segments.push({ text: text.slice(0, 6000), code: hi() ? "hi" : "en" });
+      });
+    }
+    if (!segments.length) return;
+    var onState = function (s) {
+      voicePlaying = (s === "playing");
+      voiceBtn.querySelector(".ic").textContent = voicePlaying ? "⏹" : "🔊";
+    };
+    if (typeof dgSpeakSegments === "function") {
+      dgSpeakSegments(segments, { id: "dgReaderVoice", onState: onState });
+    } else {
+      dgSpeakText(segments.map(function (x) { return x.text; }).join("\n"),
+        hi() ? "hi" : "en", { id: "dgReaderVoice", onState: onState });
+    }
   });
   meaningBtn = btn("", "📖", "Meaning", "अर्थ", function () {
     var off = reader.classList.toggle("dgNoMeaning");
@@ -2725,6 +2751,24 @@
     }
     if (open && hi() !== lastHi) { lastHi = hi(); relabel(); }
     if (open) ensurePagination();
+    if (open) {
+      /* Sachait 2026-12-17: Download dikhna chahiye — Begin Reading ke
+         saath, detail ke upar. Existing PDF/Text + language flow. */
+      var cover = reader.querySelector("#bookPage .coverPage");
+      if (cover && !cover.querySelector(".dgDlTopBtn")) {
+        var row = cover.querySelector(".btnRow");
+        var dl = document.createElement("button");
+        dl.type = "button"; dl.className = "dgDlTopBtn";
+        dl.textContent = "⬇ " + L("Download", "डाउनलोड");
+        dl.setAttribute("aria-label", L("Download this book", "यह किताब डाउनलोड करें"));
+        dl.addEventListener("click", function () {
+          if (typeof curBook !== "undefined" && curBook && typeof openBookDownload === "function")
+            openBookDownload(curBook.id);
+        });
+        if (row) row.insertBefore(dl, row.children[1] || null);
+        else cover.insertBefore(dl, cover.children[2] || null);
+      }
+    }
     if (!open && voicePlaying) stopPageVoice();
     if (open) {
       var tEl = reader.querySelector(".bookSide .cover h3") || reader.querySelector("#bookPage h3");

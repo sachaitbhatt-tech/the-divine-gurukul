@@ -5,6 +5,7 @@
 var PAGES={
  home:{secs:[],nav:"/"},
  books:{secs:["books","scriptures","library"],nav:"/books"},
+ autobiographies:{secs:["autobiographies"],nav:"/books"},
  lectures:{secs:["lectures"],nav:"/lectures"},
  pathshala:{secs:["adhyayan","guru-gyaan","courses","live","material","tests","paths"],nav:"/pathshala"},
  ayurveda:{secs:["ayurveda"],nav:null},
@@ -23,6 +24,7 @@ var SEC2PAGE={};Object.keys(PAGES).forEach(function(p){PAGES[p].secs.forEach(fun
 var ROUTES={
  "/":["home",null],
  "/books":["books","books"],
+ "/autobiographies":["autobiographies","autobiographies"],
  "/scriptures":["books","scriptures"],
  "/library":["books","library"],
  "/lectures":["lectures","lectures"],
@@ -54,6 +56,7 @@ Object.keys(ROUTES).forEach(function(path){
 SEC2PATH["photo-credits"]="/photo-credits";
 var STATIC_POLICY={"/terms":1,"/refund":1,"/contact":1,"/shipping":1,"/privacy":1};
 var ROUTE_META={
+ "/autobiographies":["Autobiographies","आत्मकथाएँ","Autobiographies — Gandhi, Yogananda, Nehru, Tagore, Bose and more, in their own words, free to read.","आत्मकथाएँ — गांधी, योगानंद, नेहरू, टैगोर, बोस और अन्य, उनके अपने शब्दों में, मुफ़्त पढ़ें।"],
  "/books":["Books","किताबें","Read the Vedas, Upanishads, Bhagavad Gita, Ramayana, Mahabharata, Puranas and more — free, with Sanskrit, Hindi and English meaning.","वेद, उपनिषद, भगवद्गीता, रामायण, महाभारत, पुराण और अधिक पढ़ें — निःशुल्क, संस्कृत, हिन्दी व अंग्रेज़ी अर्थ सहित।"],
  "/scriptures":["Scriptures","शास्त्र","The scriptures of Bharat — Vedas, Gita, Upanishads and Puranas, open to read with meaning.","भारत के शास्त्र — वेद, गीता, उपनिषद व पुराण, अर्थ सहित पढ़ने के लिए खुले।"],
  "/library":["Library","पुस्तकालय","The Divine Gurukul digital library — granthas gathered for reading and study.","दिव्य गुरुकुल का डिजिटल ग्रंथालय — पठन व अध्ययन हेतु संकलित ग्रन्थ।"],
@@ -85,8 +88,8 @@ function hrefForHash(h){
 }
 
 var LBL={
- en:{home:"Home",books:"Books",lectures:"Lectures",pathshala:"Pathshala",store:"Store",sab:"Everything",ayurveda:"Ayurveda & Aushadhi",yoga:"Yoga & Daily Life",about:"About",open:"Open",searchBig:"Search granth, lecture, aushadhi…",searchTry:"try “Gita”, “Tulsi” or 2.47",paths:"Learning Paths & Quiz",kalas:"64 Kalas",gurukulLife:"Gurukul Life",credits:"Photo credits",cart:"Cart",today:"Today at the Gurukul",shlokaDay:"Shloka of the day",practice:"Today’s practice",openWisdom:"Open Daily Wisdom",continueReading:"Continue Reading",beginReading:"Begin reading",explore:"Explore Knowledge",exploreSub:"Lectures, books and scriptures — choose your path."},
- hi:{home:"मुख्य",books:"किताबें",lectures:"व्याख्यान",pathshala:"पाठशाला",store:"स्टोर",sab:"सब कुछ",ayurveda:"आयुर्वेद व औषधि",yoga:"योग व दैनिक जीवन",about:"परिचय",open:"खोलें",searchBig:"ग्रन्थ, व्याख्यान, औषधि खोजें…",searchTry:"“गीता”, “तुलसी” या 2.47 आज़माएँ",paths:"अध्ययन मार्ग व प्रश्नोत्तरी",kalas:"64 कलाएँ",gurukulLife:"गुरुकुल जीवन",credits:"तस्वीर श्रेय",cart:"कार्ट",today:"आज गुरुकुल में",shlokaDay:"आज का श्लोक",practice:"आज का अभ्यास",openWisdom:"दैनिक ज्ञान खोलें",continueReading:"पढ़ना जारी रखें",beginReading:"पढ़ना शुरू करें",explore:"ज्ञान खोजें",exploreSub:"व्याख्यान, पुस्तकें व शास्त्र — अपना मार्ग चुनें।"}
+ en:{home:"Home",books:"Books",lectures:"Lectures",pathshala:"Pathshala",store:"Store",sab:"Everything",ayurveda:"Ayurveda & Aushadhi",yoga:"Yoga & Daily Life",about:"About",open:"Open",searchBig:"Search granth, lecture, aushadhi…",searchTry:"try “Gita”, “Tulsi” or 2.47",paths:"Learning Paths & Quiz",kalas:"64 Kalas",gurukulLife:"Gurukul Life",credits:"Photo credits",cart:"Cart",today:"Today at the Gurukul",shlokaDay:"Shloka of the day",practice:"Today’s practice",openWisdom:"Open Daily Wisdom",continueReading:"Continue Reading",beginReading:"Begin reading",explore:"Explore Knowledge",exploreSub:"Lectures, books and scriptures — choose your path.",autobiographies:"Autobiographies"},
+ hi:{home:"मुख्य",books:"किताबें",lectures:"व्याख्यान",pathshala:"पाठशाला",store:"स्टोर",sab:"सब कुछ",ayurveda:"आयुर्वेद व औषधि",yoga:"योग व दैनिक जीवन",about:"परिचय",open:"खोलें",searchBig:"ग्रन्थ, व्याख्यान, औषधि खोजें…",searchTry:"“गीता”, “तुलसी” या 2.47 आज़माएँ",paths:"अध्ययन मार्ग व प्रश्नोत्तरी",kalas:"64 कलाएँ",gurukulLife:"गुरुकुल जीवन",credits:"तस्वीर श्रेय",cart:"कार्ट",today:"आज गुरुकुल में",shlokaDay:"आज का श्लोक",practice:"आज का अभ्यास",openWisdom:"दैनिक ज्ञान खोलें",continueReading:"पढ़ना जारी रखें",beginReading:"पढ़ना शुरू करें",explore:"ज्ञान खोजें",exploreSub:"व्याख्यान, पुस्तकें व शास्त्र — अपना मार्ग चुनें।",autobiographies:"आत्मकथाएँ"}
 };
 var IKEY={books:"navBooks",lectures:"navLectures",store:"navStore",ayurveda:"navAyurveda",yoga:"navYoga",about:"navAbout"};
 function lb(k){
@@ -120,7 +123,7 @@ var CATS=[
   hi:"भारतीय ज्ञान का जीवंत ग्रंथालय — हमारा उद्देश्य व लोग।"},
 ];
 var SUBS={
- books:[["books","navBooks"],["scriptures","navScriptures"],["library","navLibrary"]],
+ books:[["books","navBooks"],["autobiographies","@autobiographies"],["scriptures","navScriptures"],["library","navLibrary"]],
  pathshala:[["adhyayan","navAdhyayan"],["guru-gyaan","navBatches"],["courses","navCourses"],["live","navLive"],["material","navMaterial"],["tests","navTests"],["paths","@paths"]],
  yoga:[["wisdom","navWisdom"],["yoga","navYoga"],["kalas","@kalas"],["gurukul","@gurukulLife"]],
  about:[["about","navAbout"]]
@@ -266,7 +269,7 @@ function renderTopNav(){
 var menu=document.getElementById("mobileMenu"),burger=document.getElementById("burger");
 var langGrid=document.getElementById("langGrid");
 var MENU=[
- ["books",[["#books","navBooks"],["#scriptures","navScriptures"],["#library","navLibrary"]]],
+ ["books",[["#books","navBooks"],["#autobiographies","@autobiographies"],["#scriptures","navScriptures"],["#library","navLibrary"]]],
  ["lectures",[["#lectures","navLectures"]]],
  ["pathshala",[["#adhyayan","navAdhyayan"],["#guru-gyaan","navBatches"],["#courses","navCourses"],["#live","navLive"],["#material","navMaterial"],["#tests","navTests"],["#paths","@paths"]]],
  ["ayurveda",[["#ayurveda","navAyurveda"]]],
@@ -676,6 +679,18 @@ function openBookRoute(id){
  };
  go();
 }
+var autoLoaded=false,autoLoading=false;
+function loadAuto(id){
+ if(autoLoaded){if(window.dgAutoRoute)window.dgAutoRoute(id);return}
+ if(autoLoading)return;autoLoading=true;
+ var s=document.createElement("script");
+ s.src="/assets/autobiographies.js?v=20261217z54";s.defer=true;
+ s.onload=function(){autoLoaded=true;autoLoading=false;
+  var m=(location.pathname||"").match(/^\/autobiographies\/([a-z0-9-]+)$/);
+  if(window.dgAutoRoute)window.dgAutoRoute(m?m[1]:null);};
+ s.onerror=function(){autoLoading=false};
+ document.body.appendChild(s);
+}
 function route(smooth){
  var path=(location.pathname||"/").replace(/\/+$/,"")||"/";
  if(path==="/index.html")path="/";
@@ -692,6 +707,16 @@ function route(smooth){
   openBookRoute(id);
   return;
  }
+ var autoMatch=path.match(/^\/autobiographies\/([a-z0-9-]+)$/);
+ if(autoMatch){
+  if(readerIsOpen()&&typeof closeBook==="function"){
+   popClosingBook=true;try{closeBook()}finally{popClosingBook=false}
+  }
+  showPage("autobiographies","autobiographies",false);
+  loadAuto(autoMatch[1]);
+  return;
+ }
+ if(path==="/autobiographies"){showPage("autobiographies","autobiographies",smooth);loadAuto(null);return}
  var herbMatch=path.match(/^\/ayurveda\/([a-z0-9-]+)$/);
  if(herbMatch){
   var hslug=herbMatch[1];
@@ -773,7 +798,7 @@ document.addEventListener("click",function(ev){
  }else if(href.charAt(0)==="/"&&href.charAt(1)!=="/"){
   path=href.split(/[?#]/)[0].replace(/\/+$/,"")||"/";
   if(STATIC_POLICY[path])return; /* static policy file: real load */
-  if(!ROUTES[path]&&!/^\/books\/[a-z0-9-]+$/.test(path)&&!/^\/ayurveda\/[a-z0-9-]+$/.test(path))return;
+  if(!ROUTES[path]&&!/^\/books\/[a-z0-9-]+$/.test(path)&&!/^\/ayurveda\/[a-z0-9-]+$/.test(path)&&!/^\/autobiographies\/[a-z0-9-]+$/.test(path))return;
  }else return;
  ev.preventDefault();closeMenu();
  var samePage=false;
@@ -805,5 +830,5 @@ route(false);
 
 
 var _applyLang2=applyLang;
-applyLang=function(code){_applyLang2(code);renderAll();if(bookRouteId)applyBookMeta(bookRouteId);else if(herbRouteId)applyHerbMeta(herbRouteId);else metaForPath(curPath)};
+applyLang=function(code){_applyLang2(code);renderAll();if(window.dgAutoRerender&&(location.pathname||"").indexOf("/autobiographies")===0)window.dgAutoRerender();if(bookRouteId)applyBookMeta(bookRouteId);else if(herbRouteId)applyHerbMeta(herbRouteId);else metaForPath(curPath)};
 })();

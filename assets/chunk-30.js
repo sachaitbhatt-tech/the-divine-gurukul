@@ -288,6 +288,7 @@
     ["/daily-wisdom","sun",function(){return T("navWisdom","Daily Wisdom","दैनिक ज्ञान")}],
     ["/scriptures","scroll",function(){return T("navScriptures","Scriptures","शास्त्र")}],
     ["/library","book",function(){return T("navLibrary","Library","पुस्तकालय")}],
+    ["/autobiographies","book",function(){return A("Autobiographies","आत्मकथाएँ")}],
     ["/ayurveda","leaf",function(){return T("navAyurveda","Ayurveda","आयुर्वेद")}],
     ["/yoga","lotus",function(){return T("navYoga","Yoga","योग")}],
     ["/kalas","kala",function(){return A("64 Kalas","64 कलाएँ")}],
@@ -331,13 +332,13 @@
     "live":"pathshala","material":"pathshala","tests":"pathshala","paths":"pathshala"
   };
   var TAB_FOR_PATH={
-    "/":"home","/books":"books","/scriptures":"books","/library":"books",
+    "/":"home","/books":"books","/scriptures":"books","/library":"books","/autobiographies":"books",
     "/lectures":"lectures","/pathshala":"pathshala","/courses":"pathshala",
     "/paths":"pathshala"
   };
   function currentTab(){
     var path=(location.pathname||"/").replace(/\/+$/,"")||"/";
-    if(path.indexOf("/books/")===0)return "books";
+    if(path.indexOf("/books/")===0||path.indexOf("/autobiographies")===0)return "books";
     if(path.indexOf("/pathshala")===0)return "pathshala";
     if(TAB_FOR_PATH[path])return TAB_FOR_PATH[path];
     var h=(location.hash||"").replace(/^#/,"");

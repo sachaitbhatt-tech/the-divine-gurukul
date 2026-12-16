@@ -492,8 +492,8 @@ function dgVisitorRegion(){
 window.dgVisitorRegion=dgVisitorRegion;
 function dlPackPrice(){return dgVisitorRegion()==="in"?"₹10":"$1"}
 var DL_TEXT={
- freeRule:{en:"First download free, then a pack of 10 downloads for {price}. Reading always stays free.",hi:"पहला डाउनलोड मुफ़्त, उसके बाद {price} में 10 डाउनलोड का पैक। पढ़ना हमेशा मुफ़्त है।",sa:"प्रथमम् अवतरणं निःशुल्कम्; ततः {price} इति दश-अवतरणपुटम्। पठनं सदा निःशुल्कम्।",mr:"पहिला डाउनलोड मोफत; त्यानंतर {price} मध्ये 10 डाउनलोडचे पॅक. वाचन नेहमी मोफत आहे.",bn:"প্রথম ডাউনলোড বিনামূল্যে; তারপর {price}-এ 10 ডাউনলোডের প্যাক। পড়া সবসময় বিনামূল্যে।",ta:"முதல் பதிவிறக்கம் இலவசம்; அதன் பின் {price}-க்கு 10 பதிவிறக்கங்களின் தொகுப்பு. வாசிப்பு எப்போதும் இலவசம்.",te:"మొదటి డౌన్‌లోడ్ ఉచితం; ఆ తర్వాత {price}కు 10 డౌన్‌లోడ్‌ల ప్యాక్. చదవడం ఎప్పుడూ ఉచితం.",gu:"પહેલો ડાઉનલોડ મફત; ત્યારબાદ {price}માં 10 ડાઉનલોડનું પૅક. વાંચન હંમેશા મફત છે.",kn:"ಮೊದಲ ಡೌನ್‌ಲೋಡ್ ಉಚಿತ; ಆಮೇಲೆ {price}ಕ್ಕೆ 10 ಡೌನ್‌ಲೋಡ್ ಪ್ಯಾಕ್. ಓದು ಯಾವಾಗಲೂ ಉಚಿತ.",ml:"ആദ്യ ഡൗൺലോഡ് സൗജന്യം; അതിനുശേഷം {price}-ന് 10 ഡൗൺലോഡുകളുടെ പായ്ക്ക്. വായന എപ്പോഴും സൗജന്യം.",pa:"ਪਹਿਲਾ ਡਾਊਨਲੋਡ ਮੁਫ਼ਤ; ਉਸ ਤੋਂ ਬਾਅਦ {price} ਵਿੱਚ 10 ਡਾਊਨਲੋਡ ਦਾ ਪੈਕ। ਪੜ੍ਹਨਾ ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ ਹੈ।"},
- exhausted:{en:"Your free download for this book is used. A pack of 10 downloads is {price}; reading stays free.",hi:"इस पुस्तक का मुफ़्त डाउनलोड उपयोग हो चुका है। 10 डाउनलोड का पैक {price} है; पढ़ना मुफ़्त है।",sa:"अस्य पुस्तकस्य निःशुल्कम् अवतरणम् उपयुक्तम्। दश-अवतरणपुटं {price}; पठनं निःशुल्कम् एव।",mr:"या पुस्तकाचा मोफत डाउनलोड वापरला गेला आहे. 10 डाउनलोडचे पॅक {price} आहे; वाचन मोफत आहे.",bn:"এই বইয়ের বিনামূল্যের ডাউনলোড ব্যবহৃত হয়েছে। 10 ডাউনলোডের প্যাক {price}; পড়া বিনামূল্যে।",ta:"இந்த நூலுக்கான இலவசப் பதிவிறக்கம் பயன்படுத்தப்பட்டது. 10 பதிவிறக்கங்களின் தொகுப்பு {price}; வாசிப்பு இலவசம்.",te:"ఈ పుస్తకానికి ఉచిత డౌన్‌లోడ్ వాడబడింది. 10 డౌన్‌లోడ్‌ల ప్యాక్ {price}; చదవడం ఉచితం.",gu:"આ પુસ્તકનો મફત ડાઉનલોડ વપરાઈ ગયો છે. 10 ડાઉનલોડનું પૅક {price} છે; વાંચન મફત છે.",kn:"ಈ ಪುಸ್ತಕದ ಉಚಿತ ಡೌನ್‌ಲೋಡ್ ಬಳಸಲಾಗಿದೆ. 10 ಡೌನ್‌ಲೋಡ್ ಪ್ಯಾಕ್ {price}; ಓದು ಉಚಿತ.",ml:"ഈ പുസ്തകത്തിന്റെ സൗജന്യ ഡൗൺലോഡ് ഉപയോഗിച്ചു. 10 ഡൗൺലോഡുകളുടെ പായ്ക്ക് {price}; വായന സൗജന്യം.",pa:"ਇਸ ਕਿਤਾਬ ਦਾ ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। 10 ਡਾਊਨਲੋਡ ਦਾ ਪੈਕ {price} ਹੈ; ਪੜ੍ਹਨਾ ਮੁਫ਼ਤ ਹੈ।"},
+ freeRule:{en:"Any one download is free. For unlimited downloads, just {price}.",hi:"कोई एक डाउनलोड मुफ़्त है। असीमित डाउनलोड के लिए सिर्फ़ {price}।",sa:"एकम् अवतरणं निःशुल्कम्। असीमित-अवतरणेभ्यः केवलं {price}।",mr:"कोणताही एक डाउनलोड मोफत. अमर्याद डाउनलोडसाठी फक्त {price}.",bn:"যেকোনো একটি ডাউনলোড বিনামূল্যে। সীমাহীন ডাউনলোডের জন্য মাত্র {price}।",ta:"எந்த ஒரு பதிவிறக்கமும் இலவசம். வரம்பற்ற பதிவிறக்கங்களுக்கு வெறும் {price}.",te:"ఏదైనా ఒక డౌన్‌లోడ్ ఉచితం. అపరిమిత డౌన్‌లోడ్‌లకు కేవలం {price}.",gu:"કોઈપણ એક ડાઉનલોડ મફત. અમર્યાદિત ડાઉનલોડ માટે માત્ર {price}.",kn:"ಯಾವುದೇ ಒಂದು ಡೌನ್‌ಲೋಡ್ ಉಚಿತ. ಅಪರಿಮಿತ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಕೇವಲ {price}.",ml:"ഏതെങ്കിലും ഒരു ഡൗൺലോഡ് സൗജന്യം. പരിധിയില്ലാത്ത ഡൗൺലോഡുകൾക്ക് വെറും {price}.",pa:"ਕੋਈ ਇੱਕ ਡਾਊਨਲੋਡ ਮੁਫ਼ਤ ਹੈ। ਅਸੀਮਤ ਡਾਊਨਲੋਡਾਂ ਲਈ ਸਿਰਫ਼ {price}।"},
+ exhausted:{en:"Your free download is used. Unlimited downloads are just {price}; reading stays free.",hi:"आपका मुफ़्त डाउनलोड उपयोग हो चुका है। असीमित डाउनलोड सिर्फ़ {price} में; पढ़ना मुफ़्त है।",sa:"भवतः निःशुल्कम् अवतरणम् उपयुक्तम्। असीमितानि अवतरणानि केवलं {price}; पठनं निःशुल्कम् एव।",mr:"तुमचा मोफत डाउनलोड वापरला गेला आहे. अमर्याद डाउनलोड फक्त {price}; वाचन मोफत आहे.",bn:"আপনার বিনামূল্যের ডাউনলোড ব্যবহৃত হয়েছে। সীমাহীন ডাউনলোড মাত্র {price}; পড়া বিনামূল্যে।",ta:"உங்கள் இலவசப் பதிவிறக்கம் பயன்படுத்தப்பட்டது. வரம்பற்ற பதிவிறக்கங்கள் வெறும் {price}; வாசிப்பு இலவசம்.",te:"మీ ఉచిత డౌన్‌లోడ్ వాడబడింది. అపరిమిత డౌన్‌లోడ్‌లు కేవలం {price}; చదవడం ఉచితం.",gu:"તમારો મફત ડાઉનલોડ વપરાઈ ગયો છે. અમર્યાદિત ડાઉનલોડ માત્ર {price}; વાંચન મફત છે.",kn:"ನಿಮ್ಮ ಉಚಿತ ಡೌನ್‌ಲೋಡ್ ಬಳಸಲಾಗಿದೆ. ಅಪರಿಮಿತ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಕೇವಲ {price}; ಓದು ಉಚಿತ.",ml:"നിങ്ങളുടെ സൗജന്യ ഡൗൺലോഡ് ഉപയോഗിച്ചു. പരിധിയില്ലാത്ത ഡൗൺലോഡുകൾ വെറും {price}; വായന സൗജന്യം.",pa:"ਤੁਹਾਡਾ ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। ਅਸੀਮਤ ਡਾਊਨਲੋਡ ਸਿਰਫ਼ {price}; ਪੜ੍ਹਨਾ ਮੁਫ਼ਤ ਹੈ।"},
  error:{en:"This download could not be prepared just now. Nothing was counted — check your connection and try again.",hi:"यह डाउनलोड अभी तैयार नहीं हो सका। कुछ भी गिना नहीं गया — कनेक्शन जाँचकर फिर प्रयास करें।",sa:"इदम् अवतरणम् अधुना सज्जीकर्तुं न शक्यते। किमपि न गणितम् — सम्बन्धं परीक्ष्य पुनः प्रयतध्वम्।",mr:"हा डाउनलोड आत्ता तयार करता आला नाही. काहीही मोजले गेले नाही — कनेक्शन तपासून पुन्हा प्रयत्न करा.",bn:"এই ডাউনলোডটি এখন প্রস্তুত করা যায়নি। কিছুই গণনা করা হয়নি — সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",ta:"இந்தப் பதிவிறக்கத்தை இப்போது தயாரிக்க முடியவில்லை. எதுவும் எண்ணப்படவில்லை — இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",te:"ఈ డౌన్‌లోడ్‌ను ఇప్పుడు సిద్ధం చేయలేకపోయాము. ఏదీ లెక్కించబడలేదు — కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",gu:"આ ડાઉનલોડ અત્યારે તૈયાર કરી શકાયો નહીં. કંઈ પણ ગણવામાં આવ્યું નથી — કનેક્શન તપાસીને ફરી પ્રયાસ કરો.",kn:"ಈ ಡೌನ್‌ಲೋಡ್ ಅನ್ನು ಈಗ ಸಿದ್ಧಪಡಿಸಲಾಗಲಿಲ್ಲ. ಏನನ್ನೂ ಎಣಿಸಲಾಗಿಲ್ಲ — ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",ml:"ഈ ഡൗൺലോഡ് ഇപ്പോൾ തയ്യാറാക്കാനായില്ല. ഒന്നും കണക്കാക്കിയിട്ടില്ല — കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",pa:"ਇਹ ਡਾਊਨਲੋਡ ਹੁਣ ਤਿਆਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਗਿਣਿਆ ਗਿਆ — ਕਨੈਕਸ਼ਨ ਜਾਂਚ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"},
  languageNote:{en:"Headings, transliteration and meanings follow your chosen language and script wherever the stored text allows, with the Sanskrit original kept alongside. Where long meanings exist only as Hindi and English summaries, they stay in Hindi and English and are labelled as summaries — not presented as a full translation.",hi:"शीर्षक, लिप्यंतरण और अर्थ जहाँ संचित पाठ अनुमति देता है वहाँ आपकी चुनी भाषा और लिपि में हैं, मूल संस्कृत साथ में है। जहाँ लंबे अर्थ केवल हिन्दी-अंग्रेज़ी सार के रूप में हैं, वे सार ही कहलाएँगे — पूर्ण अनुवाद का दावा नहीं है।",sa:"शीर्षकाणि लिप्यन्तरणम् अर्थाश्च यत्र सङ्गृहीतः पाठः अनुमन्यते तत्र भवतः भाषां लिपिं च अनुसरन्ति, मूलसंस्कृतं सह एव। यत्र दीर्घार्थाः हिन्दी-आङ्ग्लसाररूपेण एव सन्ति, ते साराः इत्येव चिह्निताः — पूर्णानुवादत्वेन न प्रस्तुताः।",mr:"शीर्षके, लिप्यंतरण आणि अर्थ जिथे साठवलेला मजकूर परवानगी देतो तिथे तुमची निवडलेली भाषा व लिपी पाळतात, मूळ संस्कृत सोबत आहे. जिथे लांब अर्थ फक्त हिंदी-इंग्रजी सारांश म्हणून आहेत, ते सारांश म्हणूनच राहतात — पूर्ण भाषांतर म्हणून दाखवले जात नाहीत.",bn:"শিরোনাম, লিপ্যন্তর ও অর্থ সংরক্ষিত পাঠ যেখানে অনুমতি দেয় সেখানে আপনার বেছে নেওয়া ভাষা ও লিপি অনুসরণ করে, মূল সংস্কৃত সঙ্গে থাকে। যেখানে দীর্ঘ অর্থ শুধু হিন্দি-ইংরেজি সারাংশ হিসেবে আছে, সেগুলি সারাংশ হিসেবেই থাকে — পূর্ণ অনুবাদ বলে দেখানো হয় না।",ta:"தலைப்புகள், எழுத்துப் பெயர்ப்பு மற்றும் பொருள்கள் சேமிக்கப்பட்ட உரை அனுமதிக்கும் இடங்களில் உங்கள் மொழியையும் எழுத்தையும் பின்பற்றுகின்றன; மூல சமஸ்கிருதம் உடன் உள்ளது. நீண்ட பொருள்கள் இந்தி-ஆங்கிலச் சுருக்கங்களாக மட்டுமே இருக்கும் இடங்களில் அவை சுருக்கங்களாகவே குறிக்கப்படுகின்றன — முழு மொழிபெயர்ப்பாகக் காட்டப்படுவதில்லை.",te:"శీర్షికలు, లిప్యంతరీకరణ మరియు అర్థాలు నిల్వ చేసిన పాఠం అనుమతించే చోట మీ భాషను, లిపిని అనుసరిస్తాయి; మూల సంస్కృతం పక్కనే ఉంటుంది. దీర్ఘ అర్థాలు హిందీ-ఇంగ్లీషు సారాంశాలుగా మాత్రమే ఉన్న చోట అవి సారాంశాలుగానే గుర్తించబడతాయి — పూర్తి అనువాదంగా చూపబడవు.",gu:"શીર્ષકો, લિપ્યંતરણ અને અર્થો સંગ્રહિત પાઠ જ્યાં પરવાનગી આપે ત્યાં તમારી ભાષા અને લિપિને અનુસરે છે; મૂળ સંસ્કૃત સાથે રહે છે. જ્યાં લાંબા અર્થો ફક્ત હિન્દી-અંગ્રેજી સારાંશ રૂપે છે, ત્યાં તે સારાંશ તરીકે જ ચિહ્નિત થાય છે — પૂર્ણ અનુવાદ તરીકે બતાવવામાં આવતા નથી.",kn:"ಶೀರ್ಷಿಕೆಗಳು, ಲಿಪ್ಯಂತರ ಮತ್ತು ಅರ್ಥಗಳು ಸಂಗ್ರಹಿಸಿದ ಪಠ್ಯ ಅನುಮತಿಸುವಲ್ಲಿ ನಿಮ್ಮ ಭಾಷೆ ಮತ್ತು ಲಿಪಿಯನ್ನು ಅನುಸರಿಸುತ್ತವೆ; ಮೂಲ ಸಂಸ್ಕೃತ ಜೊತೆಯಲ್ಲಿದೆ. ದೀರ್ಘ ಅರ್ಥಗಳು ಹಿಂದಿ-ಇಂಗ್ಲಿಷ್ ಸಾರಾಂಶಗಳಾಗಿ ಮಾತ್ರ ಇರುವಲ್ಲಿ ಅವು ಸಾರಾಂಶಗಳಾಗಿಯೇ ಗುರುತಿಸಲ್ಪಡುತ್ತವೆ — ಪೂರ್ಣ ಅನುವಾದವಾಗಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.",ml:"ശീർഷകങ്ങൾ, ലിപ്യന്തരവും അർത്ഥങ്ങളും സംഭരിച്ച പാഠം അനുവദിക്കുന്നിടത്ത് നിങ്ങളുടെ ഭാഷയും ലിപിയും പിന്തുടരുന്നു; മൂല സംസ്കൃതം ഒപ്പമുണ്ട്. ദീർഘ അർത്ഥങ്ങൾ ഹിന്ദി-ഇംഗ്ലീഷ് സംഗ്രഹങ്ങളായി മാത്രം ഉള്ളിടത്ത് അവ സംഗ്രഹങ്ങളായി തന്നെ അടയാളപ്പെടുത്തുന്നു — പൂർണ്ണ വിവർത്തനമായി കാണിക്കുന്നില്ല.",pa:"ਸਿਰਲੇਖ, ਲਿਪੀਅੰਤਰਨ ਅਤੇ ਅਰਥ ਜਿੱਥੇ ਸੰਭਾਲਿਆ ਪਾਠ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ ਉੱਥੇ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਅਤੇ ਲਿਪੀ ਦੀ ਪਾਲਣਾ ਕਰਦੇ ਹਨ; ਮੂਲ ਸੰਸਕ੍ਰਿਤ ਨਾਲ ਹੈ। ਜਿੱਥੇ ਲੰਬੇ ਅਰਥ ਸਿਰਫ਼ ਹਿੰਦੀ-ਅੰਗਰੇਜ਼ੀ ਸਾਰ ਵਜੋਂ ਹਨ, ਉੱਥੇ ਉਹ ਸਾਰ ਵਜੋਂ ਹੀ ਅੰਕਿਤ ਹਨ — ਪੂਰੇ ਅਨੁਵਾਦ ਵਜੋਂ ਨਹੀਂ ਦਿਖਾਏ ਜਾਂਦੇ।"},
  sourceNote:{en:"Source note",hi:"स्रोत-टिप्पणी",sa:"स्रोतटिप्पणी",mr:"स्रोत टीप",bn:"উৎস-নোট",ta:"மூலக் குறிப்பு",te:"మూల గమనిక",gu:"સ્ત્રોત નોંધ",kn:"ಮೂಲ ಟಿಪ್ಪಣಿ",ml:"ഉറവിടക്കുറിപ്പ്",pa:"ਸਰੋਤ ਨੋਟ"},
@@ -505,7 +505,7 @@ var DL_TEXT={
  fmtPdfSub:{en:"A proper book — cover, contents, chapter openings, page numbers.",hi:"एक वास्तविक पुस्तक — आवरण, विषय-सूची, अध्याय-आरंभ, पृष्ठ-संख्या।",sa:"वास्तविकं पुस्तकम् — आवरणम्, विषयसूची, अध्यायारम्भाः, पृष्ठसङ्ख्याः।",mr:"खरे पुस्तक — मुखपृष्ठ, अनुक्रमणिका, अध्याय-आरंभ, पृष्ठ क्रमांक.",bn:"একটি আসল বই — প্রচ্ছদ, সূচিপত্র, অধ্যায়ের শুরু, পৃষ্ঠা নম্বর।",ta:"ஒரு உண்மையான நூல் — அட்டை, பொருளடக்கம், அத்தியாயத் தொடக்கங்கள், பக்க எண்கள்.",te:"నిజమైన పుస్తకం — ముఖచిత్రం, విషయసూచిక, అధ్యాయ ప్రారంభాలు, పేజీ సంఖ్యలు.",gu:"એક સાચું પુસ્તક — મુખપૃષ્ઠ, વિષયસૂચિ, અધ્યાય-આરંભ, પૃષ્ઠ ક્રમાંક.",kn:"ನಿಜವಾದ ಪುಸ್ತಕ — ಮುಖಪುಟ, ಪರಿವಿಡಿ, ಅಧ್ಯಾಯ ಆರಂಭಗಳು, ಪುಟ ಸಂಖ್ಯೆಗಳು.",ml:"ഒരു യഥാർത്ഥ പുസ്തകം — പുറംചട്ട, ഉള്ളടക്കം, അധ്യായ ആരംഭങ്ങൾ, പേജ് നമ്പറുകൾ.",pa:"ਇੱਕ ਅਸਲੀ ਕਿਤਾਬ — ਮੁੱਖ ਪੰਨਾ, ਵਿਸ਼ਾ-ਸੂਚੀ, ਅਧਿਆਇ-ਆਰੰਭ, ਪੰਨਾ ਨੰਬਰ।"},
  fmtTxt:{en:"Text (.txt)",hi:"टेक्स्ट (.txt)",sa:"पाठः (.txt)",mr:"टेक्स्ट (.txt)",bn:"টেক্সট (.txt)",ta:"உரை (.txt)",te:"టెక్స్ట్ (.txt)",gu:"ટેક્સ્ટ (.txt)",kn:"ಪಠ್ಯ (.txt)",ml:"ടെക്സ്റ്റ് (.txt)",pa:"ਟੈਕਸਟ (.txt)"},
  fmtTxtSub:{en:"Plain text file — easy to copy, search and share.",hi:"सादा टेक्स्ट फ़ाइल — कॉपी, खोज और साझा करना आसान।",sa:"सरलपाठसञ्चिका — प्रतिलिपिः, अन्वेषणम्, साझाकरणं च सुलभम्।",mr:"साधी टेक्स्ट फाइल — कॉपी, शोध व शेअर करणे सोपे.",bn:"সাধারণ টেক্সট ফাইল — কপি, খোঁজ ও শেয়ার করা সহজ।",ta:"எளிய உரைக் கோப்பு — நகலெடுக்க, தேட, பகிர எளிது.",te:"సాదా టెక్స్ట్ ఫైల్ — కాపీ, శోధన, పంచుకోవడం సులభం.",gu:"સાદી ટેક્સ્ટ ફાઇલ — કૉપી, શોધ અને શેર કરવું સરળ.",kn:"ಸರಳ ಪಠ್ಯ ಕಡತ — ನಕಲು, ಹುಡುಕಾಟ, ಹಂಚಿಕೆ ಸುಲಭ.",ml:"ലളിതമായ ടെക്സ്റ്റ് ഫയൽ — പകർത്താനും തിരയാനും പങ്കിടാനും എളുപ്പം.",pa:"ਸਾਦੀ ਟੈਕਸਟ ਫਾਈਲ — ਕਾਪੀ, ਖੋਜ ਅਤੇ ਸਾਂਝਾ ਕਰਨਾ ਸੌਖਾ।"},
- pack:{en:"Get 10-download pack · {price}",hi:"10-डाउनलोड पैक लें · {price}",sa:"दश-अवतरणपुटं गृह्णातु · {price}",mr:"10-डाउनलोड पॅक घ्या · {price}",bn:"10-ডাউনলোড প্যাক নিন · {price}",ta:"10-பதிவிறக்கத் தொகுப்பைப் பெறவும் · {price}",te:"10-డౌన్‌లోడ్ ప్యాక్ తీసుకోండి · {price}",gu:"10-ડાઉનલોડ પૅક મેળવો · {price}",kn:"10-ಡೌನ್‌ಲೋಡ್ ಪ್ಯಾಕ್ ಪಡೆಯಿರಿ · {price}",ml:"10-ഡൗൺലോഡ് പായ്ക്ക് നേടുക · {price}",pa:"10-ਡਾਊਨਲੋਡ ਪੈਕ ਲਓ · {price}"}
+ pack:{en:"Get unlimited downloads · {price}",hi:"असीमित डाउनलोड लें · {price}",sa:"असीमितानि अवतरणानि गृह्णातु · {price}",mr:"अमर्याद डाउनलोड मिळवा · {price}",bn:"সীমাহীন ডাউনলোড নিন · {price}",ta:"வரம்பற்ற பதிவிறக்கங்களைப் பெறவும் · {price}",te:"అపరిమిత డౌన్‌లోడ్‌లు పొందండి · {price}",gu:"અમર્યાદિત ડાઉનલોડ મેળવો · {price}",kn:"ಅಪರಿಮಿತ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ · {price}",ml:"പരിധിയില്ലാത്ത ഡൗൺലോഡുകൾ നേടുക · {price}",pa:"ਅਸੀਮਤ ਡਾਊਨਲੋਡ ਲਓ · {price}"},
 };
 function dlT(k,code){
  code=code||lang;
@@ -555,14 +555,16 @@ function setDlLang(code){
  }
 }
 function dlFormatChooserHTML(){
- return '<h4 class="dlStep"><b>2</b>'+esc(dlT('chooseFormat'))+'</h4>'
+ /* Complete book first, always (Sachait 2026-12-17): one whole-book
+    PDF / Text at the top, part-wise below only for large books. */
+ return '<h4 class="dlStep"><b>2</b>'+esc(dlT('title'))+'</h4>'
   +'<div class="dlFmts">'
-  +'<button type="button" class="dlFmt pdf" onclick="startBookDownload(\'pdf\',-1)"><b>⬇ '+esc(dlT('fmtPdf'))+'</b><span>'+esc(dlT('fmtPdfSub'))+'</span></button>'
-  +'<button type="button" class="dlFmt" onclick="startBookDownload(\'txt\',-1)"><b>⬇ '+esc(dlT('fmtTxt'))+'</b><span>'+esc(dlT('fmtTxtSub'))+'</span></button>'
+  +'<button type="button" class="dlFmt pdf" onclick="startBookDownload(\'pdf\',-1)"><b>⬇ '+esc(dlT('title'))+' — PDF</b><span>'+esc(dlT('fmtPdfSub'))+'</span></button>'
+  +'<button type="button" class="dlFmt" onclick="startBookDownload(\'txt\',-1)"><b>⬇ '+esc(dlT('title'))+' — Text</b><span>'+esc(dlT('fmtTxtSub'))+'</span></button>'
   +'</div>';
 }
 /* Download rule: first download free in this visit;
-   after that a pack of 10 downloads for ₹10 in India / $1 outside
+   after that unlimited downloads for just ₹10 in India / $1 outside
    India (coming service, seva notice, no payment taken). A part-wise large book
    counts once when all its parts are downloaded, so stopping midway
    never wastes the count. Reading always stays open. */
@@ -727,7 +729,7 @@ function openBookDownload(id){
  dlState={book:b,data:data,parts:parts,busy:false};
  var partHTML='';
  if(parts){
-  partHTML='<h4 class="dlStep"><b>2</b>'+esc(dlT('chooseFormat'))+'</h4><p class="qpNote">'+esc(dlT('parts'))+'</p><div class="dlParts">'
+  partHTML='<h4 class="dlStep"><b>3</b>'+esc(dlT('parts'))+'</h4><div class="dlParts">'
    +parts.map(function(p,i){
      var n=0;for(var k=p.from;k<p.to;k++)n+=data.sections[k].entries.length;
      return '<div class="dlPart"><span><b>'+esc(dlT('part'))+' '+(i+1)+'</b> · '
@@ -742,12 +744,13 @@ function openBookDownload(id){
   +'<span class="tag" style="color:var(--saffron)">'+esc(b.cat)+'</span>'
   +'<h3 class="qpTitle">'+esc(dlT('title'))+'</h3>'
   +'<p class="qpBook">'+esc(window.dgScript&&lang!=='en'&&lang!=='hi'&&lang!=='mr'&&lang!=='sa'?dgScript(b.dev,lang):L(b.t))+' · <span class="dev">'+esc(b.dev)+'</span></p>'
+  +'<p class="qpNote dgDlNoteBig" role="note" style="font-size:1.08rem;font-weight:700;border:1px solid #c5a15a88;border-radius:8px;padding:12px 16px;background:#c5a15a14">'+esc(dlT('freeRule'))+'</p>'
   +'<p class="qpNote">'+esc(dlT(data.complete?'completeSub':'guidedSub'))+'</p>'
-  +'<p class="qpNote"><b id="dlLimitLine">'+esc(dlLimitText(b))+'</b> · '+esc(dlT('freeRule'))+'</p>'
+  +'<p class="qpNote"><b id="dlLimitLine">'+esc(dlLimitText(b))+'</b></p>'
   +'<p class="qpNote" id="dlExhaustedMsg"'+(dlRemaining(b.id)>0?' hidden':'')+'>'+esc(dlT('exhausted'))+'</p>'
   +'<div class="btnRow" id="dlUnlockRow" style="justify-content:flex-start;margin-top:10px"'+(dlRemaining(b.id)>0?' hidden':'')+'>'+dlUnlockBtnHTML()+'</div>'
   +dlLangChooserHTML()
-  +(parts?'':dlFormatChooserHTML())
+   +dlFormatChooserHTML()
   +'<div class="dlProg" id="dlProg" hidden><div class="progress"><i id="dlProgBar" style="width:0%"></i></div>'
   +'<p id="dlProgText" role="status"></p></div>'
   +partHTML+'</div>';
@@ -786,10 +789,10 @@ function dgLoadScript(src){
 function dgLoadPdfEngine(){
  if(window.dgBuildBookPdf)return Promise.resolve();
  if(dgPdfEnginePromise)return dgPdfEnginePromise;
- dgPdfEnginePromise=dgLoadScript("/assets/js/bf84cee99a1e69dcb08d.js")
-  .then(function(){return dgLoadScript("/assets/js/d8df561b9fba98e24f2e.js")})
-  .then(function(){return dgLoadScript("/assets/js/0f9a5cad07941f082658.js")})
-  .then(function(){return dgLoadScript("/assets/js/549f92aa56aeaf788209.js")})
+ dgPdfEnginePromise=dgLoadScript("/assets/js/bf84cee99a1e69dcb08d.js?v=20261217z55")
+  .then(function(){return dgLoadScript("/assets/js/d8df561b9fba98e24f2e.js?v=20261217z55")})
+  .then(function(){return dgLoadScript("/assets/js/0f9a5cad07941f082658.js?v=20261217z55")})
+  .then(function(){return dgLoadScript("/assets/js/549f92aa56aeaf788209.js?v=20261217z55")})
   .then(function(){
    if(!window.dgBuildBookPdf)throw new Error("PDF engine unavailable");
   })
@@ -869,9 +872,18 @@ function startBookDownload(format,partIdx){
   state.busy=false;
   if(dlState===state&&progress){
    progress.hidden=false;
-   if(ptxt)ptxt.textContent=dlT("error");
+   if(ptxt)ptxt.innerHTML=esc(dlT("error"))+' <button type="button" class="tab" onclick="startBookDownload(\''+format+'\','+partIdx+')">'+esc(lang==='hi'?'पुनः प्रयास करें':'Try again')+'</button>';
   }
  }
+ /* never stuck: if progress has not moved for 60s, stop honestly
+    with error + retry; nothing is counted (counting is on success) */
+ var lastMove=Date.now(),lastPct=-1;
+ var stallTimer=setInterval(function(){
+  if(dlState!==state||!state.busy){clearInterval(stallTimer);return}
+  var pct=bar?parseFloat(bar.style.width)||0:0;
+  if(pct!==lastPct){lastPct=pct;lastMove=Date.now();return}
+  if(Date.now()-lastMove>60000){clearInterval(stallTimer);state.cancelled=true;fail()}
+ },5000);
  setProgress(2);
  var prepare=(typeof window.dgPrepareDownload==="function")
   ?window.dgPrepareDownload(b,data,from,to,function(p){setProgress(2+p*0.18)},code)
@@ -887,7 +899,7 @@ function startBookDownload(format,partIdx){
    setProgress(70);
    var text=dgBookText(b,local,partLabel);
    if(state.cancelled||dlState!==state){state.busy=false;return null}
-   dgTriggerDownload(new Blob([text],{type:"text/plain;charset=utf-8"}),filename);
+   dgTriggerDownload(new Blob([text],{type:"text/plain;charset=utf-8"}),filename);setProgress(100);
    dlRecordDownload(b,partIdx,format,parts?parts.length:0);
    state.busy=false;
    if(ptxt)ptxt.textContent=dlT("done")+(partLabel?" · "+partLabel:"")+" · "+dlLimitText(b);
@@ -910,14 +922,15 @@ function startBookDownload(format,partIdx){
     isCancelled:function(){return state.cancelled||dlState!==state}
    }).then(function(result){
     if(state.cancelled||dlState!==state){state.busy=false;return}
-    dgTriggerDownload(result.blob,filename);
+    dgTriggerDownload(result.blob,filename);setProgress(100);
     dlRecordDownload(b,partIdx,format,parts?parts.length:0);
     state.busy=false;
     if(ptxt)ptxt.textContent=dlT("done")+(partLabel?" · "+partLabel:"")+" · "+result.pageCount+" pp. · "+dlLimitText(b);
    });
   });
- }).catch(function(){
+ }).catch(function(err){
   if(state.cancelled){state.busy=false;return}
+  try{console.error("Book download failed:",err)}catch(e){}
   fail();
  });
 }

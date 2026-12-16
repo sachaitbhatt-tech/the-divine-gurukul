@@ -716,7 +716,7 @@ function showPill(kind,done,total){
  }else if(kind==="error"){
   html="<span>"+dgLabel("paused")+'</span><button type="button" id="dgRetry">'+dgLabel("retry")+"</button>";
  }else if(kind==="partial"){
-  html="<span>"+dgLabel("partialNote",code)+"</span>";
+  html="<span>"+dgLabel("partialNote",lang)+"</span>";
   pillTimer=setTimeout(function(){showPill("hide")},7000);
  }
  pill.dataset.kind=kind;pill.dataset.code=lang;
@@ -913,8 +913,8 @@ window.dgPrepareDownload=function(b,data,from,to,onProgress,codeOverride){
   if(!text)return;
   jobs.push({text:text,from:fromLang||"en"});setters.push(set);
  }
- job(b.about.en,function(v,failed){dg.about=failed&&v===b.about.en?v+" — "+dgLabel("partialNote",code):v});
-  if(dg.sourceNote)job(dg.sourceNote,function(v,failed){dg.sourceNote=failed&&v===dg.sourceNote?v+" — "+dgLabel("partialNote",code):v});
+ job(b.about.en,function(v,failed){dg.about=failed&&v===b.about.en?v+" — "+dgLabel("partialNote",lang):v});
+  if(dg.sourceNote)job(dg.sourceNote,function(v,failed){dg.sourceNote=failed&&v===dg.sourceNote?v+" — "+dgLabel("partialNote",lang):v});
   if(dg.author)job(dg.author,function(v){dg.author=v});
  job(b.cat,function(v){dg.cat=v});
  job(data.complete?"Complete text — every section available here.":"Guided selection — the full original text is still being added.",

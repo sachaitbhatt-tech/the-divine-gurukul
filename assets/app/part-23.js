@@ -1169,8 +1169,10 @@ function dgRefillRun(run){
 function dgEnqueueChunk(run,pos){
  var entry=run.plan[pos];
  var u=new SpeechSynthesisUtterance(entry.text);
- u.lang=run.lang;u.voice=run.voice;
- u.rate=run.rate;u.pitch=1;u.volume=1; /* pitch never shifted */
+ /* per-segment voice/lang/rate (reader: shloka voice, then meaning
+    voice — Sachait 2026-12-17); lecture chunks fall back to run's */
+ u.lang=entry.lang||run.lang;u.voice=entry.voice||run.voice;
+ u.rate=entry.rate||run.rate;u.pitch=1;u.volume=1; /* pitch never shifted */
  run.queued[pos]=u; /* keep the reference: GC'd utterances lose events */
  DG.utterances.push(u);
  u.onstart=function(){
@@ -1653,6 +1655,74 @@ window.dgSpeakText=function(text,code,opts){
   plan:chunks.map(function(c){return {idx:-1,text:c,firstOfScene:false}}),
   voice:pick.voice,lang:dgBcpFor(code),
   rate:opts.rate||dgSpeechRate(false),renderedIdx:-1,scenes:1,
+  onDone:function(){
+   if(DG.speakId===id){
+    var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;
+    if(cb)cb("stopped");
+   }
+  },
+  onNeverStarted:function(){
+   if(DG.speakId===id){
+    var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;
+    if(cb)cb("novoice");
+   }
+  }
+ });
+ DG.speakId=id;DG.speakOnState=opts.onState||null;
+ if(opts.onState)opts.onState("playing");
+ return true;
+};
+
+/* ---------- segmented spoken items: shloka, then meaning ----------
+   Sachait 2026-12-17: on a reader page, Voice speaks ONLY the shloka
+   and then the meaning — and each part in the voice that speaks it
+   best. Segments: [{text,code,rate}] spoken in order, each chunked
+   and voiced for its own language: shloka code "sa" picks the best
+   Sanskrit voice, honestly falling back to the best Hindi voice when
+   the device has no Sanskrit voice (dgVoicesFor); meaning picks the
+   best Hindi/English voice for its language. Women's voice default
+   per language, men's only when chosen, pitch never shifted. A
+   segment with no device voice is skipped, never read in a wrong
+   language; if nothing can speak, onState("novoice"). Same toggle
+   and page-end stop as dgSpeakText. */
+window.dgSpeakSegments=function(segments,opts){
+ opts=opts||{};
+ var id=opts.id||"speak";
+ if(!window.speechSynthesis){
+  if(opts.onState)opts.onState("novoice");
+  return false;
+ }
+ if(DG.speakId===id&&DG.run&&DG.run.kind==="speak"){
+  DG.seq++;dgCancelSpeech(); /* toggle: same item again = stop */
+  return false;
+ }
+ var plan=[],firstPick=null;
+ (segments||[]).forEach(function(seg){
+  if(!seg||!seg.text)return;
+  var pref=dgPref(seg.code);
+  var pick=dgPickVoice(seg.code,pref.gender,pref.voiceName);
+  if(!pick.voice)return; /* no voice for this part: skip honestly */
+  if(!firstPick)firstPick=pick;
+  dgSpeechChunks(seg.text,seg.code).forEach(function(c){
+   plan.push({idx:-1,text:c,firstOfScene:false,seg:seg.code,
+    voice:pick.voice,
+    /* fallback voice (Hindi for Sanskrit) speaks in its own lang */
+    lang:pick.fallback?(pick.voice.lang||dgBcpFor(seg.code)):dgBcpFor(seg.code),
+    rate:seg.rate||dgSpeechRate(false)});
+  });
+ });
+ if(!plan.length){
+  if(opts.onState)opts.onState("novoice");
+  return false;
+ }
+ if(lecVid.playing&&DG.mode==="voice")dgPauseLecture();
+ if(typeof readSpeak!=="undefined"&&readSpeak.on){
+  readSpeak.on=false;readSpeak.paused=false;readListenBtn();
+ }
+ dgStartRun({
+  kind:"speak",plan:plan,
+  voice:firstPick.voice,lang:plan[0].lang,rate:plan[0].rate,
+  renderedIdx:-1,scenes:1,
   onDone:function(){
    if(DG.speakId===id){
     var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;

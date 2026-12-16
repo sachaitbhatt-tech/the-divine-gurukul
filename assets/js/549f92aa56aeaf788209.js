@@ -9,15 +9,15 @@ var PAGE_W=595.28,PAGE_H=841.89,MARGIN=64,CONTENT_W=PAGE_W-MARGIN*2;
 var TOP_Y=756,BOTTOM_Y=74;
 var FOREST=null,GOLD=null,SAFFRON=null,IVORY=null,INK=null,MUTED=null,PALE=null,WHITE=null;
 var FONT_FILES={
- latin:{regular:"assets/fonts/noto-serif-regular.ttf",bold:"assets/fonts/noto-serif-bold.ttf",italic:"assets/fonts/noto-serif-italic.ttf"},
- dev:{regular:"assets/fonts/noto-serif-devanagari-regular.ttf",bold:"assets/fonts/noto-serif-devanagari-bold.ttf"},
- bn:{regular:"assets/fonts/noto-serif-bengali-regular.ttf",bold:"assets/fonts/noto-serif-bengali-bold.ttf"},
- ta:{regular:"assets/fonts/noto-serif-tamil-regular.ttf",bold:"assets/fonts/noto-serif-tamil-bold.ttf"},
- te:{regular:"assets/fonts/noto-serif-telugu-regular.ttf",bold:"assets/fonts/noto-serif-telugu-bold.ttf"},
- gu:{regular:"assets/fonts/noto-serif-gujarati-regular.ttf",bold:"assets/fonts/noto-serif-gujarati-bold.ttf"},
- kn:{regular:"assets/fonts/noto-serif-kannada-regular.ttf",bold:"assets/fonts/noto-serif-kannada-bold.ttf"},
- ml:{regular:"assets/fonts/noto-serif-malayalam-regular.ttf",bold:"assets/fonts/noto-serif-malayalam-bold.ttf"},
- pa:{regular:"assets/fonts/noto-serif-gurmukhi-regular.ttf",bold:"assets/fonts/noto-serif-gurmukhi-bold.ttf"}
+ latin:{regular:"/assets/fonts/noto-serif-regular.ttf",bold:"/assets/fonts/noto-serif-bold.ttf",italic:"/assets/fonts/noto-serif-italic.ttf"},
+ dev:{regular:"/assets/fonts/noto-serif-devanagari-regular.ttf",bold:"/assets/fonts/noto-serif-devanagari-bold.ttf"},
+ bn:{regular:"/assets/fonts/noto-serif-bengali-regular.ttf",bold:"/assets/fonts/noto-serif-bengali-bold.ttf"},
+ ta:{regular:"/assets/fonts/noto-serif-tamil-regular.ttf",bold:"/assets/fonts/noto-serif-tamil-bold.ttf"},
+ te:{regular:"/assets/fonts/noto-serif-telugu-regular.ttf",bold:"/assets/fonts/noto-serif-telugu-bold.ttf"},
+ gu:{regular:"/assets/fonts/noto-serif-gujarati-regular.ttf",bold:"/assets/fonts/noto-serif-gujarati-bold.ttf"},
+ kn:{regular:"/assets/fonts/noto-serif-kannada-regular.ttf",bold:"/assets/fonts/noto-serif-kannada-bold.ttf"},
+ ml:{regular:"/assets/fonts/noto-serif-malayalam-regular.ttf",bold:"/assets/fonts/noto-serif-malayalam-bold.ttf"},
+ pa:{regular:"/assets/fonts/noto-serif-gurmukhi-regular.ttf",bold:"/assets/fonts/noto-serif-gurmukhi-bold.ttf"}
 };
 var CODE_SCRIPT={en:"latin",hi:"dev",sa:"dev",mr:"dev",bn:"bn",ta:"ta",te:"te",gu:"gu",kn:"kn",ml:"ml",pa:"pa"};
 var fontBytesCache={};
@@ -41,7 +41,8 @@ function scriptOfChar(ch){
  if(cp>=0x0c80&&cp<=0x0cff)return "kn";
  if(cp>=0x0d00&&cp<=0x0d7f)return "ml";
  if((cp>=0x0041&&cp<=0x024f)||(cp>=0x1e00&&cp<=0x1eff))return "latin";
- if(cp===0x0950)return "dev";
+ if(cp===0x0950||cp===0x0964||cp===0x0965)return "dev";
+ if(cp>=0x2000&&cp<=0x206f)return "latin"; /* dashes/quotes: latin font always has them */
  if(cp===0x20b9)return "latin";
  if(cp===0x00b7||cp===0x2022)return "latin";
  return "common";
@@ -134,7 +135,10 @@ window.dgBuildBookPdf=async function(opts){
   var key=style+"|"+size+"|"+(baseScript||"")+"|"+text;
   if(widthCache[key]!=null)return widthCache[key];
   var runs=runsFor(text,style,baseScript),w=0;
-  for(var i=0;i<runs.length;i++)w+=runs[i].font.widthOfTextAtSize(runs[i].text,size);
+  for(var i=0;i<runs.length;i++){
+   try{w+=runs[i].font.widthOfTextAtSize(runs[i].text,size)}
+   catch(e){w+=estimateWidth(runs[i].text,size,style,runs[i].script)}
+  }
   if(Object.keys(widthCache).length>12000)widthCache={};
   widthCache[key]=w;
   return w;
@@ -165,8 +169,17 @@ window.dgBuildBookPdf=async function(opts){
   var runs=runsFor(text,style||"regular",baseScript),cx=x;
   for(var i=0;i<runs.length;i++){
    if(runs[i].text){
-    page.drawText(runs[i].text,{x:cx,y:y,size:size,font:runs[i].font,color:color||INK});
-    if(i<runs.length-1)cx+=runs[i].font.widthOfTextAtSize(runs[i].text,size);
+    try{
+     page.drawText(runs[i].text,{x:cx,y:y,size:size,font:runs[i].font,color:color||INK});
+    }catch(e){
+     /* glyph missing in this script font: retry without it, never crash the book */
+     var safe=runs[i].text.replace(/[^\u0020-\u007e\u0900-\u097f\u0980-\u09ff\u0a00-\u0a7f\u0a80-\u0aff\u0b80-\u0bff\u0c00-\u0c7f\u0c80-\u0cff\u0d00-\u0d7f\u00a0-\u024f\u1e00-\u1eff]/g," ");
+     try{page.drawText(safe,{x:cx,y:y,size:size,font:runs[i].font,color:color||INK})}catch(e2){}
+    }
+    if(i<runs.length-1){
+     try{cx+=runs[i].font.widthOfTextAtSize(runs[i].text,size)}
+     catch(e){cx+=estimateWidth(runs[i].text,size,style,runs[i].script)}
+    }
    }
   }
   return cx;
