@@ -1601,9 +1601,9 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <script src="assets/chunk-02.js?v=20261217z59"></script>
 <script src="assets/chunk-03.js?v=20261215f"></script>
 
-<script src="assets/chunk-04.js?v=20261217z57"></script>
+<script src="assets/chunk-04.js?v=20261217z64"></script>
 <script defer src="/assets/app/part-03.js?v=20261215n"></script>
-<script src="assets/chunk-05.js?v=20261217z57"></script>
+<script src="assets/chunk-05.js?v=20261217z65"></script>
 <script src="assets/chunk-06.js?v=20261215f"></script>
 <script src="assets/chunk-07.js?v=20261215f"></script>
 <script>
@@ -2217,7 +2217,7 @@ footer .dgFooterContact a{color:#f3d58b;font-weight:600;text-decoration:none;pad
 .lecVidCaps .capSub{color:#ffe9b8;font-size:.92em}
 @media(max-width:560px){.dgVoiceBar label{flex:1 1 140px}.dgTrList{max-height:200px}}
 </style>
-<script defer src="/assets/app/part-23.js?v=20261217z57"></script>
+<script defer src="/assets/app/part-23.js?v=20261217z64"></script>
 
 
 <style>
@@ -2377,8 +2377,8 @@ html[data-read-theme="night"] .bookPage h3{color:#f3d58b}
   </div>
 </div>
 <script defer src="/assets/app/part-24.js?v=20261215f"></script>
-<script defer src="/assets/app/part-25.js?v=20261215f"></script>
-<script defer src="/assets/app/part-26.js?v=20261217z61"></script>
+<script defer src="/assets/app/part-25.js?v=20261217z63"></script>
+<script defer src="/assets/app/part-26.js?v=20261217z63"></script>
 <style>
 /* ===== Part 81: PW-style home, Settings, Login, partners ===== */
 :root{--readLineHeight:1.8}
@@ -2746,4 +2746,67 @@ img{max-width:100%}
 .st-cat{border-radius:var(--dg-r);border:1px solid var(--line);background:var(--card)}
 header button,header select,header input,header .lang select{color:var(--ink)!important}
 header .dgAuthBtn{color:var(--green2)!important}
+</style><style id="dg-lecture-z63">/* ===== Lecture videos z63 (Sachait 2026-12-17: lecture videos sudharo) ===== */
+.lecVidPlayer{border:1px solid #C5A15A55;border-radius:16px}
+.lecVidStage{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lecVidImg.dgLecFadeIn{animation:dgLecFade .6s ease both}
+@keyframes dgLecFade{from{opacity:0}to{opacity:1}}
+.dgLecLoading{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;background:#07170fb8;color:#F5EEDC;font-weight:600}
+.dgLecSpin{width:22px;height:22px;border-radius:50%;border:3px solid #C5A15A55;border-top-color:#C5A15A;animation:dgLecSpin .8s linear infinite}
+@keyframes dgLecSpin{to{transform:rotate(360deg)}}
+.dgLecRipple{position:absolute;top:42%;z-index:6;background:#000000a8;color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;pointer-events:none;animation:dgLecFade .25s ease both}
+.dgRipL{left:12%}.dgRipR{right:12%}
+.lecVidCaps p{font-weight:600;text-shadow:0 1px 2px #000}
+.lecVidCaps.dgCapS p{font-size:.9rem}
+.lecVidCaps.dgCapM p{font-size:clamp(1rem,2.8vw,1.18rem)}
+.lecVidCaps.dgCapL p{font-size:clamp(1.14rem,3.4vw,1.38rem)}
+.lecVidCaps .capSub{font-size:.92em;color:#FFE9B8}
+.lecVidControls{gap:8px}
+.lecVidControls button,.lecVidControls select{min-height:48px}
+.lecVidControls #lecVidPlay{min-height:52px;padding:0 22px;font-size:1.02rem;border-radius:999px}
+.lecVidControls .dgSkipBack,.lecVidControls .dgSkipFwd{min-width:64px;font-weight:800}
+.lecVidSeekWrap input{height:36px;cursor:pointer}
+.dgSeekBubble{position:absolute;bottom:38px;transform:translateX(-50%);background:#173D2C;color:#F5EEDC;border:1px solid #C5A15A88;border-radius:8px;padding:4px 10px;font-size:.82rem;font-weight:700;white-space:nowrap;z-index:4;pointer-events:none}
+.lecVidMark{width:13px;height:13px;top:11px}
+.lecVidChapters .chip{min-height:44px}
+.poster{flex-basis:196px;border-radius:12px}
+.poster .art{height:112px}
+.poster .meta{padding:11px 12px 13px}
+.poster p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.poster:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:560px){
+ .lecVidStage{aspect-ratio:16/11;min-height:300px}
+ .lecVidBig{font-size:1.45rem}
+ .lecVidOverlay{left:14px;right:14px;top:12px}
+ .lecVidCaps{left:10px;right:10px;bottom:10px}
+ .poster{flex-basis:164px}
+ .poster .art{height:96px}
+ .lecVidControls #lecVidPlay{flex:1 1 130px}
+}
+#lectures .secHead h2{color:#F4F0E5}
+#lectures .secHead p{color:#D8C5A3}
+#lectures .kicker{color:#C5A15A}
+.billboard h3{color:#FFFDF6;text-shadow:0 2px 16px #000d}
+.billboard .bbIn p{color:#F5EEDC;text-shadow:0 1px 10px #000c}
+.billboard .ghost{color:#F5EEDC;border-color:#C5A15A;background:#07170f66}
+@media(prefers-reduced-motion:reduce){.lecVidImg.dgLecFadeIn,.dgLecSpin{animation:none!important}}
+<style id="dg-lecture-z64">/* ===== Lecture z64 (ChatGPT salah): calm player, 2-line subtitle, thumbnail template ===== */
+.lecVidCaps{bottom:16px}
+.lecVidCaps p{background:#07170fd9;color:#F4F0E5;border:1px solid #C5A15A44;border-radius:10px;padding:7px 14px;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.lecVidCaps .capMain{-webkit-line-clamp:2}
+.lecVidCaps .capSub{-webkit-line-clamp:1;color:#E9E2CE}
+.lecVidCaps .dgSans{color:#E3C078}
+.dgLecSettings{margin-top:12px;border:1px solid #C5A15A44;border-radius:12px;padding:10px 14px;background:#FBF8F0}
+.dgLecSettings summary{cursor:pointer;font-weight:700;color:#173D2C;min-height:44px;display:flex;align-items:center}
+.dgLecSettings .lecVidVoice{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:16px}
+.poster .art{position:relative}
+.poster .art img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07170f55 0%,transparent 38%,transparent 52%,#07170fd9 100%)}
+.dgThumbBrand{position:absolute;top:8px;left:10px;z-index:2;color:#E3C078;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-shadow:0 1px 6px #000}
+.dgThumbTitle{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;color:#F4F0E5;font-family:Georgia,'Noto Serif',serif;font-size:1.02rem;font-weight:700;line-height:1.25;text-align:left;text-shadow:0 2px 10px #000}
+.poster .glyph{display:none}
+.poster .rank{display:none}
+.poster .lecVidBadge{display:none}
+
+@media(max-width:560px){.dgThumbTitle{font-size:.94rem}.lecVidCaps{bottom:12px}}
 </style></body></html>
