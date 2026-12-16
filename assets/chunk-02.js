@@ -1753,14 +1753,14 @@ function coverHTML(b,foot){
 }
 var DG2={
  en:{sort:'Sort',featured:'Shelf order',title:'Title A–Z',complete:'Complete texts first',category:'By category',recent:'Recently opened',
-  continueShelf:'Continue Reading',myBooks:'Your bookmarks',visitNote:'Saved on this device.',
+  continueShelf:'Continue Reading',myBooks:'Your bookmarks',finishedShelf:'Finished reading',visitNote:'Saved on this device.',
   open:'Open',continueBtn:'Continue',download:'Download',share:'Share',save:'Save',saved:'Saved',
   results:'granthas',result:'grantha',clear:'Clear search',opened:'Opened',read:'read',
   transcript:'Found in the transcript',continueWatching:'Paused in this visit',myListShelf:'Saved for this visit',
   resume:'Resume',completedWord:'Completed',shareLecture:'Copy lecture text',downloadTranscript:'Download transcript',
   lectureResults:'lectures',lectureResult:'lecture'},
  hi:{sort:'क्रम',featured:'शेल्फ़ क्रम',title:'शीर्षक अ–ज्ञ',complete:'संपूर्ण पाठ पहले',category:'श्रेणी अनुसार',recent:'हाल में खोली गई',
-  continueShelf:'पढ़ना जारी रखें',myBooks:'आपके बुकमार्क',visitNote:'इस डिवाइस पर सहेजा गया।',
+  continueShelf:'पढ़ना जारी रखें',myBooks:'आपके बुकमार्क',finishedShelf:'पूर्ण पठन',visitNote:'इस डिवाइस पर सहेजा गया।',
   open:'खोलें',continueBtn:'जारी रखें',download:'डाउनलोड',share:'साझा करें',save:'सहेजें',saved:'सहेजा गया',
   results:'ग्रन्थ',result:'ग्रन्थ',clear:'खोज साफ़ करें',opened:'खोला गया',read:'पढ़ा',
   transcript:'पाठ (ट्रांसक्रिप्ट) में मिला',continueWatching:'इस यात्रा में रुके व्याख्यान',myListShelf:'इस यात्रा के लिए सहेजा',
@@ -1806,6 +1806,16 @@ function bookShelfHTML(title,list,note){
  return '<div class="dg2ShelfHead"><h3>'+esc(title)+'</h3>'+(note?'<span class="dg2Count">'+esc(note)+'</span>':'')+'</div>'
   +'<div class="shelf">'+list.map(bookCardHTML).join('')+'</div>';
 }
+/* Finished = every chapter/section marked read on this device.
+   Like Kindle / Google Play Books, a finished grantha leaves the
+   Continue Reading shelf and rests on its own Finished shelf;
+   nothing is deleted and reopening it still works as before. */
+function bookIsFinished(b){
+ var n=bookChapters(b).length;if(!n)return false;
+ var read=readPages[b.id]||{};
+ for(var i=0;i<n;i++)if(!read[i])return false;
+ return true;
+}
 function setBookSort(v){bookSort=v;try{localStorage.setItem('dgBookSortV1',v)}catch(e){}renderBooks()}
 function clearBookSearch(){var i=$('#bookSearch');if(i)i.value='';bookFilter='All';renderBooks()}
 function renderBooks(){
@@ -1831,10 +1841,13 @@ function renderBooks(){
  var html='';
  var grouped=(bookFilter==='All'&&!q&&bookSort==='featured');
  if(grouped){
-  var cont=bookVisitOrder.slice().reverse().map(function(id){return BOOKS.filter(function(b){return b.id===id})[0]}).filter(Boolean).slice(0,6);
+  var cont=bookVisitOrder.slice().reverse().map(function(id){return BOOKS.filter(function(b){return b.id===id})[0]}).filter(function(b){return b&&!bookIsFinished(b)}).slice(0,6);
   html+=bookShelfHTML(dg2('continueShelf'),cont,dg2('visitNote'));
   var favs=BOOKS.filter(function(b){return typeof favBooks!=='undefined'&&favBooks[b.id]});
   html+=bookShelfHTML(dg2('myBooks'),favs,dg2('visitNote'));
+  var _finRank={};bookVisitOrder.forEach(function(id,i){_finRank[id]=i});
+  var finished=BOOKS.filter(bookIsFinished).sort(function(a,b){return ((_finRank[b.id]||-1)-(_finRank[a.id]||-1))}).slice(0,12);
+  html+=bookShelfHTML(dg2('finishedShelf'),finished,dg2('visitNote'));
   BOOK_CATS.slice(1).forEach(function(c){
    html+=bookShelfHTML(c,list.filter(function(b){return b.cat===c}),'');
   });

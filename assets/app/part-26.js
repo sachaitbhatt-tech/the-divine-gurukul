@@ -3975,3 +3975,114 @@
   setTimeout(inject, 600);
   window.dgHerbNoteDebug = { load: load, slugOf: slugOf, inject: inject };
 })();
+
+/* Aushadhi prev/next entry navigation (2026-12-17 hourly step).
+   Research: reference/encyclopedia browsing (wiki-pagination pattern) —
+   each entry ends with previous/next links naming the destination, so a
+   reader can walk the collection without returning to the index between
+   entries; edge entries keep a spacer instead of a dead link, and the
+   accessible name carries the full context ("Previous aushadhi: X").
+   Gurukul had search, filters, related, compare and a study note, but
+   moving to the neighbouring entry meant closing back to the list.
+   This guarded module adds a quiet Previous / Next aushadhi bar at the
+   foot of the herb detail, in shelf order, EN/HI, opening the neighbour
+   in place. No saved data is read or written; no medical claim. */
+(function () {
+  "use strict";
+  if (window.__dgHerbPrevNext) return;
+  window.__dgHerbPrevNext = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function nameOf(j) {
+    if (typeof HERBS === "undefined" || !HERBS[j]) return "";
+    return (hi() && HERBS[j].hi) ? HERBS[j].hi : (HERBS[j].n || "");
+  }
+  function style() {
+    if (document.getElementById("dgHerbPrevNextStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbPrevNextStyle";
+    st.textContent =
+      ".dgHerbPrevNext{display:flex;gap:10px;margin:18px 0 6px}" +
+      ".dgHerbPrevNext .dgPN{flex:1;min-height:52px;padding:10px 12px;" +
+      "border:1px solid var(--line,#ddd);border-radius:12px;" +
+      "background:var(--card,#fff);color:var(--ink,#222);cursor:pointer;" +
+      "font:inherit;text-align:left}" +
+      ".dgHerbPrevNext .dgPN.next{text-align:right}" +
+      ".dgHerbPrevNext .dgPN:hover{border-color:#C5A15A}" +
+      ".dgHerbPrevNext .dgPN:focus-visible{outline:3px solid #c5a15a55;" +
+      "outline-offset:2px}" +
+      ".dgHerbPrevNext .dgPN small{display:block;color:var(--muted,#666);" +
+      "font-size:.78rem;margin-bottom:2px}" +
+      ".dgHerbPrevNext .dgPN b{color:var(--green,#173D2C);font-size:.95rem}" +
+      ".dgHerbPrevNext .dgPNSpacer{flex:1}";
+    document.head.appendChild(st);
+  }
+  function go(j) {
+    if (typeof openHerb !== "function") return;
+    openHerb(j);
+    var sheet = document.getElementById("herbSheet");
+    if (sheet) sheet.scrollTop = 0;
+    var reader = document.getElementById("herbReader");
+    if (reader) reader.scrollTop = 0;
+  }
+  function build(i) {
+    style();
+    var nav = document.createElement("nav");
+    nav.className = "dgHerbPrevNext";
+    nav.setAttribute("data-dg-idx", String(i));
+    nav.setAttribute("data-dg-lang", hi() ? "hi" : "en");
+    nav.setAttribute("aria-label",
+      A("Previous and next aushadhi", "पिछली और अगली औषधि"));
+    function edge(j, isNext) {
+      if (j < 0 || typeof HERBS === "undefined" || j >= HERBS.length ||
+          !nameOf(j)) {
+        var sp = document.createElement("span");
+        sp.className = "dgPNSpacer";
+        sp.setAttribute("aria-hidden", "true");
+        return sp;
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dgPN" + (isNext ? " next" : " prev");
+      b.setAttribute("aria-label", isNext
+        ? A("Next aushadhi: ", "अगली औषधि: ") + nameOf(j)
+        : A("Previous aushadhi: ", "पिछली औषधि: ") + nameOf(j));
+      var small = document.createElement("small");
+      small.textContent = isNext
+        ? A("Next aushadhi →", "अगली औषधि →")
+        : A("← Previous aushadhi", "← पिछली औषधि");
+      var bold = document.createElement("b");
+      bold.textContent = nameOf(j);
+      b.appendChild(small);
+      b.appendChild(bold);
+      b.addEventListener("click", function () { go(j); });
+      return b;
+    }
+    nav.appendChild(edge(i - 1, false));
+    nav.appendChild(edge(i + 1, true));
+    return nav;
+  }
+  function inject() {
+    var btns = document.querySelectorAll('button[onclick^="copyHerb("]');
+    for (var k = 0; k < btns.length; k++) {
+      var row = btns[k].parentNode;
+      if (!row || !row.parentNode) continue;
+      var m = /copyHerb\((\d+)/.exec(btns[k].getAttribute("onclick") || "");
+      if (!m) continue;
+      var idx = parseInt(m[1], 10);
+      var host = row.parentNode;
+      var old = host.querySelector(".dgHerbPrevNext");
+      if (old && old.getAttribute("data-dg-idx") === String(idx) &&
+          old.getAttribute("data-dg-lang") === (hi() ? "hi" : "en")) {
+        if (old !== host.lastElementChild) host.appendChild(old);
+        continue;
+      }
+      var nav = build(idx);
+      if (old) old.replaceWith(nav);
+      host.appendChild(nav);
+    }
+  }
+  setInterval(inject, 700);
+  setTimeout(inject, 600);
+  window.dgHerbPrevNextDebug = { inject: inject, nameOf: nameOf, go: go };
+})();
