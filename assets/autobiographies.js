@@ -97,7 +97,31 @@ function renderDetail(id){
  });
  var st=document.getElementById("dgAutoStart");
  if(st)st.addEventListener("click",function(){openReader(b)});
- document.title=title(b)+" · "+A("Autobiographies","आत्मकथाएँ")+" · The Divine Gurukul";
+ /* SEO: unique title/meta/canonical/OG + Book & Breadcrumb schema */
+ var _t=title(b)+" — "+author(b)+" · "+A("Autobiographies","आत्मकथाएँ")+" · The Divine Gurukul";
+ var _d=(hi()?b.card_hi:b.card_en)||"";
+ var _u="https://thedivinegurukul.in/autobiographies/"+b.id;
+ document.title=_t;
+ function _set(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val)}
+ _set('meta[name="description"]',"content",_d);_set('link[rel="canonical"]',"href",_u);
+ _set('meta[property="og:url"]',"content",_u);_set('meta[property="og:type"]',"content","book");
+ _set('meta[property="og:title"]',"content",_t);_set('meta[property="og:description"]',"content",_d);
+ _set('meta[name="twitter:title"]',"content",_t);_set('meta[name="twitter:description"]',"content",_d);
+ [["en",_u+"?lang=en"],["hi",_u+"?lang=hi"],["x-default",_u]].forEach(function(h){
+  var el=document.querySelector('link[rel="alternate"][hreflang="'+h[0]+'"]');
+  if(el)el.href=h[1];});
+ var _old=document.getElementById("dgAutoLd");if(_old)_old.remove();
+ var _ld=document.createElement("script");_ld.type="application/ld+json";_ld.id="dgAutoLd";
+ _ld.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
+  {"@type":"Book","@id":_u+"#book","name":b.title_en,"alternateName":b.title_hi,
+   "author":{"@type":"Person","name":b.author_en},"description":_d,"url":_u,
+   "inLanguage":["en","hi"],"isPartOf":{"@id":"https://thedivinegurukul.in/#website"},
+   "publisher":{"@id":"https://thedivinegurukul.in/#organization"}},
+  {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://thedivinegurukul.in/"},
+   {"@type":"ListItem","position":2,"name":"Autobiographies","item":"https://thedivinegurukul.in/autobiographies"},
+   {"@type":"ListItem","position":3,"name":b.title_en,"item":_u}]}]});
+ document.head.appendChild(_ld);
 }
 /* ---------- page-by-page reader (PD titles) ---------- */
 var reader=null, pages=[], at=0, cur=null, speaking=false, meaningOn=true, scale=1;

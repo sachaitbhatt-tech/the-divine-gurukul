@@ -56,10 +56,10 @@ Object.keys(ROUTES).forEach(function(path){
 SEC2PATH["photo-credits"]="/photo-credits";
 var STATIC_POLICY={"/terms":1,"/refund":1,"/contact":1,"/shipping":1,"/privacy":1};
 var ROUTE_META={
- "/autobiographies":["Autobiographies","आत्मकथाएँ","Autobiographies — Gandhi, Yogananda, Nehru, Tagore, Bose and more, in their own words, free to read.","आत्मकथाएँ — गांधी, योगानंद, नेहरू, टैगोर, बोस और अन्य, उनके अपने शब्दों में, मुफ़्त पढ़ें।"],
- "/books":["Books","किताबें","Read the Vedas, Upanishads, Bhagavad Gita, Ramayana, Mahabharata, Puranas and more — free, with Sanskrit, Hindi and English meaning.","वेद, उपनिषद, भगवद्गीता, रामायण, महाभारत, पुराण और अधिक पढ़ें — निःशुल्क, संस्कृत, हिन्दी व अंग्रेज़ी अर्थ सहित।"],
- "/scriptures":["Scriptures","शास्त्र","The scriptures of Bharat — Vedas, Gita, Upanishads and Puranas, open to read with meaning.","भारत के शास्त्र — वेद, गीता, उपनिषद व पुराण, अर्थ सहित पढ़ने के लिए खुले।"],
- "/library":["Library","पुस्तकालय","The Divine Gurukul digital library — granthas gathered for reading and study.","दिव्य गुरुकुल का डिजिटल ग्रंथालय — पठन व अध्ययन हेतु संकलित ग्रन्थ।"],
+ "/autobiographies":["Autobiographies — Gandhi, Yogananda, Nehru in Their Own Words","आत्मकथाएँ — गांधी, योगानंद, नेहरू अपने शब्दों में","Autobiographies free to read — Gandhi Satya ke Prayog, Yogananda Autobiography of a Yogi, Nehru, Tagore, Bose, Ambedkar and Kalam, in their own words.","आत्मकथाएँ मुफ़्त पढ़ें — गांधी सत्य के प्रयोग, योगानंद, नेहरू, टैगोर, बोस, अंबेडकर व कलाम, उनके अपने शब्दों में।"],
+ "/books":["Grantha Library — Gita, Upanishad, Veda Hindi Arth Sahit","ग्रन्थालय — गीता, उपनिषद, वेद हिन्दी अर्थ सहित","Read Bhagavad Gita Hindi arth sahit, Upanishad Hindi, char Ved, Ramayana, Mahabharata saar, Sundarkand path and Puranas — free, Sanskrit with Hindi and English meaning.","भगवद्गीता हिन्दी अर्थ सहित, उपनिषद हिन्दी, चार वेद, रामायण, महाभारत सार, सुंदरकांड पाठ व पुराण पढ़ें — निःशुल्क, संस्कृत सहित हिन्दी-अंग्रेज़ी अर्थ।"],
+ "/scriptures":["Scriptures — Upanishad Hindi, Char Ved, Gita Arth Sahit","शास्त्र — उपनिषद हिन्दी, चार वेद, गीता अर्थ सहित","Upanishad Hindi arth sahit, char Ved (Rigveda, Yajurveda, Samaveda, Atharvaveda), Bhagavad Gita chapter-wise and Gayatri mantra arth — open to read free.","उपनिषद हिन्दी अर्थ सहित, चार वेद (ऋग्वेद, यजुर्वेद, सामवेद, अथर्ववेद), अध्यायवार भगवद्गीता व गायत्री मंत्र अर्थ — निःशुल्क पढ़ें।"],
+ "/library":["Library — Grantha, Gita, Upanishad, Purana Hindi Arth","पुस्तकालय — ग्रन्थ, गीता, उपनिषद, पुराण हिन्दी अर्थ","The Divine Gurukul digital library — search granthas by scripture, subject or theme and read free with Hindi and English meaning.","दिव्य गुरुकुल डिजिटल ग्रंथालय — शास्त्र, विषय या भाव से ग्रन्थ खोजें व हिन्दी-अंग्रेज़ी अर्थ सहित निःशुल्क पढ़ें।"],
  "/lectures":["Lectures","व्याख्यान","Guided lectures on scripture, yoga and Bharatiya knowledge — watch or read, episode by episode.","शास्त्र, योग व भारतीय ज्ञान पर निर्देशित व्याख्यान — देखें या पढ़ें, एक-एक एपिसोड।"],
  "/pathshala":["Pathshala","पाठशाला","Pathshala — batches, courses, live classes, study material and tests at The Divine Gurukul.","पाठशाला — दिव्य गुरुकुल में बैच, कोर्स, लाइव कक्षाएँ, अध्ययन सामग्री व परीक्षाएँ।"],
  "/pathshala/guru-gyaan":["Batches","बैच","Annual learning batches at The Divine Gurukul Pathshala.","दिव्य गुरुकुल पाठशाला के वार्षिक अध्ययन बैच।"],
@@ -68,10 +68,10 @@ var ROUTE_META={
  "/pathshala/material":["Study Material","अध्ययन सामग्री","Study material for Pathshala learners at The Divine Gurukul.","दिव्य गुरुकुल के पाठशाला विद्यार्थियों हेतु अध्ययन सामग्री।"],
  "/pathshala/tests":["Tests","परीक्षाएँ","Tests and quizzes to check your learning at The Divine Gurukul.","दिव्य गुरुकुल में अपने अध्ययन की जाँच हेतु परीक्षाएँ व प्रश्नोत्तरी।"],
  "/paths":["Learning Paths","अध्ययन मार्ग","Guided learning paths and quizzes — choose your path through Bharatiya knowledge.","निर्देशित अध्ययन मार्ग व प्रश्नोत्तरी — भारतीय ज्ञान में अपना मार्ग चुनें।"],
- "/ayurveda":["Ayurveda & Aushadhi","आयुर्वेद व औषधि","Ayurveda and Aushadhi — medicinal plants with photos, dosha and the classical texts.","आयुर्वेद व औषधि — तस्वीरों सहित औषधीय पौधे, दोष व शास्त्रीय ग्रन्थ।"],
- "/daily-wisdom":["Daily Wisdom","दैनिक ज्ञान","Daily wisdom — a shloka, its meaning and a small practice for every day.","दैनिक ज्ञान — प्रतिदिन एक श्लोक, उसका अर्थ व एक छोटा अभ्यास।"],
+ "/ayurveda":["Ayurveda & Aushadhi Pehchan — Classical Medicinal Plants","आयुर्वेद व औषधि पहचान — शास्त्रीय औषधीय पौधे","Aushadhi pehchan with photos — classical medicinal plants, Sanskrit-Hindi-English names, dosha and Charaka-Sushruta tradition. Educational only, not medical advice.","तस्वीरों सहित औषधि पहचान — शास्त्रीय औषधीय पौधे, संस्कृत-हिन्दी-अंग्रेज़ी नाम, दोष व चरक-सुश्रुत परंपरा। केवल शैक्षणिक जानकारी, चिकित्सा सलाह नहीं।"],
+ "/daily-wisdom":["Aaj Ka Shlok — Daily Wisdom with Meaning","आज का श्लोक — दैनिक ज्ञान अर्थ सहित","Aaj ka shlok with Hindi and English meaning — daily wisdom, a small practice and today\u2019s lecture at The Divine Gurukul.","आज का श्लोक हिन्दी-अंग्रेज़ी अर्थ सहित — दैनिक ज्ञान, एक छोटा अभ्यास व आज का व्याख्यान, दिव्य गुरुकुल में।"],
  "/yoga":["Yoga & Daily Life","योग व दैनिक जीवन","Yoga and daily life — asana, pranayama, meditation and the eight limbs.","योग व दैनिक जीवन — आसन, प्राणायाम, ध्यान व अष्टांग योग।"],
- "/kalas":["64 Kalas","64 कलाएँ","The 64 Kalas — the classical arts and skills of Bharat.","64 कलाएँ — भारत की शास्त्रीय कलाएँ व विद्याएँ।"],
+ "/kalas":["64 Kala Suchi — The Sixty-Four Arts of Bharat","64 कला सूची — भारत की चौंसठ कलाएँ","64 kala suchi — each of the sixty-four classical arts explained: music, dance, painting, poetry, craft, games and nature knowledge.","64 कला सूची — चौंसठ शास्त्रीय कलाओं में प्रत्येक का परिचय: संगीत, नृत्य, चित्रकला, काव्य, शिल्प, खेल व प्रकृति-ज्ञान।"],
  "/gurukul":["Gurukul Life","गुरुकुल जीवन","Gurukul life — the daily rhythm of learning, practice and seva.","गुरुकुल जीवन — अध्ययन, साधना व सेवा की दैनिक लय।"],
  "/store":["Store","स्टोर","The Divine Gurukul Store — printed granth, plants, yoga and puja essentials from trusted partners.","दिव्य गुरुकुल स्टोर — विश्वस्त साझेदारों से मुद्रित ग्रन्थ, पौधे, योग व पूजा आवश्यक वस्तुएँ।"],
  "/about":["About","परिचय","About The Divine Gurukul — a living library of Bharatiya knowledge, free to read.","दिव्य गुरुकुल का परिचय — भारतीय ज्ञान का जीवंत ग्रंथालय, पढ़ने के लिए निःशुल्क।"],
@@ -207,6 +207,9 @@ function renderHome(){
  homeLayer.innerHTML='<button type="button" class="homeSearch" id="homeSearchBtn" aria-haspopup="dialog">'
   +'<span class="hsIco" aria-hidden="true">⌕</span><span><b>'+lb("searchBig")+'</b> '+lb("searchTry")+'</span><kbd>/</kbd></button>'
   +'<div id="homeQuickSlot"></div>'
+  +'<nav aria-label="'+(lang==="hi"?"सबसे अधिक पढ़ा जाने वाला":"Most read")+'" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px">'
+  +[["/books/gita",lang==="hi"?"गीता हिन्दी अर्थ सहित":"Gita Hindi arth sahit"],["/scriptures",lang==="hi"?"उपनिषद हिन्दी":"Upanishad Hindi"],["/books/sundarkand",lang==="hi"?"सुंदरकांड पाठ":"Sundarkand path"],["/books/mahabharata",lang==="hi"?"महाभारत सार":"Mahabharata saar"],["/kalas","64 "+(lang==="hi"?"कला सूची":"kala suchi")],["/ayurveda",lang==="hi"?"औषधि पहचान":"Aushadhi pehchan"],["/autobiographies",lang==="hi"?"आत्मकथाएँ":"Autobiographies"],["/daily-wisdom",lang==="hi"?"आज का श्लोक":"Aaj ka shlok"]].map(function(l){return '<a href="'+l[0]+'" style="border:1px solid #c5a15a88;border-radius:999px;padding:7px 14px;text-decoration:none;font-size:.9rem">'+l[1]+'</a>'}).join("")
+  +'</nav>'
   +'<div class="homeSecHead"><span class="kicker">01 · '+lb("explore")+'</span><h2>'+lb("explore")+'</h2><p>'+lb("exploreSub")+'</p></div>'
   +'<div class="catGrid">'+cards+'</div>'
   +'<div class="homeSecHead"><span class="kicker">02 · '+lb("today")+'</span></div>'
@@ -351,25 +354,82 @@ function setMetaTag(sel,attr,val){
  var el=document.querySelector(sel);
  if(el)el.setAttribute(attr,val);
 }
-function applyMeta(path,title,desc){
- var url=SITE+(path==="/"?"":path)+(path==="/"?"":"");
+function applyMeta(path,title,desc,type){
+ var url=SITE+(path==="/"?"":path);
  if(path==="/")url=SITE+"/";
  document.title=title;
+ document.documentElement.lang=(typeof lang!=="undefined"&&lang==="hi")?"hi":"en";
  setMetaTag('meta[name="description"]',"content",desc);
  setMetaTag('link[rel="canonical"]',"href",url);
  setMetaTag('meta[property="og:url"]',"content",url);
+ setMetaTag('meta[property="og:type"]',"content",type||"website");
  setMetaTag('meta[property="og:title"]',"content",title);
  setMetaTag('meta[property="og:description"]',"content",desc);
  setMetaTag('meta[name="twitter:title"]',"content",title);
  setMetaTag('meta[name="twitter:description"]',"content",desc);
+ /* Honest hreflang: same clean URL, language chosen by ?lang= (en/hi
+    are the two fully written meta languages; x-default = clean URL). */
+ [["en",url+"?lang=en"],["hi",url+"?lang=hi"],["x-default",url]].forEach(function(h){
+  var el=document.querySelector('link[rel="alternate"][hreflang="'+h[0]+'"]');
+  if(!el){el=document.createElement("link");el.rel="alternate";el.hreflang=h[0];document.head.appendChild(el)}
+  el.href=h[1];
+ });
 }
 function metaForPath(path){
  if(path==="/"||!ROUTE_META[path]){
-  applyMeta("/",HOME_TITLE,HOME_DESC);return;
+  var hiHome=(typeof lang!=="undefined"&&lang==="hi");
+  if(hiHome)applyMeta("/","दिव्य गुरुकुल — भगवद्गीता हिन्दी अर्थ सहित, उपनिषद, वेद, 64 कला","भगवद्गीता हिन्दी अर्थ सहित अध्यायवार, उपनिषद हिन्दी, सुंदरकांड पाठ अर्थ सहित, चार वेद, 64 कला सूची, औषधि पहचान व आज का श्लोक — दिव्य गुरुकुल में निःशुल्क पढ़ें।");
+  else applyMeta("/",HOME_TITLE,HOME_DESC);
+  syncFaqLd(path);return;
  }
  var m=ROUTE_META[path];
  var hi=(typeof lang!=="undefined"&&lang==="hi");
  applyMeta(path,(hi?m[1]:m[0])+" · The Divine Gurukul",hi?m[3]:m[2]);
+ syncFaqLd(path);
+}
+
+/* ===== Honest on-page FAQ (Gita/Upanishad on /scriptures, 64 Kala on
+   /kalas) + matching FAQPage schema only while that page is shown. ===== */
+var DG_FAQ={
+ "/scriptures":[
+  ["How can I read the Bhagavad Gita in Hindi, chapter by chapter?","गीता हिन्दी अर्थ सहित अध्यायवार कैसे पढ़ें?",
+   "Open the Bhagavad Gita here — all 18 chapters with Sanskrit, transliteration and Hindi-English meaning, verse by verse. Search any verse directly, for example Gita shlok 2.47 arth.",
+   "यहाँ भगवद्गीता खोलें — सभी 18 अध्याय, संस्कृत, लिप्यंतरण व हिन्दी-अंग्रेज़ी अर्थ सहित, श्लोक-दर-श्लोक। कोई भी श्लोक सीधे खोजें, जैसे गीता श्लोक 2.47 अर्थ।"],
+  ["Which Upanishads can I read in Hindi here?","यहाँ कौन से उपनिषद हिन्दी में पढ़ सकते हैं?",
+   "The principal Upanishads — Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya and Brihadaranyaka — with Sanskrit and Hindi-English meaning.",
+   "मुख्य उपनिषद — ईश, केन, कठ, प्रश्न, मुण्डक, माण्डूक्य, तैत्तिरीय, ऐतरेय, छान्दोग्य व बृहदारण्यक — संस्कृत व हिन्दी-अंग्रेज़ी अर्थ सहित।"],
+  ["What are the four Vedas (char Ved)?","चार वेद कौन से हैं?",
+   "Rigveda, Yajurveda, Samaveda and Atharvaveda. Each is open to read here; the Gayatri mantra (Rigveda 3.62.10) is given with its meaning in the Rigveda.",
+   "ऋग्वेद, यजुर्वेद, सामवेद व अथर्ववेद। चारों यहाँ पढ़ने के लिए खुले हैं; गायत्री मंत्र (ऋग्वेद 3.62.10) अर्थ सहित ऋग्वेद में दिया है।"]],
+ "/kalas":[
+  ["What are the 64 Kalas?","64 कलाएँ क्या हैं?",
+   "The sixty-four classical arts and skills of Bharat — from music, dance, painting and poetry to craft, games, cooking and nature knowledge. The full 64 kala suchi is listed above, each kala explained.",
+   "भारत की चौंसठ शास्त्रीय कलाएँ व विद्याएँ — संगीत, नृत्य, चित्रकला व काव्य से लेकर शिल्प, खेल, पाक-कला व प्रकृति-ज्ञान तक। पूरी 64 कला सूची ऊपर दी है, प्रत्येक कला के परिचय सहित।"],
+  ["Where are the 64 Kalas mentioned in classical texts?","64 कलाओं का उल्लेख किन शास्त्रीय ग्रन्थों में है?",
+   "Lists of the sixty-four kalas appear in texts such as the Kamasutra tradition and later classical literature, as part of a complete education of the whole person.",
+   "चौंसठ कलाओं की सूचियाँ कामसूत्र-परंपरा व बाद के शास्त्रीय साहित्य में मिलती हैं — सम्पूर्ण व्यक्तित्व की शिक्षा के अंग के रूप में।"]]
+};
+function renderFaq(){
+ var hi=(typeof lang!=="undefined"&&lang==="hi");
+ [["scriptures","/scriptures"],["kalas","/kalas"]].forEach(function(pair){
+  var sec=document.getElementById(pair[0]);if(!sec)return;
+  var box=sec.querySelector(".dgFaq");
+  if(!box){box=document.createElement("div");box.className="dgFaq";box.style.cssText="max-width:860px;margin:36px auto 8px;padding:0 18px;text-align:left";sec.appendChild(box)}
+  box.innerHTML='<h3 style="font-family:Cormorant Garamond,serif;font-size:1.6rem;margin:0 0 10px">'+(hi?"सामान्य प्रश्न":"Common questions")+'</h3>'
+   +DG_FAQ[pair[1]].map(function(f){
+     return '<details style="border-top:1px solid #c5a15a55;padding:10px 2px"><summary style="cursor:pointer;font-weight:600">'+esc(hi?f[1]:f[0])+'</summary><p style="margin:8px 0 2px;line-height:1.65">'+esc(hi?f[3]:f[2])+'</p></details>';
+    }).join("");
+ });
+}
+function syncFaqLd(path){
+ var old=document.getElementById("dgFaqLd");if(old)old.remove();
+ var faq=DG_FAQ[path];if(!faq)return;
+ var hi=(typeof lang!=="undefined"&&lang==="hi");
+ var ld=document.createElement("script");ld.type="application/ld+json";ld.id="dgFaqLd";
+ ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","inLanguage":hi?"hi":"en",
+  "mainEntity":faq.map(function(f){return {"@type":"Question","name":hi?f[1]:f[0],
+   "acceptedAnswer":{"@type":"Answer","text":hi?f[3]:f[2]}}})});
+ document.head.appendChild(ld);
 }
 function removeBookLd(){
  var el=document.getElementById("dgBookLd");
@@ -379,12 +439,38 @@ function bookByIdRoute(id){
  if(typeof BOOKS==="undefined")return null;
  return BOOKS.filter(function(b){return b.id===id})[0]||null;
 }
+
+/* Keyword-true book titles/descriptions for the winnable Hindi
+   long-tail searches; every other book gets the honest generic form. */
+var BOOK_SEO={
+ "gita":["Bhagavad Gita Hindi Arth Sahit — All 18 Chapters, Shlok by Shlok","भगवद्गीता हिन्दी अर्थ सहित — सभी 18 अध्याय, श्लोक-दर-श्लोक","Bhagavad Gita Hindi arth sahit, chapter-wise: Sanskrit shlok, transliteration and Hindi-English meaning for every verse — including Gita shlok 2.47 arth. Free to read.","भगवद्गीता हिन्दी अर्थ सहित अध्यायवार: प्रत्येक श्लोक का संस्कृत पाठ, लिप्यंतरण व हिन्दी-अंग्रेज़ी अर्थ — गीता श्लोक 2.47 अर्थ सहित। निःशुल्क पढ़ें।"],
+ "sundarkand":["Sundarkand Path Hindi Arth Sahit — Ramcharitmanas","सुंदरकांड पाठ हिन्दी अर्थ सहित — रामचरितमानस","Sundarkand path arth sahit — Hanuman ji\u2019s journey to Lanka from the Ramcharitmanas, with Hindi and English meaning. Free to read.","सुंदरकांड पाठ अर्थ सहित — रामचरितमानस से हनुमान जी की लंका-यात्रा, हिन्दी-अंग्रेज़ी अर्थ सहित। निःशुल्क पढ़ें।"],
+ "mahabharata":["Mahabharata Saar — 18 Parv Summary with Meaning","महाभारत सार — 18 पर्व का सार अर्थ सहित","Mahabharata saar, parv by parv — the story of the Kurus, the Gita\u2019s setting and Bhishma\u2019s teaching, with Hindi and English meaning.","महाभारत सार, पर्व-दर-पर्व — कुरु-वंश की कथा, गीता की पृष्ठभूमि व भीष्म-उपदेश, हिन्दी-अंग्रेज़ी अर्थ सहित।"],
+ "rigveda":["Rigveda Hindi Arth Sahit — Gayatri Mantra Arth","ऋग्वेद हिन्दी अर्थ सहित — गायत्री मंत्र अर्थ","Rigveda with Hindi-English meaning — including Gayatri mantra arth (3.62.10), Agni Sukta and Nasadiya Sukta. One of the char Ved, free to read.","ऋग्वेद हिन्दी-अंग्रेज़ी अर्थ सहित — गायत्री मंत्र अर्थ (3.62.10), अग्नि सूक्त व नासदीय सूक्त सहित। चार वेदों में प्रथम, निःशुल्क पढ़ें।"],
+ "yajurveda":["Yajurveda Hindi Arth Sahit — Char Ved","यजुर्वेद हिन्दी अर्थ सहित — चार वेद","Yajurveda with Hindi-English meaning — the Veda of yajna formulas, one of the char Ved. Free to read.","यजुर्वेद हिन्दी-अंग्रेज़ी अर्थ सहित — यज्ञ-मंत्रों का वेद, चार वेदों में से एक। निःशुल्क पढ़ें।"],
+ "samaveda":["Samaveda Hindi Arth Sahit — Char Ved","सामवेद हिन्दी अर्थ सहित — चार वेद","Samaveda with Hindi-English meaning — verses set to melody, root of Indian music, one of the char Ved. Free to read.","सामवेद हिन्दी-अंग्रेज़ी अर्थ सहित — गान में ढली ऋचाएँ, भारतीय संगीत की जड़, चार वेदों में से एक। निःशुल्क पढ़ें।"],
+ "atharvaveda":["Atharvaveda Hindi Arth Sahit — Char Ved","अथर्ववेद हिन्दी अर्थ सहित — चार वेद","Atharvaveda with Hindi-English meaning — healing, home, plants and wellbeing, one of the char Ved. Free to read.","अथर्ववेद हिन्दी-अंग्रेज़ी अर्थ सहित — उपचार, गृह, वनस्पति व कल्याण, चार वेदों में से एक। निःशुल्क पढ़ें।"],
+ "ramayana":["Ramayana Hindi Arth Sahit — Seven Kandas","रामायण हिन्दी अर्थ सहित — सात काण्ड","Ramayana with Hindi-English meaning — Shri Rama\u2019s journey through seven kandas, from Ayodhya to Lanka and back. Free to read.","रामायण हिन्दी-अंग्रेज़ी अर्थ सहित — सात काण्डों में श्रीराम की यात्रा, अयोध्या से लंका व वापसी। निःशुल्क पढ़ें।"],
+ "hanuman-chalisa":["Hanuman Chalisa Hindi Arth Sahit","हनुमान चालीसा हिन्दी अर्थ सहित","Hanuman Chalisa with Hindi and English meaning, chaupai by chaupai. Free to read.","हनुमान चालीसा हिन्दी-अंग्रेज़ी अर्थ सहित, चौपाई-दर-चौपाई। निःशुल्क पढ़ें।"]
+};
+function bookSeo(id,b,title){
+ var hi=(typeof lang!=="undefined"&&lang==="hi");
+ var o=BOOK_SEO[id];
+ if(o)return {title:(hi?o[1]:o[0])+" · The Divine Gurukul",desc:hi?o[3]:o[2]};
+ var en=(b.t&&b.t.en)||title, hn=(b.t&&b.t.hi)||title;
+ var isUp=id.indexOf("up-")===0;
+ var about=(b.about&&((hi&&b.about.hi)||b.about.en))||"";
+ if(isUp)return {title:(hi?hn+" हिन्दी अर्थ सहित — उपनिषद हिन्दी":en+" Hindi Arth Sahit — Upanishad in Hindi")+" · The Divine Gurukul",
+  desc:(hi?"उपनिषद हिन्दी अर्थ सहित: ":"Upanishad Hindi arth sahit: ")+about};
+ return {title:(hi?hn+" हिन्दी अर्थ सहित":en+" — Hindi Arth Sahit, with English Meaning")+" · The Divine Gurukul",desc:about};
+}
 function applyBookMeta(id){
  var b=bookByIdRoute(id);if(!b)return false;
  var title=(typeof L==="function"&&b.t)?L(b.t):((b.t&&b.t.en)||id);
- var desc=(b.about&&((typeof lang!=="undefined"&&lang==="hi"&&b.about.hi)||b.about.en))||"";
+ var seo=bookSeo(id,b,title),desc=seo.desc;
  if(desc.length>300)desc=desc.slice(0,297).replace(/\s+\S*$/,"")+"…";
- applyMeta("/books/"+id,title+" · The Divine Gurukul",desc);
+ syncFaqLd(null);
+ applyMeta("/books/"+id,seo.title,desc,"book");
  removeBookLd();
  var ld=document.createElement("script");
  ld.type="application/ld+json";ld.id="dgBookLd";
@@ -521,7 +607,7 @@ function applyHerbMeta(slug){
  var desc=(h.u&&((hi&&h.u.hi)||h.u.en))||"";
  desc=desc+(hi?" शैक्षणिक जानकारी मात्र — चिकित्सा सलाह नहीं।":" Educational information only — not medical advice.");
  if(desc.length>300)desc=desc.slice(0,297).replace(/\s+\S*$/,"")+"…";
- applyMeta("/ayurveda/"+slug,name+" · "+(hi?"आयुर्वेद व औषधि":"Ayurveda & Aushadhi")+" · The Divine Gurukul",desc);
+ syncFaqLd(null);applyMeta("/ayurveda/"+slug,(hi?name+" — औषधि पहचान":name+" — Aushadhi Pehchan")+" · "+(hi?"आयुर्वेद व औषधि":"Ayurveda & Aushadhi")+" · The Divine Gurukul",desc);
  removeHerbLd();
  var ld=document.createElement("script");
  ld.type="application/ld+json";ld.id="dgHerbLd";
@@ -684,7 +770,7 @@ function loadAuto(id){
  if(autoLoaded){if(window.dgAutoRoute)window.dgAutoRoute(id);return}
  if(autoLoading)return;autoLoading=true;
  var s=document.createElement("script");
- s.src="/assets/autobiographies.js?v=20261217z54";s.defer=true;
+ s.src="/assets/autobiographies.js?v=20261217z57";s.defer=true;
  s.onload=function(){autoLoaded=true;autoLoading=false;
   var m=(location.pathname||"").match(/^\/autobiographies\/([a-z0-9-]+)$/);
   if(window.dgAutoRoute)window.dgAutoRoute(m?m[1]:null);};
@@ -824,8 +910,15 @@ Element.prototype.scrollIntoView=function(opts){
 
 var skip=document.querySelector(".skipLink");if(skip)skip.setAttribute("href","#homeLayer");
 
-function renderAll(){renderHome();renderCrumbs();renderTopNav();renderMenu();renderBottomNav();markActive()}
+function renderAll(){renderHome();renderCrumbs();renderTopNav();renderMenu();renderBottomNav();markActive();renderFaq()}
 renderAll();
+/* ?lang=hi|en (hreflang target) and ?q= (SearchAction target) */
+try{
+ var _qp=new URLSearchParams(location.search),_ql=_qp.get("lang");
+ if((_ql==="hi"||_ql==="en")&&typeof lang!=="undefined"&&lang!==_ql&&typeof applyLang==="function")applyLang(_ql);
+ var _qq=_qp.get("q");
+ if(_qq){var _bs=document.getElementById("bookSearch");if(_bs){_bs.value=_qq;_bs.dispatchEvent(new Event("input",{bubbles:true}))}}
+}catch(e){}
 route(false);
 
 

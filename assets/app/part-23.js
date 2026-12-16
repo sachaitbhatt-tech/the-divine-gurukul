@@ -972,7 +972,7 @@ function dgRenderScene(idx){
  var showMain=(lecVid.ccEn||lecVid.ccHi);
  var showSub=(spokenCode==="hi")?lecVid.ccEn:lecVid.ccHi;
  if(main===sub)showSub=false;
- stage.innerHTML='<img class="lecVidImg" src="'+dgSceneImage(idx)+'" alt="">'
+ stage.innerHTML='<img class="lecVidImg" src="'+dgSceneImage(idx)+'" alt="'+esc(l?L(l.title):"Lecture")+'">'
   +'<div class="lecVidShade"></div><div class="lecVidMandala" aria-hidden="true"></div>'
   +'<div class="lecVidOverlay"><span class="lecVidKicker">'+esc(l?l.cat:"")+" · "+esc(lv(s.chapter))
   +" · "+(idx+1)+" / "+lecVid.scenes.length+'</span>'

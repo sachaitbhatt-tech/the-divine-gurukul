@@ -157,7 +157,7 @@ function stPhoto(p,cls){if(p.cat==='books')return stCoverTile(p);
 /* Compact card (Sachait, 2026-12-16): photo, name, price only.
    Whole card opens the detail; partner/safety/notes/buttons live there. */
 function stCardPhoto(p){
- if(p.img)return '<img loading="lazy" decoding="async" src="'+p.img+'" alt="">';
+ if(p.img)return '<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">';
  return '<span class="st-phTile"><span class="g" aria-hidden="true">'+esc(p.glyph)+'</span></span>'}
 function productCard(p){
  var name=lang==='hi'?p.hi:p.en;
@@ -368,7 +368,7 @@ document.addEventListener('DOMContentLoaded',function(){
    var q=ST.q.toLowerCase();
    var hits=PRODUCTS.filter(function(p){return dgSellable(p)&&(p.en+' '+p.hi).toLowerCase().indexOf(q)>=0}).slice(0,6);
    sug.innerHTML=hits.map(function(p){return '<button type="button" onclick="openProduct(\''+p.id+'\');document.getElementById(\'storeSuggest\').hidden=true">'
-    +(p.cat!=='books'&&p.img?'<img loading="lazy" decoding="async" src="'+p.img+'" alt="">':'<span style="width:40px;text-align:center">'+esc(p.glyph)+'</span>')
+    +(p.cat!=='books'&&p.img?'<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+esc(lang==='hi'?p.hi:p.en)+'">':'<span style="width:40px;text-align:center">'+esc(p.glyph)+'</span>')
     +'<span>'+esc(lang==='hi'?p.hi:p.en)+'<br><small>'+esc(lang==='hi'?p.en:p.hi)+' · '+fmtRs(p.price)+' · '+esc(dgPartnerName(p.partner))+'</small></span></button>'}).join('');
    sug.hidden=!hits.length;renderStore();});
   search.addEventListener('blur',function(){setTimeout(function(){sug.hidden=true},250)});}

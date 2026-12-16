@@ -108,7 +108,7 @@ function lecVidRenderScene(force){
   var imgs=[LECTURE_PHOTOS[l.id],'himalaya','manuscript','temple','lotus','river'];
   var key=imgs[idx%imgs.length];
   var img=SITE_PHOTOS[key]?SITE_PHOTOS[key].src:IMG[l.img];
-  stage.innerHTML='<img class="lecVidImg" src="'+img+'" alt="">'
+  stage.innerHTML='<img class="lecVidImg" src="'+img+'" alt="'+esc(L(l.title))+'">'
    +'<div class="lecVidShade"></div><div class="lecVidMandala" aria-hidden="true"></div>'
    +'<div class="lecVidOverlay" key="'+idx+'"><span class="lecVidKicker">'+esc(l.cat)+' · '+esc(lv(s.chapter))+' · '+(idx+1)+' / '+lecVid.scenes.length+'</span>'
    +'<div class="lecVidBig dev">'+esc(s.big)+'</div>'
