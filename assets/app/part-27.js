@@ -685,6 +685,7 @@
       : A("Login or Register", "लॉगिन या रजिस्टर करें"));
   }
   var authEl = null, authMode = "login", authReturn = "", authBusy = false;
+  var otpCtx = null, otpTimer = null; /* {email,type:signup|email|recovery} */
   var authReasonKey = "", authPending = null;
   /* Sachait, 2026-12-16: login is asked ONLY at these five actions.
      Reading is always free; opening a book never shows a wall. */
@@ -712,7 +713,7 @@
   var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.5M6 8.5A16.4 16.4 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.3 3.3-.7"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>';
   function authHead(subEn, subHi) {
-    return '<div class="dgAuthHead"><span class="dgAuthOm" aria-hidden="true">ॐ</span>'
+    return '<div class="dgAuthHead"><img class="dgAuthLogo" src="/icons/logo-96-v4.webp" alt="" aria-hidden="true" onerror="this.outerHTML=\'<span class=&quot;dgAuthOm&quot; aria-hidden=&quot;true&quot;>ॐ</span>\'">'
       + '<div><p class="dgAuthBrand">The Divine Gurukul</p>'
       + '<p class="dgAuthSub">' + escA(A(subEn, subHi)) + "</p></div></div>";
   }
@@ -747,6 +748,9 @@
     if (m.indexOf("failed to fetch") >= 0 || m.indexOf("network") >= 0)
       return A("No connection right now. Please check your internet and try again.",
                "अभी कनेक्शन नहीं है। कृपया इंटरनेट जाँचकर फिर प्रयास करें।");
+    if (m.indexOf("otp") >= 0 || m.indexOf("token has expired") >= 0 || code.indexOf("otp") >= 0)
+      return A("That OTP is wrong or has expired. Please check the latest code in your email, or tap Resend OTP.",
+               "यह OTP गलत है या समाप्त हो गया है। ईमेल का सबसे नया कोड देखें, या OTP फिर भेजें दबाएँ।");
     if (m.indexOf("signups not allowed") >= 0)
       return A("New registrations are paused right now. Please try again later.",
                "नए पंजीकरण अभी रुके हैं। कृपया बाद में प्रयास करें।");
@@ -785,7 +789,236 @@
     });
     return authEl;
   }
+
+  function injectAuthCss() {
+    if (document.getElementById("dgAuthOtpCss")) return;
+    var st = document.createElement("style"); st.id = "dgAuthOtpCss";
+    st.textContent = ".dgAuthLogo{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:1.5px solid #c5a15a;background:#173d2c}"
+      + ".dgOtpBoxes{display:flex;gap:8px;justify-content:space-between;margin:4px 0 16px}"
+      + ".dgOtpBoxes input{flex:1;min-width:0;height:58px;text-align:center;font:800 1.45rem Inter,system-ui,sans-serif;padding:0}"
+      + ".dgAuthBack{background:none;border:0;color:#9a6a1f;font-weight:700;cursor:pointer;padding:8px 4px;min-height:44px;font-size:.94rem}"
+      + ".dgAuthCenter{text-align:center}.dgAuthRow2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}"
+      + "@media(max-width:640px){.dgAuthLogo{width:46px;height:46px}.dgOtpBoxes{gap:6px}.dgOtpBoxes input{height:52px;font-size:1.25rem}}";
+    document.head.appendChild(st);
+  }
+  function finishLogin(data, welcomeEn, welcomeHi) {
+    saveAuth(data); closeAuth();
+    if (authReturn && (location.pathname + location.hash) !== authReturn && authReturn.charAt(0) === "/") {
+      history.replaceState(null, "", authReturn);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    }
+    var pending = authPending; authPending = null; authReasonKey = ""; otpCtx = null;
+    if (pending) setTimeout(pending, 80);
+    var nm = data.user && data.user.user_metadata && data.user.user_metadata.full_name;
+    toast(nm ? A("Welcome, " + nm + ".", "स्वागत है, " + nm + "।")
+             : A(welcomeEn || "Welcome to The Divine Gurukul.", welcomeHi || "द डिवाइन गुरुकुल में स्वागत है।"));
+  }
+  function sendOtp(email, type) {
+    if (type === "signup") return sbFetch("/auth/v1/resend", { method: "POST",
+      body: JSON.stringify({ type: "signup", email: email }) });
+    if (type === "recovery") return sbFetch("/auth/v1/recover?redirect_to="
+      + encodeURIComponent(location.origin + location.pathname),
+      { method: "POST", body: JSON.stringify({ email: email }) });
+    return sbFetch("/auth/v1/otp", { method: "POST",
+      body: JSON.stringify({ email: email, create_user: false }) });
+  }
+  function renderOtp() {
+    buildAuth(); injectAuthCss();
+    var em = otpCtx.email;
+    var title = otpCtx.type === "recovery" ? ["Reset your password", "पासवर्ड रीसेट करें"]
+      : otpCtx.type === "signup" ? ["Verify your email", "ईमेल सत्यापित करें"]
+      : ["Login with OTP", "OTP से लॉगिन"];
+    authEl.innerHTML = '<div class="dgAuthBox"><button type="button" class="dgAuthClose" aria-label="'
+      + escA(A("Close", "बंद करें")) + '">✕</button>'
+      + authHead(title[0], title[1])
+      + '<p class="dgAuthReason">' + escA(A(
+          "We sent a 6-digit OTP to " + em + ". Enter it below — it expires soon. Check spam if you do not see it.",
+          em + " पर 6 अंकों का OTP भेजा गया है। नीचे लिखें — यह शीघ्र समाप्त होता है। न दिखे तो स्पैम देखें।")) + "</p>"
+      + '<form id="dgOtpForm" novalidate><div class="dgOtpBoxes" id="dgOtpBoxes">'
+      + [0,1,2,3,4,5].map(function (i) {
+          return '<input type="text" inputmode="numeric" autocomplete="'
+            + (i === 0 ? "one-time-code" : "off") + '" maxlength="1" pattern="[0-9]" aria-label="OTP '
+            + (i + 1) + '">';
+        }).join("") + "</div>"
+      + '<p class="dgAuthMsg" id="dgAuthMsg" role="status" aria-live="polite" hidden></p>'
+      + '<button type="submit" class="dgAuthSubmit" id="dgOtpSubmit">'
+      + escA(A("Verify OTP", "OTP सत्यापित करें")) + "</button></form>"
+      + '<div class="dgAuthRow2"><button type="button" class="dgAuthBack" id="dgOtpBack">← '
+      + escA(A("Back", "वापस")) + '</button>'
+      + '<button type="button" class="dgAuthLink" id="dgOtpResend" disabled></button></div></div>';
+    authEl.querySelector(".dgAuthClose").addEventListener("click", closeAuth);
+    document.getElementById("dgOtpBack").addEventListener("click", function () {
+      clearInterval(otpTimer); authMode = "login"; renderAuth(em);
+    });
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#dgOtpBoxes input"));
+    boxes.forEach(function (b, i) {
+      b.addEventListener("input", function () {
+        b.value = b.value.replace(/\D/g, "").slice(-1);
+        if (b.value && i < 5) boxes[i + 1].focus();
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !b.value && i > 0) boxes[i - 1].focus();
+      });
+      b.addEventListener("paste", function (e) {
+        e.preventDefault();
+        var t = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\D/g, "").slice(0, 6);
+        t.split("").forEach(function (d, j) { if (boxes[j]) boxes[j].value = d; });
+        if (t.length) boxes[Math.min(t.length, 5)].focus();
+      });
+    });
+    setTimeout(function () { boxes[0].focus(); }, 60);
+    var resend = document.getElementById("dgOtpResend"), left = 45;
+    function tick() {
+      if (!document.body.contains(resend)) { clearInterval(otpTimer); return; }
+      if (left > 0) {
+        resend.disabled = true;
+        resend.textContent = A("Resend OTP in " + left + "s", left + " सेकंड में OTP फिर भेजें");
+        left--;
+      } else {
+        clearInterval(otpTimer); resend.disabled = false;
+        resend.textContent = A("Resend OTP", "OTP फिर भेजें");
+      }
+    }
+    clearInterval(otpTimer); tick(); otpTimer = setInterval(tick, 1000);
+    resend.addEventListener("click", function () {
+      if (authBusy) return; authBusy = true; resend.disabled = true;
+      setAuthMsg(A("Sending a new OTP…", "नया OTP भेजा जा रहा है…"), "info");
+      sendOtp(em, otpCtx.type).then(function () {
+        setAuthMsg(A("New OTP sent to " + em + ".", em + " पर नया OTP भेजा गया।"), "success");
+        left = 45; clearInterval(otpTimer); tick(); otpTimer = setInterval(tick, 1000);
+      }).catch(function (err) {
+        setAuthMsg(friendlyAuthError(err, true), "error"); resend.disabled = false;
+      }).then(function () { authBusy = false; });
+    });
+    document.getElementById("dgOtpForm").addEventListener("submit", function (e) {
+      e.preventDefault(); if (authBusy) return;
+      var code = boxes.map(function (b) { return b.value; }).join("");
+      if (code.length !== 6) {
+        setAuthMsg(A("Please enter the full 6-digit OTP.", "कृपया पूरा 6 अंकों का OTP लिखें।"), "error");
+        boxes[code.length].focus(); return;
+      }
+      var submit = document.getElementById("dgOtpSubmit"), label = submit.textContent;
+      authBusy = true; submit.disabled = true;
+      submit.innerHTML = '<span class="dgAuthSpin" aria-hidden="true"></span>'
+        + escA(A("Verifying…", "सत्यापित हो रहा है…"));
+      setAuthMsg("", "");
+      sbFetch("/auth/v1/verify", { method: "POST",
+        body: JSON.stringify({ type: otpCtx.type, email: em, token: code }) })
+      .then(function (data) {
+        authBusy = false; clearInterval(otpTimer);
+        if (otpCtx.type === "recovery") { saveAuth(data); renderNewPass(); return; }
+        finishLogin(data);
+      }).catch(function (err) {
+        authBusy = false; submit.disabled = false; submit.textContent = label;
+        setAuthMsg(friendlyAuthError(err, true), "error");
+        boxes.forEach(function (b) { b.value = ""; }); boxes[0].focus();
+      });
+    });
+  }
+  function renderForgot(keepEmail) {
+    buildAuth(); injectAuthCss();
+    authEl.innerHTML = '<div class="dgAuthBox"><button type="button" class="dgAuthClose" aria-label="'
+      + escA(A("Close", "बंद करें")) + '">✕</button>'
+      + authHead("Forgot password?", "पासवर्ड भूल गए?")
+      + '<p class="dgAuthReason">' + escA(A(
+          "Enter your email — we will send a 6-digit OTP. Enter the OTP, then set a new password.",
+          "अपना ईमेल लिखें — 6 अंकों का OTP भेजेंगे। OTP लिखकर नया पासवर्ड बनाएँ।")) + "</p>"
+      + '<form id="dgForgotForm" novalidate>'
+      + '<label class="dgAuthField"><span>' + escA(A("Email", "ईमेल")) + "</span>"
+      + '<input type="email" id="dgAuthEmail" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" value="'
+      + escA(keepEmail || "") + '"></label>'
+      + '<p class="dgAuthMsg" id="dgAuthMsg" role="status" aria-live="polite" hidden></p>'
+      + '<button type="submit" class="dgAuthSubmit" id="dgForgotSubmit">'
+      + escA(A("Send OTP", "OTP भेजें")) + "</button></form>"
+      + '<button type="button" class="dgAuthBack" id="dgForgotBack">← '
+      + escA(A("Back to login", "लॉगिन पर वापस")) + "</button></div>";
+    authEl.querySelector(".dgAuthClose").addEventListener("click", closeAuth);
+    document.getElementById("dgForgotBack").addEventListener("click", function () {
+      authMode = "login"; renderAuth(keepEmail || "");
+    });
+    document.getElementById("dgForgotForm").addEventListener("submit", function (e) {
+      e.preventDefault(); if (authBusy) return;
+      var em = document.getElementById("dgAuthEmail").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        setAuthMsg(A("Please enter a valid email address.", "कृपया सही ईमेल पता लिखें।"), "error"); return;
+      }
+      var submit = document.getElementById("dgForgotSubmit"), label = submit.textContent;
+      authBusy = true; submit.disabled = true;
+      submit.innerHTML = '<span class="dgAuthSpin" aria-hidden="true"></span>'
+        + escA(A("Sending OTP…", "OTP भेजा जा रहा है…"));
+      sendOtp(em, "recovery").then(function () {
+        authBusy = false; otpCtx = { email: em, type: "recovery" }; renderOtp();
+      }).catch(function (err) {
+        authBusy = false; submit.disabled = false; submit.textContent = label;
+        setAuthMsg(friendlyAuthError(err, true), "error");
+      });
+    });
+    setTimeout(function () { var em = document.getElementById("dgAuthEmail"); if (em && !em.value) em.focus(); }, 60);
+  }
+  function renderNewPass() {
+    buildAuth(); injectAuthCss();
+    authEl.innerHTML = '<div class="dgAuthBox"><button type="button" class="dgAuthClose" aria-label="'
+      + escA(A("Close", "बंद करें")) + '">✕</button>'
+      + authHead("Set a new password", "नया पासवर्ड बनाएँ")
+      + '<form id="dgNewPassForm" novalidate>'
+      + '<label class="dgAuthField"><span>' + escA(A("New password", "नया पासवर्ड")) + "</span>"
+      + '<span class="dgAuthPassWrap"><input type="password" id="dgAuthPass" required minlength="6" autocomplete="new-password" placeholder="'
+      + escA(A("At least 6 characters", "कम से कम 6 अक्षर")) + '">'
+      + '<button type="button" class="dgAuthEye" id="dgAuthEye" aria-label="'
+      + escA(A("Show password", "पासवर्ड दिखाएँ")) + '" aria-pressed="false">' + EYE + "</button></span></label>"
+      + '<div class="dgAuthStrength" id="dgAuthStrength" hidden><span class="dgAuthStrengthBar"><i></i></span><span id="dgAuthStrengthTxt"></span></div>'
+      + '<label class="dgAuthField"><span>' + escA(A("Confirm new password", "नया पासवर्ड फिर लिखें")) + "</span>"
+      + '<input type="password" id="dgAuthPass2" required minlength="6" autocomplete="new-password"></label>'
+      + '<p class="dgAuthMsg" id="dgAuthMsg" role="status" aria-live="polite" hidden></p>'
+      + '<button type="submit" class="dgAuthSubmit" id="dgNewPassSubmit">'
+      + escA(A("Save new password", "नया पासवर्ड सहेजें")) + "</button></form></div>";
+    authEl.querySelector(".dgAuthClose").addEventListener("click", closeAuth);
+    var passEl = document.getElementById("dgAuthPass"), eye = document.getElementById("dgAuthEye");
+    eye.addEventListener("click", function () {
+      var show = passEl.type === "password";
+      passEl.type = show ? "text" : "password";
+      eye.innerHTML = show ? EYE_OFF : EYE;
+      eye.setAttribute("aria-pressed", String(show)); passEl.focus();
+    });
+    passEl.addEventListener("input", function () {
+      var box = document.getElementById("dgAuthStrength"), pw = passEl.value;
+      if (!pw) { box.hidden = true; return; }
+      box.hidden = false;
+      var sc = passStrength(pw), bar = box.querySelector(".dgAuthStrengthBar i");
+      bar.style.width = Math.max(12, sc * 20) + "%";
+      bar.className = sc <= 1 ? "weak" : sc <= 3 ? "ok" : "strong";
+      document.getElementById("dgAuthStrengthTxt").textContent =
+        sc <= 1 ? A("Weak — add letters and numbers", "कमज़ोर — अक्षर व अंक जोड़ें")
+        : sc <= 3 ? A("Good", "अच्छा") : A("Strong", "मज़बूत");
+    });
+    document.getElementById("dgNewPassForm").addEventListener("submit", function (e) {
+      e.preventDefault(); if (authBusy) return;
+      var pw = passEl.value, pw2 = document.getElementById("dgAuthPass2").value;
+      if (pw.length < 6) { setAuthMsg(A("Password must be at least 6 characters.", "पासवर्ड कम से कम 6 अक्षरों का हो।"), "error"); return; }
+      if (pw !== pw2) { setAuthMsg(A("Both passwords do not match. Please check.", "दोनों पासवर्ड मेल नहीं खाते। कृपया जाँचें।"), "error"); return; }
+      var sess = authSession();
+      if (!sess || !sess.access_token) {
+        setAuthMsg(A("Session expired. Please start Forgot password again.", "सत्र समाप्त हो गया। कृपया पासवर्ड भूल गए फिर से शुरू करें।"), "error"); return;
+      }
+      var submit = document.getElementById("dgNewPassSubmit"), label = submit.textContent;
+      authBusy = true; submit.disabled = true;
+      submit.innerHTML = '<span class="dgAuthSpin" aria-hidden="true"></span>'
+        + escA(A("Saving…", "सहेजा जा रहा है…"));
+      sbFetch("/auth/v1/user", { method: "PUT",
+        headers: { Authorization: "Bearer " + sess.access_token },
+        body: JSON.stringify({ password: pw }) })
+      .then(function (user) {
+        authBusy = false; sess.user = user; finishLogin(sess,
+          "Password changed — you are logged in.", "पासवर्ड बदल गया — आप लॉगिन हैं।");
+      }).catch(function (err) {
+        authBusy = false; submit.disabled = false; submit.textContent = label;
+        setAuthMsg(friendlyAuthError(err, true), "error");
+      });
+    });
+    setTimeout(function () { passEl.focus(); }, 60);
+  }
   function renderAuth(keepEmail) {
+    injectAuthCss();
     buildAuth();
     var s = authSession();
     var email = s && s.user && s.user.email;
@@ -856,7 +1089,9 @@
       + '<p class="dgAuthMsg" id="dgAuthMsg" role="status" aria-live="polite" hidden></p>'
       + '<button type="submit" class="dgAuthSubmit" id="dgAuthSubmit">'
       + escA(login ? A("Login", "लॉगिन") : A("Create my account", "मेरा खाता बनाएँ")) + "</button></form>"
-      + (login ? '<div class="dgAuthRow"><button type="button" class="dgAuthLink" id="dgAuthForgot">'
+      + (login ? '<div class="dgAuthRow2"><button type="button" class="dgAuthLink" id="dgAuthOtpLogin">'
+          + escA(A("Login with OTP", "OTP से लॉगिन")) + '</button>'
+          + '<button type="button" class="dgAuthLink" id="dgAuthForgot">'
           + escA(A("Forgot password?", "पासवर्ड भूल गए?")) + "</button></div>" : "")
       + "</div>";
     authEl.querySelector(".dgAuthClose").addEventListener("click", closeAuth);
@@ -903,23 +1138,25 @@
     var forgot = document.getElementById("dgAuthForgot");
     if (forgot) forgot.addEventListener("click", function () {
       if (authBusy) return;
-      var em = document.getElementById("dgAuthEmail").value.trim();
+      renderForgot(document.getElementById("dgAuthEmail").value.trim());
+    });
+    var otpLogin = document.getElementById("dgAuthOtpLogin");
+    if (otpLogin) otpLogin.addEventListener("click", function () {
+      if (authBusy) return;
+      var em = document.getElementById("dgAuthEmail").value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
-        setAuthMsg(A("Enter your email above first, then tap “Forgot password?”.",
-                     "पहले ऊपर अपना ईमेल लिखें, फिर “पासवर्ड भूल गए?” दबाएँ।"), "error");
-        document.getElementById("dgAuthEmail").focus();
-        return;
+        setAuthMsg(A("Enter your email above first, then tap \u201cLogin with OTP\u201d.",
+                     "पहले ऊपर अपना ईमेल लिखें, फिर \u201cOTP से लॉगिन\u201d दबाएँ।"), "error");
+        document.getElementById("dgAuthEmail").focus(); return;
       }
-      authBusy = true; forgot.disabled = true;
-      setAuthMsg(A("Sending reset email…", "रीसेट ईमेल भेजा जा रहा है…"), "info");
-      sbFetch("/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname),
-              { method: "POST", body: JSON.stringify({ email: em }) })
-        .then(function () {
-          setAuthMsg(A("Password reset email sent to " + em + " — please check your inbox (and spam folder).",
-                       em + " पर पासवर्ड रीसेट ईमेल भेजा गया — कृपया इनबॉक्स (और स्पैम फ़ोल्डर) देखें।"), "success");
-        })
-        .catch(function (err) { setAuthMsg(friendlyAuthError(err, true), "error"); })
-        .then(function () { authBusy = false; forgot.disabled = false; });
+      authBusy = true; otpLogin.disabled = true;
+      setAuthMsg(A("Sending OTP…", "OTP भेजा जा रहा है…"), "info");
+      sendOtp(em, "email").then(function () {
+        authBusy = false; otpCtx = { email: em, type: "email" }; renderOtp();
+      }).catch(function (err) {
+        authBusy = false; otpLogin.disabled = false;
+        setAuthMsg(friendlyAuthError(err, true), "error");
+      });
     });
     document.getElementById("dgAuthForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -978,12 +1215,8 @@
           setAuthMsg(A("This email is already registered. Please log in instead — or use “Forgot password?” after switching to Login.",
                        "यह ईमेल पहले से पंजीकृत है। कृपया लॉगिन करें — पासवर्ड याद न हो तो लॉगिन में “पासवर्ड भूल गए?” चुनें।"), "error");
         } else {
-          authMode = "login";
-          renderAuth(em);
-          setAuthMsg(A("Account created — please confirm your email from the link we sent to " + em + ", then log in.",
-                       "खाता बन गया — " + em + " पर भेजे गए लिंक से ईमेल पुष्टि करें, फिर लॉगिन करें।"), "success");
-          var pw2 = document.getElementById("dgAuthPass");
-          if (pw2) pw2.focus();
+          otpCtx = { email: em, type: "signup" };
+          renderOtp();
         }
       }).catch(function (err) {
         authBusy = false;
