@@ -198,6 +198,7 @@ html.appMode.appReady body:not(.notHome) #dgAppHome{display:block}
 .dgBookmarks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .dgBookmarks button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #c5a15a88;
   background:var(--card);color:var(--ink);font:600 .88rem Inter,system-ui,sans-serif}
+
 </style>
 
 <style>
@@ -1541,10 +1542,10 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <!-- Day 4: part-02 defines CHAPTERS/HERBS/VEDAS/LIBRARY used by chunk-04;
      deferring it left Scriptures/Library/Aushadhi empty. -->
 <script src="/assets/app/part-02.js?v=20261215l"></script>
-<script src="assets/chunk-02.js?v=20261216z42"></script>
+<script src="assets/chunk-02.js?v=20261217z46"></script>
 <script src="assets/chunk-03.js?v=20261215f"></script>
 
-<script src="assets/chunk-04.js?v=20261215v"></script>
+<script src="assets/chunk-04.js?v=20261217z46"></script>
 <script defer src="/assets/app/part-03.js?v=20261215n"></script>
 <script src="assets/chunk-05.js?v=20261216z44"></script>
 <script src="assets/chunk-06.js?v=20261215f"></script>
@@ -2160,7 +2161,7 @@ footer .dgFooterContact a{color:#f3d58b;font-weight:600;text-decoration:none;pad
 .lecVidCaps .capSub{color:#ffe9b8;font-size:.92em}
 @media(max-width:560px){.dgVoiceBar label{flex:1 1 140px}.dgTrList{max-height:200px}}
 </style>
-<script defer src="/assets/app/part-23.js?v=20261216z41"></script>
+<script defer src="/assets/app/part-23.js?v=20261217z45"></script>
 
 
 <style>
@@ -2321,7 +2322,7 @@ html[data-read-theme="night"] .bookPage h3{color:#f3d58b}
 </div>
 <script defer src="/assets/app/part-24.js?v=20261215f"></script>
 <script defer src="/assets/app/part-25.js?v=20261215f"></script>
-<script defer src="/assets/app/part-26.js?v=20261216z43"></script>
+<script defer src="/assets/app/part-26.js?v=20261217z47"></script>
 <style>
 /* ===== Part 81: PW-style home, Settings, Login, partners ===== */
 :root{--readLineHeight:1.8}
@@ -2336,12 +2337,12 @@ html.appMode #dgGearBtn{display:inline-flex;align-items:center;justify-content:c
 #dgGearBtn svg{width:22px;height:22px}
 .dgPwHome{margin:0 0 8px}
 .layerHome .dgPwHome{margin-top:38px}
-.dgCarousel{position:relative;overflow:hidden;border-radius:18px;border:1px solid #c5a15a66;
-  box-shadow:0 18px 44px #081b1238;background:#0f2c20}
-.dgCarTrack{display:flex;transition:transform .55s ease}
-@media(prefers-reduced-motion:reduce){.dgCarTrack{transition:none}}
-.dgCarSlide{position:relative;flex:0 0 100%;min-height:300px;display:flex;align-items:flex-end;visibility:hidden;transition:visibility 0s .55s}
-.dgCarSlide.active{visibility:visible;transition-delay:0s}
+ .dgCarousel{position:relative;overflow:hidden;border-radius:18px;border:1px solid #c5a15a66;
+  box-shadow:0 18px 44px #081b1238;background:#0f2c20;height:clamp(320px,44vw,440px)}
+.dgCarTrack{position:absolute;inset:0}
+.dgCarSlide{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
+.dgCarSlide.active{opacity:1;visibility:visible;pointer-events:auto;z-index:1;transition:opacity .6s ease}
+@media(prefers-reduced-motion:reduce){.dgCarSlide{transition:none}}
 .dgCarSlide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dgCarSlide:before{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(90deg,#081b12e6 0%,#081b1299 55%,#081b1233 100%)}
@@ -2365,7 +2366,7 @@ html.appMode #dgGearBtn{display:inline-flex;align-items:center;justify-content:c
   background:linear-gradient(135deg,#d88a32,#c5a15a);color:#241505;font-weight:800;font-size:1rem;text-decoration:none}
 .dgHeadIn img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
 @media(max-width:760px){.dgHeadIn{grid-template-columns:1fr}.dgHeadIn img{min-height:200px;order:-1}
-  .dgCarSlide{min-height:320px}.dgCarArrow{display:none}}
+  .dgCarousel{height:360px}.dgCarArrow{display:none}}
 .dgPartners{margin:26px 0}
 .dgPartners>h3{font-family:Cinzel,serif;font-size:1.15rem;letter-spacing:.03em;margin:0 0 14px}
 .dgPartnerGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -2515,7 +2516,7 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
 @media print{#dgSettings,#dgAuth,#dgGearBtn,.dgAuthBtn{display:none!important}}
 @media(max-width:768px){.hero:after{background:linear-gradient(180deg,#081b1299 0%,#081b1266 42%,#081b12b3 100%),radial-gradient(ellipse at center,transparent 42%,#081b1259 100%)}.hero img.bg{object-position:center}}
 </style>
-<script defer src="/assets/app/part-27.js?v=20261216auth2"></script>
+<script defer src="/assets/app/part-27.js?v=20261217z47"></script>
 <!-- ===== App experience: tab bar, More sheet, app home (standalone only) ===== -->
 <nav id="dgTabBar" aria-label="App">
   <div class="dgTabs">
@@ -2572,4 +2573,33 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
     fitFooter();
   }
 })();
-</script></body></html>
+</script><style>/* z45 compact book cards: cover + clearly visible name only (Sachait 2026-12-17) */
+.shelf{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:20px 14px}
+.dgCompactBook{position:relative}
+.dgBookOpen{display:flex;flex-direction:column;gap:6px;width:100%;background:none;border:0;padding:0;text-align:center;cursor:pointer;color:inherit}
+.dgBookName{display:block;font-family:"Cormorant Garamond","Noto Serif Devanagari",serif;font-size:1.02rem;font-weight:700;line-height:1.2;color:#f5eedc;overflow-wrap:break-word}
+.dgBookDev{display:block;font-family:"Noto Serif Devanagari",serif;font-size:.8rem;line-height:1.35;color:#d8c5a3}
+.dgBookProgress{display:block;height:4px;border-radius:4px;background:#ffffff22;overflow:hidden}
+.dgBookProgress i{display:block;height:100%;background:var(--gold,#c5a15a)}
+.dgBookDl{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid #c5a15a88;background:#10261bd9;color:#f3d58b;font-size:.85rem;line-height:1;cursor:pointer;z-index:2}
+.cover h3{display:block;-webkit-line-clamp:unset;font-size:1.08rem;line-height:1.18}
+.cover .mandala{width:52px;height:52px;font-size:1.35rem;margin:2px auto 6px}
+.cover{padding:16px 12px 12px 22px}
+/* main content sabse upar: title, devanagari, Begin reading, intro first;
+   badge/download/plate/meta shifted below (Sachait 2026-12-17) */
+.coverPage{display:flex;flex-direction:column;align-items:stretch}
+.coverPage>h3{order:1}
+.coverPage>.dev{order:2}
+.coverPage>.btnRow{order:3}
+.coverPage>.granthaIntro{order:4}
+.coverPage>.chGridBtns{order:5}
+.coverPage>.gitaTools{order:6}
+.coverPage>.note{order:7}
+.coverPage>.tag{order:8}
+.coverPage>.dgBadgeWrap,.coverPage>div:has(>.fullBadge){order:9}
+.coverPage>.dlPanel{order:10}
+.coverPage>.bookPlate{order:11}
+.coverPage>.cover{order:12}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(3,1fr);gap:16px 10px}.dgBookName{font-size:.92rem}.cover h3{font-size:.95rem}}
+.dgCompactBook .cover h3,.dgCompactBook .cover .bDev{display:none}.dgCompactBook .cover .mandala{width:64px;height:64px;font-size:1.7rem;margin:auto}.dgCompactBook .cover .bCat{padding-right:24px;font-size:.55rem;letter-spacing:.08em;white-space:nowrap}
+</style></body></html>
