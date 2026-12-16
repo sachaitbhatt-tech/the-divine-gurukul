@@ -1791,19 +1791,15 @@ function bookCardHTML(b){
  var n=bookChapters(b).length;var read=Object.keys(readPages[b.id]||{}).length;var pct=n?Math.round(read/n*100):0;
  var opened=typeof visitBooks!=='undefined'&&visitBooks[b.id];
  var last=(typeof bookLastPage[b.id]==='number')?bookLastPage[b.id]:-1;
- var fav=typeof favBooks!=='undefined'&&favBooks[b.id];
- var extent=(typeof LAZY_BOOK_EXTENT!=='undefined'&&LAZY_BOOK_EXTENT[b.id])?L(LAZY_BOOK_EXTENT[b.id]):'';
- return '<article class="dg2Card">'
-  +'<button type="button" class="bookBtn dg2CoverBtn" onclick="openBook(\''+b.id+'\')" aria-label="'+t('openBook')+': '+esc(L(b.t))+'">'+coverHTML(b,bookFoot(b,n,read))+'</button>'
-  +'<div class="bookMeta">'+bookBadge(b)+'<br>'+(bookAuthor(b)?'<span class="dg2Author">'+esc(bookAuthor(b))+'</span><br>':'')+'<span class="dg2Extent">'+esc(STRUCT[b.id]?L(STRUCT[b.id].t):(extent||bookFoot(b,n,0)))+'</span><br>'+esc(L(b.about)).slice(0,96)+'…'
-  +(read?'<span class="progress" style="display:block"><i style="width:'+pct+'%"></i></span>'+pct+'% '+dg2('read')+' · '+t('continueReading'):(opened?'<br><span class="dg2Opened">'+dg2('opened')+'</span>':''))
-  +'</div>'
-  +'<div class="dg2Actions">'
-  +'<button type="button" class="dg2Act primary" onclick="openBook(\''+b.id+'\''+(last>=0?','+last:'')+')">'+(opened||read?dg2('continueBtn'):dg2('open'))+'</button>'
-  +'<button type="button" class="dg2Act dl" onclick="openBookDownload(\''+b.id+'\')" aria-label="'+dg2('download')+': '+esc(L(b.t))+'">⬇ '+dg2('download')+'</button>'
-  +'<button type="button" class="dg2Act icon'+(fav?' on':'')+'" onclick="toggleFavBook(\''+b.id+'\')" aria-pressed="'+!!fav+'" aria-label="'+(fav?dg2('saved'):dg2('save'))+': '+esc(L(b.t))+'" title="'+(fav?dg2('saved'):dg2('save'))+'">'+(fav?'♥':'♡')+'</button>'
-  +'<button type="button" class="dg2Act icon" onclick="shareBook(\''+b.id+'\')" aria-label="'+dg2('share')+': '+esc(L(b.t))+'" title="'+dg2('share')+'">↗</button>'
-  +'</div></article>';
+ return '<article class="dg2Card dgCompactBook">'
+  +'<button type="button" class="bookBtn dg2CoverBtn dgBookOpen" onclick="openBook(\''+b.id+'\''+(last>=0?','+last:'')+')" aria-label="'+t('openBook')+': '+esc(L(b.t))+'">'
+  +coverHTML(b,'')
+  +'<span class="dgBookName">'+esc(L(b.t))+'</span>'
+  +'<span class="dgBookDev">'+b.dev+'</span>'
+  +(read?'<span class="dgBookProgress" aria-hidden="true"><i style="width:'+pct+'%"></i></span>':'')
+  +'</button>'
+  +'<button type="button" class="dgBookDl" onclick="openBookDownload(\''+b.id+'\')" aria-label="'+dg2('download')+': '+esc(L(b.t))+'" title="'+dg2('download')+'">\u2B07</button>'
+  +'</article>';
 }
 function bookShelfHTML(title,list,note){
  if(!list.length)return '';
@@ -1848,9 +1844,11 @@ function renderBooks(){
  $('#shelf').innerHTML=html;
  var line=$('#bookResultLine');
  if(line){
-  line.innerHTML=(q||bookFilter!=='All')?list.length+' '+(list.length===1?dg2('result'):dg2('results')):''
-   +(bookFilter!=='All'?' · '+esc(bookFilter):'')
-   +(q?' · “'+esc(($('#bookSearch')||{}).value||'')+'”':'')+((q||bookFilter!=='All')?' <button type="button" class="dg2Clear" onclick="clearBookSearch()">'+dg2('clear')+'</button>':'');
+  /* No result-count line (Sachait: no counts/stats clutter) — only the
+     active filter/search word and a way to clear it. */
+  line.innerHTML=(bookFilter!=='All'?esc(bookFilter):'')
+   +(q?(bookFilter!=='All'?' · ':'')+'“'+esc(($('#bookSearch')||{}).value||'')+'”':'')
+   +((q||bookFilter!=='All')?' <button type="button" class="dg2Clear" onclick="clearBookSearch()">'+dg2('clear')+'</button>':'');
  }
  var empty=$('#shelfEmpty');empty.style.display=list.length?'none':'block';
  empty.innerHTML=esc(t('noResults'))+' <button type="button" class="dg2Clear" onclick="clearBookSearch()">'+dg2('clear')+'</button>';

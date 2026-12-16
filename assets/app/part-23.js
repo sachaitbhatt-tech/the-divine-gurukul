@@ -34,7 +34,9 @@ var DG={
  run:null,              /* rolling-window speech run (see engine below) */
  speakId:null,          /* id of the short dgSpeakText item now speaking */
  speakOnState:null,     /* its button-state callback ('playing'|'stopped') */
- voiceRefreshTimer:null
+ voiceRefreshTimer:null,
+ sleepLeftSec:0,        /* sleep timer: seconds of listening left */
+ sleepInt:null
 };
 lecVid.pitch=1; /* never pitch-shifted */
 if(!lecVid.narrLang)lecVid.narrLang=(typeof lang!=="undefined"?lang:"en");
@@ -95,6 +97,10 @@ var DGT={
  quality:{en:"Voice quality",hi:"आवाज़ की गुणवत्ता",sa:"स्वरगुणः",mr:"आवाज गुणवत्ता",bn:"কণ্ঠের মান",ta:"குரல் தரம்",te:"స్వర నాణ్యత",gu:"અવાજ ગુણવત્તા",kn:"ಧ್ವನಿ ಗುಣಮಟ್ಟ",ml:"ശബ്ദ നിലവാരം",pa:"ਆਵਾਜ਼ ਗੁਣਵੱਤਾ"},
  clear:{en:"Clear",hi:"स्पष्ट",sa:"स्पष्टम्",mr:"स्पष्ट",bn:"স্পষ্ট",ta:"தெளிவு",te:"స్పష్టం",gu:"સ્પષ્ટ",kn:"ಸ್ಪಷ್ಟ",ml:"വ്യക്തം",pa:"ਸਪੱਸ਼ਟ"},
  normal:{en:"Normal",hi:"सामान्य",sa:"सामान्यम्",mr:"सामान्य",bn:"সাধারণ",ta:"சாதாரணம்",te:"సాధారణం",gu:"સામાન્ય",kn:"ಸಾಮಾನ್ಯ",ml:"സാധാരണ",pa:"ਆਮ"},
+ sleepTimer:{en:"Sleep timer",hi:"स्लीप टाइमर"},
+ sleepOff:{en:"Off",hi:"बंद"},
+ sleepLeft:{en:"left",hi:"शेष"},
+ sleepDone:{en:"Paused by the sleep timer. Press Play to continue from here.",hi:"स्लीप टाइमर से रोका गया। यहीं से जारी रखने के लिए Play दबाएँ।"},
  streak:{en:"Lectures completed this visit",hi:"इस यात्रा में पूर्ण व्याख्यान",sa:"अस्मिन् आगमने पूर्णानि व्याख्यानानि",mr:"या भेटीत पूर्ण व्याख्याने",bn:"এই সফরে সম্পূর্ণ বক্তৃতা",ta:"இந்த வருகையில் முடிந்த சொற்பொழிவுகள்",te:"ఈ సందర్శనలో పూర్తయిన ప్రసంగాలు",gu:"આ મુલાકાતમાં પૂર્ણ વ્યાખ્યાનો",kn:"ಈ ಭೇಟಿಯಲ್ಲಿ ಪೂರ್ಣಗೊಂಡ ಉಪನ್ಯಾಸಗಳು",ml:"ഈ സന്ദർശനത്തിൽ പൂർത്തിയായ പ്രഭാഷണങ്ങൾ",pa:"ਇਸ ਫੇਰੀ ਵਿੱਚ ਪੂਰੇ ਵਿਆਖਿਆਨ"}
 };
 function dgT(k){
@@ -842,6 +848,54 @@ lecVidSetNarrLang=function(v){
  else if(lecVid.playing)dgStartFrom(DG.currentIdx);
 };
 
+
+/* ---------- sleep timer (audiobook pattern: Audible / Play Books) ----------
+   Choose minutes in the player; the countdown runs only while the
+   lecture or read-mode narration is actually playing, and at zero the
+   narration pauses cleanly with the place saved, so Play resumes
+   from the same spot. Off cancels. Nothing is saved to disk. */
+function dgSleepPlaying(){
+ return !!lecVid.playing||
+  (typeof readSpeak!=="undefined"&&readSpeak.on&&!readSpeak.paused);
+}
+function dgSleepRender(){
+ var el=document.getElementById("dgSleepLeft");
+ if(!el)return;
+ if(DG.sleepLeftSec>0){
+  var m=Math.floor(DG.sleepLeftSec/60),sec=DG.sleepLeftSec%60;
+  el.textContent="\u00b7 "+m+":"+(sec<10?"0":"")+sec+" "+dgT("sleepLeft");
+ }else el.textContent="";
+}
+function dgSleepExpire(){
+ DG.sleepLeftSec=0;
+ if(DG.sleepInt){clearInterval(DG.sleepInt);DG.sleepInt=null}
+ var sel=document.getElementById("dgSleepSel");if(sel)sel.value="0";
+ dgSleepRender();
+ if(lecVid.playing)dgPauseLecture();
+ if(typeof readSpeak!=="undefined"&&readSpeak.on&&!readSpeak.paused){
+  dgPauseRun();readSpeak.paused=true;
+  if(typeof readListenBtn==="function")readListenBtn();
+ }
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=dgT("sleepDone");
+}
+window.dgSetSleepTimer=function(min){
+ min=+min||0;
+ if(DG.sleepInt){clearInterval(DG.sleepInt);DG.sleepInt=null}
+ DG.sleepLeftSec=min>0?Math.round(min*60):0;
+ dgSleepRender();
+ if(!DG.sleepLeftSec)return;
+ DG.sleepInt=setInterval(function(){
+  if(!dgSleepPlaying())return; /* manual pause holds the countdown */
+  DG.sleepLeftSec--;
+  if(DG.sleepLeftSec<=0){dgSleepExpire();return}
+  dgSleepRender();
+ },1000);
+};
+window.dgSleepState=function(){
+ return {leftSec:DG.sleepLeftSec,running:!!DG.sleepInt,playing:dgSleepPlaying()};
+};
+
 /* ---------- player HTML (billboard/rails/chapters/seek/speed/fullscreen kept) ---------- */
 lecVideoHTML=function(l,idx){
  var built=lecScenes(l);
@@ -874,6 +928,10 @@ lecVideoHTML=function(l,idx){
   +'<label class="lecVidSpeed">'+esc(lv("speed"))+' <select onchange="lecVidSetSpeed(this.value)" aria-label="'+dgEscA(lv("speed"))+'">'
   +[0.75,1,1.25,1.5,2].map(function(v){return '<option value="'+v+'"'+(v===lecVid.speed?" selected":"")+">"+v+"×</option>"}).join("")
   +'</select></label>'
+  +'<label class="lecVidSpeed">'+esc(dgT("sleepTimer"))+' <select id="dgSleepSel" onchange="dgSetSleepTimer(this.value)" aria-label="'+dgEscA(dgT("sleepTimer"))+'">'
+  +'<option value="0">'+esc(dgT("sleepOff"))+'</option>'
+  +[5,10,15,30,45,60].map(function(v){return '<option value="'+v+'">'+v+' min</option>'}).join("")
+  +'</select> <span id="dgSleepLeft" aria-live="off"></span></label>'
   +'<span class="lecVidCc" role="group" aria-label="'+dgEscA(lv("captions"))+'">'
   +'<button type="button" id="lecCcEN" class="chip'+(lecVid.ccEn?" on":"")+'" aria-pressed="'+lecVid.ccEn+'" onclick="lecVidToggleCC(\'en\')">CC EN</button>'
   +'<button type="button" id="lecCcHI" class="chip'+(lecVid.ccHi?" on":"")+'" aria-pressed="'+lecVid.ccHi+'" onclick="lecVidToggleCC(\'hi\')">CC हिन्दी</button></span>'

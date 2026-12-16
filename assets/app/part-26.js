@@ -2396,10 +2396,24 @@
     ".dgReaderTop[hidden]{display:none!important}" +
     ".dgReaderTop button{border:0;background:transparent;color:#C5A15A;font-size:1.5rem;cursor:pointer;min-width:44px;min-height:44px}" +
     ".dgReaderTop .tt{flex:1;text-align:center;font-family:Georgia,serif;font-size:1.15rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-    "#bookReader.dgClean .bookPage{padding-top:76px}" +
+    "#bookReader.dgClean .bookPage{padding-top:92px}" +
     ".dgLangPop{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:96;display:flex;gap:6px;background:var(--green,#173D2C);border:1px solid #C5A15A88;border-radius:16px;padding:8px;box-shadow:0 10px 34px #0008}" +
     ".dgLangPop button{border:1px solid #C5A15A66;background:transparent;color:#f5edd8;border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit}" +
     ".dgLangPop button.on{background:#C5A15A;color:#173D2C;font-weight:700}" +
+    /* page-by-page book (Sachait 2026-12-17): one paper page at a time */
+    "#bookReader.dgClean .pageIn.dgPaged{background:linear-gradient(90deg,#00000014,transparent 34px),linear-gradient(180deg,#fdfaf1,#f7f1de);border:1px solid #c5a15a66;border-radius:6px 14px 14px 6px;box-shadow:0 18px 44px #0007,inset 0 0 0 1px #ffffff88;padding:clamp(20px,4vw,40px);min-height:min(72vh,760px);box-sizing:border-box;color:#22301f}" +
+    "html[data-read-theme=\"night\"] #bookReader.dgClean .pageIn.dgPaged{background:linear-gradient(90deg,#00000055,transparent 34px),#141a14;color:#e8e2d0}" +
+    "html[data-read-theme=\"sepia\"] #bookReader.dgClean .pageIn.dgPaged{background:linear-gradient(90deg,#00000018,transparent 34px),#f3e5c3;color:#3d2c17}" +
+    ".dgPaged .gitaTools,.dgPaged .searchRes,.dgPaged .verseNav,.dgPaged .pageNav,.dgPaged .progress,.dgPaged>.note,.dgPaged .dg9End{display:none!important}" +
+    ".dgPaged .dgPgHide{display:none!important}" +
+    ".dgPaged .dgVerseActs,.dgPaged .vHead button{display:none!important}" +
+    ".dgPaged .verseItem{border:0;outline:0;box-shadow:none;background:transparent;padding:10px 2px;margin:0}" +
+    ".dgPaged .verseItem+.verseItem{border-top:1px solid #c5a15a44}" +
+    ".dgPageFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;padding-top:14px;border-top:1px solid #c5a15a66;color:#6b6250;font-size:.9rem}" +
+    "html[data-read-theme=\"night\"] .dgPageFoot{color:#b9ad8d}" +
+    ".dgPageFoot button{border:1px solid #c5a15a88;background:transparent;color:inherit;border-radius:999px;min-width:44px;min-height:44px;padding:8px 16px;cursor:pointer;font:inherit}" +
+    ".dgPageFoot button[disabled]{opacity:.35;cursor:default}" +
+    ".dgPageNum{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em}" +
     "@media(max-width:420px){.dgReaderBar .ic{width:44px;height:44px}.dgReaderBar button{min-width:44px}.dgReaderBar .lb{font-size:.66rem}}";
   document.head.appendChild(css);
 
@@ -2440,9 +2454,146 @@
     });
   }
 
+  /* ---- page-by-page pagination (Sachait 2026-12-17) ----
+     Begin Reading opens the book like a real book: one page visible,
+     page number at the foot, Prev/Next turn pages. Voice reads only
+     the open page and stops at its end; turning a page stops voice.
+     Existing verified verses/sections are grouped to fit a page —
+     no text is added or changed. */
+  var pg = null; /* {el, groups:[[el]], at, key} */
+  var pgPendingLast = false;
+  var voicePlaying = false;
+  function pgKey() {
+    var id = (typeof curBook !== "undefined" && curBook) ? curBook.id : "";
+    var ch = (typeof curPage !== "undefined") ? curPage : -1;
+    return id + ":" + ch;
+  }
+  function pgSave() {
+    if (!pg) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("dgPagePlaceV1") || "{}") || {};
+      all[pg.key] = pg.at;
+      localStorage.setItem("dgPagePlaceV1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function pgSaved(key) {
+    try {
+      var all = JSON.parse(localStorage.getItem("dgPagePlaceV1") || "{}") || {};
+      return (typeof all[key] === "number") ? all[key] : 0;
+    } catch (e) { return 0; }
+  }
+  function stopPageVoice() {
+    if (voicePlaying && typeof dgSpeakText === "function") {
+      /* same id toggles the current page speech off */
+      dgSpeakText("", hi() ? "hi" : "en", { id: "dgReaderVoice" });
+    }
+    voicePlaying = false;
+    if (voiceBtn) voiceBtn.querySelector(".ic").textContent = "🔊";
+  }
+  function pgShow() {
+    if (!pg) return;
+    pg.groups.forEach(function (g, i) {
+      g.forEach(function (el) { el.classList.toggle("dgPgHide", i !== pg.at); });
+    });
+    pg.head.forEach(function (el) { el.classList.toggle("dgPgHide", pg.at !== 0); });
+    var num = pg.el.querySelector(".dgPageNum");
+    if (num) num.textContent = L("Page ", "पृष्ठ ") + (pg.at + 1) + " / " + pg.groups.length;
+    var pb = pg.el.querySelector(".dgPgPrev"), nb = pg.el.querySelector(".dgPgNext");
+    if (pb) pb.disabled = (pg.at === 0 && !pg.hasPrevChapter);
+    if (nb) nb.disabled = (pg.at === pg.groups.length - 1 && !pg.hasNextChapter);
+    var bp = document.getElementById("bookPage");
+    if (bp) { bp.scrollTop = 0; setTimeout(function () { bp.scrollTop = 0; }, 90); }
+    pgSave();
+  }
+  function pgTurn(dir) {
+    if (!pg) return false;
+    var next = pg.at + dir;
+    if (next < 0 || next >= pg.groups.length) return false;
+    stopPageVoice();
+    pg.at = next;
+    pgShow();
+    return true;
+  }
+  function ensurePagination() {
+    var pageIn = reader.querySelector("#bookPage .pageIn");
+    if (!pageIn || pageIn.classList.contains("coverPage")) { pg = null; return; }
+    if (pg && pg.el === pageIn) {
+      /* later modules append Read-on/related blocks: keep the page clean */
+      Array.prototype.slice.call(pageIn.children).forEach(function (el) {
+        var known = el.classList.contains("dgPageFoot") ||
+          pg.head.indexOf(el) >= 0 ||
+          pg.groups.some(function (g) { return g.indexOf(el) >= 0; }) ||
+          el.matches(".gitaTools,.searchRes,.verseNav,.pageNav,.progress,.note");
+        if (!known) el.classList.add("dgPgHide");
+      });
+      if (Date.now() - pg.born < 2500) {
+        var bp2 = document.getElementById("bookPage");
+        if (bp2 && bp2.scrollTop > 4) bp2.scrollTop = 0;
+      }
+      return;
+    }
+    var items = Array.prototype.slice.call(pageIn.querySelectorAll(":scope > .verseItem"));
+    var head = [];
+    if (!items.length) {
+      /* generic chapter: paginate its content blocks */
+      items = Array.prototype.slice.call(pageIn.children).filter(function (el) {
+        return !el.matches(".tag,h3,.dev,.pageNav,.progress,.note,.gitaTools,.searchRes,.verseNav");
+      });
+    }
+    if (!items.length) { pg = null; return; }
+    Array.prototype.slice.call(pageIn.children).forEach(function (el) {
+      if (items.indexOf(el) >= 0) return;
+      if (el.classList.contains("shantiBox") &&
+          items.length && (el.compareDocumentPosition(items[items.length - 1]) & 2)) {
+        items.push(el); return; /* closing invocation belongs on the last page */
+      }
+      if (!el.matches(".gitaTools,.searchRes,.verseNav,.pageNav,.progress,.note,.dgPageFoot"))
+        head.push(el);
+    });
+    /* group items to fit one page by visible text length */
+    var BUDGET = 1050, groups = [], cur = [];
+    var headLen = head.reduce(function (a, el) { return a + (el.textContent || "").length; }, 0);
+    var len = Math.min(headLen, 620); /* chapter heading shares page 1 */
+    items.forEach(function (el) {
+      var n = (el.textContent || "").length;
+      if (cur.length && (len + n > BUDGET || cur.length >= 2)) {
+        groups.push(cur); cur = []; len = 0;
+      }
+      cur.push(el); len += n;
+    });
+    if (cur.length) groups.push(cur);
+    pageIn.classList.add("dgPaged");
+    var foot = document.createElement("div");
+    foot.className = "dgPageFoot";
+    foot.innerHTML = '<button type="button" class="dgPgPrev">‹ ' + L("Prev page", "पिछला पृष्ठ") + '</button>' +
+      '<span class="dgPageNum" role="status"></span>' +
+      '<button type="button" class="dgPgNext">' + L("Next page", "अगला पृष्ठ") + ' ›</button>';
+    pageIn.appendChild(foot);
+    foot.querySelector(".dgPgPrev").addEventListener("click", function () { step(-1); });
+    foot.querySelector(".dgPgNext").addEventListener("click", function () { step(1); });
+    var navBtns = pageIn.querySelectorAll(".pageNav button:not([disabled])");
+    var key = pgKey();
+    var at = pgPendingLast ? groups.length - 1 : Math.min(pgSaved(key), groups.length - 1);
+    pgPendingLast = false;
+    /* explicit verse jump: open the page holding the marked verse */
+    var on = pageIn.querySelector(".verseItem.on");
+    if (on) {
+      for (var i = 0; i < groups.length; i++)
+        if (groups[i].indexOf(on) >= 0 && i > 0) { at = i; break; }
+    }
+    pg = { el: pageIn, groups: groups, head: head, at: Math.max(0, at), key: key,
+           hasPrevChapter: navBtns.length > 0, hasNextChapter: navBtns.length > 0, born: Date.now() };
+    pgShow();
+  }
+
   function step(dir) {
     var page = document.getElementById("bookPage");
     if (!page) return;
+    ensurePagination();
+    if (pgTurn(dir)) return;
+    /* page finished: voice stops, then chapter turns */
+    stopPageVoice();
+    if (dir < 0) pgPendingLast = true;
     var navs = page.querySelectorAll(".pageNav button:not([disabled]), .verseNav button:not([disabled])");
     var target = null;
     /* Prefer the page/chapter nav (the one at the very bottom). */
@@ -2459,16 +2610,39 @@
   btn("", "Aa", "Text", "अक्षर", function () { textPop.hidden = !textPop.hidden; pop.hidden = true; });
   btn("", "अA", "Translate", "अनुवाद", function () { pop.hidden = !pop.hidden; textPop.hidden = true; relabel(); });
   voiceBtn = btn("", "🔊", "Voice", "आवाज़", function () {
-    var page = document.querySelector("#bookPage .pageIn") || document.getElementById("bookPage");
-    if (!page || typeof dgSpeakText !== "function") return;
-    var clone = page.cloneNode(true);
-    clone.querySelectorAll("button,.pageNav,.verseNav,.dlPanel,script,.dgVerseActs").forEach(function (n) { n.remove(); });
-    var text = (clone.innerText || "").replace(/\s+/g, " ").trim().slice(0, 6000);
+    if (typeof dgSpeakText !== "function") return;
+    ensurePagination();
+    var parts = [];
+    if (pg) {
+      /* ONLY the open page is read; it stops at the page end and
+         never continues to the next page on its own. */
+      if (pg.at === 0) pg.head.forEach(function (el) { parts.push(el); });
+      pg.groups[pg.at].forEach(function (el) { parts.push(el); });
+    } else {
+      var page = document.querySelector("#bookPage .pageIn") || document.getElementById("bookPage");
+      if (!page) return;
+      parts = [page];
+    }
+    var text = parts.map(function (el) {
+      var clone = el.cloneNode(true);
+      /* read the meaning in the reader's language only */
+      clone.querySelectorAll(".meaning").forEach(function (m) {
+        var tag = (m.querySelector(".tag") || {}).textContent || "";
+        var isHi = /हिंदी|हिन्दी/.test(tag);
+        if (reader.classList.contains("dgNoMeaning") || isHi !== hi()) m.remove();
+      });
+      clone.querySelectorAll("button,.pageNav,.verseNav,.dlPanel,script,.dgVerseActs,.dgPageFoot,.gitaTools,.searchRes,.progress,.dgPgHide,.vHead,.tag").forEach(function (n) { n.remove(); });
+      clone.querySelectorAll("*").forEach(function (n) {
+        if (!n.children.length && /^(Original Sanskrit|Transliteration|मूल संस्कृत|लिप्यन्तरण|English meaning|हिन्दी अर्थ|हिंदी अर्थ)$/.test((n.textContent || "").trim())) n.remove();
+      });
+      return clone.innerText || "";
+    }).join("\n").replace(/\s+/g, " ").trim().slice(0, 6000);
     if (!text) return;
     dgSpeakText(text, hi() ? "hi" : "en", {
       id: "dgReaderVoice",
       onState: function (s) {
-        voiceBtn.querySelector(".ic").textContent = s === "playing" ? "⏹" : "🔊";
+        voicePlaying = (s === "playing");
+        voiceBtn.querySelector(".ic").textContent = voicePlaying ? "⏹" : "🔊";
       }
     });
   });
@@ -2550,13 +2724,15 @@
       relabel();
     }
     if (open && hi() !== lastHi) { lastHi = hi(); relabel(); }
+    if (open) ensurePagination();
+    if (!open && voicePlaying) stopPageVoice();
     if (open) {
       var tEl = reader.querySelector(".bookSide .cover h3") || reader.querySelector("#bookPage h3");
       var tt = topBar.querySelector(".tt");
       if (tEl && tt.textContent !== tEl.textContent) tt.textContent = tEl.textContent;
     }
   }, 300);
-  window.dgCleanReaderDebug = { bar: bar, step: step };
+  window.dgCleanReaderDebug = { bar: bar, step: step, ensurePagination: ensurePagination, pageState: function () { return pg ? { at: pg.at, pages: pg.groups.length, key: pg.key, voicePlaying: voicePlaying } : null; } };
 })();
 
 /* ---------- Aushadhi: copied summary carries safety + link ----------

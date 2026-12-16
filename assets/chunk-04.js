@@ -1020,8 +1020,9 @@ function renderLectures(){
  if(!list.length){
   html='<p class="empty">'+esc(t('noResults'))+' <button type="button" class="dg2Clear" onclick="clearLecSearch()">'+dg2('clear')+'</button></p>';
  }else if(q||catFilter!=='All'){
-  html+='<p class="dg2ResultLine" role="status">'+list.length+' '+(list.length===1?dg2('lectureResult'):dg2('lectureResults'))
-   +(catFilter!=='All'?' · '+esc(catFilter):'')+(q?' · “'+esc(raw)+'” <button type="button" class="dg2Clear" onclick="clearLecSearch()">'+dg2('clear')+'</button>':'')+'</p>';
+  html+='<p class="dg2ResultLine" role="status">'
+   +(catFilter!=='All'?esc(catFilter):'')+(q?(catFilter!=='All'?' · ':'')+'“'+esc(raw)+'”':'')
+   +' <button type="button" class="dg2Clear" onclick="clearLecSearch()">'+dg2('clear')+'</button></p>';
   html+=rail(q?(lang==='hi'?'खोज परिणाम':'Search results'):catFilter,list,false,notes);
  }else{
   var cont=LECTURES.filter(function(l){return lecPos[l.id]&&lecPos[l.id]>2&&!done[l.id]});
