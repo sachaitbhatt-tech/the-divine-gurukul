@@ -637,23 +637,30 @@ button.card:hover{transform:translateY(-3px)}
 .st-dealsHead h3{font-family:"Cormorant Garamond",serif;font-size:1.8rem;margin:0}
 .st-dealTimer{background:#7a1f2b;color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;font-size:.85rem}
 .st-rail{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
-.st-rail .st-card{flex:0 0 230px;scroll-snap-align:start}
+.st-rail .st-card{flex:0 0 168px;scroll-snap-align:start}
 .st-layout{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
 .st-filters{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:84px}
 .st-filters h4{margin:14px 0 8px;font-size:.95rem}
 .st-filters h4:first-child{margin-top:0}
 .st-filters label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer;font-size:.92rem}
-.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 .st-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .st-card .ph{position:relative;cursor:pointer;border:0;padding:0;background:#173d2c14;display:block;width:100%}
-.st-card .ph img{width:100%;height:170px;object-fit:cover;display:block}
-.st-phTile{height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 32%,#f3d58b55,transparent 55%),linear-gradient(160deg,#173d2c,#0d281c);color:#f5eedc}
+.st-card .ph img{width:100%;height:128px;object-fit:cover;display:block}
+.st-cardBtn{cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;width:100%}
+.st-cardBtn .ph{display:block}
+.st-cardBtn .st-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.st-cardBtn .st-price{font-size:1.12rem}
+.st-detailActions{margin-top:0;padding-top:0}
+.st-detailActions .st-buy,.st-detailActions .st-add{min-height:52px;font-size:1.02rem}
+.st-detailMore{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+.st-phTile{height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 32%,#f3d58b55,transparent 55%),linear-gradient(160deg,#173d2c,#0d281c);color:#f5eedc}
 .st-phTile .g{font-size:2.6rem;color:#f3d58b;line-height:1}
 .st-phTile small{color:#d8c5a3;font-size:.72rem}
 .st-off{position:absolute;left:10px;top:10px;background:#1e7a3c;color:#fff;font-weight:800;font-size:.78rem;border-radius:8px;padding:3px 8px;z-index:2}
 .st-heart{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fffdf6e8;color:#8a8a8a;font-size:1.05rem;cursor:pointer}
 .st-heart.on{color:#c0392b}
-.st-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.st-body{padding:9px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
 .st-title{font-weight:700;line-height:1.35;cursor:pointer;background:none;border:0;text-align:left;padding:0;color:var(--ink);font-size:.98rem}
 .st-hi{color:var(--muted);font-size:.85rem}
 .st-stars{color:#e8a020;font-size:.9rem;letter-spacing:1px}
@@ -682,7 +689,7 @@ button.card:hover{transform:translateY(-3px)}
 .st-qty button{width:34px;height:34px;border-radius:50%;border:0;background:#c5a15a33;font-size:1.1rem;cursor:pointer;color:var(--ink)}
 .st-pin{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 .st-pin input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:170px}
-.st-related{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:10px}
+.st-related{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
 .st-stickyBar{display:none}
 .st-drawerWrap{position:fixed;inset:0;z-index:140;background:#07170fb8;display:none}
 .st-drawerWrap.open{display:block}
@@ -727,8 +734,9 @@ a.st-buy{display:inline-flex;align-items:center;justify-content:center;text-alig
 @media(max-width:900px){.st-layout{grid-template-columns:1fr}.st-filters{position:static}.st-detailGrid{grid-template-columns:1fr}.creditsList{columns:1}}
 @media(max-width:860px){.bottomNav{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:640px){
- .st-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
- .st-card .ph img,.st-phTile{height:128px}
+ .st-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .st-rail .st-card{flex-basis:146px}
+ .st-card .ph img,.st-phTile{height:104px}
  .st-actions{flex-direction:column}
  .st-mainImg{height:250px}
  .st-stickyBar{display:flex;gap:10px;position:sticky;bottom:0;background:var(--surface);padding:12px 0 calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);margin-top:16px}
@@ -1292,7 +1300,6 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <div class="secHead"><div class="kicker" data-i18n="storeKicker">Gurukul Store</div>
 <h2 data-i18n="storeTitle">Granth, plants &amp; sadhana essentials</h2>
 <p data-i18n="storeDesc">Printed books, aarti-chalisa sangrah, living aushadhi plants, yoga clothing and accessories, puja essentials and art — chosen for a conscious home.</p></div>
-<div class="st-note" id="storeNote"></div>
 <div class="st-toolbar">
 <div class="st-searchWrap"><span class="st-ico" aria-hidden="true">⌕</span><input class="st-search" id="storeSearch" type="search" autocomplete="off"><div class="st-suggest" id="storeSuggest" hidden></div></div>
 <select class="st-sort" id="storeSort" aria-label="Sort"></select>
@@ -1305,6 +1312,7 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <aside class="st-filters" id="storeFilters" aria-label="Filters"></aside>
 <div><div class="st-grid" id="storeGrid"></div><div class="st-empty" id="storeEmpty" hidden></div></div>
 </div>
+<div class="st-note" id="storeNote" style="margin-top:18px"></div>
 </section>
 
 <section id="photoCredits" hidden>
@@ -1533,12 +1541,12 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <!-- Day 4: part-02 defines CHAPTERS/HERBS/VEDAS/LIBRARY used by chunk-04;
      deferring it left Scriptures/Library/Aushadhi empty. -->
 <script src="/assets/app/part-02.js?v=20261215l"></script>
-<script src="assets/chunk-02.js?v=20261215z4"></script>
+<script src="assets/chunk-02.js?v=20261216z42"></script>
 <script src="assets/chunk-03.js?v=20261215f"></script>
 
 <script src="assets/chunk-04.js?v=20261215v"></script>
 <script defer src="/assets/app/part-03.js?v=20261215n"></script>
-<script src="assets/chunk-05.js?v=20261215r"></script>
+<script src="assets/chunk-05.js?v=20261216z44"></script>
 <script src="assets/chunk-06.js?v=20261215f"></script>
 <script src="assets/chunk-07.js?v=20261215f"></script>
 <script>
@@ -2313,7 +2321,7 @@ html[data-read-theme="night"] .bookPage h3{color:#f3d58b}
 </div>
 <script defer src="/assets/app/part-24.js?v=20261215f"></script>
 <script defer src="/assets/app/part-25.js?v=20261215f"></script>
-<script defer src="/assets/app/part-26.js?v=20261216z40"></script>
+<script defer src="/assets/app/part-26.js?v=20261216z43"></script>
 <style>
 /* ===== Part 81: PW-style home, Settings, Login, partners ===== */
 :root{--readLineHeight:1.8}
