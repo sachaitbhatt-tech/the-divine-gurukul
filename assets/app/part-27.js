@@ -111,7 +111,7 @@
 
   /* ================= PW-style homepage ================= */
   var SLIDES = [
-    { img: "assets/slide-gita.webp?v=20261217z49", alt: "Krishna teaching Arjuna, with their chariot, white horses and armies behind",
+    { img: "assets/slide-gita.webp?v=20261217z50", alt: "Krishna teaching Arjuna, with their chariot, white horses and armies behind",
       hEn: "Read the Bhagavad Gita, verse by verse", hHi: "भगवद्गीता पढ़ें, श्लोक दर श्लोक",
       sEn: "Sanskrit, transliteration and meaning — free to read, in your language.",
       sHi: "संस्कृत, लिप्यंतरण व अर्थ — आपकी भाषा में, मुफ़्त पढ़ने हेतु।",
