@@ -717,6 +717,44 @@
       + '<div><p class="dgAuthBrand">The Divine Gurukul</p>'
       + '<p class="dgAuthSub">' + escA(A(subEn, subHi)) + "</p></div></div>";
   }
+  var GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+  /* Sachait, 2026-12-17: Resend-style "Already have an account? Log in"
+     line under the heading + Continue with Google on both boxes. */
+  function authSwitchGoogle(login) {
+    return '<p class="dgAuthSwitch">' + escA(login
+        ? A("New to The Divine Gurukul?", "द डिवाइन गुरुकुल में नए हैं?")
+        : A("Already have an account?", "पहले से खाता है?"))
+      + ' <button type="button" id="dgAuthSwitch">'
+      + escA(login ? A("Create account", "खाता बनाएँ") : A("Log in", "लॉगिन करें"))
+      + "</button></p>"
+      + '<button type="button" class="dgAuthGoogle" id="dgAuthGoogle">' + GOOGLE_G
+      + escA(A("Continue with Google", "Google से जारी रखें")) + "</button>"
+      + '<div class="dgAuthOr" aria-hidden="true"><span>' + escA(A("or", "या")) + "</span></div>";
+  }
+  function googleNotReady() {
+    setAuthMsg(A("Google login is coming soon — please log in with your email for now.",
+                 "Google लॉगिन जल्द आ रहा है — कृपया अभी ईमेल से लॉगिन करें।"), "info");
+  }
+  function signInWithGoogle(btn) {
+    if (authBusy) return;
+    authBusy = true; btn.disabled = true;
+    setAuthMsg(A("Connecting to Google…", "Google से जोड़ा जा रहा है…"), "info");
+    /* Check first: if the Google provider is not enabled in Supabase yet,
+       say so honestly instead of stranding the seeker on an error page. */
+    sbFetch("/auth/v1/settings", { method: "GET" }).then(function (cfg) {
+      if (!cfg || !cfg.external || !cfg.external.google) {
+        authBusy = false; btn.disabled = false; googleNotReady(); return;
+      }
+      var ret = authReturn || location.pathname;
+      try { sessionStorage.setItem("dgAuthReturnV1", ret); } catch (e) {}
+      var retPath = ret.split("#")[0] || "/";
+      /* signInWithOAuth({provider:"google", redirectTo: origin + return path}) */
+      location.assign(SB_URL + "/auth/v1/authorize?provider=google&redirect_to="
+        + encodeURIComponent(location.origin + retPath));
+    }).catch(function () {
+      authBusy = false; btn.disabled = false; googleNotReady();
+    });
+  }
   function setAuthMsg(text, kind) {
     var msg = document.getElementById("dgAuthMsg");
     if (!msg) return;
@@ -798,6 +836,15 @@
       + ".dgOtpBoxes input{flex:1;min-width:0;height:58px;text-align:center;font:800 1.45rem Inter,system-ui,sans-serif;padding:0}"
       + ".dgAuthBack{background:none;border:0;color:#9a6a1f;font-weight:700;cursor:pointer;padding:8px 4px;min-height:44px;font-size:.94rem}"
       + ".dgAuthCenter{text-align:center}.dgAuthRow2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}"
+      + ".dgAuthSwitch{text-align:center;color:var(--muted);font-size:.94rem;margin:-8px 0 16px}"
+      + ".dgAuthSwitch button{background:none;border:0;color:#9a6a1f;font:700 .94rem Inter,system-ui,sans-serif;cursor:pointer;padding:6px 2px;min-height:36px}"
+      + ".dgAuthSwitch button:hover{text-decoration:underline}"
+      + ".dgAuthGoogle{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#1f1f1f;border:1.5px solid #dadce0;border-radius:999px;font:700 .98rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(23,61,44,.10)}"
+      + ".dgAuthGoogle:hover{background:#f8f9fa;border-color:#c5a15a}"
+      + ".dgAuthGoogle[disabled]{opacity:.6;cursor:wait}"
+      + ".dgAuthGoogle svg{width:20px;height:20px;flex:none}"
+      + ".dgAuthOr{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.88rem;margin:16px 0}"
+      + ".dgAuthOr:before,.dgAuthOr:after{content:'';flex:1;border-top:1px solid #c5a15a55}"
       + "@media(max-width:640px){.dgAuthLogo{width:46px;height:46px}.dgOtpBoxes{gap:6px}.dgOtpBoxes input{height:52px;font-size:1.25rem}}";
     document.head.appendChild(st);
   }
@@ -1060,6 +1107,7 @@
       + escA(A("Close", "बंद करें")) + '">✕</button>'
       + authHead(login ? "Welcome back, seeker" : "Begin your journey",
                  login ? "पुनः स्वागत है, साधक" : "अपनी यात्रा शुरू करें")
+      + authSwitchGoogle(login)
       + '<div class="dgAuthTabs" role="tablist" aria-label="' + escA(A("Login or Register", "लॉगिन या रजिस्टर")) + '">'
       + '<button type="button" role="tab" aria-selected="' + login + '" class="' + (login ? "on" : "")
       + '" data-auth-tab="login">' + escA(A("Login", "लॉगिन")) + "</button>"
@@ -1105,6 +1153,17 @@
         if (em2 && !em2.value) em2.focus();
       });
     });
+    var switchBtn = document.getElementById("dgAuthSwitch");
+    if (switchBtn) switchBtn.addEventListener("click", function () {
+      if (authBusy) return;
+      var em = document.getElementById("dgAuthEmail");
+      authMode = login ? "register" : "login";
+      renderAuth(em ? em.value.trim() : "");
+      var em2 = document.getElementById("dgAuthEmail");
+      if (em2 && !em2.value) em2.focus();
+    });
+    var googleBtn = document.getElementById("dgAuthGoogle");
+    if (googleBtn) googleBtn.addEventListener("click", function () { signInWithGoogle(googleBtn); });
     var eye = document.getElementById("dgAuthEye");
     var passEl = document.getElementById("dgAuthPass");
     eye.addEventListener("click", function () {
@@ -1248,6 +1307,14 @@
      session quietly (no card opens), then clean the URL for routing. */
   (function acceptAuthHash() {
     var h = window.location.hash || "";
+    if (h.indexOf("error=") >= 0 && h.indexOf("access_token=") < 0) {
+      /* OAuth provider error return: clean URL, honest message, no breakage. */
+      try { sessionStorage.removeItem("dgAuthReturnV1"); } catch (e) {}
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      setTimeout(function () { toast(A("Google login could not finish — please log in with your email.",
+        "Google लॉगिन पूरा नहीं हुआ — कृपया ईमेल से लॉगिन करें।")); }, 600);
+      return;
+    }
     if (h.indexOf("access_token=") < 0) return;
     try {
       var params = new URLSearchParams(h.slice(1));
@@ -1259,7 +1326,14 @@
                      token_type: "bearer", user: user });
           toast(A("Email confirmed — you are logged in.", "ईमेल पुष्टि हो गई — आप लॉगिन हैं।"));
         }).catch(function () {});
-      history.replaceState(null, "", window.location.pathname + window.location.search);
+      var ret = "";
+      try { ret = sessionStorage.getItem("dgAuthReturnV1") || ""; sessionStorage.removeItem("dgAuthReturnV1"); } catch (e) {}
+      if (ret && ret.charAt(0) === "/" && ret !== window.location.pathname + window.location.hash) {
+        history.replaceState(null, "", ret);
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      } else {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
     } catch (e) {}
   })();
 
