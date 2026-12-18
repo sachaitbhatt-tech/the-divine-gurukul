@@ -110,6 +110,26 @@
         navigator.mediaSession.playbackState = playing ? "playing" : "paused";
       } catch (e) {}
     }
+    /* Position state gives the lock screen / notification a real
+       scrubber with elapsed time (podcast-app pattern). Values are
+       clamped: setPositionState throws if position passes duration
+       or the rate is zero. */
+    if (lecVid.id && lecVid.total > 0 &&
+        typeof navigator.mediaSession.setPositionState === "function") {
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: lecVid.total,
+          playbackRate: lecVid.speed || 1,
+          position: Math.min(Math.max(lecVid.t || 0, 0), lecVid.total)
+        });
+      } catch (e) {}
+    }
+  }
+  function seekLectureTo(sec) {
+    if (typeof lecVidSeek !== "function" ||
+        typeof lecVid === "undefined" || !lecVid.total) return;
+    var target = Math.min(Math.max(sec || 0, 0), lecVid.total);
+    lecVidSeek(target / lecVid.total * 1000);
   }
   if ("mediaSession" in navigator) {
     var act = function (name, fn) {
@@ -132,6 +152,28 @@
       if (typeof lecVidSeek === "function" && typeof lecVid !== "undefined" && lecVid.total) {
         lecVidSeek(Math.min(1000, (lecVid.t + 10) / lecVid.total * 1000));
       }
+    });
+    /* Headset / lock-screen seek: the system sends its own offset
+       (usually 10s); seekto carries the scrubber's absolute time.
+       Without these handlers the buttons are simply not offered. */
+    act("seekbackward", function (details) {
+      if (typeof lecVid !== "undefined") {
+        seekLectureTo((lecVid.t || 0) - ((details && details.seekOffset) || 10));
+      }
+    });
+    act("seekforward", function (details) {
+      if (typeof lecVid !== "undefined") {
+        seekLectureTo((lecVid.t || 0) + ((details && details.seekOffset) || 10));
+      }
+    });
+    act("seekto", function (details) {
+      if (details && typeof details.seekTime === "number") {
+        seekLectureTo(details.seekTime);
+      }
+    });
+    act("stop", function () {
+      if (typeof lecVid !== "undefined" && lecVid.playing &&
+          typeof lecVidPlayPause === "function") lecVidPlayPause();
     });
   }
   setInterval(syncLectureChrome, 1000);

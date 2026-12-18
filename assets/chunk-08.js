@@ -24,7 +24,7 @@ var SEC2PAGE={};Object.keys(PAGES).forEach(function(p){PAGES[p].secs.forEach(fun
 var ROUTES={
  "/":["home",null],
  "/books":["books","books"],
- "/autobiographies":["autobiographies","autobiographies"],
+ "/autobiographies":["Autobiographies — Shankaracharya, Vivekananda, Yogananda, Maharana Pratap","आत्मकथाएँ — शंकराचार्य, विवेकानंद, योगानंद, महाराणा प्रताप","Autobiographies and lives of saints, rishis, gurus and the brave — Adi Shankaracharya, Swami Vivekananda, Dayanand Saraswati, Ashtavakra, Guru Gobind Singh Ji, Maharana Pratap, Maharshi Valmiki and Paramahansa Yogananda, free to read.","आत्मकथाएँ और संत, ऋषि, गुरु व वीरों के जीवन — आदि शंकराचार्य, स्वामी विवेकानंद, दयानंद सरस्वती, अष्टावक्र, गुरु गोबिंद सिंह जी, महाराणा प्रताप, महर्षि वाल्मीकि और परमहंस योगानंद, मुफ़्त पढ़ें।"],
  "/scriptures":["books","scriptures"],
  "/library":["books","library"],
  "/lectures":["lectures","lectures"],
@@ -56,7 +56,7 @@ Object.keys(ROUTES).forEach(function(path){
 SEC2PATH["photo-credits"]="/photo-credits";
 var STATIC_POLICY={"/terms":1,"/refund":1,"/contact":1,"/shipping":1,"/privacy":1};
 var ROUTE_META={
- "/autobiographies":["Autobiographies — Gandhi, Yogananda, Nehru in Their Own Words","आत्मकथाएँ — गांधी, योगानंद, नेहरू अपने शब्दों में","Autobiographies free to read — Gandhi Satya ke Prayog, Yogananda Autobiography of a Yogi, Nehru, Tagore, Bose, Ambedkar and Kalam, in their own words.","आत्मकथाएँ मुफ़्त पढ़ें — गांधी सत्य के प्रयोग, योगानंद, नेहरू, टैगोर, बोस, अंबेडकर व कलाम, उनके अपने शब्दों में।"],
+ 
  "/books":["Grantha Library — Gita, Upanishad, Veda Hindi Arth Sahit","ग्रन्थालय — गीता, उपनिषद, वेद हिन्दी अर्थ सहित","Read Bhagavad Gita Hindi arth sahit, Upanishad Hindi, char Ved, Ramayana, Mahabharata saar, Sundarkand path and Puranas — free, Sanskrit with Hindi and English meaning.","भगवद्गीता हिन्दी अर्थ सहित, उपनिषद हिन्दी, चार वेद, रामायण, महाभारत सार, सुंदरकांड पाठ व पुराण पढ़ें — निःशुल्क, संस्कृत सहित हिन्दी-अंग्रेज़ी अर्थ।"],
  "/scriptures":["Scriptures — Upanishad Hindi, Char Ved, Gita Arth Sahit","शास्त्र — उपनिषद हिन्दी, चार वेद, गीता अर्थ सहित","Upanishad Hindi arth sahit, char Ved (Rigveda, Yajurveda, Samaveda, Atharvaveda), Bhagavad Gita chapter-wise and Gayatri mantra arth — open to read free.","उपनिषद हिन्दी अर्थ सहित, चार वेद (ऋग्वेद, यजुर्वेद, सामवेद, अथर्ववेद), अध्यायवार भगवद्गीता व गायत्री मंत्र अर्थ — निःशुल्क पढ़ें।"],
  "/library":["Library — Grantha, Gita, Upanishad, Purana Hindi Arth","पुस्तकालय — ग्रन्थ, गीता, उपनिषद, पुराण हिन्दी अर्थ","The Divine Gurukul digital library — search granthas by scripture, subject or theme and read free with Hindi and English meaning.","दिव्य गुरुकुल डिजिटल ग्रंथालय — शास्त्र, विषय या भाव से ग्रन्थ खोजें व हिन्दी-अंग्रेज़ी अर्थ सहित निःशुल्क पढ़ें।"],
@@ -770,7 +770,7 @@ function loadAuto(id){
  if(autoLoaded){if(window.dgAutoRoute)window.dgAutoRoute(id);return}
  if(autoLoading)return;autoLoading=true;
  var s=document.createElement("script");
- s.src="/assets/autobiographies.js?v=20261217z57";s.defer=true;
+ s.src="/assets/autobiographies.js?v=20261217z71";s.defer=true;
  s.onload=function(){autoLoaded=true;autoLoading=false;
   var m=(location.pathname||"").match(/^\/autobiographies\/([a-z0-9-]+)$/);
   if(window.dgAutoRoute)window.dgAutoRoute(m?m[1]:null);};
@@ -847,6 +847,7 @@ function route(smooth){
   }
   herbRouteId=null;removeHerbLd();herbPushed=false;
   showPage(hr[0],hr[1],smooth);
+  if(hashPath==="/autobiographies")loadAuto(null);
   return;
  }
  var r=ROUTES[path];

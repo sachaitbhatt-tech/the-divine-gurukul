@@ -1,0 +1,35 @@
+/* z110 Lectures pure & clear — clean list, crystal subtitles, no clutter */
+section.stream .billboard{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(23,61,44,.22)}
+section.stream .billboard img{filter:saturate(1.05)}
+section.stream .billboard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,33,24,.05) 30%,rgba(13,33,24,.55) 62%,rgba(13,33,24,.92));pointer-events:none}
+section.stream .bbIn{position:relative;z-index:2}
+section.stream .bbIn h3{text-shadow:0 2px 14px rgba(0,0,0,.45);line-height:1.15}
+section.stream .bbIn p{color:#FFF8E8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+section.stream .bbIn .ghost{background:rgba(255,250,238,.94)!important;color:#173D2C!important;border:1px solid rgba(197,161,90,.65)!important;font-weight:700;backdrop-filter:blur(4px)}
+section.stream .bbIn .cta{background:linear-gradient(135deg,#C5A15A,#E07B2A)!important;color:#fff!important;font-weight:800;box-shadow:0 8px 22px rgba(224,123,42,.4)}
+section.stream .tools{gap:8px;flex-wrap:wrap}
+section.stream .tools .search{border-radius:999px;border:1.5px solid rgba(197,161,90,.7);padding:11px 18px;font-size:15px;background:var(--card,#FFFDF6)}
+section.stream .tools .chip{border-radius:999px;padding:9px 16px;font-weight:700}
+section.stream .tools .chip.on{background:#173D2C;color:#F5E7C6;border-color:#173D2C}
+section.stream .poster{border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 8px 24px rgba(23,61,44,.14);transition:transform .25s ease,box-shadow .25s ease}
+section.stream .poster:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(23,61,44,.2)}
+section.stream .poster h4{line-height:1.3}
+section.stream .poster .meta{letter-spacing:.04em}
+section.stream .lecVidBadge{background:rgba(13,33,24,.85);color:#F5E7C6;border-radius:999px;padding:3px 10px;font-weight:700}
+.dgLecContinue{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#173D2C,#1E5240);color:#FFF8E8;box-shadow:0 10px 26px rgba(23,61,44,.25)}
+.dgLecContinue b{font-family:Georgia,serif;font-size:17px;line-height:1.3}
+.dgLecContinue small{opacity:.85;display:block;margin-top:2px}
+.dgLecContinue button{margin-left:auto;flex:none;background:linear-gradient(135deg,#C5A15A,#E07B2A);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;min-height:44px}
+/* Player: pure, clear */
+.lecVidPlayer{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(13,33,24,.35)}
+.lecVidCaps,.lecVidCc{font-size:clamp(17px,4.6vw,22px)!important;line-height:1.55!important;font-weight:600;color:#FFFDF4!important;background:rgba(10,26,19,.82)!important;border-radius:14px;padding:10px 16px!important;text-shadow:none!important;max-width:92%;margin-inline:auto}
+.lecVidBig{line-height:1.35!important;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.lecVidControls{gap:8px!important;padding:12px!important;background:rgba(13,33,24,.96)!important}
+.lecVidControls button{min-height:44px;min-width:44px;border-radius:999px!important;font-weight:700}
+.lecVidSeekWrap{padding:6px 12px}
+.lecVidTime{font-variant-numeric:tabular-nums;font-weight:700}
+body.dgLecOpen .appNav,body.dgLecOpen .bottomNav,body.dgLecOpen nav[aria-label="App"]{display:none!important}
+@media(prefers-reduced-motion:reduce){section.stream .poster{transition:none}section.stream .poster:hover{transform:none}}
+section.stream .billboard::after{background:linear-gradient(180deg,rgba(13,33,24,.45),rgba(13,33,24,.25) 40%,rgba(13,33,24,.92))}
+.lecVidControls{display:flex;flex-wrap:wrap;align-items:center}
+.lecVidControls button{padding:8px 14px;font-size:14px}

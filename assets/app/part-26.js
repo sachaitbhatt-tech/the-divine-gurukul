@@ -511,7 +511,8 @@
     var q = document.getElementById("herbSearch");
     if (q && q.value.trim()) out.push(A("search", "खोज") + " “" + q.value.trim() + "”");
     [["herbCat", A("category", "श्रेणी")], ["herbDosha", A("dosha", "दोष")],
-     ["herbPart", A("part", "भाग")], ["herbVirya", "Virya"], ["herbRasa", "Rasa"]]
+     ["herbPart", A("part", "भाग")], ["herbVirya", "Virya"], ["herbRasa", "Rasa"],
+     ["dgHerbGuna", A("Guna", "गुण")], ["dgHerbVipaka", A("Vipaka", "विपाक")]]
       .forEach(function (pair) {
         var sel = document.getElementById(pair[0]);
         if (sel && sel.value && sel.value !== "all" && sel.selectedIndex > -1)
@@ -4068,4 +4069,3983 @@
   setInterval(inject, 700);
   setTimeout(inject, 600);
   window.dgHerbPrevNextDebug = { inject: inject, nameOf: nameOf, go: go };
+})();
+
+/* ---------- books: reader page margin choice (remembered) ----------
+   Kindle and Google Play Books both let the reader choose page
+   margins beside text size (narrow / default / wide), and remember
+   the choice. The Gurukul reader had text size, line spacing and
+   theme, but the page width was fixed for everyone. This guarded
+   module adds one quiet "Margin" button to the existing Aa text
+   popover: each tap cycles Default -> Wide -> Narrow. Wide gives a
+   calmer, narrower column with more paper around the text; Narrow
+   gives more words per line on a small phone. The choice persists
+   on-device (dgReadMarginV1) and applies to the paged reader page
+   and the plain reader page alike. No text, verse, saved reading
+   place or other saved data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadMargin) return;
+  window.__dgReadMargin = true;
+  var KEY = "dgReadMarginV1";
+  var ORDER = ["", "wide", "narrow"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function current() {
+    try {
+      var v = localStorage.getItem(KEY) || "";
+      return ORDER.indexOf(v) >= 0 ? v : "";
+    } catch (e) { return ""; }
+  }
+  function apply(v) {
+    if (v) document.documentElement.setAttribute("data-read-margin", v);
+    else document.documentElement.removeAttribute("data-read-margin");
+  }
+  function label(v) {
+    if (v === "wide") return hi() ? "हाशिया: चौड़ा" : "Margin: Wide";
+    if (v === "narrow") return hi() ? "हाशिया: संकरा" : "Margin: Narrow";
+    return hi() ? "हाशिया: सामान्य" : "Margin: Default";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    "html[data-read-margin=\"wide\"] .bookPage .pageIn{max-width:600px}" +
+    "html[data-read-margin=\"wide\"] #bookReader.dgClean .pageIn.dgPaged{padding:clamp(28px,7vw,56px)}" +
+    "html[data-read-margin=\"narrow\"] .bookPage .pageIn{max-width:840px}" +
+    "html[data-read-margin=\"narrow\"] #bookReader.dgClean .pageIn.dgPaged{padding:clamp(14px,3vw,24px)}" +
+    ".dgLangPop .dgMarginBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgMarginBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgMarginBtn";
+        btn.addEventListener("click", function () {
+          var next = ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length];
+          try {
+            if (next) localStorage.setItem(KEY, next);
+            else localStorage.removeItem(KEY);
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+        });
+        pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadMarginDebug = { current: current, apply: apply, inject: inject };
+})();
+
+/* ---------- Aushadhi: family breadcrumb (see the whole family) ----------
+   Research: Kew Plants of the World Online puts a clickable taxonomic
+   breadcrumb (family / genus) at the top of every plant page, so a
+   reader can step from one plant to its whole family in one tap
+   instead of starting a fresh search. The Gurukul entry already
+   prints the family as plain text and Related shows a few neighbours,
+   but there was no way to see the complete family shelf. This guarded
+   module adds one quiet button under the entry head — "Family
+   Lamiaceae · see all in this family" (EN/HI) — only when the family
+   has more than one entry here. Tapping it closes the entry, puts
+   the family name in the existing Aushadhi search (family is already
+   a search field) and scrolls to the list, so filters, caution
+   badges and safety notes all stay exactly as they are. No saved
+   data is read or written; no medical claim is added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbFamily) return;
+  window.__dgHerbFamily = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function familyCount(fam) {
+    if (typeof HERBS === "undefined" || !fam) return 0;
+    var n = 0;
+    HERBS.forEach(function (h) { if (h && h.fam === fam) n++; });
+    return n;
+  }
+  function style() {
+    if (document.getElementById("dgHerbFamilyStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbFamilyStyle";
+    st.textContent =
+      ".dgHerbFamily{display:inline-flex;align-items:center;gap:6px;" +
+      "min-height:44px;margin:10px 0 2px;padding:8px 14px;" +
+      "border:1px solid var(--line,#ddd);border-radius:999px;" +
+      "background:var(--card,#fff);color:var(--green,#173D2C);" +
+      "cursor:pointer;font:inherit;font-size:.9rem}" +
+      ".dgHerbFamily:hover{border-color:#C5A15A}" +
+      ".dgHerbFamily:focus-visible{outline:3px solid #c5a15a55;" +
+      "outline-offset:2px}" +
+      ".dgHerbFamily b{color:#8a6d2f}";
+    document.head.appendChild(st);
+  }
+  function seeFamily(fam) {
+    var search = document.getElementById("herbSearch");
+    var grid = document.getElementById("herbGrid");
+    if (typeof closeHerb === "function") closeHerb();
+    if (grid && !grid.offsetParent) {
+      var nav = Array.prototype.slice.call(
+        document.querySelectorAll("button,a")).filter(function (e) {
+          return /Ayurveda & Aushadhi/.test(e.textContent || "") &&
+            (e.textContent || "").trim().length < 30;
+        })[0];
+      if (nav) nav.click();
+    }
+    if (search) {
+      search.value = fam;
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    setTimeout(function () {
+      var g = document.getElementById("herbGrid");
+      if (g) g.scrollIntoView({ block: "start" });
+    }, 350);
+  }
+  function inject() {
+    var sheet = document.getElementById("herbSheet");
+    if (!sheet || typeof curHerb === "undefined" || curHerb === null) return;
+    if (typeof HERBS === "undefined" || !HERBS[curHerb]) return;
+    var fam = HERBS[curHerb].fam || "";
+    var stamp = curHerb + ":" + (hi() ? "hi" : "en");
+    var old = sheet.querySelector(".dgHerbFamily");
+    if (!fam || familyCount(fam) < 2) { if (old) old.remove(); return; }
+    if (old && old.getAttribute("data-stamp") === stamp) return;
+    if (old) old.remove();
+    style();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dgHerbFamily";
+    btn.setAttribute("data-stamp", stamp);
+    btn.setAttribute("aria-label",
+      A("See all aushadhis in the family ", "इस कुल की सभी औषधियाँ देखें: ") + fam);
+    var label = document.createElement("span");
+    label.textContent = A("Family", "कुल") + " ";
+    var bold = document.createElement("b");
+    bold.textContent = fam;
+    var tail = document.createElement("span");
+    tail.textContent = " · " +
+      A("see all in this family →", "इस कुल की सभी देखें →");
+    btn.appendChild(label);
+    btn.appendChild(bold);
+    btn.appendChild(tail);
+    btn.addEventListener("click", function () { seeFamily(fam); });
+    var head = sheet.querySelector(".herbDetailHead");
+    if (head && head.parentNode) head.parentNode.insertBefore(btn, head.nextSibling);
+    else sheet.insertBefore(btn, sheet.firstChild);
+  }
+  setInterval(inject, 700);
+  setTimeout(inject, 600);
+  window.dgHerbFamilyDebug = { inject: inject, familyCount: familyCount, seeFamily: seeFamily };
+})();
+
+/* ---------- books: reader font choice Serif / Sans (remembered) ----------
+   Kindle, Google Play Books and Apple Books all offer a font choice
+   beside text size in the reader controls, remembered across
+   sessions; many readers find a clean sans easier for long prose,
+   others prefer the book-like serif. The Gurukul reader had text
+   size, line spacing, theme and margin, but one fixed typeface.
+   This guarded module adds one quiet "Font" button to the existing
+   Aa text popover, beside Margin: each tap toggles Serif <-> Sans.
+   Serif is the current look and stays the default, so nothing
+   changes until the reader taps. Sans uses the already-loaded
+   Inter/system stack (no new webfont download, speed first) with a
+   Devanagari sans fallback so Hindi stays readable. Only reader
+   page text changes — UI chrome, headings and Sanskrit verse
+   styling are untouched. Choice persists on-device (dgReadFontV1,
+   removed at Serif). No text or saved reading place is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadFont) return;
+  window.__dgReadFont = true;
+  var KEY = "dgReadFontV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function current() {
+    try { return localStorage.getItem(KEY) === "sans" ? "sans" : ""; }
+    catch (e) { return ""; }
+  }
+  function apply(v) {
+    if (v) document.documentElement.setAttribute("data-read-font", v);
+    else document.documentElement.removeAttribute("data-read-font");
+  }
+  function label(v) {
+    if (v === "sans") return hi() ? "फ़ॉन्ट: सैन्स" : "Font: Sans";
+    return hi() ? "फ़ॉन्ट: सेरिफ़" : "Font: Serif";
+  }
+  var SANS = "Inter,system-ui,-apple-system,\"Segoe UI\",Roboto," +
+    "\"Noto Sans Devanagari\",sans-serif";
+  var css = document.createElement("style");
+  css.textContent =
+    "html[data-read-font=\"sans\"] .bookPage .pageIn p," +
+    "html[data-read-font=\"sans\"] .bookPage .pageIn li," +
+    "html[data-read-font=\"sans\"] .bookPage .meaning p," +
+    "html[data-read-font=\"sans\"] .bookPage .translit," +
+    "html[data-read-font=\"sans\"] #bookReader.dgClean .pageIn.dgPaged p," +
+    "html[data-read-font=\"sans\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{font-family:" + SANS + "}" +
+    ".dgLangPop .dgFontBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgFontBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgFontBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "sans" ? "" : "sans";
+          try {
+            if (next) localStorage.setItem(KEY, next);
+            else localStorage.removeItem(KEY);
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+        });
+        var margin = pop.querySelector(".dgMarginBtn");
+        if (margin && margin.nextSibling) pop.insertBefore(btn, margin.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadFontDebug = { current: current, apply: apply, inject: inject };
+})();
+
+/* ---------- Aushadhi: shastra references are searchable + tappable ----------
+   Research: plant databases (Kew Plants of the World Online) treat the
+   source / reference as a first-class way to browse — from one plant
+   you can step to everything recorded in the same source. The Gurukul
+   entry printed its classical references (Charaka Samhita, Sushruta
+   Samhita, Bhavaprakasha Nighantu ...) as plain text, and the search
+   text did not include them at all, so searching "Charaka Samhita"
+   found nothing. This guarded module (1) adds each entry's references
+   to its search text, and (2) turns the reference line in the entry
+   into quiet tappable chips: one tap closes the entry, puts that
+   shastra name in the existing Aushadhi search and scrolls to the
+   list, showing every aushadhi described in that text. Filters,
+   caution badges and safety notes stay exactly as they are; no saved
+   data is read or written; no medical claim is added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbRefs) return;
+  window.__dgHerbRefs = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  if (typeof herbHay === "function" && !herbHay.__dgRefs) {
+    var _herbHay = herbHay;
+    herbHay = function (h) {
+      var base = _herbHay.apply(this, arguments);
+      try {
+        if (h && h.refs && h.refs.length) {
+          return base + " " + h.refs.join(" ").toLowerCase();
+        }
+      } catch (e) {}
+      return base;
+    };
+    herbHay.__dgRefs = true;
+  }
+  function style() {
+    if (document.getElementById("dgHerbRefsStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbRefsStyle";
+    st.textContent =
+      ".dgHerbRefBtn{display:inline-flex;align-items:center;min-height:40px;" +
+      "margin:3px 6px 3px 0;padding:6px 13px;border:1px solid var(--line,#ddd);" +
+      "border-radius:999px;background:var(--card,#fff);" +
+      "color:var(--green,#173D2C);cursor:pointer;font:inherit;font-size:.9rem}" +
+      ".dgHerbRefBtn:hover{border-color:#C5A15A}" +
+      ".dgHerbRefBtn:focus-visible{outline:3px solid #c5a15a55;outline-offset:2px}" +
+      "@media print{.dgHerbRefBtn{border:none;padding:0;margin:0;min-height:0}" +
+      ".dgHerbRefBtn::after{content:\" · \"}}" ;
+    document.head.appendChild(st);
+  }
+  function seeRef(ref) {
+    var search = document.getElementById("herbSearch");
+    var grid = document.getElementById("herbGrid");
+    if (typeof closeHerb === "function") closeHerb();
+    if (grid && !grid.offsetParent) {
+      var nav = Array.prototype.slice.call(
+        document.querySelectorAll("button,a")).filter(function (e) {
+          return /Ayurveda & Aushadhi/.test(e.textContent || "") &&
+            (e.textContent || "").trim().length < 30;
+        })[0];
+      if (nav) nav.click();
+    }
+    if (search) {
+      search.value = ref;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+      if (typeof renderHerbs === "function") renderHerbs();
+    }
+    setTimeout(function () {
+      var g = document.getElementById("herbGrid");
+      if (g) g.scrollIntoView({ block: "start" });
+    }, 350);
+  }
+  function inject() {
+    var sheet = document.getElementById("herbSheet");
+    if (!sheet || typeof curHerb === "undefined" || curHerb === null) return;
+    if (typeof HERBS === "undefined" || !HERBS[curHerb]) return;
+    var refs = HERBS[curHerb].refs || [];
+    if (!refs.length) return;
+    var p = sheet.querySelector(".herbRefs");
+    if (!p) return;
+    var stamp = curHerb + ":" + (hi() ? "hi" : "en");
+    if (p.getAttribute("data-dg-refs") === stamp) return;
+    style();
+    p.setAttribute("data-dg-refs", stamp);
+    p.textContent = "";
+    refs.forEach(function (ref) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dgHerbRefBtn";
+      btn.textContent = ref;
+      var label = hi()
+        ? ref + " में वर्णित सभी औषधियाँ देखें"
+        : "See all aushadhi described in " + ref;
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+      btn.addEventListener("click", function () { seeRef(ref); });
+      p.appendChild(btn);
+    });
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbRefsDebug = { inject: inject, seeRef: seeRef };
+})();
+
+/* ---------- books: reader text alignment Left / Justified (remembered) ----------
+   Kindle (Aa -> Layout -> Text Alignment) and Google Play Books
+   (Aa -> Layout -> Justified / Left Aligned) both let the reader
+   choose alignment beside text size, font and margins, and
+   remember it. Justified gives the tidy book-like right edge;
+   left-aligned keeps word spacing even, which many readers find
+   easier at large text sizes on a narrow phone. The Gurukul
+   reader had text size, line spacing, theme, margin and font,
+   but alignment was fixed. This guarded module adds one quiet
+   "Align" button to the existing Aa text popover, beside Font:
+   each tap toggles Left <-> Justified. Left is the current look
+   and stays the default, so nothing changes until the reader
+   taps. Only reader prose paragraphs change — Sanskrit verse
+   cards, headings and UI chrome are untouched. Choice persists
+   on-device (dgReadAlignV1, removed at Left). No text or saved
+   reading place is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadAlign) return;
+  window.__dgReadAlign = true;
+  var KEY = "dgReadAlignV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function current() {
+    try { return localStorage.getItem(KEY) === "justify" ? "justify" : ""; }
+    catch (e) { return ""; }
+  }
+  function apply(v) {
+    if (v) document.documentElement.setAttribute("data-read-align", v);
+    else document.documentElement.removeAttribute("data-read-align");
+  }
+  function label(v) {
+    if (v === "justify") return hi() ? "पंक्ति: दोनों ओर" : "Align: Justified";
+    return hi() ? "पंक्ति: बाईं ओर" : "Align: Left";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    "html[data-read-align=\"justify\"] .bookPage .pageIn>p:not(.crumb):not(.dev)," +
+    "html[data-read-align=\"justify\"] .bookPage .pageIn li," +
+    "html[data-read-align=\"justify\"] .bookPage .meaning p," +
+    "html[data-read-align=\"justify\"] #bookReader.dgClean .pageIn.dgPaged>p:not(.crumb):not(.dev)," +
+    "html[data-read-align=\"justify\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{text-align:justify}" +
+    ".dgLangPop .dgAlignBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgAlignBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgAlignBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "justify" ? "" : "justify";
+          try {
+            if (next) localStorage.setItem(KEY, next);
+            else localStorage.removeItem(KEY);
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+        });
+        var font = pop.querySelector(".dgFontBtn");
+        if (font && font.nextSibling) pop.insertBefore(btn, font.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadAlignDebug = { current: current, apply: apply, inject: inject };
+})();
+
+/* ---------- Aushadhi: sort choice (name / Hindi / botanical / family) ----------
+   Research: Kew Plants of the World Online and GBIF treat the order of
+   a plant list as the reader's choice — alphabetical by name is the
+   default shelf order, with taxonomic (family) and scientific-name
+   orderings one control away. Gurukul's encyclopedia was fixed A-Z by
+   Sanskrit-derived name, so a reader who thinks in Hindi names, or
+   wants one family together, had no way to re-shelve the grid.
+   This adds one quiet Sort select beside the existing filters:
+   Name A-Z (default, nothing changes until chosen), Name Z-A, Hindi
+   name, Botanical name, Family. It wraps herbSorted(), so search,
+   every filter, the Show-more limit and Previous/Next entry
+   navigation all follow the chosen order. Choice persists on-device
+   (dgHerbSortV1, removed at the default). Sort is not a filter, so
+   Clear filters keeps it. No entry text, caution badge, safety note
+   or saved data is touched, and no medical claim is made. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSort) return;
+  window.__dgHerbSort = true;
+  var KEY = "dgHerbSortV1";
+  var MODES = ["az", "za", "hindi", "botanical", "family"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function current() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return MODES.indexOf(v) > 0 ? v : "az";
+    } catch (e) { return "az"; }
+  }
+  function optionLabel(mode) {
+    if (mode === "za") return hi() ? "नाम Z–A" : "Name Z–A";
+    if (mode === "hindi") return hi() ? "हिन्दी नाम" : "Hindi name";
+    if (mode === "botanical") return hi() ? "वनस्पति नाम" : "Botanical name";
+    if (mode === "family") return hi() ? "कुल (परिवार)" : "Family";
+    return hi() ? "नाम A–Z" : "Name A–Z";
+  }
+  function sortLabel() { return hi() ? "क्रम" : "Sort"; }
+  if (typeof herbSorted === "function" && !herbSorted.__dgSort) {
+    var _herbSorted = herbSorted;
+    herbSorted = function () {
+      var list = _herbSorted.apply(this, arguments);
+      var mode = current();
+      if (mode === "az") return list;
+      var key = mode === "hindi" ? "hi" : mode === "botanical" ? "s"
+        : mode === "family" ? "fam" : "n";
+      return list.slice().sort(function (a, b) {
+        var c = String(a.h[key] || "").localeCompare(String(b.h[key] || ""),
+          mode === "hindi" ? "hi" : "en");
+        if (c) return mode === "za" ? -c : c;
+        return String(a.h.n || "").localeCompare(String(b.h.n || ""));
+      });
+    };
+    herbSorted.__dgSort = true;
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools) return;
+    var wrap = document.getElementById("dgHerbSortWrap");
+    var langMark = hi() ? "hi" : "en";
+    if (wrap && wrap.getAttribute("data-lang") === langMark) return;
+    if (!wrap) {
+      wrap = document.createElement("label");
+      wrap.id = "dgHerbSortWrap";
+      var clear = document.getElementById("herbClear");
+      if (clear && clear.parentNode === tools) tools.insertBefore(wrap, clear);
+      else tools.appendChild(wrap);
+    }
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = sortLabel();
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbSort";
+    sel.setAttribute("aria-label", hi()
+      ? "औषधियों का क्रम चुनें" : "Choose the order of the aushadhi list");
+    MODES.forEach(function (mode) {
+      var opt = document.createElement("option");
+      opt.value = mode;
+      opt.textContent = optionLabel(mode);
+      sel.appendChild(opt);
+    });
+    sel.value = current();
+    sel.addEventListener("change", function () {
+      try {
+        if (sel.value === "az") localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, sel.value);
+      } catch (e) {}
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+    });
+    wrap.innerHTML = "";
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbSortDebug = { current: current, inject: inject };
+})();
+
+/* ---------- books: keep the screen awake while reading (opt-in) ----------
+   Kindle, Google Play Books and Apple Books keep the display on
+   while a book is open, so a long page never goes dark mid-verse;
+   other readers offer it as a "keep screen on" toggle. The Gurukul
+   already holds a wake lock while a lecture plays (part-25), but
+   silent reading had none — the phone could dim and lock on a long
+   shloka page. This guarded module adds one quiet "Screen" button
+   to the existing Aa text popover, beside Align: Auto (default,
+   nothing changes until tapped) <-> Awake. Awake holds its own
+   Screen Wake Lock only while a book reader is on screen and the
+   page is visible, releasing it when the reader closes, so it
+   never fights the lecture lock and never keeps the whole site
+   awake. Choice persists on-device (dgReadWakeV1, removed at
+   Auto). Where the browser has no wake lock, tapping says so
+   honestly instead of pretending. No text or saved place touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadWake) return;
+  window.__dgReadWake = true;
+  var KEY = "dgReadWakeV1";
+  var lock = null, wanted = false;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function current() {
+    try { return localStorage.getItem(KEY) === "awake" ? "awake" : ""; }
+    catch (e) { return ""; }
+  }
+  function label(v) {
+    if (v === "awake") return hi() ? "स्क्रीन: जागती रहे" : "Screen: Awake";
+    return hi() ? "स्क्रीन: सामान्य" : "Screen: Auto";
+  }
+  function readerOpen() {
+    var r = document.getElementById("bookReader");
+    if (!r) return false;
+    if (!r.getClientRects().length) return false;
+    return !!r.querySelector("#bookPage .pageIn");
+  }
+  function request() {
+    if (!("wakeLock" in navigator) || lock) return;
+    navigator.wakeLock.request("screen").then(function (l) {
+      lock = l;
+      l.addEventListener("release", function () { if (lock === l) lock = null; });
+      if (!wanted) release();
+    }).catch(function () {});
+  }
+  function release() {
+    if (lock) { try { lock.release(); } catch (e) {} lock = null; }
+  }
+  function sync() {
+    wanted = current() === "awake" && readerOpen() &&
+      document.visibilityState === "visible";
+    if (wanted) request(); else release();
+  }
+  document.addEventListener("visibilitychange", sync);
+  var css = document.createElement("style");
+  css.textContent = ".dgLangPop .dgWakeBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  function inject() {
+    sync();
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgWakeBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgWakeBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "awake" ? "" : "awake";
+          try {
+            if (next) localStorage.setItem(KEY, next);
+            else localStorage.removeItem(KEY);
+          } catch (e) {}
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next ? "true" : "false");
+          sync();
+          if (next && !("wakeLock" in navigator) &&
+              typeof window.dgToast === "function") {
+            window.dgToast(hi()
+              ? "इस ब्राउज़र में स्क्रीन जागती रखने की सुविधा नहीं है।"
+              : "This browser cannot keep the screen awake.");
+          }
+        });
+        var align = pop.querySelector(".dgAlignBtn");
+        if (align && align.nextSibling) pop.insertBefore(btn, align.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed", current() ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadWakeDebug = { current: current, sync: sync, inject: inject,
+    held: function () { return !!lock; } };
+})();
+
+/* ---------- Aushadhi: listen to one entry (spoken study) ----------
+   Herb encyclopedias and medical-pronunciation apps let a learner
+   hear an entry instead of only reading it — useful for Sanskrit
+   and botanical names, and for eyes-free study. Gurukul lectures
+   and book pages already speak, but an aushadhi entry was silent.
+   This guarded module adds "Listen" beside Copy / Share in the herb
+   detail: it speaks a clean, short-sentence script in the current
+   language — names first, the poison warning early for toxic
+   entries, the classical frame, the traditional description, the
+   entry's own safety note and the educational-only disclaimer.
+   No symbols, links, dosage, preparation or cure claims are spoken.
+   Voice follows the lecture rule: women's voice by default (men's
+   only if already chosen in lecture prefs), pitch never shifted;
+   if the device has no voice for the language, an honest message
+   says so instead of speaking in the wrong language. Tap again to
+   stop; leaving the page stops it too. Saved data untouched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbListen) return;
+  window.__dgHerbListen = true;
+  var speakingIdx = -1;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function loc(v) {
+    if (typeof L === "function") return L(v);
+    if (!v) return "";
+    return hi() && v.hi ? v.hi : (v.en || "");
+  }
+  function clean(s) {
+    return String(s == null ? "" : s)
+      .replace(/[⚠·•|/\\*_#<>{}[\]()]/g, " ")
+      .replace(/\s+/g, " ").replace(/\s+([.,;:!?।])/g, "$1").trim();
+  }
+  function script(i) {
+    if (typeof HERBS === "undefined" || !HERBS[i]) return [];
+    var h = HERBS[i], out = [];
+    out.push(clean(hi()
+      ? (h.sa || h.n) + "। " + (h.hi && h.hi !== h.sa ? "हिन्दी नाम " + h.hi + "। " : "") +
+        "अंग्रेज़ी में " + (h.en || h.n) + "।"
+      : h.n + ". " + (h.en ? "In English, " + h.en + ". " : "") +
+        "Sanskrit name, " + (h.sa || h.n) + "."));
+    if (h.toxic) out.push(A(
+      "Warning. Classical texts describe this substance as poisonous. This is study information only. Never use it on your own.",
+      "चेतावनी। शास्त्र इस द्रव्य को विषाक्त बताते हैं। यह केवल अध्ययन की जानकारी है। स्वयं कभी प्रयोग न करें।"));
+    if (h.s) out.push(clean(A("Botanical name, ", "वानस्पतिक नाम, ") + h.s +
+      (h.fam ? A(". Family, ", "। कुल, ") + h.fam : "") + "."));
+    var parts = (typeof herbPartsText === "function")
+      ? herbPartsText(h) : (h.parts || []).join(", ");
+    if (parts) out.push(clean(A("Parts described in the texts: ",
+                                 "ग्रंथों में वर्णित भाग: ") + parts + "."));
+    var frame = [];
+    if (h.rasa) frame.push(A("Rasa ", "रस ") + h.rasa);
+    if (h.guna) frame.push(A("Guna ", "गुण ") + h.guna);
+    if (h.virya) frame.push(A("Virya ", "वीर्य ") + h.virya);
+    if (h.vipaka) frame.push(A("Vipaka ", "विपाक ") + h.vipaka);
+    var dosha = (typeof herbDoshaText === "function")
+      ? herbDoshaText(h) : (h.dosha || "");
+    if (dosha) frame.push(A("Dosha ", "दोष ") + dosha);
+    if (frame.length) out.push(clean(frame.join(". ") + "."));
+    var use = clean(loc(h.u));
+    if (use) out.push(A("Traditional description. ", "पारम्परिक वर्णन। ") + use);
+    var safe = clean(loc(h.safe));
+    if (safe) out.push(A("Safety. ", "सुरक्षा। ") + safe);
+    out.push(A(
+      "This is educational information only, not medical advice. Discuss any use with a qualified practitioner.",
+      "यह केवल शैक्षणिक जानकारी है, चिकित्सा सलाह नहीं। किसी भी प्रयोग पर योग्य चिकित्सक से चर्चा करें।"));
+    /* Split long passages into short sentences for a clear voice. */
+    var chunks = [];
+    out.forEach(function (p) {
+      String(p).replace(/([.!?।])\s+/g, "$1\n").split("\n")
+        .forEach(function (s) {
+          s = s.trim(); if (s) chunks.push(s);
+        });
+    });
+    return chunks;
+  }
+  function genderWanted() {
+    try {
+      var p = JSON.parse(localStorage.getItem("dgVoicePrefsV1") || "{}");
+      var code = hi() ? "hi" : "en";
+      var g = p && p.prefs && p.prefs[code] && p.prefs[code].gender;
+      if (g === "male" || g === "female") return g;
+    } catch (e) {}
+    return "female";
+  }
+  function pickVoice() {
+    var code = hi() ? "hi" : "en";
+    if (typeof dgPickVoice === "function") {
+      var got = dgPickVoice(code, genderWanted(), "");
+      return got && got.voice ? got.voice : null;
+    }
+    if (!window.speechSynthesis) return null;
+    var list = speechSynthesis.getVoices() || [];
+    for (var k = 0; k < list.length; k++)
+      if ((list[k].lang || "").toLowerCase().indexOf(code) === 0) return list[k];
+    return null;
+  }
+  function toast(msg) {
+    if (typeof window.dgToast === "function") { dgToast(msg); return; }
+    var t = document.createElement("div");
+    t.textContent = msg; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:50%;bottom:24px;" +
+      "transform:translateX(-50%);z-index:9999;background:#173D2C;" +
+      "color:#fff8e7;padding:10px 18px;border-radius:999px;" +
+      "font-size:.9rem;box-shadow:0 6px 24px rgba(0,0,0,.25)";
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3600);
+  }
+  function refreshButtons() {
+    document.querySelectorAll(".dgHerbListenBtn").forEach(function (b) {
+      var on = parseInt(b.getAttribute("data-herb"), 10) === speakingIdx;
+      b.textContent = on ? A("■ Stop listening", "■ सुनना रोकें")
+                         : A("▶ Listen to entry", "▶ प्रविष्टि सुनें");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function stop() {
+    if (speakingIdx < 0) return;
+    speakingIdx = -1;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    refreshButtons();
+  }
+  function listen(i) {
+    if (speakingIdx === i) { stop(); return true; }
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+      toast(A("This browser cannot speak the entry aloud.",
+              "यह ब्राउज़र प्रविष्टि बोलकर नहीं सुना सकता।"));
+      return false;
+    }
+    if (speakingIdx < 0 && (speechSynthesis.speaking || speechSynthesis.pending)) {
+      toast(A("A voice is already playing. Stop it first, then listen here.",
+              "एक आवाज़ पहले से चल रही है। पहले उसे रोकें, फिर यहाँ सुनें।"));
+      return false;
+    }
+    var voice = pickVoice();
+    if (!voice) {
+      toast(hi()
+        ? "इस फ़ोन में हिन्दी आवाज़ नहीं मिली, इसलिए प्रविष्टि नहीं सुनाई जा सकती।"
+        : "No English voice was found on this device, so the entry cannot be spoken.");
+      return false;
+    }
+    var chunks = script(i);
+    if (!chunks.length) return false;
+    speechSynthesis.cancel();
+    speakingIdx = i;
+    refreshButtons();
+    chunks.forEach(function (text, n) {
+      var u = new SpeechSynthesisUtterance(text);
+      try { u.voice = voice; } catch (e) {}
+      u.lang = voice.lang || (hi() ? "hi-IN" : "en-IN");
+      u.rate = 0.94; u.pitch = 1;
+      if (n === chunks.length - 1) {
+        u.onend = function () { if (speakingIdx === i) { speakingIdx = -1; refreshButtons(); } };
+        u.onerror = u.onend;
+      }
+      speechSynthesis.speak(u);
+    });
+    return true;
+  }
+  function inject() {
+    var btns = document.querySelectorAll('button[onclick^="copyHerb("]');
+    for (var k = 0; k < btns.length; k++) {
+      var row = btns[k].parentNode;
+      if (!row || row.querySelector(".dgHerbListenBtn")) continue;
+      var m = /copyHerb\((\d+)/.exec(btns[k].getAttribute("onclick") || "");
+      if (!m) continue;
+      var idx = parseInt(m[1], 10);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab dgHerbListenBtn";
+      b.setAttribute("data-herb", String(idx));
+      b.setAttribute("aria-label",
+        A("Listen to this aushadhi entry", "यह औषधि प्रविष्टि सुनें"));
+      (function (i) {
+        b.addEventListener("click", function () { listen(i); });
+      })(idx);
+      row.appendChild(b);
+    }
+    refreshButtons();
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+  });
+  window.addEventListener("pagehide", stop);
+  setInterval(inject, 700);
+  setTimeout(inject, 600);
+  window.dgHerbListenDebug = { script: script, listen: listen, stop: stop,
+    inject: inject, speaking: function () { return speakingIdx; } };
+})();
+
+/* ---------- books: go to page (tap the page number) ----------
+   Research: Kindle's Go To (Cover / Beginning / Page or Location)
+   and its progress-bar scrub let a reader jump straight to a page
+   instead of turning one by one; Google Play Books offers the same
+   jump. The Gurukul clean reader shows "Page x / y" at the foot of
+   the chapter but the number was plain text — reaching page 9 of a
+   long chapter meant eight Next taps. This guarded module makes
+   the page number tappable: tap it, type the page, tap Go (or
+   Enter) and the reader turns straight there, clamped to this
+   chapter's pages so it never crosses into another chapter by
+   accident. It reuses the existing Prev/Next page-turn path, so
+   the saved place (dgPagePlaceV1) and page-voice stop behave
+   exactly as a normal turn. Escape or tapping away cancels.
+   Nothing is stored by this module; no text is touched. */
+(function () {
+  "use strict";
+  if (window.__dgGoToPage) return;
+  window.__dgGoToPage = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgPageNum.dgGoTap{cursor:pointer;text-decoration:underline dotted;" +
+    "text-underline-offset:4px;padding:10px 6px;border-radius:8px}" +
+    ".dgPageNum.dgGoTap:focus-visible{outline:3px solid #c5a15a88;outline-offset:2px}" +
+    ".dgGoForm{display:inline-flex;align-items:center;gap:6px}" +
+    ".dgGoForm input{width:64px;min-height:44px;padding:6px 8px;font:inherit;" +
+    "text-align:center;border:1px solid #c5a15a88;border-radius:999px;" +
+    "background:transparent;color:inherit}" +
+    ".dgGoForm button{min-width:44px}" +
+    "@media print{.dgGoForm{display:none!important}" +
+    ".dgPageNum.dgGoTap{text-decoration:none;padding:0}}";
+  document.head.appendChild(css);
+  function parse(numEl) {
+    var m = /(\d+)\s*\/\s*(\d+)/.exec(numEl.textContent || "");
+    if (!m) return null;
+    return { at: parseInt(m[1], 10), total: parseInt(m[2], 10) };
+  }
+  function jump(foot, target) {
+    var guard = 0;
+    while (guard++ < 500) {
+      var numEl = foot.querySelector(".dgPageNum");
+      if (!numEl) return;
+      var cur = parse(numEl);
+      if (!cur || cur.at === target) return;
+      var btn = foot.querySelector(cur.at < target ? ".dgPgNext" : ".dgPgPrev");
+      if (!btn || btn.disabled) return;
+      var before = cur.at;
+      btn.click();
+      var after = parse(foot.querySelector(".dgPageNum") || numEl);
+      if (!after || after.at === before) return; /* no progress: stop */
+    }
+  }
+  function openForm(foot, numEl) {
+    var cur = parse(numEl);
+    if (!cur || cur.total < 2) return;
+    if (foot.querySelector(".dgGoForm")) return;
+    var form = document.createElement("span");
+    form.className = "dgGoForm";
+    var input = document.createElement("input");
+    input.type = "number";
+    input.inputMode = "numeric";
+    input.min = "1";
+    input.max = String(cur.total);
+    input.value = String(cur.at);
+    input.setAttribute("aria-label",
+      L("Page number, 1 to ", "पृष्ठ संख्या, 1 से ") + cur.total);
+    var go = document.createElement("button");
+    go.type = "button";
+    go.textContent = L("Go", "जाएँ");
+    var of = document.createElement("span");
+    of.textContent = "/ " + cur.total;
+    form.appendChild(input);
+    form.appendChild(of);
+    form.appendChild(go);
+    numEl.style.display = "none";
+    foot.insertBefore(form, numEl.nextSibling);
+    function close() {
+      form.remove();
+      numEl.style.display = "";
+    }
+    function submit() {
+      var want = parseInt(input.value, 10);
+      close();
+      if (!isFinite(want)) return;
+      want = Math.max(1, Math.min(cur.total, want));
+      jump(foot, want);
+    }
+    go.addEventListener("click", submit);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); submit(); }
+      else if (e.key === "Escape") { e.preventDefault(); close(); numEl.focus(); }
+    });
+    input.addEventListener("blur", function () {
+      setTimeout(function () {
+        if (form.isConnected && !form.contains(document.activeElement)) close();
+      }, 150);
+    });
+    input.focus();
+    input.select();
+  }
+  function inject() {
+    document.querySelectorAll(".dgPageFoot .dgPageNum").forEach(function (numEl) {
+      var foot = numEl.parentNode;
+      if (!foot) return;
+      var cur = parse(numEl);
+      if (!cur || cur.total < 2) {
+        numEl.classList.remove("dgGoTap");
+        numEl.removeAttribute("role");
+        numEl.removeAttribute("tabindex");
+        numEl.removeAttribute("title");
+        return;
+      }
+      if (numEl.classList.contains("dgGoTap")) {
+        numEl.title = L("Go to page", "पृष्ठ पर जाएँ");
+        return;
+      }
+      numEl.classList.add("dgGoTap");
+      numEl.setAttribute("role", "button");
+      numEl.setAttribute("tabindex", "0");
+      numEl.title = L("Go to page", "पृष्ठ पर जाएँ");
+      numEl.addEventListener("click", function () { openForm(foot, numEl); });
+      numEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openForm(foot, numEl);
+        }
+      });
+    });
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgGoToPageDebug = { inject: inject, parse: parse, jump: jump };
+})();
+
+/* ---------- Aushadhi: Guna + Vipaka filters (complete the set) ----------
+   Research: dravyaguna references (Age Ayurveda Nighantu's Dravyaguna
+   page; VedaPulse Phytoencyclopedia) treat rasa, guna, virya and
+   vipaka as structured, browsable properties — "browse by quality
+   (guna)", "browse by post-digestive effect (vipaka)" — not only as
+   text on an entry page. Gurukul already filters by Rasa and Virya,
+   so a student could not shelve the encyclopedia by Guna (Laghu,
+   Guru, Ruksha, Snigdha...) or Vipaka (Madhura, Amla, Katu), the
+   other half of rasa-panchaka study. This guarded module adds two
+   quiet selects beside Rasa/Virya, options built from the entries
+   themselves (no empty option, counts like the neighbouring
+   filters), Hindi names beside English. It wraps herbSorted(), so
+   search, every other filter, sort order, Show-more and
+   Previous/Next navigation all follow. Session-only like Rasa/Virya
+   (not persisted, so the shelf never opens unexpectedly narrow);
+   Clear filters and the empty-state "Clear all" reset both. No
+   entry text, caution badge, safety note or saved data is touched,
+   and no dosage or treatment claim is made — educational only. */
+(function () {
+  "use strict";
+  if (window.__dgHerbGunaVipaka) return;
+  window.__dgHerbGunaVipaka = true;
+  var state = { guna: "all", vipaka: "all" };
+  var HI = {
+    Laghu: "लघु", Guru: "गुरु", Ruksha: "रूक्ष", Snigdha: "स्निग्ध",
+    Tikshna: "तीक्ष्ण", Picchila: "पिच्छिल", Sara: "सर",
+    Sukshma: "सूक्ष्म", Vishada: "विशद", Vyavayi: "व्यवायी",
+    Vikashi: "विकाशी", Sheeta: "शीत", Ushna: "उष्ण",
+    Madhura: "मधुर", Amla: "अम्ल", Katu: "कटु"
+  };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function tokens(h, field) {
+    return String((h && h[field]) || "").split(/[^A-Za-z]+/)
+      .filter(function (t) { return /^[A-Z][a-z]+$/.test(t); });
+  }
+  function match(h, field, value) {
+    return !value || value === "all" || tokens(h, field).indexOf(value) > -1;
+  }
+  function optionsFor(field) {
+    var counts = {};
+    if (typeof HERBS !== "undefined") {
+      HERBS.forEach(function (h) {
+        tokens(h, field).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+      });
+    }
+    return Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b);
+    }).map(function (t) { return { value: t, count: counts[t] }; });
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgGunaVipaka) {
+    var _herbSortedGv = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedGv.apply(this, arguments);
+      if (state.guna === "all" && state.vipaka === "all") return list;
+      return list.filter(function (x) {
+        return match(x.h, "guna", state.guna) &&
+          match(x.h, "vipaka", state.vipaka);
+      });
+    };
+    herbSorted.__dgGunaVipaka = true;
+  }
+  function reset() {
+    state.guna = "all"; state.vipaka = "all";
+    ["dgHerbGuna", "dgHerbVipaka"].forEach(function (id) {
+      var sel = document.getElementById(id);
+      if (sel) sel.value = "all";
+    });
+  }
+  function buildSelect(id, field, labelEn, labelHi) {
+    var wrap = document.createElement("label");
+    wrap.id = id + "Wrap";
+    var span = document.createElement("span");
+    span.textContent = hi() ? labelHi : labelEn;
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = id;
+    sel.setAttribute("aria-label", hi()
+      ? labelHi + " के अनुसार औषधियाँ छाँटें"
+      : "Filter aushadhis by " + labelEn.toLowerCase());
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = (hi() ? "सभी" : "All") +
+      (typeof HERBS !== "undefined" ? " (" + HERBS.length + ")" : "");
+    sel.appendChild(all);
+    optionsFor(field).forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.value;
+      opt.textContent = (hi() && HI[o.value] ? HI[o.value] : o.value) +
+        " (" + o.count + ")";
+      sel.appendChild(opt);
+    });
+    sel.value = state[field];
+    sel.addEventListener("change", function () {
+      state[field] = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    return wrap;
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbGunaWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) return;
+    var gunaWrap = buildSelect("dgHerbGuna", "guna", "Guna", "गुण");
+    var vipakaWrap = buildSelect("dgHerbVipaka", "vipaka", "Vipaka", "विपाक");
+    gunaWrap.setAttribute("data-lang", langMark);
+    vipakaWrap.setAttribute("data-lang", langMark);
+    if (existing) {
+      var oldVipaka = document.getElementById("dgHerbVipakaWrap");
+      existing.parentNode.replaceChild(gunaWrap, existing);
+      if (oldVipaka) oldVipaka.parentNode.replaceChild(vipakaWrap, oldVipaka);
+      else gunaWrap.parentNode.insertBefore(vipakaWrap, gunaWrap.nextSibling);
+    } else {
+      var anchor = document.getElementById("dgHerbSortWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools) {
+        tools.insertBefore(gunaWrap, anchor);
+        tools.insertBefore(vipakaWrap, anchor);
+      } else {
+        tools.appendChild(gunaWrap);
+        tools.appendChild(vipakaWrap);
+      }
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgGvBound) {
+      clear.dataset.dgGvBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.guna === "all" && state.vipaka === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgGunaVipaka) {
+    var _clearAll = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAll.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgGunaVipaka = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbGunaVipakaDebug = {
+    state: function () { return { guna: state.guna, vipaka: state.vipaka }; },
+    optionsFor: optionsFor, match: match, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- books: reader text boldness Normal / Bold / Extra (remembered) ----------
+   Kindle's Aa -> Font tab offers boldness levels beside typeface and
+   size: thicker letterforms help when thin strokes are hard to see,
+   without making the text bigger and shortening every page. The
+   Gurukul reader had size, font, margin, alignment and screen, but
+   the stroke weight was fixed. This guarded module adds one quiet
+   "Bold" button to the existing Aa text popover, beside Align:
+   each tap cycles Normal -> Bold -> Extra bold -> Normal. Normal is
+   the current look and stays the default, so nothing changes until
+   the reader taps. Only reader prose and meaning text thicken —
+   headings, verse cards' Sanskrit, buttons and UI chrome are
+   untouched. Choice persists on-device (dgReadBoldV1, removed at
+   Normal). No text or saved reading place is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadBold) return;
+  window.__dgReadBold = true;
+  var KEY = "dgReadBoldV1";
+  var MODES = ["", "bold", "extra"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function current() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return MODES.indexOf(v) > 0 ? v : "";
+    } catch (e) { return ""; }
+  }
+  function apply(v) {
+    if (v) document.documentElement.setAttribute("data-read-bold", v);
+    else document.documentElement.removeAttribute("data-read-bold");
+  }
+  function label(v) {
+    if (v === "bold") return hi() ? "मोटाई: गाढ़ा" : "Bold: On";
+    if (v === "extra") return hi() ? "मोटाई: बहुत गाढ़ा" : "Bold: Extra";
+    return hi() ? "मोटाई: सामान्य" : "Bold: Off";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    "html[data-read-bold=\"bold\"] .bookPage .pageIn>p:not(.crumb):not(.dev)," +
+    "html[data-read-bold=\"bold\"] .bookPage .pageIn li," +
+    "html[data-read-bold=\"bold\"] .bookPage .meaning p," +
+    "html[data-read-bold=\"bold\"] #bookReader.dgClean .pageIn.dgPaged>p:not(.crumb):not(.dev)," +
+    "html[data-read-bold=\"bold\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{font-weight:600}" +
+    "html[data-read-bold=\"extra\"] .bookPage .pageIn>p:not(.crumb):not(.dev)," +
+    "html[data-read-bold=\"extra\"] .bookPage .pageIn li," +
+    "html[data-read-bold=\"extra\"] .bookPage .meaning p," +
+    "html[data-read-bold=\"extra\"] #bookReader.dgClean .pageIn.dgPaged>p:not(.crumb):not(.dev)," +
+    "html[data-read-bold=\"extra\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{font-weight:700}" +
+    ".dgLangPop .dgBoldBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgBoldBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgBoldBtn";
+        btn.addEventListener("click", function () {
+          var next = MODES[(MODES.indexOf(current()) + 1) % MODES.length];
+          try {
+            if (next) localStorage.setItem(KEY, next);
+            else localStorage.removeItem(KEY);
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next ? "true" : "false");
+        });
+        var align = pop.querySelector(".dgAlignBtn");
+        if (align && align.nextSibling) pop.insertBefore(btn, align.nextSibling);
+        else if (align) pop.appendChild(btn);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed", current() ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadBoldDebug = { current: current, apply: apply, inject: inject };
+})();
+
+/* ---------- Aushadhi: random aushadhi, discovery within the shelf ----------
+   Research: Wikipedia's "Random article" (Special:Random, and
+   Special:RandomInCategory for a random page inside one topic) is
+   the encyclopedia discovery route — one tap meets an entry you
+   would never have searched for, and the category variant keeps
+   that surprise inside the subject you are studying. Gurukul
+   Aushadhi had search, filters, A-Z, favourites, recently viewed
+   and aushadhi-of-the-day, but no serendipity: a student who does
+   not know a name cannot stumble on a new plant. This guarded
+   module adds one quiet "Random aushadhi" pill under the A-Z row.
+   It picks from the current filtered shelf (herbList), so active
+   search/filters steer the surprise like RandomInCategory; with
+   no filters it draws from the whole encyclopedia. It never
+   repeats the entry just opened or currently open when the shelf
+   has more than one, and disables itself on an empty shelf.
+   Opening goes through the existing openHerb, so caution badges,
+   the POISONOUS warning and safety notes show exactly as usual.
+   No entry text or saved data is touched; educational only. */
+(function () {
+  "use strict";
+  if (window.__dgHerbRandom) return;
+  window.__dgHerbRandom = true;
+  var lastPick = -1;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function pool() {
+    if (typeof herbList !== "undefined" && herbList && herbList.length)
+      return herbList.map(function (x) { return x.i; });
+    if (typeof HERBS !== "undefined" && HERBS.length &&
+        (typeof herbList === "undefined" || !herbList))
+      return HERBS.map(function (h, i) { return i; });
+    return [];
+  }
+  function pick() {
+    var ids = pool();
+    if (!ids.length || typeof openHerb !== "function") return -1;
+    var choices = ids.filter(function (i) {
+      return i !== lastPick &&
+        !(typeof curHerb !== "undefined" && curHerb !== null && i === curHerb);
+    });
+    if (!choices.length) choices = ids;
+    var idx = choices[Math.floor(Math.random() * choices.length)];
+    lastPick = idx;
+    openHerb(idx);
+    return idx;
+  }
+  function label() { return hi() ? "🎲 कोई भी औषधि" : "🎲 Random aushadhi"; }
+  function aria() {
+    return hi()
+      ? "वर्तमान सूची से कोई भी एक औषधि खोलें"
+      : "Open a random aushadhi from the current list";
+  }
+  function inject() {
+    var alpha = document.getElementById("herbAlpha");
+    if (!alpha || !alpha.parentNode) return;
+    var btn = document.getElementById("dgHerbRandom");
+    if (!btn) {
+      var row = document.createElement("div");
+      row.id = "dgHerbRandomRow";
+      row.style.cssText = "margin:2px 0 4px";
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbRandom";
+      btn.className = "dgHerbChip";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", pick);
+      row.appendChild(btn);
+      alpha.parentNode.insertBefore(row, alpha.nextSibling);
+    }
+    if (btn.textContent !== label()) btn.textContent = label();
+    if (btn.getAttribute("aria-label") !== aria())
+      btn.setAttribute("aria-label", aria());
+    btn.title = hi()
+      ? "चुने हुए फ़िल्टर के भीतर से कोई भी औषधि"
+      : "A surprise entry, within your current filters";
+    var empty = pool().length === 0;
+    if (btn.disabled !== empty) btn.disabled = empty;
+    btn.style.opacity = empty ? "0.45" : "";
+    btn.style.cursor = empty ? "default" : "pointer";
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbRandomDebug = {
+    pick: pick, pool: pool, inject: inject,
+    lastPick: function () { return lastPick; }
+  };
+})();
+
+/* ---------- books: line spacing in the reader Aa popover ----------
+
+   Research: Kindle puts line spacing inside the book's Aa menu
+   (Layout tab: spacing between lines, margins, alignment), so the
+   reader adjusts it on the page being read, not in a distant
+   settings screen. Gurukul already had line spacing (Compact
+   1.55 / Default 1.8 / Relaxed 2.05, --readLineHeight) but only in
+   the app Settings section; in the reader itself — where font,
+   margin, alignment and boldness live — there was no way to change
+   it, and website-mode readers never saw the control at all. This
+   guarded module adds one quiet "Spacing" button to the existing
+   Aa text popover, beside Bold: each tap cycles Default ->
+   Relaxed -> Compact -> Default, using the exact same values and
+   words (सघन / सामान्य / विस्तृत) as Settings. It writes the same
+   dgSettingsV1.lineHeight key Settings uses (other settings keys
+   preserved), so reader and Settings always agree, and applies
+   --readLineHeight immediately. Default stays the default look.
+   No book text or saved reading place is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadSpacing) return;
+  window.__dgReadSpacing = true;
+  var SET_KEY = "dgSettingsV1";
+  var VALUES = [1.8, 2.05, 1.55];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = parseFloat(settings().lineHeight);
+    if (!(v > 0)) return 1.8;
+    if (v <= 1.6) return 1.55;
+    if (v >= 1.95) return 2.05;
+    return 1.8;
+  }
+  function apply(v) {
+    document.documentElement.style.setProperty("--readLineHeight", v);
+  }
+  function label(v) {
+    if (v === 2.05) return hi() ? "पंक्ति अंतर: विस्तृत" : "Spacing: Relaxed";
+    if (v === 1.55) return hi() ? "पंक्ति अंतर: सघन" : "Spacing: Compact";
+    return hi() ? "पंक्ति अंतर: सामान्य" : "Spacing: Default";
+  }
+  var css = document.createElement("style");
+  css.textContent = ".dgLangPop .dgSpacingBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgSpacingBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgSpacingBtn";
+        btn.addEventListener("click", function () {
+          var next = VALUES[(VALUES.indexOf(current()) + 1) % VALUES.length];
+          try {
+            var s = settings();
+            s.lineHeight = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next !== 1.8 ? "true" : "false");
+        });
+        var bold = pop.querySelector(".dgBoldBtn");
+        if (bold && bold.nextSibling) pop.insertBefore(btn, bold.nextSibling);
+        else if (bold) pop.appendChild(btn);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed", current() !== 1.8 ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadSpacingDebug = { current: current, apply: apply, inject: inject };
+})();
+
+/* ---------- Aushadhi: jump chips inside one entry ----------
+
+   Research: herb monograph references (Index of Herbs; VedaPulse
+   Phytoencyclopedia) give every entry the same structure and a
+   table of contents, so a reader jumps straight to the section
+   needed — above all Caution/safety — instead of scrolling a long
+   page. A Gurukul aushadhi entry is one long sheet (names, gallery,
+   traditional use, evidence, safety, rasa-panchaka properties,
+   references, plus study tools), so on a phone the safety note and
+   properties sit far below the fold with no quick route to them.
+   This guarded module adds one quiet row of jump chips under the
+   entry head (below the POISONOUS warning when present, so the
+   warning stays first): Traditional use / Safety / Properties /
+   References (पारंपरिक उपयोग / सुरक्षा / गुण-धर्म / संदर्भ). Chips
+   scroll the sheet to the section heading found structurally from
+   the entry's own boxes, so they work in every UI language. No
+   entry text, safety note, caution badge or saved data is touched,
+   and no dosage or treatment claim is added — educational only. */
+(function () {
+  "use strict";
+  if (window.__dgHerbJump) return;
+  window.__dgHerbJump = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function headingBefore(sheet, selector) {
+    var box = sheet.querySelector(selector);
+    if (!box) return null;
+    var el = box.previousElementSibling;
+    while (el && el.tagName !== "H4") el = el.previousElementSibling;
+    return el || box;
+  }
+  function sections(sheet) {
+    var safetyBox = sheet.querySelector(".herbSafetyBox") ||
+      sheet.querySelectorAll(".herbWarnBox")[1] || null;
+    var safety = null;
+    if (safetyBox) {
+      var el = safetyBox.previousElementSibling;
+      while (el && el.tagName !== "H4") el = el.previousElementSibling;
+      safety = el || safetyBox;
+    }
+    return [
+      { key: "trad", en: "Traditional use", hi: "पारंपरिक उपयोग",
+        target: headingBefore(sheet, ".herbEvidence") },
+      { key: "safety", en: "Safety", hi: "सुरक्षा", target: safety },
+      { key: "props", en: "Properties", hi: "गुण-धर्म",
+        target: headingBefore(sheet, ".propGrid") },
+      { key: "refs", en: "References", hi: "संदर्भ",
+        target: headingBefore(sheet, ".herbRefs") }
+    ].filter(function (s) { return !!s.target; });
+  }
+  function jump(sheet, target) {
+    if (!sheet || !target) return false;
+    var top = Math.max(0, target.offsetTop - 12);
+    try { sheet.scrollTo({ top: top, behavior: "smooth" }); }
+    catch (e) { sheet.scrollTop = top; }
+    return true;
+  }
+  function inject() {
+    var sheet = document.getElementById("herbSheet");
+    if (!sheet || typeof curHerb === "undefined" || curHerb === null)
+      return;
+    var head = sheet.querySelector(".herbDetailHead");
+    if (!head) return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbJump");
+    if (existing &&
+        existing.getAttribute("data-herb") === String(curHerb) &&
+        existing.getAttribute("data-lang") === langMark) return;
+    var list = sections(sheet);
+    if (list.length < 2) { if (existing) existing.remove(); return; }
+    var nav = document.createElement("nav");
+    nav.id = "dgHerbJump";
+    nav.setAttribute("data-herb", String(curHerb));
+    nav.setAttribute("data-lang", langMark);
+    nav.setAttribute("aria-label", hi()
+      ? "इस औषधि के भागों पर जाएँ" : "Jump to a section of this aushadhi");
+    nav.style.cssText =
+      "display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px";
+    list.forEach(function (s) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dgHerbJumpChip";
+      btn.setAttribute("data-section", s.key);
+      btn.textContent = hi() ? s.hi : s.en;
+      btn.style.cssText =
+        "min-height:44px;padding:8px 14px;border-radius:999px;" +
+        "border:1px solid " +
+        (s.key === "safety" ? "#B4552D" : "#C5A15A") +
+        ";background:transparent;color:var(--ink,#222);" +
+        "font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () {
+        jump(sheet, sections(sheet).filter(function (x) {
+          return x.key === s.key;
+        })[0].target);
+      });
+      nav.appendChild(btn);
+    });
+    var warn = sheet.querySelector(".herbWarnBox");
+    var anchor = (warn && warn.previousElementSibling === head)
+      ? warn : head;
+    if (existing) existing.remove();
+    anchor.parentNode.insertBefore(nav, anchor.nextSibling);
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbJumpDebug = {
+    inject: inject, sections: sections, jump: jump
+  };
+})();
+
+/* ---------- books: back to where you were (after a page jump) ----------
+   Research: Kindle keeps a reading history inside a book — after a
+   Go To / search / link jump, "Back to Page x" returns the reader to
+   the place they left, and the history is cleared when the book is
+   closed (Kindle Paperwhite manual, searched this run). The Gurukul
+   reader gained go-to-page and in-book search jumps, but after
+   jumping ahead to check a verse there was no way back except
+   turning pages one by one or remembering the page number. This
+   guarded module watches the page foot: a jump of more than one
+   page within the same chapter (same page count, so a font-size
+   regroup never triggers it) quietly offers one chip above the
+   reader bar — "Back to page x" (EN/HI) — with a dismiss ×. Normal
+   one-page turns keep the chip; arriving back at that page, changing
+   chapter/book, dismissing, or closing the reader clears it, like
+   Kindle. Returning reuses the existing Prev/Next page-turn path,
+   so the saved place and page-voice stop behave as a normal turn.
+   Nothing is stored; no book text is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadBack) return;
+  window.__dgReadBack = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgReadBack{position:fixed;left:50%;transform:translateX(-50%);" +
+    "bottom:calc(118px + env(safe-area-inset-bottom));z-index:94;" +
+    "display:flex;align-items:stretch;background:#173D2C;" +
+    "border:1px solid #C5A15A;border-radius:999px;" +
+    "box-shadow:0 10px 30px #0008;max-width:94vw}" +
+    ".dgReadBack[hidden]{display:none!important}" +
+    ".dgReadBack button{border:0;background:transparent;color:#f7f1de;" +
+    "min-height:44px;cursor:pointer;font:inherit;font-weight:700;" +
+    "padding:8px 6px 8px 18px;white-space:nowrap}" +
+    ".dgReadBack .dgReadBackX{color:#C5A15A;min-width:44px;" +
+    "padding:8px 12px 8px 6px;font-size:1.1rem}" +
+    "@media print{.dgReadBack{display:none!important}}";
+  document.head.appendChild(css);
+  var chip = document.createElement("div");
+  chip.className = "dgReadBack";
+  chip.id = "dgReadBack";
+  chip.hidden = true;
+  var mainBtn = document.createElement("button");
+  mainBtn.type = "button";
+  mainBtn.className = "dgReadBackMain";
+  var xBtn = document.createElement("button");
+  xBtn.type = "button";
+  xBtn.className = "dgReadBackX";
+  xBtn.textContent = "×";
+  chip.appendChild(mainBtn);
+  chip.appendChild(xBtn);
+  document.body.appendChild(chip);
+
+  var last = null;      /* {book, chapter, at, total} */
+  var back = null;      /* {book, chapter, at} */
+  var returning = false;
+
+  function pos() {
+    var reader = document.getElementById("bookReader");
+    if (!reader || !reader.classList.contains("open")) return null;
+    var numEl = reader.querySelector(".dgPageFoot .dgPageNum");
+    if (!numEl) return null;
+    var m = /(\d+)\s*\/\s*(\d+)/.exec(numEl.textContent || "");
+    if (!m) return null;
+    return {
+      book: (typeof curBook !== "undefined" && curBook) ? curBook.id : "",
+      chapter: (typeof curPage === "number") ? curPage : -1,
+      at: parseInt(m[1], 10),
+      total: parseInt(m[2], 10)
+    };
+  }
+  function render() {
+    if (!back) { chip.hidden = true; return; }
+    mainBtn.textContent = L("↩ Back to page ", "↩ पृष्ठ ") + back.at +
+      (hi() ? " पर लौटें" : "");
+    mainBtn.setAttribute("aria-label", mainBtn.textContent);
+    xBtn.setAttribute("aria-label", L("Dismiss", "बंद करें"));
+    chip.hidden = false;
+  }
+  function poll() {
+    var p = pos();
+    if (!p) {
+      if (last || back) { last = null; back = null; render(); }
+      return;
+    }
+    if (!last || last.book !== p.book || last.chapter !== p.chapter) {
+      last = p; back = null; render();
+      return;
+    }
+    if (p.at !== last.at) {
+      if (!returning) {
+        if (Math.abs(p.at - last.at) > 1 && p.total === last.total) {
+          back = { book: p.book, chapter: p.chapter, at: last.at };
+        } else if (back && p.at === back.at) {
+          back = null;
+        }
+      }
+      last = p; render();
+      return;
+    }
+    last = p; render();
+  }
+  function jumpBack() {
+    if (!back) return false;
+    var target = back.at;
+    var reader = document.getElementById("bookReader");
+    var foot = reader ? reader.querySelector(".dgPageFoot") : null;
+    if (!foot) return false;
+    returning = true;
+    var guard = 0;
+    while (guard++ < 500) {
+      var cur = pos();
+      if (!cur || cur.at === target) break;
+      var btn = foot.querySelector(
+        cur.at < target ? ".dgPgNext" : ".dgPgPrev");
+      if (!btn || btn.disabled) break;
+      var before = cur.at;
+      btn.click();
+      var after = pos();
+      if (!after || after.at === before) break;
+    }
+    returning = false;
+    back = null;
+    last = pos();
+    render();
+    var now = pos();
+    return !!(now && now.at === target);
+  }
+  function dismiss() { back = null; render(); }
+  mainBtn.addEventListener("click", jumpBack);
+  xBtn.addEventListener("click", dismiss);
+  setInterval(poll, 400);
+  setTimeout(poll, 500);
+  window.dgReadBackDebug = {
+    poll: poll, jumpBack: jumpBack, dismiss: dismiss,
+    state: function () {
+      return {
+        last: last ? { book: last.book, chapter: last.chapter,
+                       at: last.at, total: last.total } : null,
+        back: back ? { book: back.book, chapter: back.chapter,
+                       at: back.at } : null,
+        chipVisible: !chip.hidden,
+        chipText: mainBtn.textContent
+      };
+    }
+  };
+})();
+
+/* ---------- Aushadhi: recent searches (z91) ----------
+   Pattern: herb/dictionary apps keep a search history so a looked-up
+   name is one tap away next time — rebuilt in Gurukul style.
+   Only searches that actually found something are remembered,
+   on this device only. Educational only; no dosage, no claims. */
+(function () {
+  "use strict";
+  var KEY = "dgHerbSearchHistV1", MAX = 6, timer = null;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string" && x; }) : [];
+    } catch (e) { return []; }
+  }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch (e) {} }
+  function styleOnce() {
+    if (document.getElementById("dgHerbSearchHistStyle")) return;
+    var st = document.createElement("style"); st.id = "dgHerbSearchHistStyle";
+    st.textContent =
+      ".dgHerbSearchHist{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}" +
+      ".dgHerbSearchHist .lbl{font-size:.85rem;color:var(--muted,#666);font-weight:600}" +
+      ".dgHerbSearchChip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px dashed #C5A15A;background:transparent;color:var(--ink,#222);font-weight:600;cursor:pointer}" +
+      ".dgHerbSearchChip:hover,.dgHerbSearchChip:focus-visible{border-style:solid;outline:3px solid #c5a15a55;outline-offset:2px}" +
+      ".dgHerbSearchClear{background:none;border:none;color:var(--muted,#666);text-decoration:underline;cursor:pointer;min-height:40px}";
+    document.head.appendChild(st);
+  }
+  function render() {
+    var q = document.getElementById("herbSearch");
+    if (!q) return;
+    var old = document.getElementById("dgHerbSearchHist");
+    var items = load().filter(function (s) {
+      return s.toLowerCase() !== q.value.trim().toLowerCase();
+    });
+    if (!items.length) { if (old) old.remove(); return; }
+    styleOnce();
+    var box = old || document.createElement("div");
+    box.id = "dgHerbSearchHist"; box.className = "dgHerbSearchHist";
+    box.setAttribute("aria-label", A("Recent aushadhi searches", "हाल की औषधि खोजें"));
+    box.innerHTML = '<span class="lbl">' + esc(A("Recent searches:", "हाल की खोजें:")) + "</span>" +
+      items.map(function (s) {
+        return '<button type="button" class="dgHerbSearchChip" data-q="' + esc(s) +
+          '" aria-label="' + esc(A("Search again: ", "फिर खोजें: ") + s) + '">' + esc(s) + "</button>";
+      }).join("") +
+      '<button type="button" class="dgHerbSearchClear">' + esc(A("Clear", "हटाएँ")) + "</button>";
+    box.querySelectorAll(".dgHerbSearchChip").forEach(function (b) {
+      b.addEventListener("click", function () { run(b.getAttribute("data-q")); });
+    });
+    box.querySelector(".dgHerbSearchClear").addEventListener("click", function () {
+      save([]); render();
+    });
+    if (!old) {
+      var wrap = q.closest(".herbSearchWrap") || q.parentNode;
+      wrap.parentNode.insertBefore(box, wrap.nextSibling);
+    }
+  }
+  function run(term) {
+    var q = document.getElementById("herbSearch");
+    if (!q || !term) return;
+    q.value = term;
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    if (typeof renderHerbs === "function") renderHerbs();
+    record(term);
+    render();
+  }
+  function record(term) {
+    term = String(term || "").trim();
+    if (term.length < 2) return;
+    var list = load().filter(function (s) {
+      return s.toLowerCase() !== term.toLowerCase();
+    });
+    list.unshift(term); save(list);
+  }
+  function maybeRecord() {
+    var q = document.getElementById("herbSearch");
+    if (!q) return;
+    var term = q.value.trim();
+    if (term.length >= 2 && typeof herbList !== "undefined" && herbList.length) {
+      record(term); render();
+    }
+  }
+  function wire() {
+    var q = document.getElementById("herbSearch");
+    if (!q || q.dataset.dgSearchHist) return !!q;
+    q.dataset.dgSearchHist = "1";
+    q.addEventListener("input", function () {
+      clearTimeout(timer); timer = setTimeout(maybeRecord, 1200);
+    });
+    q.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { clearTimeout(timer); setTimeout(maybeRecord, 60); }
+    });
+    render();
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function () { if (wire() || ++tries > 40) clearInterval(iv); }, 500);
+  setInterval(render, 3000);
+  window.dgHerbSearchHistDebug = {
+    load: load, record: record, run: run, render: render,
+    clear: function () { save([]); render(); }
+  };
+})();
+
+/* ---------- Books: page bookmarks, the ribbon (z93) ----------
+   Research: Kindle and Google Play Books both keep bookmarks beside
+   highlights/notes — a marked page is one tap away later, and the
+   bookmark list gathers every marked place (reading-app roundups
+   searched this run). The Gurukul reader had saved verses and a
+   remembered place per chapter, but no way to mark a particular page
+   to return to. This guarded module adds a quiet ribbon button in
+   the reader top bar: tap to bookmark this page (gold when marked),
+   tap again to remove. When any bookmarks exist, a list button
+   beside it opens a calm sheet of every marked page — tap one to
+   jump straight there (the saved page place is set first, so the
+   reader opens on that exact page), × removes it. Bookmarks stay
+   on this device only (dgPageBookmarksV1, max 100); no book text
+   is touched and the remembered reading place keeps working. */
+(function () {
+  "use strict";
+  if (window.__dgPageBm) return;
+  window.__dgPageBm = true;
+  var KEY = "dgPageBookmarksV1", MAX = 100;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) {
+        return x && x.book && typeof x.chapter === "number" &&
+               typeof x.page === "number";
+      }) : [];
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); }
+    catch (e) {}
+  }
+  function pos() {
+    var reader = document.getElementById("bookReader");
+    if (!reader || !reader.classList.contains("open")) return null;
+    var numEl = reader.querySelector(".dgPageFoot .dgPageNum");
+    if (!numEl) return null;
+    var m = /(\d+)\s*\/\s*(\d+)/.exec(numEl.textContent || "");
+    if (!m) return null;
+    var b = (typeof curBook !== "undefined" && curBook) ? curBook : null;
+    if (!b || !b.id) return null;
+    var title = "";
+    if (typeof window.L === "function") { try { title = window.L(b.t); } catch (e) {} }
+    if (!title) title = (b.t && (b.t.en || b.t.hi)) || b.id;
+    return {
+      book: b.id, title: title,
+      chapter: (typeof curPage === "number") ? curPage : -1,
+      page: parseInt(m[1], 10), total: parseInt(m[2], 10)
+    };
+  }
+  function same(x, p) {
+    return x.book === p.book && x.chapter === p.chapter && x.page === p.page;
+  }
+  function isMarked(p) { return !!p && load().some(function (x) { return same(x, p); }); }
+  function toggle() {
+    var p = pos();
+    if (!p || p.chapter < 0) return false;
+    var list = load();
+    if (list.some(function (x) { return same(x, p); })) {
+      save(list.filter(function (x) { return !same(x, p); }));
+      if (window.dgToast) dgToast(L("Bookmark removed.", "बुकमार्क हटाया गया।"));
+    } else {
+      list.unshift({ book: p.book, title: p.title, chapter: p.chapter,
+                     page: p.page, total: p.total, at: Date.now() });
+      save(list);
+      if (window.dgToast) dgToast(L("Page bookmarked — find it with the list button beside the ribbon.",
+                                    "पृष्ठ बुकमार्क हो गया — रिबन के पास वाले सूची बटन से मिलेगा।"));
+    }
+    refresh();
+    return true;
+  }
+  function jump(x) {
+    try {
+      var all = JSON.parse(localStorage.getItem("dgPagePlaceV1") || "{}") || {};
+      all[x.book + ":" + x.chapter] = Math.max(0, x.page - 1);
+      localStorage.setItem("dgPagePlaceV1", JSON.stringify(all));
+    } catch (e) {}
+    closeSheet();
+    if (typeof openBook === "function") openBook(x.book, x.chapter);
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgBmBtn{min-width:44px;min-height:44px;border:0;background:transparent;" +
+    "font-size:1.15rem;cursor:pointer;opacity:.45;filter:grayscale(1)}" +
+    ".dgBmBtn.on{opacity:1;filter:none}" +
+    ".dgBmListBtn{min-width:44px;min-height:44px;border:0;background:transparent;" +
+    "font-size:1.05rem;cursor:pointer;color:#C5A15A}" +
+    ".dgBmSheet{position:fixed;inset:0;z-index:96;background:#0009;" +
+    "display:flex;align-items:flex-end;justify-content:center}" +
+    ".dgBmSheet[hidden]{display:none!important}" +
+    ".dgBmCard{background:var(--paper,#fffdf5);color:var(--ink,#222);" +
+    "width:min(560px,100vw);max-height:78vh;overflow:auto;" +
+    "border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}" +
+    ".dgBmCard h3{margin:0 0 4px;font-family:Georgia,serif}" +
+    ".dgBmCard .dgBmNote{margin:0 0 12px;opacity:.75;font-size:.9rem}" +
+    ".dgBmRow{display:flex;align-items:stretch;gap:6px;margin:6px 0}" +
+    ".dgBmGo{flex:1;text-align:left;min-height:48px;border:1px solid #C5A15A;" +
+    "border-radius:12px;background:transparent;color:inherit;cursor:pointer;" +
+    "padding:10px 14px;font:inherit}" +
+    ".dgBmGo b{display:block}" +
+    ".dgBmGo span{opacity:.75;font-size:.88rem}" +
+    ".dgBmDel{min-width:44px;border:1px solid #C5A15A;border-radius:12px;" +
+    "background:transparent;color:inherit;cursor:pointer;font-size:1.05rem}" +
+    ".dgBmClose{width:100%;min-height:48px;margin-top:12px;border:0;" +
+    "border-radius:12px;background:#173D2C;color:#f7f1de;font:inherit;" +
+    "font-weight:700;cursor:pointer}" +
+    "@media print{.dgBmBtn,.dgBmListBtn,.dgBmSheet{display:none!important}}";
+  document.head.appendChild(css);
+
+  var sheet = document.createElement("div");
+  sheet.className = "dgBmSheet";
+  sheet.id = "dgBmSheet";
+  sheet.hidden = true;
+  document.body.appendChild(sheet);
+  function closeSheet() { sheet.hidden = true; }
+  function openSheet() {
+    var list = load();
+    var rows = list.map(function (x, i) {
+      return '<div class="dgBmRow">' +
+        '<button type="button" class="dgBmGo" data-dg-bm-go="' + i + '">' +
+        "<b>" + esc(x.title || x.book) + "</b><span>" +
+        esc(L("Chapter ", "अध्याय ") + (x.chapter + 1) + " · " +
+            L("Page ", "पृष्ठ ") + x.page +
+            (x.total ? " / " + x.total : "")) + "</span></button>" +
+        '<button type="button" class="dgBmDel" data-dg-bm-del="' + i +
+        '" aria-label="' + esc(L("Remove bookmark", "बुकमार्क हटाएँ")) +
+        '">×</button></div>';
+    }).join("");
+    sheet.innerHTML = '<div class="dgBmCard" role="dialog" aria-modal="true" ' +
+      'aria-label="' + esc(L("Page bookmarks", "पृष्ठ बुकमार्क")) + '">' +
+      "<h3>" + esc(L("Page bookmarks", "पृष्ठ बुकमार्क")) + "</h3>" +
+      '<p class="dgBmNote">' + esc(L(
+        "Marked pages, saved on this device. Tap one to open that exact page.",
+        "चिह्नित पृष्ठ, इस डिवाइस पर सहेजे गए। किसी पर टैप करें — वही पृष्ठ खुलेगा।")) + "</p>" +
+      (rows || "<p>" + esc(L("No bookmarks yet. Tap the ribbon in the reader to mark a page.",
+                             "अभी कोई बुकमार्क नहीं। पृष्ठ चिह्नित करने के लिए रीडर में रिबन टैप करें।")) + "</p>") +
+      '<button type="button" class="dgBmClose">' +
+      esc(L("Close", "बंद करें")) + "</button></div>";
+    sheet.hidden = false;
+    sheet.querySelector(".dgBmClose").addEventListener("click", closeSheet);
+    sheet.querySelectorAll("[data-dg-bm-go]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var x = load()[parseInt(btn.getAttribute("data-dg-bm-go"), 10)];
+        if (x) jump(x);
+      });
+    });
+    sheet.querySelectorAll("[data-dg-bm-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var list2 = load();
+        list2.splice(parseInt(btn.getAttribute("data-dg-bm-del"), 10), 1);
+        save(list2);
+        refresh();
+        if (list2.length) openSheet(); else closeSheet();
+      });
+    });
+  }
+  sheet.addEventListener("click", function (e) {
+    if (e.target === sheet) closeSheet();
+  });
+
+  function refresh() {
+    var top = document.querySelector(".dgReaderTop");
+    if (!top) return;
+    var p = pos();
+    var btn = top.querySelector(".dgBmBtn");
+    var listBtn = top.querySelector(".dgBmListBtn");
+    if (!p) {
+      if (btn) btn.remove();
+      if (listBtn) listBtn.remove();
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dgBmBtn";
+      btn.textContent = "🔖";
+      btn.addEventListener("click", toggle);
+      var toc = top.querySelector(".dgTopToc");
+      if (toc) top.insertBefore(btn, toc); else top.appendChild(btn);
+    }
+    var marked = isMarked(p);
+    btn.classList.toggle("on", marked);
+    btn.setAttribute("aria-pressed", marked ? "true" : "false");
+    btn.setAttribute("aria-label", marked
+      ? L("Remove bookmark from this page", "इस पृष्ठ का बुकमार्क हटाएँ")
+      : L("Bookmark this page", "इस पृष्ठ को बुकमार्क करें"));
+    if (load().length) {
+      if (!listBtn) {
+        listBtn = document.createElement("button");
+        listBtn.type = "button";
+        listBtn.className = "dgBmListBtn";
+        listBtn.textContent = "☰🔖";
+        listBtn.addEventListener("click", openSheet);
+        var toc2 = top.querySelector(".dgTopToc");
+        if (toc2) top.insertBefore(listBtn, toc2); else top.appendChild(listBtn);
+      }
+      listBtn.setAttribute("aria-label",
+        L("Open page bookmarks", "पृष्ठ बुकमार्क खोलें"));
+    } else if (listBtn) {
+      listBtn.remove();
+    }
+  }
+  setInterval(refresh, 600);
+  setTimeout(refresh, 500);
+  window.dgPageBmDebug = {
+    load: load, pos: pos, toggle: toggle, jump: jump,
+    openSheet: openSheet, closeSheet: closeSheet, refresh: refresh,
+    isMarked: function () { return isMarked(pos()); }
+  };
+})();
+
+/* ---------- Aushadhi: mark as studied (z94) ----------
+   Research: learning apps (Anki/Duolingo-style progress) let a
+   student mark an item done and later see at a glance what is
+   already studied, without streaks or pressure. Gurukul Aushadhi
+   had favourites, recently viewed and private notes, but no way
+   to tick off an entry as studied while working through the
+   encyclopedia. This guarded module adds a quiet toggle in the
+   entry ("Mark as studied / अध्ययन किया चिह्नित करें"), a small
+   ✓ badge on studied cards, and a session-only "Studied only"
+   pill to revisit them. Names persist on this device only
+   (dgHerbStudiedV1); no counts are displayed, no entry text,
+   safety note or caution badge is touched, and no dosage or
+   treatment claim is made — educational only. */
+(function () {
+  "use strict";
+  if (window.__dgHerbStudied) return;
+  window.__dgHerbStudied = true;
+  var KEY = "dgHerbStudiedV1", MAX = 400, onlyStudied = false;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) {
+        return typeof x === "string" && x;
+      }) : [];
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); }
+    catch (e) {}
+  }
+  function isStudied(name) { return load().indexOf(name) > -1; }
+  function toggle(name) {
+    var list = load(), i = list.indexOf(name);
+    if (i > -1) list.splice(i, 1); else list.unshift(name);
+    save(list);
+    return i < 0;
+  }
+  function styleOnce() {
+    if (document.getElementById("dgHerbStudiedStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbStudiedStyle";
+    st.textContent =
+      ".dgHerbStudiedBadge{display:inline-block;margin-top:6px;padding:2px 10px;" +
+      "border-radius:999px;border:1px solid #C5A15A;color:var(--green,#173D2C);" +
+      "font-size:.78rem;font-weight:700}" +
+      "#dgHerbStudiedBtn[aria-pressed=\"true\"]{background:#173D2C;color:#f7f1de;" +
+      "border-color:#C5A15A}" +
+      ".dgHerbStudiedPill{min-height:44px;padding:8px 16px;border-radius:999px;" +
+      "border:1px solid #C5A15A;background:transparent;color:var(--ink,#222);" +
+      "font-weight:700;cursor:pointer;margin:10px 0 2px}" +
+      ".dgHerbStudiedPill[aria-pressed=\"true\"]{background:#173D2C;color:#f7f1de}";
+    document.head.appendChild(st);
+  }
+  function paintCards() {
+    var grid = document.getElementById("herbGrid");
+    if (!grid || typeof HERBS === "undefined") return;
+    var studied = load();
+    grid.querySelectorAll(".herbCard").forEach(function (card) {
+      var oc = card.getAttribute("onclick") || "";
+      var m = /openHerb\((\d+)\)/.exec(oc);
+      var badge = card.querySelector(".dgHerbStudiedBadge");
+      var on = !!(m && HERBS[+m[1]] && studied.indexOf(HERBS[+m[1]].n) > -1);
+      if (on && !badge) {
+        styleOnce();
+        badge = document.createElement("span");
+        badge.className = "dgHerbStudiedBadge";
+        badge.textContent = A("✓ Studied", "✓ अध्ययन किया");
+        card.appendChild(badge);
+      } else if (on && badge) {
+        badge.textContent = A("✓ Studied", "✓ अध्ययन किया");
+      } else if (!on && badge) {
+        badge.remove();
+      }
+    });
+  }
+  function paintPill() {
+    var alpha = document.getElementById("herbAlpha");
+    if (!alpha) return;
+    var pill = document.getElementById("dgHerbStudiedPill");
+    if (!load().length && !onlyStudied) { if (pill) pill.remove(); return; }
+    styleOnce();
+    if (!pill) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "dgHerbStudiedPill";
+      pill.className = "dgHerbStudiedPill";
+      pill.addEventListener("click", function () {
+        onlyStudied = !onlyStudied;
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+        paintPill(); paintCards();
+      });
+      alpha.parentNode.insertBefore(pill, alpha);
+    }
+    pill.textContent = A("✓ Studied only", "✓ केवल अध्ययन किए");
+    pill.setAttribute("aria-pressed", onlyStudied ? "true" : "false");
+    pill.setAttribute("aria-label", A(
+      "Show only aushadhis marked as studied",
+      "केवल अध्ययन चिह्नित औषधियाँ दिखाएँ"));
+  }
+  function paintBtn() {
+    var sheet = document.getElementById("herbSheet");
+    if (!sheet || typeof curHerb === "undefined" || curHerb === null) return;
+    if (typeof HERBS === "undefined" || !HERBS[curHerb]) return;
+    styleOnce();
+    var btn = sheet.querySelector("#dgHerbStudiedBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbStudiedBtn";
+      btn.className = "tab";
+      btn.addEventListener("click", function () {
+        if (typeof HERBS === "undefined" || !HERBS[curHerb]) return;
+        toggle(HERBS[curHerb].n);
+        paintBtn(); paintPill(); paintCards();
+      });
+      var rows = sheet.querySelectorAll(".btnRow");
+      if (rows.length) rows[0].appendChild(btn);
+      else sheet.appendChild(btn);
+    }
+    var on = isStudied(HERBS[curHerb].n);
+    btn.textContent = on
+      ? A("✓ Studied", "✓ अध्ययन किया")
+      : A("Mark as studied", "अध्ययन किया चिह्नित करें");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on
+      ? A("Studied. Tap to remove the studied mark",
+          "अध्ययन किया। चिह्न हटाने के लिए दबाएँ")
+      : A("Mark this aushadhi as studied",
+          "इस औषधि को अध्ययन किया चिह्नित करें"));
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgStudied) {
+    var _herbSortedSt = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedSt.apply(this, arguments);
+      if (!onlyStudied) return list;
+      var studied = load();
+      return list.filter(function (x) {
+        return x.h && studied.indexOf(x.h.n) > -1;
+      });
+    };
+    herbSorted.__dgStudied = true;
+  }
+  if (typeof renderHerbs === "function" && !renderHerbs.__dgStudied) {
+    var _renderHerbsSt = renderHerbs;
+    renderHerbs = function () {
+      var r = _renderHerbsSt.apply(this, arguments);
+      try { paintPill(); paintCards(); } catch (e) {}
+      return r;
+    };
+    renderHerbs.__dgStudied = true;
+  }
+  if (typeof renderHerbDetail === "function" &&
+      !renderHerbDetail.__dgStudied) {
+    var _renderDetailSt = renderHerbDetail;
+    renderHerbDetail = function () {
+      var r = _renderDetailSt.apply(this, arguments);
+      try { paintBtn(); } catch (e) {}
+      return r;
+    };
+    renderHerbDetail.__dgStudied = true;
+  }
+  var clear = document.getElementById("herbClear");
+  if (clear && !clear.dataset.dgStudiedBound) {
+    clear.dataset.dgStudiedBound = "1";
+    clear.addEventListener("click", function () {
+      if (!onlyStudied) return;
+      onlyStudied = false;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintPill(); paintCards();
+    });
+  }
+  setInterval(function () {
+    try { paintBtn(); paintPill(); paintCards(); } catch (e) {}
+  }, 1200);
+  window.dgHerbStudiedDebug = {
+    load: load, toggle: toggle, isStudied: isStudied,
+    paintBtn: paintBtn, paintPill: paintPill, paintCards: paintCards,
+    onlyStudied: function () { return onlyStudied; }
+  };
+})();
+
+/* ---------- Books: go to verse inside the reader (z96) ----------
+   Research: scripture readers (Bible/Gita apps, Kindle Go To)
+   let a reader type a reference such as 2.47 and land straight
+   on that verse instead of turning pages. The Gurukul already
+   had the jump engine (dgGoVerseRef, used by shared verse links
+   and global search) but no way to use it while reading — a
+   reader who heard "Gita 2.47" in a lecture had to leave the
+   book or turn page by page. This guarded module adds one quiet
+   "2.47" button in the reader top bar, shown only when the open
+   chapter actually carries numbered verses. It accepts 47
+   (this chapter), 2.47, 2:47 and Hindi digits (२.४७), says so
+   honestly when that verse is not in this chapter, and reuses
+   the existing jump + page-turn paths, so the saved place and
+   the "Back to page x" chip behave as with any other jump.
+   Nothing is stored; no book text is touched. */
+(function () {
+  "use strict";
+  if (window.__dgGoVerse) return;
+  window.__dgGoVerse = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function toast(msg) { if (window.dgToast) dgToast(msg); }
+  function normalize(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    s = s.replace(/[०-९]/g, function (d) {
+      return String("०१२३४५६७८९".indexOf(d));
+    });
+    s = s.replace(/[\s:]+/g, ".").replace(/\.+/g, ".")
+         .replace(/^\.|\.$/g, "");
+    return /^[0-9]{1,4}(\.[0-9]{1,4}){0,2}$/.test(s) ? s : "";
+  }
+  function verseNums() {
+    var out = [];
+    document.querySelectorAll("#bookReader.open .verseItem .vNum")
+      .forEach(function (n) {
+        var t = (n.textContent || "").trim();
+        if (/^[0-9]{1,4}(\.[0-9]{1,4}){0,2}$/.test(t)) out.push(t);
+      });
+    return out;
+  }
+  function prefixOf(ref) {
+    var p = String(ref).split(".");
+    return p.length > 1 ? p.slice(0, -1).join(".") : "";
+  }
+  function expand(ref) {
+    if (ref.indexOf(".") > -1) return ref;
+    var nums = verseNums();
+    if (!nums.length) return ref;
+    var pre = prefixOf(nums[0]);
+    return pre ? pre + "." + ref : ref;
+  }
+  function findVerse(ref) {
+    var items = document.querySelectorAll("#bookReader.open .verseItem");
+    for (var i = 0; i < items.length; i++) {
+      var n = items[i].querySelector(".vNum");
+      if (n && n.textContent.trim() === ref) return items[i];
+    }
+    return null;
+  }
+  function flash(el) {
+    el.classList.add("dgGoVerseFlash");
+    try { el.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    catch (e) { el.scrollIntoView(); }
+    setTimeout(function () { el.classList.remove("dgGoVerseFlash"); }, 4000);
+  }
+  /* After the jump engine has had its moment, make sure the verse
+     is on the visible page: in the same chapter it may sit on a
+     hidden page, so turn pages toward it with the normal buttons. */
+  function reveal(ref, tries) {
+    tries = tries || 0;
+    var el = findVerse(ref);
+    if (el && !el.classList.contains("dgPgHide")) { flash(el); return true; }
+    if (el && el.classList.contains("dgPgHide")) {
+      var items = Array.prototype.slice.call(
+        document.querySelectorAll("#bookReader.open .verseItem"));
+      var at = items.indexOf(el);
+      var vis = items.filter(function (x) {
+        return !x.classList.contains("dgPgHide");
+      });
+      var dir = 1;
+      if (vis.length && at < items.indexOf(vis[0])) dir = -1;
+      var foot = document.querySelector("#bookReader.open .dgPageFoot");
+      var btn = foot ? foot.querySelector(dir > 0 ? ".dgPgNext" : ".dgPgPrev")
+                     : null;
+      /* Turn synchronously, like the go-to-page jump, so the
+         "Back to page x" watcher sees one jump from where the
+         reader was, not a trail of intermediate pages. */
+      var guard = 0;
+      while (btn && !btn.disabled && guard++ < 500) {
+        btn.click();
+        var now = findVerse(ref);
+        if (!now) break;
+        if (!now.classList.contains("dgPgHide")) { flash(now); return true; }
+      }
+      return false;
+    }
+    if (tries < 40) {
+      setTimeout(function () { reveal(ref, tries + 1); }, 150);
+      return true;
+    }
+    return false;
+  }
+  function go(raw) {
+    var ref = normalize(raw);
+    if (!ref) {
+      toast(L("Type a verse reference like 2.47.",
+              "2.47 जैसा श्लोक-संदर्भ लिखें।"));
+      return false;
+    }
+    ref = expand(ref);
+    var nums = verseNums();
+    var here = nums.length ? prefixOf(nums[0]) : "";
+    if (here && prefixOf(ref) === here && !findVerse(ref)) {
+      toast(L("Verse " + ref + " is not in this chapter.",
+              "श्लोक " + ref + " इस अध्याय में नहीं है।"));
+      return false;
+    }
+    var bookId = (typeof curBook !== "undefined" && curBook)
+      ? curBook.id : "";
+    if (!bookId || typeof window.dgGoVerseRef !== "function") return false;
+    closeSheet();
+    dgGoVerseRef(bookId, ref);
+    setTimeout(function () { reveal(ref, 0); }, 350);
+    return true;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgGoVerseBtn{min-width:44px;min-height:44px;border:0;" +
+    "background:transparent;color:#C5A15A;cursor:pointer;" +
+    "font-family:Georgia,serif;font-size:.98rem;font-weight:700;" +
+    "letter-spacing:.02em;padding:0 4px}" +
+    ".verseItem.dgGoVerseFlash{outline:3px solid #C5A15A;" +
+    "outline-offset:4px;border-radius:12px;" +
+    "transition:outline-color 1.2s ease}" +
+    ".dgGoVerseSheet{position:fixed;inset:0;z-index:96;background:#0009;" +
+    "display:flex;align-items:flex-end;justify-content:center}" +
+    ".dgGoVerseSheet[hidden]{display:none!important}" +
+    ".dgGoVerseCard{background:var(--paper,#fffdf5);color:var(--ink,#222);" +
+    "width:min(560px,100vw);border-radius:18px 18px 0 0;" +
+    "padding:18px 18px calc(18px + env(safe-area-inset-bottom))}" +
+    ".dgGoVerseCard h3{margin:0 0 4px;font-family:Georgia,serif}" +
+    ".dgGoVerseCard p{margin:0 0 12px;opacity:.75;font-size:.92rem}" +
+    ".dgGoVerseRow{display:flex;gap:8px}" +
+    ".dgGoVerseRow input{flex:1;min-height:48px;padding:8px 14px;" +
+    "font:inherit;font-size:1.1rem;text-align:center;" +
+    "border:1px solid #C5A15A;border-radius:12px;" +
+    "background:transparent;color:inherit}" +
+    ".dgGoVerseGo{min-width:72px;min-height:48px;border:0;" +
+    "border-radius:12px;background:#173D2C;color:#f7f1de;" +
+    "font:inherit;font-weight:700;cursor:pointer}" +
+    ".dgGoVerseClose{width:100%;min-height:48px;margin-top:10px;" +
+    "border:1px solid #C5A15A;border-radius:12px;background:transparent;" +
+    "color:inherit;font:inherit;cursor:pointer}" +
+    "@media print{.dgGoVerseBtn,.dgGoVerseSheet{display:none!important}}";
+  document.head.appendChild(css);
+  var sheet = document.createElement("div");
+  sheet.className = "dgGoVerseSheet";
+  sheet.id = "dgGoVerseSheet";
+  sheet.hidden = true;
+  document.body.appendChild(sheet);
+  function closeSheet() { sheet.hidden = true; }
+  function openSheet() {
+    var nums = verseNums();
+    var example = nums.length > 1 ? nums[1] : (nums[0] || "2.47");
+    sheet.innerHTML = '<div class="dgGoVerseCard" role="dialog" ' +
+      'aria-modal="true" aria-label="' +
+      esc(L("Go to verse", "श्लोक पर जाएँ")) + '">' +
+      "<h3>" + esc(L("Go to verse", "श्लोक पर जाएँ")) + "</h3>" +
+      "<p>" + esc(L(
+        "Type the verse reference — for example " + example +
+        ". Just the verse number also works for this chapter.",
+        "श्लोक-संदर्भ लिखें — जैसे " + example +
+        "। इस अध्याय के लिए केवल श्लोक-संख्या भी चलेगी।")) + "</p>" +
+      '<div class="dgGoVerseRow">' +
+      '<input id="dgGoVerseInput" type="text" inputmode="decimal" ' +
+      'autocomplete="off" placeholder="' + esc(example) + '" ' +
+      'aria-label="' + esc(L("Verse reference", "श्लोक-संदर्भ")) + '">' +
+      '<button type="button" class="dgGoVerseGo">' +
+      esc(L("Go", "जाएँ")) + "</button></div>" +
+      '<button type="button" class="dgGoVerseClose">' +
+      esc(L("Close", "बंद करें")) + "</button></div>";
+    sheet.hidden = false;
+    var input = sheet.querySelector("#dgGoVerseInput");
+    sheet.querySelector(".dgGoVerseGo").addEventListener("click",
+      function () { go(input.value); });
+    sheet.querySelector(".dgGoVerseClose").addEventListener("click",
+      closeSheet);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); go(input.value); }
+      else if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+    });
+    input.focus();
+  }
+  sheet.addEventListener("click", function (e) {
+    if (e.target === sheet) closeSheet();
+  });
+  function refresh() {
+    var top = document.querySelector(".dgReaderTop");
+    if (!top) return;
+    var btn = top.querySelector(".dgGoVerseBtn");
+    if (!verseNums().length) {
+      if (btn) btn.remove();
+      if (!sheet.hidden) closeSheet();
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dgGoVerseBtn";
+      btn.textContent = "2.47";
+      btn.addEventListener("click", openSheet);
+      var toc = top.querySelector(".dgTopToc");
+      if (toc) top.insertBefore(btn, toc); else top.appendChild(btn);
+    }
+    btn.setAttribute("aria-label", L("Go to verse", "श्लोक पर जाएँ"));
+    btn.title = L("Go to verse", "श्लोक पर जाएँ");
+  }
+  setInterval(refresh, 600);
+  setTimeout(refresh, 500);
+  window.dgGoVerseDebug = {
+    normalize: normalize, expand: expand, go: go,
+    openSheet: openSheet, closeSheet: closeSheet, refresh: refresh,
+    findVerse: findVerse, verseNums: verseNums
+  };
+})();
+
+/* ---------- Aushadhi: test yourself, calm self-check ----------
+
+   Research: Dravyaguna study apps (Dravyaguna Hero's, Play Store
+   listing searched 2026-12-18) pair the herb encyclopedia with a
+   quiz mode — questions on botanical name, family and the
+   rasa-panchaka, with instant feedback — because recall practice
+   is how students actually memorise dravyaguna. Gurukul already
+   had "mark as studied" (z94) but no way to check that recall.
+   This guarded module adds one quiet "Test yourself" button
+   beside Random aushadhi. One question at a time, four options,
+   gentle instant feedback and a route into the full entry; no
+   score, no timer, no streak — Gurukul calm, not a game. When
+   the reader has marked herbs as studied, questions are drawn
+   from those first, so it works as revision. Questions use only
+   identity and rasa-panchaka fields already shown in each entry
+   (botanical name, family, virya, primary rasa, name); toxic
+   entries are never quizzed, and no dosage, preparation or
+   treatment claim is ever asked or shown. Nothing is stored. */
+(function () {
+  "use strict";
+  if (window.__dgHerbQuiz) return;
+  window.__dgHerbQuiz = true;
+  var cur = null; /* {i, type, options:[], answer, picked} */
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, hn) { return hi() ? hn : en; }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function herbs() {
+    return (typeof HERBS !== "undefined" && HERBS && HERBS.length)
+      ? HERBS : [];
+  }
+  function studiedNames() {
+    try {
+      var raw = localStorage.getItem("dgHerbStudiedV1");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function pool() {
+    var all = herbs(), out = [], studied = studiedNames();
+    var i, h;
+    for (i = 0; i < all.length; i++) {
+      h = all[i];
+      if (h && !h.toxic && h.n && h.s && h.fam) out.push(i);
+    }
+    if (studied.length) {
+      var mine = out.filter(function (j) {
+        return studied.indexOf(all[j].n) >= 0;
+      });
+      if (mine.length >= 1) return { ids: mine, revision: true };
+    }
+    return { ids: out, revision: false };
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var TYPES = ["botanical", "family", "virya", "rasa", "name"];
+  function fieldOf(h, type) {
+    if (type === "botanical") return h.s || "";
+    if (type === "family") return h.fam || "";
+    if (type === "virya") return h.virya || "";
+    if (type === "rasa") return (h.rasa || "").split(",")[0].trim();
+    return h.n || "";
+  }
+  function questionText(h, type) {
+    var name = h.n + (h.hi ? " (" + h.hi.split("/")[0].trim() + ")" : "");
+    if (type === "botanical") return L(
+      "What is the botanical name of " + name + "?",
+      name + " का वानस्पतिक नाम क्या है?");
+    if (type === "family") return L(
+      name + " belongs to which plant family?",
+      name + " किस वनस्पति कुल से है?");
+    if (type === "virya") return L(
+      "What is the virya of " + name + "?",
+      name + " का वीर्य क्या है?");
+    if (type === "rasa") return L(
+      "What is the primary rasa of " + name + "?",
+      name + " का प्रमुख रस क्या है?");
+    return L(
+      h.s + " — which aushadhi is this?",
+      h.s + " — यह कौन-सी औषधि है?");
+  }
+  function make(forceIdx, forceType) {
+    var p = pool();
+    if (!p.ids.length) return null;
+    var all = herbs();
+    var idx = (typeof forceIdx === "number" && all[forceIdx] &&
+      !all[forceIdx].toxic)
+      ? forceIdx
+      : p.ids[Math.floor(Math.random() * p.ids.length)];
+    var h = all[idx];
+    var type = TYPES.indexOf(forceType) >= 0 ? forceType
+      : TYPES[Math.floor(Math.random() * TYPES.length)];
+    var answer = fieldOf(h, type);
+    if (!answer) { type = "botanical"; answer = h.s; }
+    var seen = {}, distract = [];
+    shuffle(all.map(function (x, j) { return j; })).forEach(function (j) {
+      var v = fieldOf(all[j], type);
+      if (v && v !== answer && !seen[v] && distract.length < 3) {
+        seen[v] = true; distract.push(v);
+      }
+    });
+    if (distract.length < 3) return null;
+    cur = {
+      i: idx, type: type, answer: answer, picked: null,
+      revision: p.revision,
+      question: questionText(h, type),
+      options: shuffle([answer].concat(distract))
+    };
+    return cur;
+  }
+  var sheet = null;
+  function ensureSheet() {
+    if (sheet) return sheet;
+    var css = document.createElement("style");
+    css.textContent =
+      ".dgHerbQuizSheet{position:fixed;inset:0;z-index:96;" +
+      "background:#0009;display:flex;align-items:flex-end;" +
+      "justify-content:center}" +
+      ".dgHerbQuizSheet[hidden]{display:none!important}" +
+      ".dgHerbQuizCard{background:var(--paper,#fffdf5);" +
+      "color:var(--ink,#222);width:min(560px,100vw);" +
+      "max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;" +
+      "padding:18px 18px calc(18px + env(safe-area-inset-bottom))}" +
+      ".dgHerbQuizCard h3{margin:0 0 4px;font-family:Georgia,serif}" +
+      ".dgHerbQuizSub{margin:0 0 12px;opacity:.75;font-size:.92rem}" +
+      ".dgHerbQuizQ{font-size:1.08rem;font-weight:700;margin:0 0 12px}" +
+      ".dgHerbQuizOpt{display:block;width:100%;min-height:48px;" +
+      "text-align:left;padding:10px 14px;margin:0 0 8px;" +
+      "border:1px solid #C5A15A;border-radius:12px;" +
+      "background:transparent;color:inherit;font:inherit;cursor:pointer}" +
+      ".dgHerbQuizOpt.right{background:#173D2C;color:#f7f1de;" +
+      "border-color:#173D2C}" +
+      ".dgHerbQuizOpt.wrong{border-color:#b3261e;color:#b3261e}" +
+      ".dgHerbQuizFeed{margin:6px 0 12px;font-size:.95rem}" +
+      ".dgHerbQuizRow{display:flex;gap:8px;flex-wrap:wrap}" +
+      ".dgHerbQuizRow button{flex:1;min-height:48px;" +
+      "border-radius:12px;font:inherit;font-weight:700;cursor:pointer}" +
+      ".dgHerbQuizNext{border:0;background:#173D2C;color:#f7f1de}" +
+      ".dgHerbQuizGhost{border:1px solid #C5A15A;" +
+      "background:transparent;color:inherit}" +
+      "@media print{.dgHerbQuizSheet,#dgHerbQuiz{display:none!important}}";
+    document.head.appendChild(css);
+    sheet = document.createElement("div");
+    sheet.className = "dgHerbQuizSheet";
+    sheet.id = "dgHerbQuizSheet";
+    sheet.hidden = true;
+    document.body.appendChild(sheet);
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet) close();
+    });
+    return sheet;
+  }
+  function render() {
+    if (!cur) return;
+    var h = herbs()[cur.i];
+    var opts = cur.options.map(function (o) {
+      var cls = "dgHerbQuizOpt";
+      if (cur.picked != null) {
+        if (o === cur.answer) cls += " right";
+        else if (o === cur.picked) cls += " wrong";
+      }
+      return '<button type="button" class="' + cls + '" data-opt="' +
+        esc(o) + '"' + (cur.picked != null ? " disabled" : "") +
+        ">" + esc(o) + "</button>";
+    }).join("");
+    var feed = "";
+    if (cur.picked != null) {
+      feed = '<p class="dgHerbQuizFeed" aria-live="polite">' +
+        (cur.picked === cur.answer
+          ? esc(L("Correct. ", "सही। "))
+          : esc(L("Not quite — the answer is " + cur.answer + ". ",
+              "पूरी तरह नहीं — उत्तर " + cur.answer + " है। "))) +
+        esc(h.n + " · " + h.s + " · " + h.fam) + "</p>";
+    }
+    ensureSheet().innerHTML =
+      '<div class="dgHerbQuizCard" role="dialog" aria-modal="true" ' +
+      'aria-label="' + esc(L("Test yourself", "स्वयं जाँचें")) + '">' +
+      "<h3>" + esc(L("Test yourself", "स्वयं जाँचें")) + "</h3>" +
+      '<p class="dgHerbQuizSub">' + esc(cur.revision
+        ? L("Revision from the aushadhis you marked as studied. " +
+            "No score, no hurry.",
+            "आपकी अध्ययन की हुई औषधियों से दोहराव। " +
+            "कोई अंक नहीं, कोई जल्दी नहीं।")
+        : L("One gentle question from the encyclopedia. " +
+            "No score, no hurry.",
+            "विश्वकोश से एक सहज प्रश्न। कोई अंक नहीं, कोई जल्दी नहीं।")) +
+      "</p>" +
+      '<p class="dgHerbQuizQ">' + esc(cur.question) + "</p>" +
+      opts + feed +
+      '<div class="dgHerbQuizRow">' +
+      (cur.picked != null
+        ? '<button type="button" class="dgHerbQuizNext" ' +
+          'id="dgHerbQuizNext">' +
+          esc(L("Next question", "अगला प्रश्न")) + "</button>" +
+          '<button type="button" class="dgHerbQuizGhost" ' +
+          'id="dgHerbQuizOpen">' +
+          esc(L("Open entry", "प्रविष्टि खोलें")) + "</button>"
+        : "") +
+      '<button type="button" class="dgHerbQuizGhost" ' +
+      'id="dgHerbQuizClose">' + esc(L("Close", "बंद करें")) +
+      "</button></div></div>";
+    sheet.querySelectorAll(".dgHerbQuizOpt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (cur.picked != null) return;
+        cur.picked = b.getAttribute("data-opt");
+        render();
+      });
+    });
+    var next = sheet.querySelector("#dgHerbQuizNext");
+    if (next) next.addEventListener("click", function () {
+      make(); render();
+    });
+    var open = sheet.querySelector("#dgHerbQuizOpen");
+    if (open) open.addEventListener("click", function () {
+      var i = cur.i; close();
+      if (typeof openHerb === "function") openHerb(i);
+    });
+    sheet.querySelector("#dgHerbQuizClose")
+      .addEventListener("click", close);
+  }
+  function open() {
+    if (!make()) return false;
+    ensureSheet().hidden = false;
+    render();
+    return true;
+  }
+  function close() { if (sheet) sheet.hidden = true; }
+  function inject() {
+    var row = document.getElementById("dgHerbRandomRow");
+    if (!row) {
+      var alpha = document.getElementById("herbAlpha");
+      if (!alpha || !alpha.parentNode) return;
+      row = document.createElement("div");
+      row.style.cssText = "margin:2px 0 4px";
+      alpha.parentNode.insertBefore(row, alpha.nextSibling);
+    }
+    var btn = document.getElementById("dgHerbQuiz");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbQuiz";
+      btn.className = "dgHerbChip";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;margin-left:8px;" +
+        "border-radius:999px;border:1px solid #C5A15A;" +
+        "background:transparent;color:var(--ink,#222);" +
+        "font-weight:700;cursor:pointer";
+      btn.addEventListener("click", open);
+      row.appendChild(btn);
+    }
+    var label = L("✎ Test yourself", "✎ स्वयं जाँचें");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-label", L(
+      "Answer one gentle question about an aushadhi",
+      "किसी औषधि पर एक सहज प्रश्न का उत्तर दें"));
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbQuizDebug = {
+    make: make, open: open, close: close, inject: inject,
+    pool: pool, state: function () { return cur; }
+  };
+})();
+
+/* ---------- Books: find in this chapter (z99) ----------
+   Research: Kindle and Google Play Books both put a search icon
+   in the reader toolbar — type a word or phrase, see a list of
+   results, tap one to land on that page (searched this run).
+   The Gurukul reader had go-to-verse (z96) and global search,
+   but no way to find a half-remembered line inside the chapter
+   already open. This guarded module adds one quiet magnifier
+   button in the reader top bar: it searches the open chapter's
+   own text (Sanskrit, transliteration, Hindi and English as
+   shown), folds case and diacritics so "karma" also finds
+   "karma" with marks, lists calm snippets with the verse
+   reference where there is one, and a tap turns pages
+   synchronously to the match and flashes it — the same jump
+   behaviour as go-to-verse, so the "Back to page x" chip sees
+   one jump. It says honestly that it searches this chapter
+   only. Nothing is stored; no book text is touched. */
+(function () {
+  "use strict";
+  if (window.__dgFindChapter) return;
+  window.__dgFindChapter = true;
+  var MAX = 30;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function fold(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  function items() {
+    var verses = document.querySelectorAll(
+      "#bookReader.open .verseItem");
+    if (verses.length) return Array.prototype.slice.call(verses);
+    var pageIn = document.querySelector(
+      "#bookReader.open #bookPage .pageIn");
+    if (!pageIn || pageIn.classList.contains("coverPage")) return [];
+    return Array.prototype.slice.call(pageIn.children).filter(
+      function (el) {
+        return !el.matches(".tag,h3,.dev,.pageNav,.progress,.note," +
+          ".gitaTools,.searchRes,.verseNav,.dgPageFoot");
+      });
+  }
+  function search(raw) {
+    var q = fold(raw);
+    if (q.length < 2) return { q: q, hits: [] };
+    var hits = [];
+    items().forEach(function (el) {
+      if (hits.length >= MAX) return;
+      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      var at = fold(text).indexOf(q);
+      if (at < 0) return;
+      var start = Math.max(0, at - 42);
+      var snip = (start > 0 ? "…" : "") +
+        text.slice(start, at + q.length + 58) +
+        (at + q.length + 58 < text.length ? "…" : "");
+      var num = el.querySelector ? el.querySelector(".vNum") : null;
+      hits.push({ el: el, ref: num ? num.textContent.trim() : "",
+                  snip: snip });
+    });
+    return { q: q, hits: hits };
+  }
+  function reveal(el) {
+    if (!el) return false;
+    if (!el.classList.contains("dgPgHide")) { flash(el); return true; }
+    var all = items();
+    var at = all.indexOf(el);
+    var vis = all.filter(function (x) {
+      return !x.classList.contains("dgPgHide");
+    });
+    var dir = 1;
+    if (vis.length && at < all.indexOf(vis[0])) dir = -1;
+    var foot = document.querySelector("#bookReader.open .dgPageFoot");
+    var btn = foot ? foot.querySelector(
+      dir > 0 ? ".dgPgNext" : ".dgPgPrev") : null;
+    var guard = 0;
+    while (btn && !btn.disabled && guard++ < 500) {
+      btn.click();
+      if (!el.classList.contains("dgPgHide")) { flash(el); return true; }
+    }
+    return false;
+  }
+  function flash(el) {
+    el.classList.add("dgGoVerseFlash");
+    try { el.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    catch (e) { el.scrollIntoView(); }
+    setTimeout(function () {
+      el.classList.remove("dgGoVerseFlash");
+    }, 4000);
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgFindBtn{min-width:44px;min-height:44px;border:0;" +
+    "background:transparent;color:#C5A15A;cursor:pointer;" +
+    "font-size:1.05rem;padding:0 4px}" +
+    ".dgFindSheet{position:fixed;inset:0;z-index:96;background:#0009;" +
+    "display:flex;align-items:flex-end;justify-content:center}" +
+    ".dgFindSheet[hidden]{display:none!important}" +
+    ".dgFindCard{background:var(--paper,#fffdf5);color:var(--ink,#222);" +
+    "width:min(560px,100vw);max-height:80vh;overflow:auto;" +
+    "border-radius:18px 18px 0 0;" +
+    "padding:18px 18px calc(18px + env(safe-area-inset-bottom))}" +
+    ".dgFindCard h3{margin:0 0 4px;font-family:Georgia,serif}" +
+    ".dgFindCard p{margin:0 0 12px;opacity:.75;font-size:.92rem}" +
+    ".dgFindRow{display:flex;gap:8px}" +
+    ".dgFindRow input{flex:1;min-height:48px;padding:8px 14px;" +
+    "font:inherit;font-size:1.05rem;border:1px solid #C5A15A;" +
+    "border-radius:12px;background:transparent;color:inherit}" +
+    ".dgFindGo{min-width:72px;min-height:48px;border:0;" +
+    "border-radius:12px;background:#173D2C;color:#f7f1de;" +
+    "font:inherit;font-weight:700;cursor:pointer}" +
+    ".dgFindHit{display:block;width:100%;text-align:left;" +
+    "min-height:48px;margin:6px 0;padding:10px 14px;" +
+    "border:1px solid #C5A15A;border-radius:12px;" +
+    "background:transparent;color:inherit;cursor:pointer;font:inherit}" +
+    ".dgFindHit b{color:#8a6d2f;margin-right:8px}" +
+    ".dgFindClose{width:100%;min-height:48px;margin-top:10px;" +
+    "border:1px solid #C5A15A;border-radius:12px;" +
+    "background:transparent;color:inherit;font:inherit;cursor:pointer}" +
+    "@media print{.dgFindBtn,.dgFindSheet{display:none!important}}";
+  document.head.appendChild(css);
+  var sheet = document.createElement("div");
+  sheet.className = "dgFindSheet";
+  sheet.id = "dgFindSheet";
+  sheet.hidden = true;
+  document.body.appendChild(sheet);
+  function closeSheet() { sheet.hidden = true; }
+  function run() {
+    var input = sheet.querySelector("#dgFindInput");
+    var box = sheet.querySelector("#dgFindResults");
+    if (!input || !box) return;
+    var res = search(input.value);
+    if (res.q.length < 2) {
+      box.innerHTML = "<p>" + esc(L(
+        "Type at least two letters to search this chapter.",
+        "इस अध्याय में खोजने के लिए कम से कम दो अक्षर लिखें।")) + "</p>";
+      return;
+    }
+    if (!res.hits.length) {
+      box.innerHTML = "<p>" + esc(L(
+        "Not found in this chapter. Try another word, or use the " +
+        "main search for the whole library.",
+        "इस अध्याय में नहीं मिला। दूसरा शब्द आज़माएँ, या पूरे " +
+        "पुस्तकालय के लिए मुख्य खोज का उपयोग करें।")) + "</p>";
+      return;
+    }
+    box.innerHTML = res.hits.map(function (h, i) {
+      return '<button type="button" class="dgFindHit" ' +
+        'data-dg-find-hit="' + i + '">' +
+        (h.ref ? "<b>" + esc(h.ref) + "</b>" : "") +
+        esc(h.snip) + "</button>";
+    }).join("");
+    box.querySelectorAll("[data-dg-find-hit]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var h = res.hits[parseInt(
+          btn.getAttribute("data-dg-find-hit"), 10)];
+        closeSheet();
+        if (h) reveal(h.el);
+      });
+    });
+  }
+  function openSheet() {
+    sheet.innerHTML = '<div class="dgFindCard" role="dialog" ' +
+      'aria-modal="true" aria-label="' +
+      esc(L("Find in this chapter", "इस अध्याय में खोजें")) + '">' +
+      "<h3>" + esc(L("Find in this chapter",
+                     "इस अध्याय में खोजें")) + "</h3>" +
+      "<p>" + esc(L(
+        "Searches the chapter open now — Sanskrit, Hindi and " +
+        "English as shown. Tap a result to go to that page.",
+        "अभी खुले अध्याय में खोजता है — संस्कृत, हिन्दी और " +
+        "अंग्रेज़ी जैसे दिख रहे हैं। परिणाम पर टैप करें — वही " +
+        "पृष्ठ खुलेगा।")) + "</p>" +
+      '<div class="dgFindRow">' +
+      '<input id="dgFindInput" type="search" autocomplete="off" ' +
+      'placeholder="' + esc(L("A word or phrase…",
+                              "कोई शब्द या वाक्यांश…")) + '" ' +
+      'aria-label="' + esc(L("Search this chapter",
+                             "इस अध्याय में खोजें")) + '">' +
+      '<button type="button" class="dgFindGo">' +
+      esc(L("Find", "खोजें")) + "</button></div>" +
+      '<div id="dgFindResults" style="margin-top:10px"></div>' +
+      '<button type="button" class="dgFindClose">' +
+      esc(L("Close", "बंद करें")) + "</button></div>";
+    sheet.hidden = false;
+    var input = sheet.querySelector("#dgFindInput");
+    sheet.querySelector(".dgFindGo").addEventListener("click", run);
+    sheet.querySelector(".dgFindClose").addEventListener(
+      "click", closeSheet);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); run(); }
+      else if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+    });
+    input.focus();
+  }
+  sheet.addEventListener("click", function (e) {
+    if (e.target === sheet) closeSheet();
+  });
+  function refresh() {
+    var top = document.querySelector(".dgReaderTop");
+    if (!top) return;
+    var btn = top.querySelector(".dgFindBtn");
+    if (!items().length) {
+      if (btn) btn.remove();
+      if (!sheet.hidden) closeSheet();
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dgFindBtn";
+      btn.textContent = "🔍";
+      btn.addEventListener("click", openSheet);
+      var toc = top.querySelector(".dgTopToc");
+      if (toc) top.insertBefore(btn, toc); else top.appendChild(btn);
+    }
+    btn.setAttribute("aria-label",
+      L("Find in this chapter", "इस अध्याय में खोजें"));
+    btn.title = L("Find in this chapter", "इस अध्याय में खोजें");
+  }
+  setInterval(refresh, 600);
+  setTimeout(refresh, 500);
+  window.dgFindChapterDebug = {
+    fold: fold, search: search, reveal: reveal, items: items,
+    openSheet: openSheet, closeSheet: closeSheet, refresh: refresh
+  };
+})();
+
+/* ---------- Aushadhi: hide poisonous while browsing (z100) ----------
+   Research: plant databases such as Plants For A Future treat
+   known hazards as a first-class browse property, so a reader
+   can keep poisonous plants out of a casual browse (searched
+   this run). Gurukul already marks poisonous entries clearly,
+   but a teacher or parent browsing with children had no way to
+   keep them off the shelf. This guarded module adds one quiet
+   session-only pill, "Hide poisonous / विषैली छिपाएँ", beside
+   the alphabetical index: while it is on, entries flagged toxic
+   leave the grid; turning it off, or Clear filters, brings them
+   back with their POISONOUS warnings exactly as before. It is
+   off by default and never stored, so nothing is hidden by a
+   forgotten setting. No entry text, safety note or warning is
+   touched, no counts are shown, and no dosage or treatment
+   claim is made — educational only. Hiding a card is not a
+   claim that the remaining plants are safe to use; every entry
+   keeps its own safety note. */
+(function () {
+  "use strict";
+  if (window.__dgHerbHideToxic) return;
+  window.__dgHerbHideToxic = true;
+  var hideToxic = false;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function styleOnce() {
+    if (document.getElementById("dgHerbHideToxicStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbHideToxicStyle";
+    st.textContent =
+      ".dgHerbHideToxicPill{min-height:44px;padding:8px 16px;" +
+      "border-radius:999px;border:1px solid #C5A15A;background:transparent;" +
+      "color:var(--ink,#222);font-weight:700;cursor:pointer;" +
+      "margin:10px 8px 2px 0}" +
+      ".dgHerbHideToxicPill[aria-pressed=\"true\"]{background:#173D2C;" +
+      "color:#f7f1de}" +
+      ".dgHerbHideToxicPill:focus-visible{outline:3px solid #c5a15a88;" +
+      "outline-offset:2px}" +
+      "@media print{.dgHerbHideToxicPill{display:none!important}}";
+    document.head.appendChild(st);
+  }
+  function paintPill() {
+    var alpha = document.getElementById("herbAlpha");
+    if (!alpha || !alpha.parentNode) return;
+    styleOnce();
+    var pill = document.getElementById("dgHerbHideToxicPill");
+    if (!pill) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "dgHerbHideToxicPill";
+      pill.className = "dgHerbHideToxicPill";
+      pill.addEventListener("click", function () {
+        hideToxic = !hideToxic;
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+        paintPill();
+      });
+      alpha.parentNode.insertBefore(pill, alpha);
+    }
+    pill.textContent = hideToxic
+      ? A("✓ Poisonous hidden", "✓ विषैली छिपी हैं")
+      : A("Hide poisonous", "विषैली छिपाएँ");
+    pill.setAttribute("aria-pressed", hideToxic ? "true" : "false");
+    pill.setAttribute("aria-label", hideToxic
+      ? A("Poisonous aushadhis are hidden from this list. " +
+          "Tap to show them again, with their warnings.",
+          "विषैली औषधियाँ इस सूची से छिपी हैं। " +
+          "चेतावनी सहित फिर दिखाने के लिए दबाएँ।")
+      : A("Hide poisonous aushadhis from this list while browsing",
+          "देखते समय विषैली औषधियों को इस सूची से छिपाएँ"));
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgHideToxic) {
+    var _herbSortedTx = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedTx.apply(this, arguments);
+      if (!hideToxic) return list;
+      return list.filter(function (x) { return x.h && !x.h.toxic; });
+    };
+    herbSorted.__dgHideToxic = true;
+  }
+  if (typeof renderHerbs === "function" && !renderHerbs.__dgHideToxic) {
+    var _renderHerbsTx = renderHerbs;
+    renderHerbs = function () {
+      var r = _renderHerbsTx.apply(this, arguments);
+      try { paintPill(); } catch (e) {}
+      return r;
+    };
+    renderHerbs.__dgHideToxic = true;
+  }
+  var clear = document.getElementById("herbClear");
+  if (clear && !clear.dataset.dgHideToxicBound) {
+    clear.dataset.dgHideToxicBound = "1";
+    clear.addEventListener("click", function () {
+      if (!hideToxic) return;
+      hideToxic = false;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintPill();
+    });
+  }
+  setInterval(function () { try { paintPill(); } catch (e) {} }, 1200);
+  window.dgHerbHideToxicDebug = {
+    paintPill: paintPill,
+    hideToxic: function () { return hideToxic; }
+  };
+})();
+
+/* ---------- Books: tap the page edge to turn (z103) ----------
+   Research: Google Play Books and Kindle turn the page when the
+   reader taps the side of the page, so one thumb can keep reading
+   without reaching for the bottom bar (searched this run). The
+   Gurukul reader already had Prev/Next in the fixed bar, the page
+   foot and arrow keys, but no tap-to-turn. This guarded module
+   adds it on the outer 12% of the open paged page only: left edge
+   goes back, right edge goes forward, through the existing page
+   foot buttons, so voice stopping, saved place, chapter turning
+   and the "Back to page x" chip all behave exactly as before.
+   Taps on buttons, links, inputs or verse tools never turn, a
+   text selection never turns, and the middle of the page is
+   untouched. Faint edge chevrons hint at it. Nothing is stored;
+   no book text is touched. */
+(function () {
+  "use strict";
+  if (window.__dgTapEdgeTurn) return;
+  window.__dgTapEdgeTurn = true;
+  var EDGE = 0.12;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function zoneFor(x, width) {
+    if (!width || width <= 0) return 0;
+    if (x < width * EDGE) return -1;
+    if (x > width * (1 - EDGE)) return 1;
+    return 0;
+  }
+  function pageIn() {
+    return document.querySelector(
+      "#bookReader.open #bookPage .pageIn.dgPaged");
+  }
+  function turn(dir) {
+    var page = pageIn();
+    if (!page) return false;
+    var btn = page.querySelector(
+      dir > 0 ? ".dgPageFoot .dgPgNext" : ".dgPageFoot .dgPgPrev");
+    if (!btn || btn.disabled) return false;
+    btn.click();
+    return true;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgEdgeHint{position:absolute;top:50%;transform:translateY(-50%);" +
+    "color:#C5A15A;opacity:.38;font-size:1.5rem;line-height:1;" +
+    "pointer-events:none;user-select:none;z-index:2}" +
+    ".dgEdgeHintL{left:3px}.dgEdgeHintR{right:3px}" +
+    "@media print{.dgEdgeHint{display:none!important}}";
+  document.head.appendChild(css);
+  function refresh() {
+    var page = pageIn();
+    if (!page) return;
+    if (getComputedStyle(page).position === "static") {
+      page.style.position = "relative";
+    }
+    [["dgEdgeHint dgEdgeHintL", "‹",
+      L("Tap the left edge for the previous page",
+        "पिछले पृष्ठ के लिए बाएँ किनारे पर टैप करें")],
+     ["dgEdgeHint dgEdgeHintR", "›",
+      L("Tap the right edge for the next page",
+        "अगले पृष्ठ के लिए दाएँ किनारे पर टैप करें")]].forEach(
+      function (spec) {
+        var cls = spec[0].split(" ")[1];
+        var el = page.querySelector("." + cls);
+        if (!el) {
+          el = document.createElement("span");
+          el.className = spec[0];
+          el.setAttribute("aria-hidden", "true");
+          el.textContent = spec[1];
+          page.appendChild(el);
+        }
+        el.title = spec[2];
+      });
+  }
+  document.addEventListener("click", function (e) {
+    var page = pageIn();
+    if (!page || !page.contains(e.target)) return;
+    if (e.target.closest &&
+        e.target.closest("button,a,input,select,textarea," +
+          "[role='button'],.dgPageFoot,.gitaTools,.verseNav," +
+          ".pageNav,.searchRes")) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed && String(sel).trim()) return;
+    var rect = page.getBoundingClientRect();
+    var dir = zoneFor(e.clientX - rect.left, rect.width);
+    if (dir && turn(dir)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  setInterval(refresh, 700);
+  setTimeout(refresh, 500);
+  window.dgTapEdgeDebug = {
+    zoneFor: zoneFor, turn: turn, refresh: refresh, EDGE: EDGE
+  };
+})();
+
+/* ---------- Aushadhi: revision flashcards (z104) ----------
+
+   Research: Anki and Quizlet build revision on active recall —
+   a question on the front of the card, a flip to check the
+   answer, then an honest self-grade, with missed cards
+   returning sooner than known ones (searched this run).
+   Gurukul already had "mark as studied" (z94) and a one-
+   question self-check (z97), but no calm way to walk through
+   a whole deck and recall each aushadhi in turn. This guarded
+   module adds one quiet "Revision cards" button beside Test
+   yourself: the front shows only the name and a prompt to
+   recall, a tap (or Space) flips to the botanical name,
+   family and rasa-panchaka already shown in the entry, and
+   the reader grades themselves — "Still learning" sends the
+   card to the end of this session's queue so it returns,
+   "I knew it" lets it rest. No score, timer, streak or count
+   is shown — Gurukul calm, not a game. Herbs marked studied
+   form the deck first, so it works as revision; otherwise the
+   whole encyclopedia is the deck, shuffled for the session.
+   Toxic entries are never in the deck, and no dosage,
+   preparation or treatment claim is ever shown — educational
+   only. Session-only state; nothing new is stored and saved
+   data is untouched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbFlash) return;
+  window.__dgHerbFlash = true;
+  var queue = [];      /* herb indices, session only */
+  var pos = 0;
+  var flipped = false;
+  var revision = false;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, hn) { return hi() ? hn : en; }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function herbs() {
+    return (typeof HERBS !== "undefined" && HERBS && HERBS.length)
+      ? HERBS : [];
+  }
+  function studiedNames() {
+    try {
+      var raw = localStorage.getItem("dgHerbStudiedV1");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildDeck() {
+    var all = herbs(), out = [], studied = studiedNames(), i, h;
+    for (i = 0; i < all.length; i++) {
+      h = all[i];
+      if (h && !h.toxic && h.n && h.s) out.push(i);
+    }
+    revision = false;
+    if (studied.length) {
+      var mine = out.filter(function (j) {
+        return studied.indexOf(all[j].n) >= 0;
+      });
+      if (mine.length >= 1) { out = mine; revision = true; }
+    }
+    return shuffle(out.slice());
+  }
+  function doshaWords(d) {
+    var map = { V: ["Vata", "वात"], P: ["Pitta", "पित्त"],
+      K: ["Kapha", "कफ"] };
+    return String(d || "").split("").map(function (c) {
+      return map[c] ? (hi() ? map[c][1] : map[c][0]) : "";
+    }).filter(Boolean).join(", ");
+  }
+  function backRows(h) {
+    var rows = [];
+    if (h.s) rows.push([L("Botanical name", "वानस्पतिक नाम"), h.s]);
+    if (h.fam) rows.push([L("Family", "कुल"), h.fam]);
+    if (h.rasa) rows.push([L("Rasa", "रस"), h.rasa]);
+    if (h.guna) rows.push([L("Guna", "गुण"), h.guna]);
+    if (h.virya) rows.push([L("Virya", "वीर्य"), h.virya]);
+    if (h.vipaka) rows.push([L("Vipaka", "विपाक"), h.vipaka]);
+    if (h.dosha && doshaWords(h.dosha))
+      rows.push([L("Dosha effect (traditional)",
+        "दोष-प्रभाव (पारंपरिक)"), doshaWords(h.dosha)]);
+    if (h.parts && h.parts.length)
+      rows.push([L("Useful part", "उपयोगी भाग"),
+        h.parts.join(", ")]);
+    return rows;
+  }
+  var sheet = null;
+  function ensureSheet() {
+    if (sheet) return sheet;
+    var css = document.createElement("style");
+    css.textContent =
+      ".dgHerbFlashSheet{position:fixed;inset:0;z-index:96;" +
+      "background:#0009;display:flex;align-items:flex-end;" +
+      "justify-content:center}" +
+      ".dgHerbFlashSheet[hidden]{display:none!important}" +
+      ".dgHerbFlashCard{background:var(--paper,#fffdf5);" +
+      "color:var(--ink,#222);width:min(560px,100vw);" +
+      "max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;" +
+      "padding:18px 18px calc(18px + env(safe-area-inset-bottom))}" +
+      ".dgHerbFlashCard h3{margin:0 0 4px;font-family:Georgia,serif}" +
+      ".dgHerbFlashSub{margin:0 0 12px;opacity:.75;font-size:.92rem}" +
+      ".dgHerbFlashFace{display:block;width:100%;text-align:center;" +
+      "min-height:190px;padding:22px 16px;margin:0 0 12px;" +
+      "border:1px solid #C5A15A;border-radius:16px;" +
+      "background:transparent;color:inherit;font:inherit;" +
+      "cursor:pointer}" +
+      ".dgHerbFlashName{display:block;font-family:Georgia,serif;" +
+      "font-size:1.7rem;font-weight:700;color:var(--green,#173D2C)}" +
+      ".dgHerbFlashHindi{display:block;margin-top:4px;" +
+      "font-size:1.05rem;opacity:.8}" +
+      ".dgHerbFlashPrompt{display:block;margin-top:16px;" +
+      "font-size:.95rem;opacity:.75;line-height:1.55}" +
+      ".dgHerbFlashFlip{display:inline-block;margin-top:14px;" +
+      "padding:6px 16px;border-radius:999px;background:#173D2C;" +
+      "color:#f7f1de;font-weight:700;font-size:.92rem}" +
+      ".dgHerbFlashBack{text-align:left}" +
+      ".dgHerbFlashBack dl{margin:14px 0 2px}" +
+      ".dgHerbFlashBack dt{font-weight:700;margin-top:10px;" +
+      "color:var(--green,#173D2C);font-size:.9rem}" +
+      ".dgHerbFlashBack dd{margin:1px 0 0;line-height:1.5}" +
+      ".dgHerbFlashRow{display:flex;gap:8px;flex-wrap:wrap;" +
+      "margin-top:8px}" +
+      ".dgHerbFlashRow button{flex:1;min-height:48px;" +
+      "border-radius:12px;font:inherit;font-weight:700;" +
+      "cursor:pointer;padding:8px 10px}" +
+      ".dgHerbFlashKnew{border:0;background:#173D2C;color:#f7f1de}" +
+      ".dgHerbFlashGhost{border:1px solid #C5A15A;" +
+      "background:transparent;color:inherit}" +
+      ".dgHerbFlashRow button:disabled{opacity:.45;cursor:default}" +
+      ".dgHerbFlashDone{font-size:1.05rem;line-height:1.6;" +
+      "margin:8px 0 4px}" +
+      "@media print{.dgHerbFlashSheet,#dgHerbFlash" +
+      "{display:none!important}}";
+    document.head.appendChild(css);
+    sheet = document.createElement("div");
+    sheet.className = "dgHerbFlashSheet";
+    sheet.id = "dgHerbFlashSheet";
+    sheet.hidden = true;
+    document.body.appendChild(sheet);
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet) close();
+    });
+    return sheet;
+  }
+  function isOpen() { return !!(sheet && !sheet.hidden); }
+  function render() {
+    var el = ensureSheet();
+    var head = '<div class="dgHerbFlashCard" role="dialog" ' +
+      'aria-modal="true" aria-label="' +
+      esc(L("Revision flashcards", "दोहराव कार्ड")) + '">' +
+      "<h3>" + esc(L("Revision flashcards", "दोहराव कार्ड")) +
+      "</h3>" +
+      '<p class="dgHerbFlashSub">' + esc(revision
+        ? L("From the aushadhis you marked as studied. " +
+            "Recall first, then flip. No score, no hurry.",
+            "आपकी अध्ययन की हुई औषधियों से। पहले याद करें, " +
+            "फिर कार्ड पलटें। कोई अंक नहीं, कोई जल्दी नहीं।")
+        : L("Recall first, then flip to check. " +
+            "No score, no hurry.",
+            "पहले याद करें, फिर जाँचने के लिए कार्ड पलटें। " +
+            "कोई अंक नहीं, कोई जल्दी नहीं।")) + "</p>";
+    if (!queue.length) {
+      el.innerHTML = head +
+        '<p class="dgHerbFlashDone">' + esc(L(
+          "You have been through this deck. Rest a while, " +
+          "or begin again whenever you like.",
+          "आप इस डेक से गुज़र चुके हैं। कुछ देर विश्राम करें, " +
+          "या जब चाहें फिर शुरू करें।")) + "</p>" +
+        '<div class="dgHerbFlashRow">' +
+        '<button type="button" class="dgHerbFlashKnew" ' +
+        'id="dgHerbFlashAgain">' +
+        esc(L("Begin again", "फिर शुरू करें")) + "</button>" +
+        '<button type="button" class="dgHerbFlashGhost" ' +
+        'id="dgHerbFlashClose">' + esc(L("Close", "बंद करें")) +
+        "</button></div></div>";
+      el.querySelector("#dgHerbFlashAgain")
+        .addEventListener("click", function () { open(); });
+      el.querySelector("#dgHerbFlashClose")
+        .addEventListener("click", close);
+      return;
+    }
+    if (pos < 0) pos = 0;
+    if (pos > queue.length - 1) pos = queue.length - 1;
+    var h = herbs()[queue[pos]];
+    var face;
+    if (!flipped) {
+      face = '<span class="dgHerbFlashName">' + esc(h.n) +
+        "</span>" +
+        (h.hi ? '<span class="dgHerbFlashHindi">' +
+          esc(h.hi.split("/")[0].trim()) + "</span>" : "") +
+        '<span class="dgHerbFlashPrompt">' + esc(L(
+          "Recall its botanical name, family and properties " +
+          "— rasa, guna, virya, vipaka.",
+          "इसका वानस्पतिक नाम, कुल और गुण याद करें — " +
+          "रस, गुण, वीर्य, विपाक।")) + "</span>" +
+        '<span class="dgHerbFlashFlip">' +
+        esc(L("Flip to check", "जाँचने के लिए पलटें")) + "</span>";
+    } else {
+      face = '<span class="dgHerbFlashName">' + esc(h.n) +
+        "</span>" +
+        (h.hi ? '<span class="dgHerbFlashHindi">' +
+          esc(h.hi.split("/")[0].trim()) + "</span>" : "") +
+        '<span class="dgHerbFlashBack"><dl>' +
+        backRows(h).map(function (r) {
+          return "<dt>" + esc(r[0]) + "</dt><dd>" +
+            esc(r[1]) + "</dd>";
+        }).join("") + "</dl></span>";
+    }
+    el.innerHTML = head +
+      '<button type="button" class="dgHerbFlashFace" ' +
+      'id="dgHerbFlashFace" aria-label="' + esc(flipped
+        ? L("Card back. Tap to see the front again.",
+            "कार्ड का पिछला भाग। सामने देखने के लिए दबाएँ।")
+        : L("Card front. Tap to flip and check.",
+            "कार्ड का सामने का भाग। जाँचने के लिए दबाकर पलटें।")) +
+      '">' + face + "</button>" +
+      (flipped
+        ? '<div class="dgHerbFlashRow">' +
+          '<button type="button" class="dgHerbFlashGhost" ' +
+          'id="dgHerbFlashLearning">' +
+          esc(L("Still learning", "अभी सीख रहा हूँ")) +
+          "</button>" +
+          '<button type="button" class="dgHerbFlashKnew" ' +
+          'id="dgHerbFlashKnew">' +
+          esc(L("I knew it", "याद था")) + "</button></div>"
+        : "") +
+      '<div class="dgHerbFlashRow">' +
+      '<button type="button" class="dgHerbFlashGhost" ' +
+      'id="dgHerbFlashPrev"' + (pos <= 0 ? " disabled" : "") +
+      ">" + esc(L("‹ Prev", "‹ पिछला")) + "</button>" +
+      '<button type="button" class="dgHerbFlashGhost" ' +
+      'id="dgHerbFlashNext"' +
+      (pos >= queue.length - 1 ? " disabled" : "") +
+      ">" + esc(L("Next ›", "अगला ›")) + "</button>" +
+      '<button type="button" class="dgHerbFlashGhost" ' +
+      'id="dgHerbFlashClose">' + esc(L("Close", "बंद करें")) +
+      "</button></div></div>";
+    el.querySelector("#dgHerbFlashFace")
+      .addEventListener("click", flip);
+    var learn = el.querySelector("#dgHerbFlashLearning");
+    if (learn) learn.addEventListener("click", function () {
+      grade(false);
+    });
+    var knew = el.querySelector("#dgHerbFlashKnew");
+    if (knew) knew.addEventListener("click", function () {
+      grade(true);
+    });
+    el.querySelector("#dgHerbFlashPrev")
+      .addEventListener("click", prev);
+    el.querySelector("#dgHerbFlashNext")
+      .addEventListener("click", next);
+    el.querySelector("#dgHerbFlashClose")
+      .addEventListener("click", close);
+  }
+  function flip() {
+    if (!queue.length) return false;
+    flipped = !flipped;
+    render();
+    return flipped;
+  }
+  function grade(knewIt) {
+    if (!queue.length) return false;
+    var idx = queue.splice(pos, 1)[0];
+    if (!knewIt) queue.push(idx); /* returns at the end */
+    if (pos > queue.length - 1) pos = Math.max(0, queue.length - 1);
+    flipped = false;
+    render();
+    return true;
+  }
+  function next() {
+    if (pos < queue.length - 1) { pos++; flipped = false; render(); }
+    return pos;
+  }
+  function prev() {
+    if (pos > 0) { pos--; flipped = false; render(); }
+    return pos;
+  }
+  function open(forceIdx) {
+    queue = buildDeck();
+    if (!queue.length) return false;
+    var all = herbs();
+    if (typeof forceIdx === "number" && all[forceIdx] &&
+        !all[forceIdx].toxic) {
+      var at = queue.indexOf(forceIdx);
+      if (at > 0) { queue.splice(at, 1); queue.unshift(forceIdx); }
+      else if (at < 0) queue.unshift(forceIdx);
+    }
+    pos = 0;
+    flipped = false;
+    ensureSheet().hidden = false;
+    render();
+    return true;
+  }
+  function close() { if (sheet) sheet.hidden = true; }
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key === "ArrowRight") { next(); return; }
+    if (e.key === "ArrowLeft") { prev(); return; }
+    if ((e.key === " " || e.key === "Spacebar") &&
+        !(e.target && e.target.closest &&
+          e.target.closest("button,input,select,textarea,a"))) {
+      e.preventDefault();
+      flip();
+    }
+  });
+  function inject() {
+    var row = document.getElementById("dgHerbRandomRow");
+    if (!row) {
+      var alpha = document.getElementById("herbAlpha");
+      if (!alpha || !alpha.parentNode) return;
+      row = document.createElement("div");
+      row.style.cssText = "margin:2px 0 4px";
+      alpha.parentNode.insertBefore(row, alpha.nextSibling);
+    }
+    var btn = document.getElementById("dgHerbFlash");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbFlash";
+      btn.className = "dgHerbChip";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;margin-left:8px;" +
+        "border-radius:999px;border:1px solid #C5A15A;" +
+        "background:transparent;color:var(--ink,#222);" +
+        "font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () { open(); });
+      row.appendChild(btn);
+    }
+    var label = L("🃏 Revision cards", "🃏 दोहराव कार्ड");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-label", L(
+      "Revise aushadhis with calm flashcards",
+      "शांत दोहराव कार्डों से औषधियों का अभ्यास करें"));
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbFlashDebug = {
+    open: open, close: close, inject: inject, flip: flip,
+    grade: grade, next: next, prev: prev, buildDeck: buildDeck,
+    state: function () {
+      return { queue: queue.slice(), pos: pos,
+        flipped: flipped, revision: revision, open: isOpen() };
+    }
+  };
+})();
+
+/* ---------- Books: page scrubber under the page foot (z115) ----------
+   Research: Kindle and Google Play Books put a slim progress
+   scrubber at the foot of the page — drag it and you are on that
+   page, no repeated Next taps (searched this run). Gurukul had
+   Prev/Next, tap-the-edge turning and a typed go-to-page (z81),
+   but no drag-to-page. This guarded module adds one quiet gold
+   range slider under the page foot of the open paged chapter,
+   synced to "Page x / y"; releasing it turns through the
+   existing Prev/Next path, so saved place, voice stopping and
+   the "Back to page x" chip behave exactly as a normal turn.
+   Clamped inside this chapter; hidden on single-page chapters.
+   Nothing is stored; no book text is touched. */
+(function () {
+  "use strict";
+  if (window.__dgPageScrub) return;
+  window.__dgPageScrub = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgPaged .dgScrubRow{display:flex!important;align-items:center;gap:10px;margin-top:6px}" +
+    ".dgScrubRow input[type=range]{flex:1;min-height:44px;margin:0;" +
+    "accent-color:#C5A15A;cursor:pointer}" +
+    ".dgScrubRow input[type=range]:focus-visible{" +
+    "outline:3px solid #c5a15a88;outline-offset:2px;border-radius:8px}" +
+    "@media print{.dgScrubRow{display:none!important}}";
+  document.head.appendChild(css);
+  function parse(numEl) {
+    var m = /(\d+)\s*\/\s*(\d+)/.exec((numEl && numEl.textContent) || "");
+    if (!m) return null;
+    return { at: parseInt(m[1], 10), total: parseInt(m[2], 10) };
+  }
+  function jump(foot, target) {
+    var guard = 0;
+    while (guard++ < 500) {
+      var cur = parse(foot.querySelector(".dgPageNum"));
+      if (!cur || cur.at === target) return;
+      var btn = foot.querySelector(
+        cur.at < target ? ".dgPgNext" : ".dgPgPrev");
+      if (!btn || btn.disabled) return;
+      var before = cur.at;
+      btn.click();
+      var after = parse(foot.querySelector(".dgPageNum"));
+      if (!after || after.at === before) return;
+    }
+  }
+  function refresh() {
+    document.querySelectorAll(
+      "#bookReader.open #bookPage .pageIn.dgPaged .dgPageFoot"
+    ).forEach(function (foot) {
+      var cur = parse(foot.querySelector(".dgPageNum"));
+      var row = foot.parentNode &&
+        foot.parentNode.querySelector(":scope > .dgScrubRow");
+      if (!cur || cur.total < 2) {
+        if (row) row.remove();
+        return;
+      }
+      if (!row) {
+        row = document.createElement("div");
+        row.className = "dgScrubRow";
+        var input = document.createElement("input");
+        input.type = "range";
+        input.className = "dgScrub";
+        input.step = "1";
+        input.addEventListener("change", function () {
+          var want = parseInt(input.value, 10);
+          if (!isFinite(want)) return;
+          var now = parse(foot.querySelector(".dgPageNum"));
+          if (!now) return;
+          want = Math.max(1, Math.min(now.total, want));
+          jump(foot, want);
+          refresh();
+        });
+        row.appendChild(input);
+        foot.parentNode.insertBefore(row, foot.nextSibling);
+      }
+      row.classList.remove("dgPgHide");
+      var slider = row.querySelector(".dgScrub");
+      slider.min = "1";
+      slider.max = String(cur.total);
+      if (document.activeElement !== slider) {
+        slider.value = String(cur.at);
+      }
+      slider.setAttribute("aria-label",
+        L("Page in this chapter", "इस अध्याय में पृष्ठ"));
+      slider.setAttribute("aria-valuetext",
+        L("Page ", "पृष्ठ ") + cur.at + " / " + cur.total);
+      slider.title = L("Drag to a page", "पृष्ठ तक खींचें");
+    });
+  }
+  setInterval(refresh, 700);
+  setTimeout(refresh, 500);
+  window.dgPageScrubDebug = { refresh: refresh, parse: parse, jump: jump };
+})();
+
+/* ---------- Aushadhi: continue studying (z116) ----------
+   Research: learning apps such as Khan Academy win return visits
+   by picking up where the learner left off instead of making
+   them hunt for the next lesson (searched this run). Gurukul
+   books already have Continue Reading, and Aushadhi has mark-as-
+   studied (z94), revision cards (z104) and a self-check (z97),
+   but a student working through the shelf still had to remember
+   which entry came next. This guarded module adds one quiet
+   button beside Revision cards: "Continue studying: <next>" —
+   the first non-poisonous entry, in name order, not yet marked
+   studied on this device; before any study it reads "Begin
+   studying". When every non-poisonous entry is studied it says
+   so gently and reopens the first for revision. No counts, no
+   streaks, no score; nothing new is stored (it only reads
+   dgHerbStudiedV1), no entry text or safety note is touched,
+   and poisonous entries are never offered as the next study. */
+(function () {
+  "use strict";
+  if (window.__dgHerbContinue) return;
+  window.__dgHerbContinue = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function studied() {
+    try {
+      var v = JSON.parse(localStorage.getItem("dgHerbStudiedV1") || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function shelf() {
+    if (typeof HERBS === "undefined") return [];
+    return HERBS.map(function (h, i) { return { h: h, i: i }; })
+      .filter(function (x) { return x.h && !x.h.toxic; })
+      .sort(function (a, b) {
+        return String(a.h.n).localeCompare(String(b.h.n));
+      });
+  }
+  function nextEntry() {
+    var done = studied();
+    var list = shelf();
+    for (var k = 0; k < list.length; k++) {
+      if (done.indexOf(list[k].h.n) === -1) return list[k];
+    }
+    return null;
+  }
+  function go() {
+    var nxt = nextEntry();
+    var target = nxt || shelf()[0];
+    if (target && typeof openHerb === "function") openHerb(target.i);
+    return target ? target.i : -1;
+  }
+  function inject() {
+    var row = document.getElementById("dgHerbRandomRow");
+    if (!row) return;
+    var btn = document.getElementById("dgHerbContinue");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbContinue";
+      btn.className = "dgHerbChip";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;margin-left:8px;" +
+        "border-radius:999px;border:1px solid #C5A15A;" +
+        "background:#173D2C;color:#f7f1de;" +
+        "font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () { go(); });
+      row.appendChild(btn);
+    }
+    var nxt = nextEntry();
+    var label, aria;
+    if (!nxt) {
+      label = A("✓ All studied — revise from the start",
+                "✓ सब अध्ययन किया — आरंभ से दोहराएँ");
+      aria = A("Every non-poisonous aushadhi is marked studied on " +
+               "this device. Tap to revise from the first entry.",
+               "इस डिवाइस पर हर गैर-विषैली औषधि अध्ययन-चिह्नित है। पहली प्रविष्टि से दोहराने के लिए दबाएँ।");
+    } else if (studied().length) {
+      label = A("▶ Continue studying: ", "▶ अध्ययन जारी रखें: ") + nxt.h.n;
+      aria = A("Continue studying with " + nxt.h.n +
+               ", the next entry not yet marked studied",
+               nxt.h.n + " से अध्ययन जारी रखें — अगली प्रविष्टि जो अभी अध्ययन-चिह्नित नहीं है");
+    } else {
+      label = A("▶ Begin studying: ", "▶ अध्ययन आरंभ करें: ") + nxt.h.n;
+      aria = A("Begin studying the aushadhi shelf with " + nxt.h.n,
+               nxt.h.n + " से औषधि-अध्ययन आरंभ करें");
+    }
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-label", aria);
+  }
+  setInterval(inject, 900);
+  setTimeout(inject, 600);
+  window.dgHerbContinueDebug = {
+    inject: inject, go: go, nextEntry: nextEntry, shelf: shelf
+  };
+})();
+
+/* ---------- Books: reading ruler, keep your place line by line (z118) ----------
+   Research: the Kindle reading app offers a reading ruler so the
+   eye keeps its place line by line, and Google Play Books is
+   testing a distraction-free Focus mode (searched this run).
+   Gurukul pages are dense shloka + meaning; losing the line is
+   easy, especially for older eyes. This guarded module adds one
+   quiet "Ruler" toggle to the existing Aa text popover, off by
+   default: when on, the current verse/paragraph carries a soft
+   gold guide band, tapping another block moves the guide there,
+   and the up/down arrow keys step it block by block. The choice
+   is remembered on this device only (dgSettingsV1.readingRuler,
+   other settings preserved); no book text, saved place or voice
+   behaviour is touched, and the guide never prints. */
+(function () {
+  "use strict";
+  if (window.__dgReadRuler) return;
+  window.__dgReadRuler = true;
+  var SET_KEY = "dgSettingsV1";
+  var at = 0;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function on() { return settings().readingRuler === true; }
+  function setOn(v) {
+    try {
+      var s = settings();
+      s.readingRuler = !!v;
+      localStorage.setItem(SET_KEY, JSON.stringify(s));
+    } catch (e) {}
+    refresh();
+  }
+  function label() {
+    return on()
+      ? (hi() ? "पंक्ति मार्गदर्शक: चालू" : "Ruler: On")
+      : (hi() ? "पंक्ति मार्गदर्शक: बंद" : "Ruler: Off");
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgRulerBtn{white-space:nowrap}" +
+    ".dgPaged .dgRulerOn{background:linear-gradient(90deg,#c5a15a30,#c5a15a14)!important;" +
+    "box-shadow:inset 3px 0 0 #C5A15A!important;border-radius:6px}" +
+    "@media print{.dgPaged .dgRulerOn{background:none!important;box-shadow:none!important}}";
+  document.head.appendChild(css);
+  function blocks() {
+    var page = document.querySelector(
+      "#bookReader.open #bookPage .pageIn.dgPaged");
+    if (!page) return [];
+    var list = [];
+    page.querySelectorAll(".verseItem, p, h3").forEach(function (el) {
+      if (el.classList.contains("dgPgHide")) return;
+      if (el.closest(".dgPgHide")) return;
+      if (!el.getClientRects().length) return;
+      if (el.closest(".dgPageFoot, .dgScrubRow")) return;
+      if (!(el.textContent || "").trim()) return;
+      if (el.querySelector(".verseItem")) return;
+      if (!el.classList.contains("verseItem") &&
+          el.closest(".verseItem")) return;
+      list.push(el);
+    });
+    return list;
+  }
+  function move(dir) {
+    var list = blocks();
+    if (!list.length) return -1;
+    at = Math.max(0, Math.min(list.length - 1, at + dir));
+    refresh();
+    var el = blocks()[at];
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      catch (e) {}
+    }
+    return at;
+  }
+  function refresh() {
+    var list = blocks();
+    if (at >= list.length) at = Math.max(0, list.length - 1);
+    document.querySelectorAll(".dgRulerOn").forEach(function (el) {
+      el.classList.remove("dgRulerOn");
+    });
+    if (on() && list.length) list[at].classList.add("dgRulerOn");
+  }
+  document.addEventListener("click", function (e) {
+    if (!on()) return;
+    var list = blocks();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === e.target || list[i].contains(e.target)) {
+        idx = i; break;
+      }
+    }
+    if (idx >= 0) { at = idx; refresh(); }
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (!on()) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.target.isContentEditable)
+      return;
+    if (!document.querySelector("#bookReader.open")) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+    if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+  });
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgRulerBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgRulerBtn";
+        btn.addEventListener("click", function () {
+          setOn(!on());
+          btn.textContent = label();
+          btn.setAttribute("aria-label", label());
+          btn.setAttribute("aria-pressed", on() ? "true" : "false");
+        });
+        var spacing = pop.querySelector(".dgSpacingBtn");
+        if (spacing && spacing.nextSibling)
+          pop.insertBefore(btn, spacing.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label();
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed", on() ? "true" : "false");
+      }
+      refresh();
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadRulerDebug = {
+    on: on, setOn: setOn, move: move, blocks: blocks,
+    refresh: refresh, inject: inject,
+    at: function () { return at; }
+  };
+})();
+
+/* ---------- Aushadhi: caution-mentioned filter (z119) ----------
+   Research: herbal reference apps (Dr.Herb listing, searched this
+   run) offer an interaction/caution checker — pick a safety factor
+   and see every herb whose cautions mention it — because a teacher
+   or parent often starts from the caution, not the plant. Gurukul
+   had "Caution first" (poisonous only) and "Hide poisonous", but
+   no way to shelve the encyclopedia by what the caution note
+   mentions: pregnancy, liver, kidney, allergy, children, regular
+   medicines, conservation. This guarded module adds one quiet
+   select beside the other filters, matching ONLY the words already
+   in each entry's stored caution/note text — it adds no new claim,
+   no dosage, no preparation, no treatment advice. The honest note
+   under the filters says plainly that an entry NOT shown is not
+   thereby safe; every entry's own caution must still be read.
+   Session-only like Rasa/Virya; Clear filters resets it. No entry
+   text, warning badge or saved data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbCaution) return;
+  window.__dgHerbCaution = true;
+  var state = { theme: "all" };
+  var THEMES = [
+    ["all", "All cautions", "सभी चेतावनियाँ", null],
+    ["pregnancy", "Pregnancy & breastfeeding", "गर्भावस्था व स्तनपान",
+     /pregnan|breastfeed/i],
+    ["liver", "Liver", "यकृत", /\bliver\b|hepatic/i],
+    ["kidney", "Kidney", "वृक्क", /kidney|renal/i],
+    ["allergy", "Allergy", "एलर्जी", /allerg/i],
+    ["children", "Children & animals", "बच्चे व पशु",
+     /children|child\b|animals/i],
+    ["medicines", "With regular medicines", "नियमित दवाओं के साथ",
+     /medicine|interact/i],
+    ["conservation", "Conservation concern", "संरक्षण चिंता",
+     /conservation|overharvest|wild-collected|endangered|vulnerable/i]
+  ];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function themeOf(key) {
+    for (var i = 0; i < THEMES.length; i++)
+      if (THEMES[i][0] === key) return THEMES[i];
+    return THEMES[0];
+  }
+  function cautionText(h) {
+    if (!h) return "";
+    var safe = (h.safe && h.safe.en) || "";
+    var note = (h.note && h.note.en) || "";
+    return safe + " " + note;
+  }
+  function match(h, key) {
+    var t = themeOf(key || state.theme);
+    if (!t[3]) return true;
+    return t[3].test(cautionText(h));
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgCaution) {
+    var _herbSortedCa = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedCa.apply(this, arguments);
+      if (state.theme === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgCaution = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbCautionNote");
+    if (state.theme === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbCautionNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var t = themeOf(state.theme);
+    var text = L(
+      "⚠ Showing entries whose caution note mentions “" + t[1] +
+        "”. An entry not shown here is not thereby safe — read " +
+        "every entry's own caution. Educational only, not " +
+        "medical advice; never self-medicate.",
+      "⚠ वे प्रविष्टियाँ दिख रही हैं जिनकी चेतावनी में “" + t[2] +
+        "” का उल्लेख है। जो प्रविष्टि यहाँ नहीं दिखती वह इससे " +
+        "सुरक्षित नहीं हो जाती — हर प्रविष्टि की अपनी चेतावनी " +
+        "पढ़ें। केवल शैक्षणिक, चिकित्सा सलाह नहीं; स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.theme = "all";
+    var sel = document.getElementById("dgHerbCautionSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbCautionWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbCautionWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Caution mentioned", "चेतावनी में उल्लेख");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbCautionSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis whose caution note mentions a chosen theme",
+      "चुने विषय का उल्लेख करने वाली चेतावनी वाली औषधियाँ दिखाएँ"));
+    THEMES.forEach(function (t) {
+      var opt = document.createElement("option");
+      opt.value = t[0];
+      opt.textContent = hi() ? t[2] : t[1];
+      sel.appendChild(opt);
+    });
+    sel.value = state.theme;
+    sel.addEventListener("change", function () {
+      state.theme = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbGunaWrap") ||
+        document.getElementById("dgHerbSortWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools)
+        tools.insertBefore(wrap, anchor);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgCautionBound) {
+      clear.dataset.dgCautionBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.theme === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgCaution) {
+    var _clearAllCa = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllCa.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgCaution = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbCautionDebug = {
+    state: function () { return { theme: state.theme }; },
+    match: match, inject: inject, reset: reset,
+    themes: function () {
+      return THEMES.map(function (t) { return t[0]; });
+    }
+  };
 })();

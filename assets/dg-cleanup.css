@@ -1,0 +1,30 @@
+/* z111 whole-site cleanup: arranged, calm, consistent. Presentation only. */
+:root{--dg-gap:18px;--dg-radius:16px}
+section.layerOn{padding-top:26px!important;padding-bottom:34px!important}
+.crumbBar{font-size:.78rem!important;letter-spacing:.04em;opacity:.85;padding-top:10px!important;padding-bottom:2px!important}
+.secHead,.homeSecHead{margin-bottom:14px!important}
+.secHead h2,.homeSecHead h2{line-height:1.18!important}
+.catGrid,.grid,.herbGrid{gap:14px!important}
+.catCard,.bookCard,.herbCard,.st-card,.poster{border-radius:var(--dg-radius)!important}
+select,input[type="search"],input[type="text"]{min-height:42px;border-radius:12px!important}
+.chip,.dgChip,.st-cat{min-height:38px}
+.tools,.st-cats,.dg68Chips,.herbAlpha{scrollbar-width:none}
+.tools::-webkit-scrollbar,.st-cats::-webkit-scrollbar,.dg68Chips::-webkit-scrollbar,.herbAlpha::-webkit-scrollbar{display:none}
+/* duplicate / clutter removed by part-30 get this class */
+.dgClutter{display:none!important}
+/* Aushadhi filters arranged in one tidy fold */
+.dgFilterFold{margin:10px 0 4px;border:1px solid rgba(197,161,90,.45);border-radius:14px;padding:8px 12px;background:rgba(197,161,90,.07)}
+.dgFilterFold>summary{cursor:pointer;font-weight:600;padding:6px 2px;list-style:none}
+.dgFilterFold>summary::-webkit-details-marker{display:none}
+.dgFilterFold>summary::after{content:" ▾";color:#C5A15A}
+.dgFilterFold[open]>summary::after{content:" ▴"}
+.dgFilterFold .herbTools{margin-top:8px}
+/* footer arranged */
+footer .footGrid,footer .footerGrid{gap:22px!important}
+@media(max-width:560px){
+ section.layerOn{padding-top:18px!important;padding-bottom:26px!important}
+ .catGrid,.grid,.herbGrid{gap:10px!important}
+}
+@media(prefers-color-scheme:dark){
+ .dgFilterFold{background:rgba(197,161,90,.10)}
+}

@@ -1,0 +1,137 @@
+/* The Divine Gurukul — homepage "best of all" layer (bundle z105, 2026-12-18).
+   Ideas gathered from four free-builder redesigns Sachait ordered compared
+   (Google AI Studio, Bolt, v0, Lovable) plus the earlier ChatGPT design,
+   improved and applied in our own forest-green / antique-gold / ivory style.
+   No code, photos or branding copied. Homepage only; no new heavy assets. */
+
+/* ---- Hero: gold-gradient headline, calm slow photo zoom ---- */
+.hero{overflow:hidden}
+.hero img.bg{animation:dgHeroZoom 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes dgHeroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero h1{background:linear-gradient(100deg,#fff8e7 10%,#f3d58b 45%,#e8a33d 75%,#fff3d6 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 4px 22px rgba(0,0,0,.55))}
+.dgHeroEyebrow{font-family:"Noto Serif Devanagari",serif;color:#f3d58b;letter-spacing:.14em;
+ font-size:clamp(.95rem,2.4vw,1.15rem);margin:0 0 2px;text-shadow:0 2px 14px #000a}
+.dgHeroSub{font-family:"Noto Serif Devanagari",serif;color:#ffe9b8;
+ font-size:clamp(1.25rem,3.6vw,1.9rem);font-weight:600;margin:10px 0 0;text-shadow:0 2px 16px #000a}
+.hero .cta{box-shadow:0 10px 30px rgba(216,138,50,.45)}
+.hero .cta:hover{box-shadow:0 14px 38px rgba(216,138,50,.6)}
+
+/* ---- Sanskrit word marquee (calm, slow) ---- */
+.dgMarquee{overflow:hidden;border-block:1px solid #c5a15a55;background:linear-gradient(90deg,#0f2c20,#173d2c 50%,#0f2c20);
+ width:100vw;margin:26px 0 6px calc(50% - 50vw);padding:12px 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.dgMarqueeTrack{display:flex;gap:2.6rem;width:max-content;animation:dgMarq 46s linear infinite;
+ font-family:"Noto Serif Devanagari",serif;color:#e9d9ae;font-size:1.08rem;letter-spacing:.06em;white-space:nowrap}
+.dgMarqueeTrack i{color:var(--saffron);font-style:normal}
+@keyframes dgMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---- Search pill + try chips ---- */
+.homeSearch{border-radius:999px!important;padding:16px 24px!important}
+.dgTryRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 4px 2px}
+.dgTryRow .dgTryLabel{color:var(--muted);font-size:.88rem;font-weight:600}
+.dgTryChip{border:1px solid #c5a15a88;background:var(--card);color:var(--ink);border-radius:999px;
+ padding:8px 15px;min-height:40px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+ transition:border-color .2s,transform .2s,background .2s}
+.dgTryChip:hover{border-color:var(--gold);transform:translateY(-1px);background:var(--surface)}
+.dgTryChip:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+
+/* ---- Begin here: arch-shaped paths ---- */
+.layerHome .heroQuick{gap:12px}
+.layerHome .heroQuick a,.layerHome .heroQuick button{
+ border-radius:999px 999px 16px 16px;padding:20px 18px 14px;min-height:64px;
+ background:linear-gradient(180deg,var(--surface),var(--card));color:var(--ink);
+ border:1px solid #c5a15a77;box-shadow:0 8px 22px rgba(15,44,32,.10);backdrop-filter:none}
+.layerHome .heroQuick a:hover,.layerHome .heroQuick button:hover{
+ border-color:var(--gold);background:linear-gradient(180deg,#fff6df,var(--card));transform:translateY(-3px)}
+.layerHome .hqLabel{font-family:"Noto Serif Devanagari",serif;color:var(--saffron);
+ font-weight:700;letter-spacing:.04em}
+
+/* ---- Most read heading + chips ---- */
+.dgMostHead{font-family:"Noto Serif Devanagari",serif;color:var(--ink);font-weight:700;
+ font-size:1.02rem;margin:22px 0 2px}
+.dgMostHead span{color:var(--saffron)}
+nav.dgMostRead a{background:var(--card);color:var(--ink);transition:border-color .2s,transform .2s}
+nav.dgMostRead a:hover{border-color:var(--gold)!important;transform:translateY(-1px)}
+
+/* ---- Explore: six doorways, arch photo cards ---- */
+.dgDoorLine{font-family:"Noto Serif Devanagari",serif;color:var(--saffron);font-weight:600;margin:2px 0 0}
+.catCard{border-radius:72px 72px 14px 14px!important;border-top:3px solid var(--gold)!important;
+ box-shadow:0 10px 26px rgba(15,44,32,.10)}
+.catCard:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(15,44,32,.16)}
+.catCard img{height:170px}
+.catCard h3{font-family:"Noto Serif Devanagari",Cinzel,serif}
+
+/* ---- Today at the Gurukul: deep-green panel polish + copy ---- */
+.todayStrip{background:linear-gradient(120deg,#0c271b,#173d2c 55%,#1d4a35)!important;
+ border-radius:18px!important;box-shadow:0 18px 40px rgba(12,39,27,.28)}
+.todayShloka{color:#ffe9b8!important}
+.dgCopyBtn{border:1px solid #c5a15a99;background:transparent;color:#f3d58b;border-radius:999px;
+ padding:8px 16px;min-height:40px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;margin-top:12px}
+.dgCopyBtn:hover{border-color:var(--gold);background:#c5a15a22}
+.dgCopyBtn:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+
+/* ---- One river, many ghats: streams strip ---- */
+.dgStreams{margin:34px 0 6px;text-align:center}
+.dgStreams h3{font-family:"Cormorant Garamond","Noto Serif Devanagari",serif;
+ font-size:clamp(1.6rem,4vw,2.3rem);margin:0;color:var(--ink)}
+.dgStreams .dgStreamsDeva{font-family:"Noto Serif Devanagari",serif;color:var(--saffron);
+ font-weight:600;margin:4px 0 16px}
+.dgStreamRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dgStreamRow a{border:1px solid #c5a15a77;background:var(--card);color:var(--ink);
+ border-radius:999px 999px 14px 14px;padding:16px 20px 11px;text-decoration:none;font-weight:600;
+ font-family:"Noto Serif Devanagari",serif;box-shadow:0 6px 16px rgba(15,44,32,.08);
+ transition:border-color .2s,transform .2s}
+.dgStreamRow a:hover{border-color:var(--gold);transform:translateY(-3px)}
+.dgStreamRow a small{display:block;font-family:Inter,sans-serif;font-weight:500;
+ color:var(--muted);font-size:.78rem;margin-top:2px}
+
+/* ---- Invitation band ---- */
+.dgInvite{margin:38px 0 8px;border-radius:20px;padding:clamp(26px,5vw,44px);
+ text-align:center;color:var(--ivory);position:relative;overflow:hidden;
+ background:linear-gradient(115deg,#0c271b,#173d2c 55%,#7a4a16 130%);
+ border:1px solid #c5a15a66;box-shadow:0 20px 44px rgba(12,39,27,.30)}
+.dgInvite:before{content:"ॐ";position:absolute;right:2%;top:50%;transform:translateY(-50%);
+ font-family:"Noto Serif Devanagari",serif;font-size:9rem;color:#c5a15a1f;line-height:1;pointer-events:none}
+.dgInvite h3{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.7rem,4.6vw,2.6rem);
+ margin:0 0 6px;color:#ffe9b8;position:relative}
+.dgInvite p{margin:0 auto 20px;max-width:620px;line-height:1.65;color:#f5eedce8;position:relative}
+.dgInvite .dgInviteBtn{display:inline-block;background:linear-gradient(100deg,#e8a33d,#c5a15a);
+ color:#173d2c;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 30px;
+ min-height:50px;box-shadow:0 12px 30px rgba(216,138,50,.45);position:relative;
+ transition:transform .2s,box-shadow .2s}
+.dgInvite .dgInviteBtn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(216,138,50,.6)}
+
+/* ---- Footer blessing line ---- */
+.dgFooterBless{font-family:"Noto Serif Devanagari",serif;color:#f3d58b;
+ font-size:1.15rem;margin:6px 0 0;letter-spacing:.05em}
+
+/* ---- Dark mode ---- */
+@media(prefers-color-scheme:dark){
+ html:root{--bg:#0d2118;--surface:#143024;--card:#173d2c;--ink:#f5eedc;--muted:#c9bfa5;--line:#2c4a3a}
+ body{background:#0d2118!important;color:#f5eedc}
+ .dgStreams h3,.dgMostHead{color:#f5eedc}
+ .layerHome .heroQuick a,.layerHome .heroQuick button{background:linear-gradient(180deg,#1a4230,#143024);color:#f5eedc}
+ .layerHome .heroQuick a:hover,.layerHome .heroQuick button:hover{background:linear-gradient(180deg,#21513b,#173d2c)}
+ .catCard{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+ .dgStreamRow a{box-shadow:0 6px 16px rgba(0,0,0,.3)}
+}
+
+/* ---- Reduced motion: everything still ---- */
+@media(prefers-reduced-motion:reduce){
+ .hero img.bg{animation:none}
+ .dgMarqueeTrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center;white-space:normal}
+ .catCard,.dgTryChip,.dgStreamRow a,.dgInvite .dgInviteBtn{transition:none}
+}
+
+/* ---- Teen photos (z109): granthagar invite + Himalaya today ---- */
+.dgBandBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.todayStrip{position:relative;overflow:hidden}
+.todayStrip:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(8,27,18,.88),rgba(23,61,44,.72) 55%,rgba(8,27,18,.55));pointer-events:none}
+.todayStrip>*{position:relative;z-index:2}
+.todayStrip>.dgBandBg{position:absolute;z-index:0}
+.dgInvite:before{z-index:1}
+.dgInvite:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(8,27,18,.90),rgba(23,61,44,.74) 55%,rgba(90,52,12,.62));pointer-events:none}
+.dgInvite h3,.dgInvite p,.dgInvite .dgInviteBtn{z-index:2}

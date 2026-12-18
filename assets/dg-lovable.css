@@ -1,0 +1,57 @@
+/* z112 Lovable-layout homepage, own code/photos */
+.hero{min-height:calc(100svh - 64px)!important;display:flex;align-items:center}
+.hero .heroIn{max-width:980px;padding:72px 20px 88px}
+.hero h1{font-size:clamp(2.7rem,9vw,6.2rem)!important;line-height:1.08;padding-right:.08em}
+.dgHeroSub{font-size:clamp(1.35rem,4vw,2.1rem)}
+.layerHome{max-width:1180px;margin-top:-54px}
+.dgMarquee,.dgStreams,.dgPwHome,#homeStatsSlot{display:none!important}
+.homeSearch{background:rgba(255,252,244,.96)!important;box-shadow:0 18px 44px rgba(8,27,18,.22)!important;border-color:#c5a15a!important}
+.dgTryRow{justify-content:center;margin:14px 0 4px}
+.dgTryChip:nth-child(n+5){display:none}
+.dgBeginHead,.dgExploreHead{text-align:center;margin:42px 0 18px}
+.dgBeginHead .k,.dgExploreHead .k{color:var(--saffron);font-family:"Noto Serif Devanagari",serif;font-weight:700;letter-spacing:.08em}
+.dgBeginHead h2,.dgExploreHead h2{font-family:"Cormorant Garamond","Noto Serif Devanagari",serif;font-size:clamp(2rem,5vw,3.2rem);margin:4px 0;color:var(--ink)}
+.layerHome .heroQuick{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;justify-content:stretch;margin:0}
+.layerHome .heroQuick .hqLabel{display:none}
+.layerHome .heroQuick a{justify-content:center;text-align:center;border-radius:999px 999px 18px 18px!important;padding:26px 12px 18px!important;min-height:82px;font-size:1rem}
+.layerHome .heroQuick .dgInstallHome{grid-column:1/-1;min-height:44px;padding:10px!important;border-radius:999px!important}
+.homeSecHead{display:none!important}
+.catGrid{grid-template-columns:repeat(3,1fr)!important;gap:18px!important}
+.catCard{border-radius:18px!important;overflow:hidden}
+.catCard:first-child{grid-column:auto!important}
+.catCard img{width:100%!important;height:210px!important;object-fit:cover}
+.catCard .catIn{padding:18px!important}
+.catCard h3{font-size:1.35rem!important}
+.todayStrip{margin-top:42px!important;min-height:340px}
+.todayIn{padding:clamp(24px,5vw,48px)!important}
+.dgMostHead{text-align:center;font-size:clamp(1.7rem,4vw,2.6rem);margin:46px 0 16px;font-family:"Cormorant Garamond","Noto Serif Devanagari",serif}
+nav.dgMostRead{justify-content:center}
+nav.dgMostRead a{padding:11px 18px!important;background:var(--card)}
+@media(max-width:760px){
+ .hero{min-height:calc(100svh - 58px)!important}.hero .heroIn{padding:56px 16px 76px}
+ .layerHome{margin-top:-46px;padding-inline:14px}
+ .layerHome .heroQuick{grid-template-columns:repeat(2,1fr)}
+ .catGrid{grid-template-columns:1fr!important}
+ .catCard{flex-direction:column!important}.catCard img{height:190px!important}
+ .todayStrip{grid-template-columns:1fr!important}
+}
+@media(prefers-color-scheme:dark){.homeSearch{background:#173d2c!important;color:#e9dcc0!important}.dgBeginHead h2,.dgExploreHead h2{color:#f5eedc}}
+@media(prefers-reduced-motion:reduce){.hero img.bg{animation:none}}
+/* Logo Lovable-style presentation, approved Om+kitaab identity unchanged */
+header .brand{gap:12px!important}
+header .dgLogo{width:48px!important;height:48px!important;border-radius:14px;box-shadow:0 6px 18px rgba(23,61,44,.22);background:#173d2c}
+header .brand b{font-family:"Cormorant Garamond","Noto Serif Devanagari",serif;font-size:1.28rem!important;letter-spacing:.01em;color:#173d2c}
+header .brand small{color:#b07d2b!important;font-family:"Noto Serif Devanagari",serif}
+footer .dgLogo,footer img[src*="logo-"]{border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+#dgSplash .dgSplashIn img{border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+@media(max-width:640px){header .dgLogo{width:42px!important;height:42px!important}header .brand b{font-size:1.02rem!important}}
+@media(prefers-color-scheme:dark){header .brand b{color:#f5eedc}}
+@media(max-width:640px){header{gap:4px!important}header .brand{gap:7px!important;min-width:0}header .dgLogo{width:40px!important;height:40px!important}header .brand b{font-size:.92rem!important;white-space:nowrap}header .searchBtn{padding:7px!important}}
+.dgAppHero{position:relative;overflow:hidden;border-radius:24px;margin:0 0 18px;min-height:300px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 18px 40px rgba(8,27,18,.25)}
+.dgAppHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dgAppHero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,27,18,.08),rgba(8,27,18,.78))}
+.dgAppHeroIn{position:relative;z-index:1;padding:24px;text-align:center;width:100%}
+.dgAppHeroIn .k{color:#f3d58b;font-family:"Noto Serif Devanagari",serif;letter-spacing:.12em}
+.dgAppHeroIn h1{font-family:"Noto Serif Devanagari",serif;font-size:2.35rem;margin:6px 0;line-height:1.15}
+.dgAppHeroIn p{margin:0;color:#ffe9b8;font-family:"Noto Serif Devanagari",serif}
+.dgAppHeroIn h1{color:#fff8e7!important;text-shadow:0 3px 18px rgba(0,0,0,.65)}

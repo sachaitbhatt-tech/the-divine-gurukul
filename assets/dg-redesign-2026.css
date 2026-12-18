@@ -1,0 +1,223 @@
+/* The Divine Gurukul — editorial redesign layer
+   Additive CSS only: preserves existing routes, content, store, reader and app logic. */
+:root{
+  --green:#173D2C;--green2:#102F22;--gold:#C5A15A;--gold-deep:#9B7839;
+  --ivory:#F7F4EA;--paper:#FFFCF4;--ink:#203329;--muted:#68766C;
+  --line:#E5DDCA;--card:#FFFCF5;--dg-r:16px;
+  --dg-shadow:0 12px 34px rgba(23,61,44,.075);
+  --dg-shadow-hover:0 18px 44px rgba(23,61,44,.13);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,sans-serif;letter-spacing:-.012em}
+h1,h2,h3,h4,.serif,.secHead h2,.homeSecHead h2,.dg2ShelfHead h2{
+  font-family:"Cormorant Garamond","Noto Serif Devanagari",Georgia,serif;
+  letter-spacing:-.025em
+}
+p{line-height:1.72}
+a{transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
+button,input,select,textarea{font:inherit}
+::selection{background:#C5A15A55;color:#173D2C}
+:focus-visible{outline:3px solid #C5A15A!important;outline-offset:3px}
+
+/* Navigation */
+#siteHeader,header:not(.dgHead){
+  min-height:76px;padding:10px clamp(16px,3vw,42px);
+  background:rgba(255,252,244,.96)!important;border-bottom:1px solid #DCCFAF;
+  box-shadow:0 5px 24px rgba(23,61,44,.045);backdrop-filter:blur(18px)
+}
+.brand{gap:11px;text-decoration:none}
+.brand img.dgLogo{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;letter-spacing:-.01em;color:var(--green)}
+.brand small{font-size:.68rem;letter-spacing:.12em;color:var(--gold-deep);text-transform:uppercase}
+header nav.main{gap:clamp(8px,1.1vw,18px)}
+header nav.main a{font-size:.79rem;font-weight:600;color:#46574B;padding:9px 0;border-bottom:2px solid transparent}
+header nav.main a:hover,header nav.main a.active,header nav.main a.on{color:var(--green);border-color:var(--gold)}
+.searchBtn{border:1px solid var(--line);background:#fffdf7;border-radius:999px;padding:10px 14px;min-height:42px}
+.lang select{border:0;background:transparent;font-size:.82rem}
+.dgAuthBtn{border:1px solid #C5A15A!important;border-radius:999px!important;padding:10px 16px!important;background:transparent!important}
+.cta,.primary,.dgGetStarted,.bookBtn,.st-buy,.dgFkBuy,.dgAuthSubmit,.sabBtn{
+  background:var(--green)!important;color:#FFFDF5!important;border:1px solid var(--green)!important;
+  border-radius:999px!important;padding:12px 22px!important;min-height:46px;
+  box-shadow:0 7px 18px rgba(23,61,44,.14)!important;font-weight:650;letter-spacing:.005em
+}
+.cta:hover,.primary:hover,.st-buy:hover,.dgFkBuy:hover{background:#24543C!important;transform:translateY(-2px);box-shadow:var(--dg-shadow-hover)!important}
+.ghost,.dgAuthGhost,.dgFkBtnGhost{border:1px solid var(--gold)!important;border-radius:999px!important;background:transparent!important;color:var(--green)!important;padding:11px 20px!important}
+.burger{border-radius:12px!important}
+
+/* Hero */
+.hero{min-height:min(760px,78vh);isolation:isolate;background:var(--green);overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,30,20,.88) 0%,rgba(8,30,20,.66) 48%,rgba(8,30,20,.18) 100%)}
+.hero .bg{filter:saturate(.78) contrast(1.04);transform:scale(1.015)}
+.heroIn{max-width:1240px;padding:clamp(88px,11vw,150px) clamp(22px,6vw,88px) 72px}
+.hero h1{font-size:clamp(3.5rem,8vw,7rem);line-height:.98;color:#FFF9E9;text-shadow:0 4px 30px #0005}
+.heroTrans{font-family:"Cormorant Garamond",serif;font-size:clamp(1.45rem,3vw,2.25rem);color:#E8D5A8;margin-top:12px}
+.hero .goldRule{margin:25px 0;width:108px}
+.heroIn>p{max-width:610px;font-size:clamp(1rem,1.7vw,1.2rem);color:#F5F0E4;line-height:1.8}
+.hero .btnRow{margin-top:28px;gap:12px}
+.hero .cta{background:var(--gold)!important;color:#172A20!important;border-color:var(--gold)!important}
+.hero .ghost{color:#FFF9E9!important;border-color:#E6C982!important;background:#102F2266!important}
+.heroQuick{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.heroQuick a,.heroQuick button{border:1px solid #E8D5A855;border-radius:999px;padding:9px 15px;color:#FFF8E8;background:#102F2266;text-decoration:none;font-size:.83rem}
+.heroQuick a:hover,.heroQuick button:hover{background:#C5A15A;color:#173D2C}
+.hqLabel{color:#E8D5A8;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* Content rhythm and section headers */
+section{padding:clamp(54px,7vw,96px) clamp(18px,4vw,54px)}
+section>.inner,.inner{max-width:1240px;margin-inline:auto}
+.secHead,.homeSecHead,.dg2ShelfHead,.gGroupHead{border:0!important;padding:0!important;margin:0 0 28px}
+.kicker{font-size:.72rem!important;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)!important;margin-bottom:10px}
+.secHead h2,.homeSecHead h2,.dg2ShelfHead h2{font-size:clamp(2.3rem,4.5vw,3.65rem);line-height:1.02;color:var(--green);font-weight:600;margin:0 0 12px}
+.secHead p,.homeSecHead p{max-width:720px;color:var(--muted);font-size:1rem;line-height:1.75}
+.booksSec,.wisdom,#scriptures,#ayurveda,#yoga,#kalas,#gurukul,#library,#paths{background:transparent!important;color:var(--ink)}
+.stream{background:var(--green)!important;color:var(--ivory);padding-block:clamp(54px,7vw,90px)}
+#lectures .secHead{border:0!important}
+#lectures .secHead h2{color:#FFF9E9!important}
+#lectures .secHead p{color:#D8CBAE!important}
+
+/* Card language — consistent, tactile, calm */
+.card,.panel,.catCard,.herbCard,.st-card,.kalaTile,.wCard,.verseCard,.dgSetCard,
+.dg9Path,.dgBigCard,.dgPartnerCard,.dgAutoGrid>*,.cr-card,.dg911Card,.dg68Card,.dg2Card,
+.sheet,.qpSheet,.poster,.dgCompactBook,.bookCard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--dg-r);
+  box-shadow:var(--dg-shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+.card:hover,.catCard:hover,.herbCard:hover,.st-card:hover,.wCard:hover,.dg2Card:hover,.poster:hover{
+  transform:translateY(-3px);box-shadow:var(--dg-shadow-hover);border-color:#C5A15A88
+}
+.catCard h3,.herbCard h3,.st-card .st-title,.dgBookName{color:var(--green)}
+.st-price,.dgFkAmt{color:var(--gold-deep);font-weight:700}
+.chip,.gChip,.dgHerbChip,.dgAutoChip,.dg68Chip,.cr-chip,.subChips button,.dgTabs button,.tabs button{
+  border-radius:999px!important;border:1px solid var(--line);background:#FFFCF5;color:var(--ink);padding:8px 15px
+}
+.chip.active,.chip.on,.gChip.active,.dgHerbChip.active,.subChips button.active,.dgTabs button.active,.tabs button.active{
+  background:var(--green)!important;color:#FFFDF5!important;border-color:var(--green)!important
+}
+input[type=search],input[type=text],input[type=email],input[type=password],select,textarea{
+  border:1px solid #DCD2BC!important;border-radius:12px;background:#FFFEFA;color:var(--ink);min-height:46px
+}
+input[type=search]{border-radius:999px;padding-inline:18px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px #C5A15A22!important;outline:0}
+.tools{gap:12px}
+.search{background:#FFFCF5!important}
+
+/* Wisdom and scripture shelves */
+.wisdomGrid{gap:18px}
+.wCard{padding:22px}
+.dgWisdomCard{background:linear-gradient(145deg,#173D2C,#0E2B1E)!important;border:1px solid #C5A15A66!important;color:#FFF9E9}
+.dgWisdomCard h2,.dgWisdomCard h3{color:#F5DDA5}
+#scriptures .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+#scriptures .panel{padding:clamp(18px,3vw,30px);background:#FFFCF5}
+.dgCompactBook .cover,.bookCard .cover,.libCover{border-radius:12px;background:linear-gradient(155deg,#214D38,#102B1E);color:#F1E7CC;border:1px solid #C5A15A66}
+.dgBookName{font-weight:700;line-height:1.3}
+.dgBookDev{color:var(--muted)}
+.bookPage,.dgAutoPage,.coverPage{background:#FFFCF5;border:1px solid var(--line);border-radius:16px;box-shadow:var(--dg-shadow)}
+.bookReader .verse,.dgShloka{font-family:"Noto Serif Devanagari","Noto Serif",serif;color:var(--green)}
+.verseNav,.dgVoiceBar,.narrBar{background:var(--green);color:var(--ivory)}
+
+/* Ayurveda / yoga visual areas */
+.split{gap:clamp(24px,5vw,64px);align-items:center}
+.split>img{border-radius:22px;box-shadow:var(--dg-shadow);max-height:560px;object-fit:cover}
+.herbDisclaimer,.herbSafetyBox,.dg68Warn,.herbWarnBox{border:1px solid #C5A15A88;background:#F9F1DE;border-radius:14px;padding:16px 18px;color:#584A34}
+.herbTools{gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#FFFCF5}
+.timer{background:var(--green)!important;color:#FFF9E9;border:1px solid #C5A15A55;border-radius:20px;padding:28px}
+.timer .time{font-family:"Cormorant Garamond",serif;font-size:4rem;color:#F0D79F}
+.timer .ghost{color:#FFF9E9!important}
+
+/* Store and course pages */
+.st-cat{border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.st-detailGrid .st-mainImg{border-radius:18px;border:1px solid var(--line);background:#FFFCF5}
+.st-note,.dgFkDisc{color:var(--muted)}
+.st-card{overflow:hidden}
+.st-card img{transition:transform .35s ease}
+.st-card:hover img{transform:scale(1.025)}
+.st-searchWrap input,.st-search input{padding-left:46px}
+.st-buy{width:auto}
+.dgPolicy,.dgPolicyBody{max-width:800px;margin:auto;line-height:1.8}
+.dgPolicy h2{border-top:1px solid var(--line);padding-top:20px}
+
+/* Footer */
+footer{background:linear-gradient(145deg,#102F22,#0B2419)!important;color:#F4EBDD;border-top:1px solid #C5A15A66;padding-top:52px}
+footer a{color:#E8D5A8}
+footer a:hover{color:#FFF9E9}
+#bottomNav,.bottomNav{background:#102F22;color:#FFF9E9;border-top:1px solid #C5A15A66}
+#bottomNav .active,.bottomNav .active{color:#E5C77E}
+.backTop{border-radius:50%;box-shadow:var(--dg-shadow)}
+
+/* Responsive navigation and spacing */
+@media(max-width:1100px){
+  header nav.main{display:none!important}
+  .burger{display:inline-flex!important}
+}
+@media(max-width:760px){
+  #siteHeader,header:not(.dgHead){min-height:66px;padding:8px 14px}
+  .brand img.dgLogo{width:38px;height:38px}
+  .brand b{font-size:1.08rem}
+  .brand small{font-size:.58rem}
+  .hero{min-height:680px;min-height:min(760px,88svh)}
+  .hero:after{background:linear-gradient(180deg,rgba(8,30,20,.40),rgba(8,30,20,.78) 50%,rgba(8,30,20,.92))}
+  .heroIn{padding:120px 22px 42px}
+  .hero h1{font-size:clamp(3.1rem,14vw,5.2rem)}
+  .heroQuick{gap:8px;margin-top:25px}
+  .heroQuick a,.heroQuick button{font-size:.77rem;padding:8px 12px}
+  section{padding:54px 18px}
+  .secHead h2,.homeSecHead h2{font-size:2.45rem}
+  .split{grid-template-columns:1fr!important}
+  .split>img{width:100%;max-height:360px}
+  .tools{flex-wrap:wrap}
+  .tools .search{width:100%;max-width:none}
+  .st-detailGrid{grid-template-columns:1fr!important}
+}
+@media(max-width:430px){
+  .searchBtn{padding:9px 11px}
+  .searchBtn span,.searchBtn kbd{display:none}
+  .lang select{max-width:78px}
+  .dgAuthBtn{font-size:.76rem;padding:8px 10px!important}
+  .hero .btnRow{align-items:stretch;flex-direction:column}
+  .hero .btnRow>*{width:100%;justify-content:center}
+  .heroQuick .hqLabel{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* --- Divine Gurukul merge refinements (2026-12-18) ---
+   Fonts: Cormorant Garamond + Inter are loaded by index.html; Devanagari
+   falls back to Noto Serif Devanagari (headings) / system (body).
+   Dark preference is respected below instead of forcing light. */
+@media(prefers-color-scheme:dark){
+  body{background:#0d2118;color:#f5eedc}
+  #siteHeader,header:not(.dgHead){background:rgba(13,32,22,.96)!important;border-bottom-color:#33543f}
+  .brand b{color:#f5eedc}
+  header nav.main a{color:#c9bfa5}
+  header nav.main a:hover,header nav.main a.active,header nav.main a.on{color:#f5eedc}
+  .searchBtn{background:#ffffff14;border-color:#33543f;color:#f5eedc}
+  .secHead h2,.homeSecHead h2,.dg2ShelfHead h2{color:#f5eedc}
+  .secHead p,.homeSecHead p{color:#c9bfa5}
+  .booksSec,.wisdom,#scriptures,#ayurveda,#yoga,#kalas,#gurukul,#library,#paths{color:#f5eedc}
+  .card,.panel,.catCard,.herbCard,.st-card,.kalaTile,.wCard,.verseCard,.dgSetCard,
+  .dg9Path,.dgBigCard,.dgPartnerCard,.dgAutoGrid>*,.cr-card,.dg911Card,.dg68Card,.dg2Card,
+  .sheet,.qpSheet,.poster,.dgCompactBook,.bookCard{background:#173d2c;border-color:#33543f;color:#f5eedc}
+  .catCard h3,.herbCard h3,.st-card .st-title,.dgBookName{color:#f5eedc}
+  .dgBookDev{color:#c9bfa5}
+  .chip,.gChip,.dgHerbChip,.dgAutoChip,.dg68Chip,.cr-chip,.subChips button,.dgTabs button,.tabs button{background:#173d2c;border-color:#33543f;color:#f5eedc}
+  input[type=search],input[type=text],input[type=email],input[type=password],select,textarea{background:#10241b;border-color:#33543f!important;color:#f5eedc}
+  .search{background:#173d2c!important}
+  #scriptures .panel{background:#173d2c}
+  .bookPage,.dgAutoPage,.coverPage{background:#173d2c;border-color:#33543f}
+  .bookReader .verse,.dgShloka{color:#f5eedc}
+  .herbDisclaimer,.herbSafetyBox,.dg68Warn,.herbWarnBox{background:#2a2113;color:#e8d5a8}
+  .herbTools{background:#173d2c;border-color:#33543f}
+  .st-cat,.st-detailGrid .st-mainImg{background:#173d2c;border-color:#33543f}
+  .ghost,.dgAuthGhost,.dgFkBtnGhost{color:#f5eedc!important}
+  ::selection{background:#C5A15A66;color:#FFF9E9}
+}
+/* merge fix: selects readable in light; header readable in dark */
+select{color:#203329!important}
+@media(prefers-color-scheme:dark){
+  select{color:#f5eedc!important}
+  #siteHeader,#siteHeader .brand b,#siteHeader .brand small,.dgAuthBtn,.lang select,.burger,.searchBtn{color:#f5eedc!important}
+  #siteHeader .brand small{color:#E8D5A8!important}
+}
+@media(prefers-color-scheme:dark){
+  #siteHeader .dgAuthBtn,#siteHeader .lang select,#siteHeader button,#siteHeader select{color:#f5eedc!important}
+}
