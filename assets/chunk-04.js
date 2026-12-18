@@ -490,7 +490,7 @@ function dgVisitorRegion(){
  return region;
 }
 window.dgVisitorRegion=dgVisitorRegion;
-function dlPackPrice(){return dgVisitorRegion()==="in"?"₹10":"$1"}
+function dlPackPrice(){return dgVisitorRegion()==="in"?"₹50":"$1"}
 var DL_TEXT={
  freeRule:{en:"Any one download is free. For unlimited downloads, just {price}.",hi:"कोई एक डाउनलोड मुफ़्त है। असीमित डाउनलोड के लिए सिर्फ़ {price}।",sa:"एकम् अवतरणं निःशुल्कम्। असीमित-अवतरणेभ्यः केवलं {price}।",mr:"कोणताही एक डाउनलोड मोफत. अमर्याद डाउनलोडसाठी फक्त {price}.",bn:"যেকোনো একটি ডাউনলোড বিনামূল্যে। সীমাহীন ডাউনলোডের জন্য মাত্র {price}।",ta:"எந்த ஒரு பதிவிறக்கமும் இலவசம். வரம்பற்ற பதிவிறக்கங்களுக்கு வெறும் {price}.",te:"ఏదైనా ఒక డౌన్‌లోడ్ ఉచితం. అపరిమిత డౌన్‌లోడ్‌లకు కేవలం {price}.",gu:"કોઈપણ એક ડાઉનલોડ મફત. અમર્યાદિત ડાઉનલોડ માટે માત્ર {price}.",kn:"ಯಾವುದೇ ಒಂದು ಡೌನ್‌ಲೋಡ್ ಉಚಿತ. ಅಪರಿಮಿತ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಕೇವಲ {price}.",ml:"ഏതെങ്കിലും ഒരു ഡൗൺലോഡ് സൗജന്യം. പരിധിയില്ലാത്ത ഡൗൺലോഡുകൾക്ക് വെറും {price}.",pa:"ਕੋਈ ਇੱਕ ਡਾਊਨਲੋਡ ਮੁਫ਼ਤ ਹੈ। ਅਸੀਮਤ ਡਾਊਨਲੋਡਾਂ ਲਈ ਸਿਰਫ਼ {price}।"},
  exhausted:{en:"Your free download is used. Unlimited downloads are just {price}; reading stays free.",hi:"आपका मुफ़्त डाउनलोड उपयोग हो चुका है। असीमित डाउनलोड सिर्फ़ {price} में; पढ़ना मुफ़्त है।",sa:"भवतः निःशुल्कम् अवतरणम् उपयुक्तम्। असीमितानि अवतरणानि केवलं {price}; पठनं निःशुल्कम् एव।",mr:"तुमचा मोफत डाउनलोड वापरला गेला आहे. अमर्याद डाउनलोड फक्त {price}; वाचन मोफत आहे.",bn:"আপনার বিনামূল্যের ডাউনলোড ব্যবহৃত হয়েছে। সীমাহীন ডাউনলোড মাত্র {price}; পড়া বিনামূল্যে।",ta:"உங்கள் இலவசப் பதிவிறக்கம் பயன்படுத்தப்பட்டது. வரம்பற்ற பதிவிறக்கங்கள் வெறும் {price}; வாசிப்பு இலவசம்.",te:"మీ ఉచిత డౌన్‌లోడ్ వాడబడింది. అపరిమిత డౌన్‌లోడ్‌లు కేవలం {price}; చదవడం ఉచితం.",gu:"તમારો મફત ડાઉનલોડ વપરાઈ ગયો છે. અમર્યાદિત ડાઉનલોડ માત્ર {price}; વાંચન મફત છે.",kn:"ನಿಮ್ಮ ಉಚಿತ ಡೌನ್‌ಲೋಡ್ ಬಳಸಲಾಗಿದೆ. ಅಪರಿಮಿತ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಕೇವಲ {price}; ಓದು ಉಚಿತ.",ml:"നിങ്ങളുടെ സൗജന്യ ഡൗൺലോഡ് ഉപയോഗിച്ചു. പരിധിയില്ലാത്ത ഡൗൺലോഡുകൾ വെറും {price}; വായന സൗജന്യം.",pa:"ਤੁਹਾਡਾ ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। ਅਸੀਮਤ ਡਾਊਨਲੋਡ ਸਿਰਫ਼ {price}; ਪੜ੍ਹਨਾ ਮੁਫ਼ਤ ਹੈ।"},
@@ -564,7 +564,7 @@ function dlFormatChooserHTML(){
   +'</div>';
 }
 /* Download rule: first download free in this visit;
-   after that unlimited downloads for just ₹10 in India / $1 outside
+   after that unlimited downloads for just ₹50 in India / $1 outside
    India (coming service, seva notice, no payment taken). A part-wise large book
    counts once when all its parts are downloaded, so stopping midway
    never wastes the count. Reading always stays open. */

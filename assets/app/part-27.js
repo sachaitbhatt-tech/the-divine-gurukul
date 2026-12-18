@@ -690,8 +690,8 @@
   /* Sachait, 2026-12-16: login is asked ONLY at these five actions.
      Reading is always free; opening a book never shows a wall. */
   var AUTH_REASONS = {
-    "download-pack": ["Login to get unlimited downloads for just ₹10 — credited to your account, so they stay yours on every device. Reading is always free.",
-                      "सिर्फ़ ₹10 में असीमित डाउनलोड हेतु लॉगिन करें — आपके खाते में जमा होंगे, ताकि हर डिवाइस पर आपके रहें। पढ़ना हमेशा मुफ़्त है।"],
+    "download-pack": ["Login to get unlimited downloads for just ₹50 — credited to your account, so they stay yours on every device. Reading is always free.",
+                      "सिर्फ़ ₹50 में असीमित डाउनलोड हेतु लॉगिन करें — आपके खाते में जमा होंगे, ताकि हर डिवाइस पर आपके रहें। पढ़ना हमेशा मुफ़्त है।"],
     "sync": ["Login to keep your bookmarks and Continue Reading on all your devices. On this device they already work without login, and reading is always free.",
              "अपने बुकमार्क व Continue Reading सभी डिवाइस पर रखने हेतु लॉगिन करें। इस डिवाइस पर ये बिना लॉगिन भी चलते हैं, और पढ़ना हमेशा मुफ़्त है।"],
     "course": ["Login to save your course progress and test results in your account. Reading and lectures stay free without login.",
