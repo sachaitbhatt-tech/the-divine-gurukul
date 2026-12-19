@@ -44,6 +44,9 @@ var DG={
  autoNext:false,        /* auto-next: open+play the next lecture at the end */
  pauseRepeat:false,     /* z98: pause after each sentence to repeat it aloud */
  keepAwake:false,       /* z101: keep screen awake while lecture plays (opt-in) */
+ breath:"natural",      /* z121: breath pauses natural|short|none (trim-silence pattern) */
+ sleepFade:false,       /* z124: gentle volume fade in sleep timer last 30s (opt-in) */
+ voiceVol:"full",       /* z127: narration volume full|gentle|soft (device volume untouched) */
  wakeSentinel:null, wakePending:false,
  tapTimer:null,tapSide:0,
  sleepInt:null
@@ -56,7 +59,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -71,6 +74,9 @@ function dgSavePrefs(){
   if(saved.autoNext===true)DG.autoNext=true;
   if(saved.pauseRepeat===true)DG.pauseRepeat=true;
   if(saved.keepAwake===true)DG.keepAwake=true;
+  if(saved.breath==="natural"||saved.breath==="short"||saved.breath==="none")DG.breath=saved.breath;
+  if(saved.sleepFade===true)DG.sleepFade=true;
+  if(saved.voiceVol==="full"||saved.voiceVol==="gentle"||saved.voiceVol==="soft")DG.voiceVol=saved.voiceVol;
  }catch(e){}
 })();
 lecVid.rate=dgQualityRate(); /* steady base rate; Clear is the default */
@@ -115,6 +121,11 @@ var DGT={
  clear:{en:"Clear",hi:"स्पष्ट",sa:"स्पष्टम्",mr:"स्पष्ट",bn:"স্পষ্ট",ta:"தெளிவு",te:"స్పష్టం",gu:"સ્પષ્ટ",kn:"ಸ್ಪಷ್ಟ",ml:"വ്യക്തം",pa:"ਸਪੱਸ਼ਟ"},
  normal:{en:"Normal",hi:"सामान्य",sa:"सामान्यम्",mr:"सामान्य",bn:"সাধারণ",ta:"சாதாரணம்",te:"సాధారణం",gu:"સામાન્ય",kn:"ಸಾಮಾನ್ಯ",ml:"സാധാരണ",pa:"ਆਮ"},
  sleepTimer:{en:"Sleep timer",hi:"स्लीप टाइमर"},
+ breathPauses:{en:"Breath pauses",hi:"साँस के विराम"},
+ breathNatural:{en:"Natural",hi:"स्वाभाविक"},
+ breathShort:{en:"Short",hi:"छोटे"},
+ breathNone:{en:"None — continuous",hi:"कोई नहीं — लगातार"},
+ breathNote:{en:"Breath pauses — Natural keeps a short breath between sentences, Short halves it, and None speaks continuously with no gap. Pause to repeat still waits as before.",hi:"साँस के विराम — स्वाभाविक में वाक्यों के बीच छोटी साँस रहती है, छोटे में आधी, और कोई नहीं में आवाज़ बिना अंतर लगातार बोलती है। रुककर दोहराना पहले जैसा ही रहेगा।"},
  repeat:{en:"Repeat",hi:"दोहराएँ"},
  autoNext:{en:"Auto-next",hi:"अगला अपने-आप"},
  autoNextNote:{en:"Auto-next on — when this lecture ends, the next lecture opens and plays by itself. Tap Auto-next to turn it off. If Repeat is also on, this lecture repeats instead.",hi:"अगला अपने-आप चालू — यह व्याख्यान समाप्त होते ही अगला व्याख्यान अपने-आप खुलेगा और चलेगा। बंद करने के लिए फिर दबाएँ। दोहराव भी चालू हो तो यही व्याख्यान दोहराएगा।"},
@@ -129,6 +140,13 @@ var DGT={
  sleepDone:{en:"Paused by the sleep timer. Press Play to continue from here.",hi:"स्लीप टाइमर से रोका गया। यहीं से जारी रखने के लिए Play दबाएँ।"},
  sleepEnd:{en:"End of lecture",hi:"व्याख्यान के अंत तक"},
  sleepEndDone:{en:"Sleep timer: this lecture has finished, so playback stopped here instead of continuing.",hi:"स्लीप टाइमर: यह व्याख्यान समाप्त हो गया, इसलिए आगे चलने के बजाय यहीं रुक गया।"},
+ sleepFade:{en:"Fade out gently",hi:"धीरे-धीरे धीमा करें"},
+ voiceVol:{en:"Voice volume",hi:"आवाज़ का वॉल्यूम"},
+ volFull:{en:"Full",hi:"पूरा"},
+ volGentle:{en:"Gentle",hi:"हल्का"},
+ volSoft:{en:"Soft",hi:"धीमा"},
+ voiceVolNote:{en:"Voice volume — Gentle and Soft speak more quietly without changing your phone's volume, for night or shared-room listening. Full is the device voice at its normal level; no setting can make it louder than your phone volume. Some device voices ignore volume.",hi:"आवाज़ का वॉल्यूम — हल्का और धीमा फोन का वॉल्यूम बदले बिना आवाज़ धीमी करते हैं, रात या साझा कमरे में सुनने के लिए। पूरा डिवाइस आवाज़ का सामान्य स्तर है; कोई सेटिंग फोन वॉल्यूम से तेज़ नहीं कर सकती। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं।"},
+ sleepFadeNote:{en:"Fade out gently on — in the sleep timer's last 30 seconds each new sentence is spoken a little softer, so the voice settles instead of stopping suddenly. Some device voices ignore volume; then it simply pauses as before.",hi:"धीरे-धीरे धीमा करना चालू — स्लीप टाइमर के अंतिम 30 सेकंड में हर नया वाक्य थोड़ा धीमा बोला जाएगा, ताकि आवाज़ अचानक न रुके। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं; तब पहले की तरह ही रुकेगा।"},
  timeLeft:{en:"left",hi:"शेष"},
  timeLeftNote:{en:"Time left at the current speed",hi:"वर्तमान गति पर शेष समय"},
  markMoment:{en:"Mark moment",hi:"क्षण सहेजें"},
@@ -957,6 +975,39 @@ window.dgSetSleepTimer=function(min){
 window.dgSleepState=function(){
  return {leftSec:DG.sleepLeftSec,endLecture:!!DG.sleepEndLecture,running:!!DG.sleepInt,playing:dgSleepPlaying()};
 };
+/* z124 (Apple Books / audiobook fade-out pattern): opt-in only.
+   In the timed sleep timer's last 30 seconds each newly queued
+   sentence is a little softer (floor 0.15, never silent), so night
+   listening settles instead of cutting off mid-thought. Volume is
+   per-utterance on device voices; engines that ignore it simply
+   pause at zero as before. End-of-lecture mode never fades. */
+function dgSleepVolume(){
+ if(!DG.sleepFade||DG.sleepEndLecture||DG.sleepLeftSec<=0||DG.sleepLeftSec>30)return 1;
+ return Math.max(0.15,Math.min(1,DG.sleepLeftSec/30));
+}
+window.dgToggleSleepFade=function(on){
+ DG.sleepFade=!!on;dgSavePrefs();
+ var cb=document.getElementById("dgSleepFadeToggle");if(cb)cb.checked=DG.sleepFade;
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=DG.sleepFade?dgT("sleepFadeNote"):lv(lecVid.voice?"narrationOn":"narrationOff");
+};
+/* z127 (Pocket Casts Volume Boost / Overcast Voice Boost pattern,
+   adapted honestly): device voices cannot speak above the phone's
+   volume, so the choice runs the other way — Full (normal, default),
+   Gentle, Soft — quieter narration without touching device volume,
+   for night listening. Multiplies with the z124 sleep fade, which
+   still floors at 0.15 of the chosen level; pitch never shifted. */
+function dgVoiceVolume(){
+ var base=DG.voiceVol==="gentle"?0.7:(DG.voiceVol==="soft"?0.45:1);
+ return Math.max(0.05,Math.min(1,base*dgSleepVolume()));
+}
+window.dgSetVoiceVol=function(v){
+ if(v!=="full"&&v!=="gentle"&&v!=="soft")return;
+ DG.voiceVol=v;dgSavePrefs();
+ var sel=document.getElementById("dgVoiceVolSel");if(sel)sel.value=v;
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=dgT("voiceVolNote");
+};
 
 /* z69 (podcast-player pattern): "time left" is wall-clock time at the
    chosen speed (and voice-quality rate when narration is on), so
@@ -1110,6 +1161,18 @@ lecVideoHTML=function(l,idx){
   +[5,10,15,30,45,60].map(function(v){return '<option value="'+v+'">'+v+' min</option>'}).join("")
   +'<option value="end"'+(DG.sleepEndLecture?' selected':"")+'>'+esc(dgT("sleepEnd"))+'</option>'
   +'</select> <span id="dgSleepLeft" aria-live="off"></span></label>'
+  +'<label class="lecVidVoice" title="'+dgEscA(dgT("sleepFadeNote"))+'" style="min-height:44px"><input type="checkbox" id="dgSleepFadeToggle" '+(DG.sleepFade?"checked ":"")+'onchange="dgToggleSleepFade(this.checked)"> '+esc(dgT("sleepFade"))+'</label>'
+  /* z121 (Pocket Casts Trim Silence / Overcast Smart Speed pattern):
+     silence between sentences is the listener's choice — Natural
+     (the z64 breath, default), Short (half), or None (continuous,
+     the original zero-gap manner). Voice speed/pitch untouched. */
+  +'<label class="lecVidSpeed">'+esc(dgT("breathPauses"))+' <select id="dgBreathSel" onchange="dgSetBreath(this.value)" aria-label="'+dgEscA(dgT("breathPauses"))+'" title="'+dgEscA(dgT("breathNote"))+'" style="min-height:44px">'
+  +[["natural","breathNatural"],["short","breathShort"],["none","breathNone"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.breath===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
+  +'</select></label>'
+  /* z127: narration volume choice, beside breath pauses */
+  +'<label class="lecVidSpeed">'+esc(dgT("voiceVol"))+' <select id="dgVoiceVolSel" onchange="dgSetVoiceVol(this.value)" aria-label="'+dgEscA(dgT("voiceVol"))+'" title="'+dgEscA(dgT("voiceVolNote"))+'" style="min-height:44px">'
+  +[["full","volFull"],["gentle","volGentle"],["soft","volSoft"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.voiceVol===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
+  +'</select></label>'
   +narrControlsHTML()
   +'<p class="note">'+esc(dgT("deviceVoiceNote"))+'</p></details>'
   +'<p class="note" id="lecVidVoiceNote">'+esc(lv(lecVid.voice?"narrationOn":"narrationOff"))+'</p>'
@@ -1206,6 +1269,15 @@ window.dgTogglePauseRepeat=function(){
  var note=document.getElementById("lecVidVoiceNote");
  if(note&&DG.pauseRepeat)note.textContent=dgT("pauseRepeatNote");
  else if(note)note.textContent=lv(lecVid.voice?"narrationOn":"narrationOff");
+};
+/* z121: breath-pause choice applies from the next sentence onward;
+   an already-queued phrase is never cut. Remembered on device. */
+window.dgSetBreath=function(v){
+ if(v!=="natural"&&v!=="short"&&v!=="none")return;
+ DG.breath=v;dgSavePrefs();
+ var sel=document.getElementById("dgBreathSel");if(sel)sel.value=v;
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=dgT("breathNote");
 };
 function dgSyncKeepAwakeBtn(){
  var b=document.getElementById("dgKeepAwakeBtn");
@@ -1584,8 +1656,10 @@ function dgStopProgress(){
 /* ---------- narration engine: natural breath, never a cut ----------
    z64 (ChatGPT salah, Sachait ko batakar): pure zero-air-gap speech
    can sound robotic, so a lecture now breathes — a short pause after
-   a comma phrase, a longer one after a full sentence, and 0.5-1s
-   after an important line (scene/chapter end, shloka, takeaway).
+   a comma phrase, a longer one after a full sentence, and a brief
+   one after an important line (scene/chapter end, shloka, takeaway).
+   z128 (Sachait, 2026-12-19: "ek line bolke dusri line bolne mein
+   jada time lete ho"): all breaths tightened to roughly half.
    Pauses stay small; the voice never cuts mid-phrase, and the old
    continuous manner can be restored if Sachait prefers it.
    Other speech (reader, voice test) keeps the rolling window. */
@@ -1595,10 +1669,15 @@ function dgPauseAfterMs(run,pos){
  if(!entry||!next)return 0;
  var t=String(entry.text||"").trim();
  var ms;
- if(next.idx!==entry.idx)ms=DG.pauseRepeat?dgRepeatPauseMs(entry.idx):650; /* z98 repeat wait / scene breath */
- else if(/[!?।.]$/.test(t))ms=420;            /* full sentence */
- else if(/[,;:]$/.test(t))ms=180;             /* comma phrase */
- else ms=120;
+ if(next.idx!==entry.idx&&DG.pauseRepeat)return Math.round(dgRepeatPauseMs(entry.idx)/Math.max(0.6,run.rate||1)); /* z98 repeat wait wins over breath choice */
+ if(next.idx!==entry.idx)ms=300;              /* scene breath (z128: was 650 — Sachait: line-to-line gap too long) */
+ else if(/[!?।.]$/.test(t))ms=180;            /* full sentence (z128: was 420) */
+ else if(/[,;:]$/.test(t))ms=80;              /* comma phrase (z128: was 180) */
+ else ms=60;                                  /* z128: was 120 */
+ /* z121 trim-silence choice: Short halves every breath, None removes
+    it for continuous speech; Natural keeps the tighter z128 values. */
+ if(DG.breath==="none")return 0;
+ if(DG.breath==="short")ms=Math.round(ms/2);
  return Math.round(ms/Math.max(0.6,run.rate||1));
 }
 function dgClearCaptionTimer(){
@@ -1714,7 +1793,7 @@ function dgEnqueueChunk(run,pos){
  /* per-segment voice/lang/rate (reader: shloka voice, then meaning
     voice — Sachait 2026-12-17); lecture chunks fall back to run's */
  u.lang=entry.lang||run.lang;u.voice=entry.voice||run.voice;
- u.rate=entry.rate||run.rate;u.pitch=1;u.volume=1; /* pitch never shifted */
+ u.rate=entry.rate||run.rate;u.pitch=1;u.volume=dgVoiceVolume(); /* pitch never shifted; z127 volume x z124 sleep fade */
  run.queued[pos]=u; /* keep the reference: GC'd utterances lose events */
  DG.utterances.push(u);
  u.onstart=function(){
@@ -2447,6 +2526,9 @@ window.dgVoiceDebug={
  loopSentence:function(){return {idx:DG.loopSentenceIdx,lecId:DG.loopLecId,count:DG.loopCount,currentIdx:DG.currentIdx}},
  pauseRepeat:function(){return {on:DG.pauseRepeat,pauseFor:dgRepeatPauseMs(DG.currentIdx)}},
  keepAwake:function(){return {on:DG.keepAwake,supported:dgWakeSupported(),held:!!DG.wakeSentinel,playing:!!lecVid.playing}},
+ breath:function(){return DG.breath},
+ sleepFade:function(){return {on:DG.sleepFade,volume:dgSleepVolume()}},
+ pauseAfter:function(text,sameIdx){var r={kind:"lecture",rate:1,plan:[{idx:0,text:text},{idx:sameIdx?0:1,text:"next"}]};return dgPauseAfterMs(r,0)},
  clean:dgCleanSpeechText,
  chunks:dgSpeechChunks,
  score:dgVoiceScore,

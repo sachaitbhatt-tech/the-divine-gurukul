@@ -8049,3 +8049,557 @@
     }
   };
 })();
+
+/* ---------- Books: word spacing in the reader Aa popover (z122) ----------
+   Research: e-reader Aa menus (Kindle's Font tab; ePlatform's
+   display settings, searched this run) let the reader widen the
+   space between words as well as between lines, because crowded
+   words are harder to tell apart, especially for older eyes and
+   readers who find dense text difficult. Gurukul's reader already
+   had size, font, margin, alignment, boldness, line spacing and
+   the reading ruler, but the words themselves always sat at the
+   default distance. This guarded module adds one quiet "Words"
+   button to the existing Aa text popover, beside Spacing: each
+   tap cycles Normal -> Wide -> Wider -> Normal. Word spacing is
+   used deliberately instead of letter spacing: it only widens
+   the gaps at spaces, so Devanagari conjuncts and matras in the
+   shloka and Hindi meaning are never pulled apart. The choice is
+   remembered on this device only (dgSettingsV1.wordSpacing, other
+   settings preserved), applies only inside the paged reader, and
+   Normal is the unchanged default look. No book text, saved
+   place or voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadWordSpacing) return;
+  window.__dgReadWordSpacing = true;
+  var SET_KEY = "dgSettingsV1";
+  var VALUES = ["normal", "wide", "wider"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = settings().wordSpacing;
+    return VALUES.indexOf(v) > -1 ? v : "normal";
+  }
+  function apply(v) {
+    if (v === "normal")
+      document.documentElement.removeAttribute("data-read-word-spacing");
+    else
+      document.documentElement.setAttribute("data-read-word-spacing", v);
+  }
+  function label(v) {
+    if (v === "wide") return hi() ? "शब्द अंतर: चौड़ा" : "Words: Wide";
+    if (v === "wider") return hi() ? "शब्द अंतर: अधिक चौड़ा" : "Words: Wider";
+    return hi() ? "शब्द अंतर: सामान्य" : "Words: Normal";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgWordSpacingBtn{white-space:nowrap}" +
+    "html[data-read-word-spacing=\"wide\"] #bookReader.dgClean .pageIn.dgPaged p," +
+    "html[data-read-word-spacing=\"wide\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{word-spacing:.09em}" +
+    "html[data-read-word-spacing=\"wider\"] #bookReader.dgClean .pageIn.dgPaged p," +
+    "html[data-read-word-spacing=\"wider\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{word-spacing:.18em}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgWordSpacingBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgWordSpacingBtn";
+        btn.addEventListener("click", function () {
+          var next = VALUES[(VALUES.indexOf(current()) + 1) % VALUES.length];
+          try {
+            var s = settings();
+            s.wordSpacing = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next !== "normal" ? "true" : "false");
+        });
+        var ruler = pop.querySelector(".dgRulerBtn");
+        var spacing = pop.querySelector(".dgSpacingBtn");
+        var anchor = ruler || spacing;
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() !== "normal" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadWordSpacingDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: useful-part filter (z123) ----------
+   Research: herbal reference apps and herbariums (Terra herb
+   identifier listing; Seek With What herbarium, searched this
+   run) let the reader filter by the part of the plant that is
+   used — leaf, flower, root, bark, seed, fruit, stem — because
+   the part is how a student recognises and studies a plant, and
+   it carries a conservation lesson: taking root, bark or
+   heartwood can kill the plant, taking leaf or fruit usually
+   does not. Gurukul entries already store a useful-part list,
+   and the detail page shows it, but the encyclopedia could not
+   be browsed by part. This guarded module adds one quiet select
+   beside the other filters, matching ONLY the stored parts of
+   each entry — no new claim, no dosage, no preparation, no
+   treatment advice. A short note under the filters keeps the
+   educational-only line and, for root/bark/heartwood, the
+   conservation reminder. Session-only like the other filters;
+   Clear filters resets it. No entry text, warning badge or
+   saved data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbPart) return;
+  window.__dgHerbPart = true;
+  var state = { part: "all" };
+  var PARTS = [
+    ["all", "All parts", "सभी भाग"],
+    ["leaf", "Leaf", "पत्ती"],
+    ["root", "Root", "जड़"],
+    ["seed", "Seed", "बीज"],
+    ["bark", "Bark", "छाल"],
+    ["fruit", "Fruit", "फल"],
+    ["flower", "Flower", "पुष्प"],
+    ["whole", "Whole plant", "संपूर्ण पौधा"],
+    ["rhizome", "Rhizome", "प्रकंद"],
+    ["stem", "Stem", "तना"],
+    ["heartwood", "Heartwood", "हृदय-काष्ठ"],
+    ["tuber", "Tuber", "कंद"],
+    ["resin", "Resin", "राल"],
+    ["gum", "Gum", "गोंद"],
+    ["latex", "Latex", "क्षीर"],
+    ["pod", "Pod", "फली"],
+    ["peel", "Peel", "छिलका"],
+    ["bulb", "Bulb", "शल्ककंद"],
+    ["stamen", "Stamen", "पुंकेसर"],
+    ["gall", "Gall", "गॉल"]
+  ];
+  var HARMFUL = { root: 1, bark: 1, heartwood: 1 };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function partOf(key) {
+    for (var i = 0; i < PARTS.length; i++)
+      if (PARTS[i][0] === key) return PARTS[i];
+    return PARTS[0];
+  }
+  function match(h, key) {
+    var k = key || state.part;
+    if (k === "all") return true;
+    if (!h || !h.parts || !h.parts.length) return false;
+    for (var i = 0; i < h.parts.length; i++)
+      if (String(h.parts[i]).toLowerCase() === k) return true;
+    return false;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgPart) {
+    var _herbSortedPart = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedPart.apply(this, arguments);
+      if (state.part === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgPart = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbPartNote");
+    if (state.part === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbPartNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var p = partOf(state.part);
+    var text = L(
+      "Showing entries whose stored useful part includes “" +
+        p[1] + "”. Educational only, not medical advice — " +
+        "read every entry's own caution and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनके उपयोगी भाग में “" + p[2] +
+        "” है। केवल शैक्षणिक, चिकित्सा सलाह नहीं — हर " +
+        "प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (HARMFUL[state.part]) {
+      text += L(
+        " Taking root, bark or heartwood can kill the plant — " +
+          "prefer verified cultivated sources, never wild-collected.",
+        " जड़, छाल या हृदय-काष्ठ लेने से पौधा मर सकता है — " +
+          "सत्यापित खेती-स्रोत ही चुनें, जंगली संग्रह नहीं।");
+    }
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.part = "all";
+    var sel = document.getElementById("dgHerbPartSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbPartWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbPartWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Useful part", "उपयोगी भाग");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbPartSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis by the useful part of the plant",
+      "पौधे के उपयोगी भाग के अनुसार औषधियाँ दिखाएँ"));
+    PARTS.forEach(function (p) {
+      var opt = document.createElement("option");
+      opt.value = p[0];
+      opt.textContent = hi() ? p[2] : p[1];
+      sel.appendChild(opt);
+    });
+    sel.value = state.part;
+    sel.addEventListener("change", function () {
+      state.part = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbCautionWrap") ||
+        document.getElementById("dgHerbGunaWrap") ||
+        document.getElementById("dgHerbSortWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools)
+        tools.insertBefore(wrap, anchor);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgPartBound) {
+      clear.dataset.dgPartBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.part === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgPart) {
+    var _clearAllPart = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllPart.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgPart = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbPartDebug = {
+    state: function () { return { part: state.part }; },
+    match: match, inject: inject, reset: reset,
+    parts: function () {
+      return PARTS.map(function (p) { return p[0]; });
+    }
+  };
+})();
+
+/* ---------- Books: paragraph spacing in the reader Aa popover (z125) ----------
+   Research: Kindle's Layout tab (Amazon's own text-display guide;
+   Pocket-lint on the 2025 spacing update, searched this run) lets
+   the reader adjust the gap between paragraphs as well as between
+   lines and words, because a clearer break between one thought and
+   the next makes long prose and verse commentary easier to follow,
+   especially without glasses. Gurukul's reader already had size,
+   font, margin, alignment, boldness, line spacing, word spacing
+   and the reading ruler, but paragraphs always sat at the default
+   distance. This guarded module adds one quiet "Paragraphs"
+   button to the existing Aa text popover, after Words: each tap
+   cycles Normal -> Roomy -> Roomier -> Normal. Only the space
+   below prose paragraphs and list items inside the paged reader
+   grows; verse cards, headings and the Sanskrit text itself are
+   untouched, so pagination grouping and voice behaviour do not
+   change. The choice is remembered on this device only
+   (dgSettingsV1.paraSpacing, other settings preserved) and
+   Normal is the unchanged default look. No book text or saved
+   place is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadParaSpacing) return;
+  window.__dgReadParaSpacing = true;
+  var SET_KEY = "dgSettingsV1";
+  var VALUES = ["normal", "roomy", "roomier"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = settings().paraSpacing;
+    return VALUES.indexOf(v) > -1 ? v : "normal";
+  }
+  function apply(v) {
+    if (v === "normal")
+      document.documentElement.removeAttribute("data-read-para-spacing");
+    else
+      document.documentElement.setAttribute("data-read-para-spacing", v);
+  }
+  function label(v) {
+    if (v === "roomy") return hi() ? "अनुच्छेद अंतर: खुला" : "Paragraphs: Roomy";
+    if (v === "roomier") return hi() ? "अनुच्छेद अंतर: अधिक खुला" : "Paragraphs: Roomier";
+    return hi() ? "अनुच्छेद अंतर: सामान्य" : "Paragraphs: Normal";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgParaSpacingBtn{white-space:nowrap}" +
+    "html[data-read-para-spacing=\"roomy\"] #bookReader.dgClean .pageIn.dgPaged p," +
+    "html[data-read-para-spacing=\"roomy\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{margin-bottom:1.35em}" +
+    "html[data-read-para-spacing=\"roomier\"] #bookReader.dgClean .pageIn.dgPaged p," +
+    "html[data-read-para-spacing=\"roomier\"] #bookReader.dgClean .pageIn.dgPaged li" +
+    "{margin-bottom:1.9em}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgParaSpacingBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgParaSpacingBtn";
+        btn.addEventListener("click", function () {
+          var next = VALUES[(VALUES.indexOf(current()) + 1) % VALUES.length];
+          try {
+            var s = settings();
+            s.paraSpacing = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next !== "normal" ? "true" : "false");
+        });
+        var words = pop.querySelector(".dgWordSpacingBtn");
+        var ruler = pop.querySelector(".dgRulerBtn");
+        var anchor = words || ruler;
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() !== "normal" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadParaSpacingDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: A-Z letter index (z126) ----------
+   Research: herbal encyclopedias (HerbMate "All herbs A-Z — jump
+   by letter or search by name"; PlantFun Plant Encyclopedia
+   "Browse by Letter", searched this run) let the reader jump
+   straight to one letter of the index, because a student who
+   half-remembers a name ("it began with K...") should not have
+   to scroll the whole shelf or guess a search spelling.
+   Gurukul had search, sort and many filters, but no letter
+   index. This guarded module adds one quiet "Starts with"
+   select beside the other filters, offering only the starting
+   letters actually present in the stored entry names, matching
+   ONLY the first letter of each entry's stored name — no new
+   claim, no dosage, no preparation, no treatment advice.
+   Session-only like the other filters; Clear filters and the
+   empty-state Clear all reset it. No counts shown; no entry
+   text, warning badge or saved data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbAz) return;
+  window.__dgHerbAz = true;
+  var state = { letter: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function letters() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      var c = String((h && h.n) || "").trim().charAt(0).toUpperCase();
+      if (c >= "A" && c <= "Z" && !seen[c]) { seen[c] = 1; out.push(c); }
+    });
+    return out.sort();
+  }
+  function match(h, key) {
+    var k = key || state.letter;
+    if (k === "all") return true;
+    if (!h || !h.n) return false;
+    return String(h.n).trim().charAt(0).toUpperCase() === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgAz) {
+    var _herbSortedAz = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedAz.apply(this, arguments);
+      if (state.letter === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgAz = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbAzNote");
+    if (state.letter === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbAzNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries whose name starts with “" + state.letter +
+        "”. Educational only, not medical advice — read every " +
+        "entry's own caution and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनका नाम “" + state.letter +
+        "” से शुरू होता है। केवल शैक्षणिक, चिकित्सा सलाह नहीं — " +
+        "हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.letter = "all";
+    var sel = document.getElementById("dgHerbAzSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbAzWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbAzWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Starts with", "अक्षर से शुरू");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbAzSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis whose name starts with this letter",
+      "इस अक्षर से शुरू होने वाले नाम की औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All letters", "सभी अक्षर");
+    sel.appendChild(all);
+    letters().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    sel.value = state.letter;
+    sel.addEventListener("change", function () {
+      state.letter = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbPartWrap") ||
+        document.getElementById("dgHerbCautionWrap") ||
+        document.getElementById("dgHerbGunaWrap") ||
+        document.getElementById("dgHerbSortWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools)
+        tools.insertBefore(wrap, anchor);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgAzBound) {
+      clear.dataset.dgAzBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.letter === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgAz) {
+    var _clearAllAz = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllAz.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgAz = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbAzDebug = {
+    state: function () { return { letter: state.letter }; },
+    match: match, inject: inject, reset: reset, letters: letters
+  };
+})();
