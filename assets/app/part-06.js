@@ -798,6 +798,7 @@ function renderSabMenu(){
    +link("#scriptures","Sanskrit & Vyakarana","संस्कृत व व्याकरण","sanskrit")
    +link("#scriptures","Darshana — Six Schools","दर्शन — छह विद्यालय","darshana")
    +link("#library","Knowledge Library","ज्ञान पुस्तकालय")
+   +link("#autobiographies","Autobiographies","आत्मकथाएँ")
    +link("#kalas","64 Kalas","64 कलाएँ")],
   [T("Living","जीवन")+" · जीवन",
    link("#ayurveda","Ayurveda & Aushadhi","आयुर्वेद व औषधि")

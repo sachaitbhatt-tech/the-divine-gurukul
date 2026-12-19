@@ -8603,3 +8603,114 @@
     match: match, inject: inject, reset: reset, letters: letters
   };
 })();
+
+/* ---------- Books: hands-free auto page turn (z129) ----------
+   Research: Moon+ Reader offers auto-scroll / auto page modes with
+   real-time speed control for hands-free reading (its Play listing,
+   searched this run). Gurukul's paged reader turned only by tap,
+   swipe or the page edge, so a reader with hands busy — or who
+   finds repeated tapping tiring — had no way to keep reading.
+   This guarded module adds one quiet "Auto turn" button to the
+   existing Aa text popover, after Paragraphs: each tap cycles
+   Off -> 45 sec -> 90 sec -> Off. Off is the unchanged default.
+   When on, the page turns by itself through the existing
+   Next-page path, so saved place, chapter turning and every
+   other reader behaviour follow exactly. It never turns while
+   the page voice is speaking (voice reads only the open page and
+   stops at its end), never while the tab is hidden, never past
+   a disabled Next (last page of the last chapter), and any
+   manual page change restarts the wait. The choice is remembered
+   on this device only (dgSettingsV1.autoTurn, other settings
+   preserved). No book text or saved place is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadAutoTurn) return;
+  window.__dgReadAutoTurn = true;
+  var SET_KEY = "dgSettingsV1";
+  var VALUES = [0, 45, 90];
+  var waited = 0, lastKey = "";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = Number(settings().autoTurn);
+    return VALUES.indexOf(v) > -1 ? v : 0;
+  }
+  function label(v) {
+    if (v === 45) return hi() ? "स्वतः पृष्ठ: 45 सेकंड" : "Auto turn: 45 sec";
+    if (v === 90) return hi() ? "स्वतः पृष्ठ: 90 सेकंड" : "Auto turn: 90 sec";
+    return hi() ? "स्वतः पृष्ठ: बंद" : "Auto turn: Off";
+  }
+  function pageKey() {
+    var num = document.querySelector("#bookReader .dgPageNum");
+    var head = document.querySelector("#bookReader .pageIn.dgPaged h3, #bookReader .pageIn.dgPaged .tag");
+    return (head ? head.textContent : "") + "|" + (num ? num.textContent : "");
+  }
+  function tick() {
+    var secs = current();
+    if (!secs) { waited = 0; return; }
+    var next = document.querySelector("#bookReader .pageIn.dgPaged .dgPgNext");
+    if (!next || next.disabled || document.hidden) { waited = 0; return; }
+    if (window.speechSynthesis && speechSynthesis.speaking) return;
+    var key = pageKey();
+    if (key !== lastKey) { lastKey = key; waited = 0; return; }
+    waited += 1;
+    if (waited >= secs) { waited = 0; lastKey = ""; next.click(); }
+  }
+  var css = document.createElement("style");
+  css.textContent = ".dgLangPop .dgAutoTurnBtn{white-space:nowrap}";
+  document.head.appendChild(css);
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgAutoTurnBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgAutoTurnBtn";
+        btn.addEventListener("click", function () {
+          var next = VALUES[(VALUES.indexOf(current()) + 1) % VALUES.length];
+          try {
+            var s = settings();
+            s.autoTurn = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          waited = 0; lastKey = pageKey();
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next ? "true" : "false");
+        });
+        var anchor = pop.querySelector(".dgParaSpacingBtn") ||
+                     pop.querySelector(".dgWordSpacingBtn") ||
+                     pop.querySelector(".dgRulerBtn");
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed", current() ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  setInterval(tick, 1000);
+  window.dgReadAutoTurnDebug = {
+    current: current, inject: inject, label: label, tick: tick,
+    waited: function () { return waited; },
+    setWaited: function (n) { waited = Number(n) || 0; lastKey = pageKey(); }
+  };
+})();

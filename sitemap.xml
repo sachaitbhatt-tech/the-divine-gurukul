@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Verified complete 2026-12-17 (326 URLs): routes + BOOKS ids (149) + Aushadhi herb slugs (143) + autobiographies (8). Regenerate when books/herbs/routes change; canonical clean URLs only, no hash URLs. -->
+<!-- Verified complete 2026-12-19: routes + BOOKS ids (159) + Aushadhi herb slugs (143) + autobiographies (16). Regenerate when books/herbs/routes change; canonical clean URLs only, no hash URLs. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thedivinegurukul.in/</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://thedivinegurukul.in/books</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -327,4 +327,22 @@
   <url><loc>https://thedivinegurukul.in/autobiographies/maharana-pratap-life</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://thedivinegurukul.in/autobiographies/maharshi-valmiki-ramayana</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://thedivinegurukul.in/autobiographies/yogananda-autobiography-of-a-yogi</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/gheranda-samhita</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/shiva-samhita</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/narada-bhakti-sutra</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/up-shvetashvatara</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/up-kaivalya</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/vayu-purana</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/kalika-purana</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/ramcharitmanas</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/shandilya-bhakti-sutra</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/books/narasimha-purana</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/ramanujacharya-life-and-teaching</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/sant-kabir-life-and-bani</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/goswami-tulsidas-life-and-ramcharitmanas</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/mirabai-life-and-bhajans</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/chhatrapati-shivaji-maharaj-life</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/rani-lakshmibai-life</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/sri-ramakrishna-life-and-teaching</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://thedivinegurukul.in/autobiographies/ramana-maharshi-life-and-teaching</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
