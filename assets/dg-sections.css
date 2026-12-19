@@ -1,0 +1,230 @@
+/* z129 — every inner section to the Lovable-homepage standard (Sachait 2026-12-19
+   "har section ko design karvao"). Own code. Forest green #173D2C, antique gold
+   #C5A15A, saffron eyebrow, ivory. Uses --bg/--card/--ink/--muted/--line vars so
+   dark mode follows automatically. Design only: no data/route/feature removed,
+   no counts, compact cards, main content first. Homepage untouched. */
+
+/* ---------- section frame + heading pattern (matches homepage) ---------- */
+body.notHome section.layerOn{padding-top:clamp(20px,4vw,44px)}
+body.notHome .secHead{text-align:center;max-width:760px;margin:0 auto clamp(20px,4vw,36px);
+  padding:0 clamp(16px,4vw,32px)}
+body.notHome .secHead .kicker{color:#C96A12!important;font:700 .78rem/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:.22em;text-transform:uppercase}
+body.notHome .secHead h2{font-family:"Cormorant Garamond","Noto Serif Devanagari",serif!important;
+  color:var(--green)!important;font-size:clamp(1.9rem,6vw,2.9rem)!important;font-weight:600!important;
+  line-height:1.12;margin:.28em 0 .3em}
+body.notHome .secHead p{color:var(--muted);font-size:1.02rem;line-height:1.65;max-width:620px;margin:0 auto}
+body.notHome .secHead::after{content:"";display:block;width:150px;height:9px;margin:18px auto 0;
+  background:
+    linear-gradient(90deg,transparent,#C5A15A 30%,#C5A15A 44%,transparent 44%,transparent 56%,#C5A15A 56%,#C5A15A 70%,transparent) center/100% 1px no-repeat,
+    linear-gradient(45deg,#C5A15A,#C5A15A) center/7px 7px no-repeat}
+body.notHome .crumbBar{max-width:1150px;margin:0 auto;padding:10px clamp(14px,4vw,32px) 0}
+body.notHome .crumbBar a,body.notHome .crumbBar button{border:1px solid rgba(197,161,90,.55);
+  border-radius:999px;padding:7px 15px;color:var(--green);background:var(--card);
+  font:600 .86rem Inter,system-ui,sans-serif;text-decoration:none}
+body.notHome .crumbBar a.active{background:#173D2C;color:#FAF6EA;border-color:#173D2C}
+
+/* reveal: gentle, never stuck washed-out */
+.dgReveal{transition:opacity .45s ease,transform .45s ease}
+@media (prefers-reduced-motion:reduce){.dgReveal{transition:none}}
+
+/* ---------- cards: radius-24, gold edge, soft shadow ---------- */
+body.notHome .card,body.notHome .cr-card,body.notHome .herbCard,body.notHome .st-card,
+body.notHome .kalaTile,body.notHome .dg68Card,body.notHome .dg911Tile{
+  background:var(--card)!important;border:1px solid rgba(197,161,90,.45)!important;
+  border-radius:24px!important;box-shadow:0 10px 28px rgba(23,61,44,.08);
+  transition:transform .25s ease,box-shadow .25s ease}
+body.notHome .card:hover,body.notHome .cr-card:hover,body.notHome .herbCard:hover,
+body.notHome .st-card:hover,body.notHome .kalaTile:hover{
+  transform:translateY(-3px);box-shadow:0 16px 36px rgba(23,61,44,.14)}
+body.notHome .card h3,body.notHome .cr-card h3,body.notHome .herbCard h3{
+  font-family:"Cormorant Garamond","Noto Serif Devanagari",serif;color:var(--green)}
+
+/* ---------- chips / tabs / filters: gold-outline pills ---------- */
+body.notHome .chip,body.notHome .cr-chip,body.notHome .dg68Chip,body.notHome .tab{
+  border:1px solid rgba(197,161,90,.65)!important;border-radius:999px!important;
+  background:var(--card);color:var(--ink);font:600 .9rem Inter,system-ui,sans-serif;
+  padding:9px 17px;min-height:42px}
+body.notHome .chip.active,body.notHome .chip.on,body.notHome .cr-chip.active,
+body.notHome .dg68Chip.active,body.notHome .tab.active{
+  background:#173D2C!important;color:#FAF6EA!important;border-color:#173D2C!important}
+
+/* ---------- search / inputs / selects: ivory pill, gold ring ---------- */
+body.notHome input[type=search],body.notHome input[type=text],body.notHome input[type=email],
+body.notHome input[type=password],body.notHome select,body.notHome textarea{
+  background:var(--card)!important;border:1px solid rgba(197,161,90,.55)!important;
+  border-radius:999px!important;color:var(--ink)!important;padding:13px 20px!important;
+  font:500 1rem Inter,system-ui,sans-serif;min-height:48px}
+body.notHome textarea{border-radius:20px!important}
+body.notHome input:focus,body.notHome select:focus,body.notHome textarea:focus{
+  outline:none;border-color:#C5A15A!important;box-shadow:0 0 0 3px rgba(197,161,90,.28)}
+
+/* ---------- buttons ---------- */
+body.notHome .btn,body.notHome button.primary,body.notHome .st-buy{
+  border-radius:999px!important;font:700 .95rem Inter,system-ui,sans-serif;min-height:46px}
+body.notHome .btn.primary,body.notHome button.primary,body.notHome .st-buy{
+  background:#173D2C!important;color:#FAF6EA!important;border:1px solid #173D2C!important}
+body.notHome .btn.gold{background:#C5A15A!important;color:#173D2C!important;border:1px solid #C5A15A!important}
+
+/* ---------- Books / Autobiographies compact cards: name clearly visible ---------- */
+body.notHome .dgCompactBook{border-radius:20px!important;overflow:hidden;
+  border:1px solid rgba(197,161,90,.5)!important;box-shadow:0 10px 26px rgba(23,61,44,.10);
+  background:var(--card)!important}
+body.notHome .dgCompactBook .cover{border-radius:0!important}
+body.notHome .dgBookName{color:var(--green)!important;font-size:1rem!important;line-height:1.25!important;
+  padding:10px 12px 2px;display:block}
+body.notHome .dgBookDev{color:#C96A12!important;padding:0 12px 12px;display:block;font-size:.9rem}
+body.notHome .dgBookDl{background:#173D2C!important;color:#FAF6EA!important;
+  border:1px solid rgba(197,161,90,.8)!important;border-radius:999px!important}
+/* autobiography cover: gentle arch, readable, never a tall oval */
+body.notHome .dgAutoCover{display:flex!important;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;aspect-ratio:3/3.4;width:100%;box-sizing:border-box;
+  border-radius:64px 64px 0 0!important;border:1px solid rgba(197,161,90,.55);
+  padding:16px 10px;text-align:center;overflow:hidden}
+body.notHome .dgAutoCoverCat{font:700 .58rem Inter,system-ui,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:#E3C078;white-space:normal}
+body.notHome .dgAutoCoverInit{font-family:"Noto Serif Devanagari",serif;font-size:2.6rem;line-height:1}
+body.notHome .dgAutoCoverAuthor{font-family:"Cormorant Garamond",serif;color:#FAF6EA;
+  font-size:.95rem;line-height:1.25;overflow-wrap:break-word}
+body.notHome .dgAutoCoverBrand{font:700 .52rem Inter,system-ui,sans-serif;
+  letter-spacing:.22em;color:rgba(250,246,234,.75)}
+
+/* ---------- Lectures ---------- */
+body.notHome #lectures .secHead h2{color:var(--green)!important}
+body.notHome #lectures .card img,body.notHome #lectures .sitePhoto{
+  border-radius:24px 24px 0 0;object-fit:cover}
+body.notHome #lectures .tag{background:#C5A15A!important;color:#173D2C!important;
+  border-radius:999px!important;font:700 .72rem Inter,system-ui,sans-serif;letter-spacing:.08em}
+
+/* ---------- Ayurveda / Aushadhi ---------- */
+body.notHome .herbCard .herbPhoto,body.notHome .herbCard img{border-radius:24px 24px 0 0;object-fit:cover}
+body.notHome .herbBadge{background:#173D2C!important;color:#FAF6EA!important;border-radius:999px!important}
+body.notHome .herbMeta{color:var(--muted)}
+
+/* ---------- Store: photo / name / price only, tidy ---------- */
+body.notHome .st-card{overflow:hidden;padding:0!important}
+body.notHome .st-card img{border-radius:24px 24px 0 0;object-fit:cover;width:100%}
+body.notHome .st-title{font-family:"Cormorant Garamond","Noto Serif Devanagari",serif!important;
+  color:var(--green)!important;font-size:1.05rem!important;line-height:1.3}
+body.notHome .st-price{color:#173D2C!important;font:800 1.05rem Inter,system-ui,sans-serif}
+body.notHome .st-hi{color:#C96A12}
+
+/* ---------- Daily Wisdom / Yoga / Kalas / Gurukul bands ---------- */
+body.notHome #wisdom .card,body.notHome .dgPanchCard,body.notHome .dgCal{
+  border-radius:24px!important;border:1px solid rgba(197,161,90,.5)!important;
+  background:var(--card)!important;box-shadow:0 10px 28px rgba(23,61,44,.08)}
+body.notHome .kalaTile{text-align:center;padding:18px 12px}
+body.notHome .kalaTile .bigGlyph,body.notHome .bigGlyph{color:#C96A12}
+
+/* ---------- About / Contact / policy prose ---------- */
+body.notHome #about .card,body.notHome #contact .card{padding:clamp(20px,4vw,34px)}
+body.notHome #about p,body.notHome #contact p{line-height:1.75;color:var(--ink)}
+
+/* ---------- Login / Register: clean arch card, nothing below the box ---------- */
+.dgAuthBox{background:var(--card)!important;border:1px solid rgba(197,161,90,.6)!important;
+  border-radius:90px 90px 26px 26px!important;box-shadow:0 24px 60px rgba(8,27,18,.35)!important;
+  padding:clamp(26px,5vw,40px)!important}
+.dgAuthHead,.dgAuthBrand{font-family:"Cormorant Garamond","Noto Serif Devanagari",serif!important;
+  color:var(--green)!important;text-align:center}
+.dgAuthSub{color:var(--muted);text-align:center}
+.dgAuthTabs button{border-radius:999px!important;font:700 .95rem Inter,system-ui,sans-serif}
+.dgAuthSubmit{background:#173D2C!important;color:#FAF6EA!important;border-radius:999px!important;
+  min-height:50px;font:700 1rem Inter,system-ui,sans-serif;width:100%}
+.dgAuthGoogle{border:1px solid rgba(197,161,90,.65)!important;border-radius:999px!important;
+  background:var(--card)!important;color:var(--ink)!important;min-height:50px;width:100%}
+.dgAuthField input{border-radius:999px!important}
+.dgAuthOr{color:var(--muted)}
+
+/* ---------- search overlay / results ---------- */
+.dgAppSearch input,.search input{border-radius:999px!important;
+  border:1px solid rgba(197,161,90,.6)!important;background:var(--card)!important}
+
+/* ---------- settings / vamsha generic rows ---------- */
+body.notHome .setRow,body.notHome .dgSetRow,body.notHome .vamshaCard{
+  background:var(--card);border:1px solid rgba(197,161,90,.45);border-radius:20px;
+  padding:16px 18px;margin:0 auto 12px;max-width:760px}
+
+/* ---------- dark mode: headings stay ivory/gold ---------- */
+@media (prefers-color-scheme:dark){
+  body.notHome .secHead h2,body.notHome .dgBookName,body.notHome .st-title,
+  body.notHome .card h3,body.notHome .cr-card h3,body.notHome .herbCard h3{color:#F5EEDC!important}
+  body.notHome .st-price{color:#E3C078!important}
+}
+html[data-theme=dark] body.notHome .secHead h2,body.dark.notHome .secHead h2,
+html[data-theme=dark] body.notHome .dgBookName,body.dark.notHome .dgBookName{color:#F5EEDC!important}
+
+@media (max-width:480px){
+  body.notHome .secHead h2{font-size:1.85rem!important}
+  body.notHome .dgAutoCoverInit{font-size:2.1rem}
+}
+
+/* card inner button stacks vertically, full width (was squeezing text) */
+body.notHome .dgCompactBook .bookBtn{display:flex!important;flex-direction:column!important;
+  width:100%!important;background:transparent!important;padding:0!important;text-align:center}
+body.notHome .dgCompactBook .bookBtn>*{width:100%!important;box-sizing:border-box}
+body.notHome .dgCompactBook .cover{width:100%!important}
+/* Lectures band is deep green: heading ivory */
+body.notHome #lectures .secHead h2{color:#FAF6EA!important}
+body.notHome #lectures .secHead p{color:rgba(250,246,234,.82)!important}
+body.notHome .dgAutoCover{padding-top:26px}
+body.notHome .dgBookName{font-size:.94rem!important;overflow-wrap:normal;hyphens:none}
+
+/* fixes after screenshot review */
+body.notHome header select,body.notHome header input{padding:0!important;min-height:0!important;
+  border:none!important;background:transparent!important;box-shadow:none!important}
+body.notHome .dgCompactBook .bookBtn{border-radius:0!important}
+body.notHome .dgCompactBook .cover{border-radius:20px 20px 0 0!important}
+body.notHome .crumbBar a,body.notHome .crumbBar button{color:var(--ink)}
+body.notHome #wisdom button{color:var(--ink)}
+body.notHome #wisdom .btn.primary,body.notHome #wisdom button.primary{color:#FAF6EA!important}
+@media (prefers-color-scheme:dark){
+  body.notHome h2,body.notHome h3{color:#F5EEDC!important}
+  body.notHome #lectures .secHead h2{color:#FAF6EA!important}
+}
+
+/* z129 compact pass — Sachait: "Itna lamba mat rakho". Short scannable lists. */
+body.notHome .secHead{margin-bottom:16px}
+body.notHome .secHead p{font-size:.96rem;line-height:1.55}
+body.notHome section.layerOn{padding-top:16px}
+/* autobiography + book cards: small cover, name only, clamped */
+body.notHome .dgAutoCover{aspect-ratio:1/.92;padding:20px 8px 10px;gap:2px}
+body.notHome .dgAutoCoverAuthor,body.notHome .dgAutoCoverBrand{display:none!important}
+body.notHome .dgAutoCoverInit{font-size:2rem}
+body.notHome .dgBookName{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;padding:8px 10px 0;font-size:.92rem!important}
+body.notHome .dgBookDev{display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;
+  overflow:hidden;padding:2px 10px 10px;font-size:.82rem}
+body.notHome .shelf{gap:12px!important}
+/* every list card: tighter, descriptions clamped, no tall cards */
+body.notHome .card,body.notHome .cr-card,body.notHome .herbCard{padding:16px!important}
+body.notHome .card p,body.notHome .cr-card p,body.notHome .herbCard p{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body.notHome .st-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.notHome .chip,body.notHome .cr-chip,body.notHome .tab{padding:7px 14px;min-height:38px}
+/* never washed-out waiting for reveal */
+body.notHome .dgReveal{opacity:1!important;transform:none!important}
+
+/* Sachait: book par SANT & GURU / RISHI / VEER mat likho; poora naam dikhe */
+body.notHome #autobiographies .dgAutoCoverCat{display:none!important}
+body.notHome #autobiographies .dgBookName{display:block!important;-webkit-line-clamp:none!important;
+  overflow:visible!important;font-size:.9rem!important;line-height:1.3!important}
+body.notHome #autobiographies .dgBookDev{display:block!important;-webkit-line-clamp:none!important;
+  overflow:visible!important}
+body.notHome #autobiographies .dgAutoCover{aspect-ratio:1/.78;padding-top:16px}
+
+/* best-of-builders ideas (Lovable/Bolt patterns, own code): */
+body.notHome #autobiographies .shelf{grid-template-columns:repeat(2,1fr)!important}
+@media(min-width:760px){body.notHome #autobiographies .shelf{grid-template-columns:repeat(4,1fr)!important}}
+body.notHome .dgCompactBook{position:relative}
+body.notHome .dgCompactBook::after{content:"›";position:absolute;right:10px;bottom:6px;
+  color:#C5A15A;font:700 1.3rem Georgia,serif}
+body.notHome #lectures .playBtn,body.notHome #lectures button[class*=play]{
+  background:#C5A15A!important;color:#173D2C!important;border-radius:999px!important;
+  width:52px;height:52px;min-height:52px;border:1px solid #C5A15A!important}
+body.notHome #courses .card,body.notHome #paths .card{border-left:3px dotted #C5A15A!important}
+body.notHome .herbCard .herbPhoto{border-radius:64px 64px 0 0!important}
+body.notHome section.layerOn::after{content:"More to explore · और देखें";display:block;
+  text-align:center;margin:34px auto 6px;padding-top:18px;max-width:1150px;
+  border-top:1px solid rgba(197,161,90,.5);color:#C96A12;
+  font:700 .8rem Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+body.notHome #lectures::after{color:#E3C078}
