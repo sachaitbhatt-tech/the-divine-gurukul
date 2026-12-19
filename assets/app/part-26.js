@@ -8878,3 +8878,124 @@
     families: families
   };
 })();
+
+/* ---------- Books: chapter progress bar in the reader (z137) ----------
+   Research: Kobo shows a progress bar at the bottom of each page
+   with chapter and book progress in header/footer, and lets the
+   reader hide it under Reading settings > Reading progress;
+   Kindle likewise offers page / time-left / off (searched this
+   run). Gurukul's clean reader showed only "Page x / y" text at
+   the foot, so how far through the chapter you are took mental
+   arithmetic. This guarded module adds one quiet gold line just
+   above the page foot, filled in proportion to the existing
+   page number (x of y in this chapter — the same numbers the
+   foot already shows, nothing new counted or claimed), with a
+   "Progress bar" button in the Aa popover to hide it, remembered
+   on this device only (dgSettingsV1.chapterProgress, other
+   settings preserved). It is not a loading line: it sits inside
+   the book page, above the foot, never at the top of the app.
+   No book text, saved place or voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadChapterProgress) return;
+  window.__dgReadChapterProgress = true;
+  var SET_KEY = "dgSettingsV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function shown() { return settings().chapterProgress !== "off"; }
+  function label() {
+    if (shown()) return hi() ? "प्रगति रेखा: चालू" : "Progress bar: On";
+    return hi() ? "प्रगति रेखा: बंद" : "Progress bar: Off";
+  }
+  function parse(numEl) {
+    var m = /(\d+)\s*\/\s*(\d+)/.exec((numEl && numEl.textContent) || "");
+    if (!m) return null;
+    var at = parseInt(m[1], 10), total = parseInt(m[2], 10);
+    if (!(total > 1) || !(at >= 1)) return null;
+    return { at: Math.min(at, total), total: total,
+             pct: Math.round((Math.min(at, total) / total) * 100) };
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgChapterProgressBtn{white-space:nowrap}" +
+    ".dgChapterProgress{height:4px;border-radius:999px;margin:22px 0 0;" +
+    "background:#c5a15a33;overflow:hidden}" +
+    ".dgChapterProgress i{display:block;height:100%;border-radius:999px;" +
+    "background:linear-gradient(90deg,#173D2C,#C5A15A);" +
+    "transition:width .35s ease}" +
+    "@media print{.dgChapterProgress{display:none!important}}";
+  document.head.appendChild(css);
+  function paint() {
+    document.querySelectorAll("#bookReader .dgPageFoot").forEach(function (foot) {
+      var cur = parse(foot.querySelector(".dgPageNum"));
+      var bar = foot.parentNode &&
+        foot.parentNode.querySelector(":scope > .dgChapterProgress");
+      if (!shown() || !cur) { if (bar) bar.remove(); return; }
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.className = "dgChapterProgress";
+        bar.setAttribute("role", "progressbar");
+        bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", "100");
+        bar.appendChild(document.createElement("i"));
+        foot.parentNode.insertBefore(bar, foot);
+      }
+      bar.setAttribute("aria-valuenow", String(cur.pct));
+      bar.setAttribute("aria-label", hi()
+        ? "अध्याय की प्रगति" : "Chapter progress");
+      bar.title = hi() ? "अध्याय की प्रगति" : "Chapter progress";
+      bar.firstChild.style.width = cur.pct + "%";
+    });
+  }
+  function inject() {
+    paint();
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgChapterProgressBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgChapterProgressBtn";
+        btn.addEventListener("click", function () {
+          try {
+            var s = settings();
+            s.chapterProgress = shown() ? "off" : "on";
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          btn.textContent = label();
+          btn.setAttribute("aria-label", label());
+          btn.setAttribute("aria-pressed", shown() ? "true" : "false");
+          paint();
+        });
+        var anchor = pop.querySelector(".dgAutoTurnBtn") ||
+                     pop.querySelector(".dgParaSpacingBtn") ||
+                     pop.querySelector(".dgWordSpacingBtn");
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label();
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed", shown() ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadChapterProgressDebug = {
+    shown: shown, inject: inject, paint: paint, parse: parse, label: label
+  };
+})();
