@@ -8714,3 +8714,167 @@
     setWaited: function (n) { waited = Number(n) || 0; lastKey = pageKey(); }
   };
 })();
+/* ---------- Aushadhi: botanical family (kul) filter (z135) ----------
+   Research: herbariums organise plants by botanical family —
+   Seek With What herbarium lists Family beside every plant and
+   VedaPulse's Phytoencyclopedia searches by family (searched
+   this run) — because family is how a student recognises
+   relatives and learns identification. Gurukul entries already
+   store the family (kul) and the detail page shows it, but the
+   encyclopedia could not be browsed by family. This guarded
+   module adds one quiet "Family" select beside the other
+   filters, offering only families actually present in the
+   stored entries, matching ONLY the stored family of each
+   entry. The note carries the safety lesson plainly: plants
+   of one family are not equally safe or useful — some
+   relatives are poisonous — so family is for identification
+   study, never a reason to use anything. No dosage, no
+   preparation, no treatment advice. Session-only like the
+   other filters; Clear filters and the empty-state Clear all
+   reset it. No counts shown; no entry text, warning badge or
+   saved data is touched. (A virya filter was drafted first
+   this run and dropped on finding the native herbVirya select
+   already exists — never duplicate a working control.) */
+(function () {
+  "use strict";
+  if (window.__dgHerbKul) return;
+  window.__dgHerbKul = true;
+  var state = { family: "all" };
+  function families() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      var f = String((h && h.fam) || "").trim();
+      if (f && !seen[f]) { seen[f] = 1; out.push(f); }
+    });
+    return out.sort();
+  }
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function match(h, key) {
+    var k = key || state.family;
+    if (k === "all") return true;
+    if (!h || !h.fam) return false;
+    return String(h.fam).trim() === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgKul) {
+    var _herbSortedKul = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedKul.apply(this, arguments);
+      if (state.family === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgKul = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbKulNote");
+    if (state.family === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbKulNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries of the botanical family \u201c" +
+        state.family + "\u201d. Family helps identification " +
+        "study only \u2014 relatives in one family are not " +
+        "equally safe, and some are poisonous. Educational " +
+        "only, not medical advice \u2014 read every entry's " +
+        "own caution and never self-medicate.",
+      "\u0935\u0947 \u092a\u094d\u0930\u0935\u093f\u0937\u094d\u091f\u093f\u092f\u093e\u0901 \u0926\u093f\u0916 \u0930\u0939\u0940 \u0939\u0948\u0902 \u091c\u093f\u0928\u0915\u093e \u0915\u0941\u0932 \u201c" +
+        state.family + "\u201d \u0939\u0948\u0964 \u0915\u0941\u0932 \u0915\u0947\u0935\u0932 \u092a\u0939\u091a\u093e\u0928-\u0905\u0927\u094d\u092f\u092f\u0928 \u0915\u0947 \u0932\u093f\u090f \u0939\u0948 \u2014 \u090f\u0915 \u0915\u0941\u0932 \u0915\u0947 \u0938\u0902\u092c\u0902\u0927\u0940 \u0938\u092e\u093e\u0928 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u0947, \u0915\u0941\u091b \u0935\u093f\u0937\u0948\u0932\u0947 \u092d\u0940 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902\u0964 \u0915\u0947\u0935\u0932 \u0936\u0948\u0915\u094d\u0937\u0923\u093f\u0915, \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u093e \u0938\u0932\u093e\u0939 \u0928\u0939\u0940\u0902 \u2014 \u0939\u0930 \u092a\u094d\u0930\u0935\u093f\u0937\u094d\u091f\u093f \u0915\u0940 \u0905\u092a\u0928\u0940 \u091a\u0947\u0924\u093e\u0935\u0928\u0940 \u092a\u0922\u093c\u0947\u0902 \u0914\u0930 \u0938\u094d\u0935\u092f\u0902 \u0914\u0937\u0927\u093f \u0928 \u0932\u0947\u0902\u0964");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.family = "all";
+    var sel = document.getElementById("dgHerbKulSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbKulWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbKulWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Family", "कुल");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbKulSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis by their botanical family",
+      "वानस्पतिक कुल के अनुसार औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All families", "सभी कुल");
+    sel.appendChild(all);
+    families().forEach(function (f) {
+      var opt = document.createElement("option");
+      opt.value = f;
+      opt.textContent = f;
+      sel.appendChild(opt);
+    });
+    sel.value = state.family;
+    sel.addEventListener("change", function () {
+      state.family = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbAzWrap") ||
+        document.getElementById("dgHerbPartWrap") ||
+        document.getElementById("dgHerbCautionWrap") ||
+        document.getElementById("dgHerbGunaWrap") ||
+        document.getElementById("dgHerbSortWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools)
+        tools.insertBefore(wrap, anchor);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgKulBound) {
+      clear.dataset.dgKulBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.family === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgKul) {
+    var _clearAllKul = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllKul.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgKul = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbKulDebug = {
+    state: function () { return { family: state.family }; },
+    match: match, inject: inject, reset: reset,
+    families: families
+  };
+})();

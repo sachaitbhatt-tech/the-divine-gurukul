@@ -47,6 +47,7 @@ var DG={
  breath:"natural",      /* z121: breath pauses natural|short|none (trim-silence pattern) */
  sleepFade:false,       /* z124: gentle volume fade in sleep timer last 30s (opt-in) */
  voiceVol:"full",       /* z127: narration volume full|gentle|soft (device volume untouched) */
+ capStyle:"gurukul",    /* z136: caption style gurukul|solid|light (caption-appearance pattern) */
  wakeSentinel:null, wakePending:false,
  tapTimer:null,tapSide:0,
  sleepInt:null
@@ -59,7 +60,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -77,6 +78,7 @@ function dgSavePrefs(){
   if(saved.breath==="natural"||saved.breath==="short"||saved.breath==="none")DG.breath=saved.breath;
   if(saved.sleepFade===true)DG.sleepFade=true;
   if(saved.voiceVol==="full"||saved.voiceVol==="gentle"||saved.voiceVol==="soft")DG.voiceVol=saved.voiceVol;
+  if(saved.capStyle==="gurukul"||saved.capStyle==="solid"||saved.capStyle==="light")DG.capStyle=saved.capStyle;
  }catch(e){}
 })();
 lecVid.rate=dgQualityRate(); /* steady base rate; Clear is the default */
@@ -145,6 +147,11 @@ var DGT={
  volFull:{en:"Full",hi:"पूरा"},
  volGentle:{en:"Gentle",hi:"हल्का"},
  volSoft:{en:"Soft",hi:"धीमा"},
+ capStyle:{en:"Caption style",hi:"उपशीर्षक शैली"},
+ capGurukul:{en:"Gurukul",hi:"गुरुकुल"},
+ capSolid:{en:"Solid black",hi:"गहरा काला"},
+ capLight:{en:"Light",hi:"हल्का"},
+ capStyleNote:{en:"Caption style — Solid black puts white words on a plain black box for the clearest reading over bright scenes; Light puts dark words on ivory. Gurukul is the usual style. Remembered on this device.",hi:"उपशीर्षक शैली — गहरा काला उजले दृश्यों पर सबसे साफ़ पढ़ने के लिए सफ़ेद शब्द काले बॉक्स पर रखता है; हल्का गहरे शब्द हाथीदांत रंग पर रखता है। गुरुकुल सामान्य शैली है। इस डिवाइस पर सहेजा है।"},
  voiceVolNote:{en:"Voice volume — Gentle and Soft speak more quietly without changing your phone's volume, for night or shared-room listening. Full is the device voice at its normal level; no setting can make it louder than your phone volume. Some device voices ignore volume.",hi:"आवाज़ का वॉल्यूम — हल्का और धीमा फोन का वॉल्यूम बदले बिना आवाज़ धीमी करते हैं, रात या साझा कमरे में सुनने के लिए। पूरा डिवाइस आवाज़ का सामान्य स्तर है; कोई सेटिंग फोन वॉल्यूम से तेज़ नहीं कर सकती। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं।"},
  sleepFadeNote:{en:"Fade out gently on — in the sleep timer's last 30 seconds each new sentence is spoken a little softer, so the voice settles instead of stopping suddenly. Some device voices ignore volume; then it simply pauses as before.",hi:"धीरे-धीरे धीमा करना चालू — स्लीप टाइमर के अंतिम 30 सेकंड में हर नया वाक्य थोड़ा धीमा बोला जाएगा, ताकि आवाज़ अचानक न रुके। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं; तब पहले की तरह ही रुकेगा।"},
  timeLeft:{en:"left",hi:"शेष"},
@@ -1173,6 +1180,12 @@ lecVideoHTML=function(l,idx){
   +'<label class="lecVidSpeed">'+esc(dgT("voiceVol"))+' <select id="dgVoiceVolSel" onchange="dgSetVoiceVol(this.value)" aria-label="'+dgEscA(dgT("voiceVol"))+'" title="'+dgEscA(dgT("voiceVolNote"))+'" style="min-height:44px">'
   +[["full","volFull"],["gentle","volGentle"],["soft","volSoft"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.voiceVol===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
   +'</select></label>'
+  /* z136 (Netflix/YouTube caption-appearance pattern): background
+     contrast is the biggest caption-readability lever; size already
+     existed (Aa), style did not. Gurukul default unchanged. */
+  +'<label class="lecVidSpeed">'+esc(dgT("capStyle"))+' <select id="dgCapStyleSel" onchange="dgSetCapStyle(this.value)" aria-label="'+dgEscA(dgT("capStyle"))+'" title="'+dgEscA(dgT("capStyleNote"))+'" style="min-height:44px">'
+  +[["gurukul","capGurukul"],["solid","capSolid"],["light","capLight"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.capStyle===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
+  +'</select></label>'
   +narrControlsHTML()
   +'<p class="note">'+esc(dgT("deviceVoiceNote"))+'</p></details>'
   +'<p class="note" id="lecVidVoiceNote">'+esc(lv(lecVid.voice?"narrationOn":"narrationOff"))+'</p>'
@@ -1214,10 +1227,33 @@ function dgSetLoading(on){
  }else if(!on&&el)el.remove();
 }
 function dgCapSizeClass(){return DG.capSize===0?"dgCapS":DG.capSize===2?"dgCapL":"dgCapM"}
+function dgCapStyleClass(){return DG.capStyle==="solid"?"dgCapSolid":DG.capStyle==="light"?"dgCapLight":""}
+function dgCapClass(){return "lecVidCaps "+dgCapSizeClass()+(dgCapStyleClass()?" "+dgCapStyleClass():"")}
+/* z136 caption styles: solid = white on plain black (highest contrast),
+   light = forest-green words on ivory; Sanskrit gold adjusted per style
+   so it stays readable. Injected here so no other file changes. */
+(function(){
+ var st=document.createElement("style");st.id="dgCapStyleCss";
+ st.textContent=".lecVidCaps.dgCapSolid p{background:#000!important;color:#fff!important;border-color:#000!important}"
+  +".lecVidCaps.dgCapSolid .capSub{color:#fff!important}"
+  +".lecVidCaps.dgCapSolid .dgSans{color:#FFD97A!important}"
+  +".lecVidCaps.dgCapLight p{background:#FBF6E9!important;color:#173D2C!important;border-color:#C5A15A!important;text-shadow:none!important}"
+  +".lecVidCaps.dgCapLight .capSub{color:#173D2C!important}"
+  +".lecVidCaps.dgCapLight .dgSans{color:#8A6414!important}";
+ (document.head||document.documentElement).appendChild(st);
+})();
+window.dgSetCapStyle=function(v){
+ if(v!=="gurukul"&&v!=="solid"&&v!=="light")return;
+ DG.capStyle=v;dgSavePrefs();
+ var sel=document.getElementById("dgCapStyleSel");if(sel)sel.value=v;
+ var caps=document.querySelector(".lecVidCaps");if(caps)caps.className=dgCapClass();
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=dgT("capStyleNote");
+};
 window.dgCycleCapSize=function(){
  DG.capSize=(DG.capSize+1)%3;dgSavePrefs();
  var caps=document.querySelector(".lecVidCaps");
- if(caps)caps.className="lecVidCaps "+dgCapSizeClass();
+ if(caps)caps.className=dgCapClass();
  var b=document.getElementById("dgCapSizeBtn");
  if(b)b.textContent=DG.capSize===0?"Aa−":DG.capSize===2?"Aa+":"Aa";
 };
@@ -1416,7 +1452,7 @@ function dgRenderScene(idx){
   +" · "+(idx+1)+" / "+lecVid.scenes.length+'</span>'
   +'<div class="lecVidBig dev">'+esc(s.big)+'</div>'
   +"<h4>"+esc(l?L(l.title):"")+"</h4>";
- caps.className="lecVidCaps "+dgCapSizeClass();
+ caps.className=dgCapClass();
  caps.innerHTML=(showMain?'<p class="capMain">'+dgCapHTML(main)+"</p>":"")
   +(showSub?'<p class="capSub dev">'+dgCapHTML(sub)+"</p>":"");
  /* preload the next visual so it changes under continuous speech */
@@ -2527,6 +2563,7 @@ window.dgVoiceDebug={
  pauseRepeat:function(){return {on:DG.pauseRepeat,pauseFor:dgRepeatPauseMs(DG.currentIdx)}},
  keepAwake:function(){return {on:DG.keepAwake,supported:dgWakeSupported(),held:!!DG.wakeSentinel,playing:!!lecVid.playing}},
  breath:function(){return DG.breath},
+ capStyle:function(){return DG.capStyle},
  sleepFade:function(){return {on:DG.sleepFade,volume:dgSleepVolume()}},
  pauseAfter:function(text,sameIdx){var r={kind:"lecture",rate:1,plan:[{idx:0,text:text},{idx:sameIdx?0:1,text:"next"}]};return dgPauseAfterMs(r,0)},
  clean:dgCleanSpeechText,
