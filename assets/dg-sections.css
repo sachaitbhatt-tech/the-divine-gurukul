@@ -228,3 +228,27 @@ body.notHome section.layerOn::after{content:"More to explore · और देख
   border-top:1px solid rgba(197,161,90,.5);color:#C96A12;
   font:700 .8rem Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 body.notHome #lectures::after{color:#E3C078}
+
+/* Guru Parichay intro videos z138 */
+.guruIntro{max-width:1150px;margin:22px auto 8px;padding:0 16px}
+.guruHead{text-align:center;margin-bottom:14px}
+.guruEyebrow{color:#C96A12;font:700 .75rem Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.guruHead h3{margin:4px 0;font-family:Georgia,serif;color:#173D2C;font-size:1.5rem}
+.guruHead p{margin:0;color:#5b6b60;font-size:.92rem}
+.guruGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guruCard{background:#fffdf7;border:1px solid rgba(197,161,90,.55);border-radius:14px;padding:8px;cursor:pointer;text-align:center;font:inherit}
+.guruThumb{position:relative;display:block;border-radius:10px;overflow:hidden}
+.guruThumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.guruPlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.guruName{display:block;margin-top:8px;font-weight:700;color:#173D2C;font-size:.95rem}
+.guruLabel{display:block;color:#C96A12;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.guruModal{position:fixed;inset:0;background:rgba(10,25,18,.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.guruBox{background:#fffdf7;border-radius:16px;max-width:860px;width:100%;padding:14px}
+.guruBoxHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.guruBoxHead h3{margin:2px 0 10px;font-family:Georgia,serif;color:#173D2C}
+.guruClose{background:#173D2C;color:#E3C078;border:0;border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;flex:none}
+.guruBox video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+@media(max-width:560px){.guruGrid{grid-template-columns:repeat(2,1fr);gap:10px}.guruHead h3{font-size:1.25rem}}
+#lectures .guruHead h3{color:#F5EEDD}
+#lectures .guruHead p{color:#C9D4C8}
+#lectures .guruEyebrow{color:#E3C078}
