@@ -322,11 +322,11 @@ var bottomNav=document.getElementById("bottomNav");
 function renderBottomNav(){
  if(!bottomNav)return;
  bottomNav.innerHTML=
-  '<a href="/" data-page="home"><span aria-hidden="true">ॐ</span><span>'+lb("home")+'</span></a>'
- +'<a href="/books" data-page="books"><span aria-hidden="true">📖</span><span>'+lb("books")+'</span></a>'
- +'<a href="/lectures" data-page="lectures"><span aria-hidden="true">▶</span><span>'+lb("lectures")+'</span></a>'
- +'<a href="/pathshala" data-page="pathshala"><span aria-hidden="true">🎓</span><span>'+lb("pathshala")+'</span></a>'
- +'<a href="/store" data-page="store"><span aria-hidden="true">🛒</span><span>'+lb("store")+'</span></a>';
+  '<a href="/" data-page="home"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></svg></span><span>'+lb("home")+'</span></a>'
+ +'<a href="/books" data-page="books"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10 4.7 7.5 4.2 4 4.2v13.6c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.2c-3.5 0-6 .5-8 2Z"/><path d="M12 6.2v13.6"/></svg></span><span>'+lb("books")+'</span></a>'
+ +'<a href="/lectures" data-page="lectures"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.6v6.8l5.8-3.4Z"/></svg></span><span>'+lb("lectures")+'</span></a>'
+ +'<a href="/pathshala" data-page="pathshala"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c1.1 1.5 1.7 2.7 1.7 3.9a1.7 1.7 0 1 1-3.4 0c0-1.2.6-2.4 1.7-3.9Z"/><path d="M3.5 13.5h17c-.7 3.6-4 6-8.5 6s-7.8-2.4-8.5-6Z"/></svg></span><span>'+lb("pathshala")+'</span></a>'
+ +'<a href="/store" data-page="store"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span><span>'+lb("store")+'</span></a>';
  markActive();
 }
 

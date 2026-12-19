@@ -203,7 +203,7 @@ html.appMode.appReady body:not(.notHome) #dgAppHome{display:block}
 .dgBookmarks button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #c5a15a88;
   background:var(--card);color:var(--ink);font:600 .88rem Inter,system-ui,sans-serif}
 
-</style>
+.bottomNav a span:first-child,.bottomNav button span:first-child{color:#C5A15A}.bottomNav a span:first-child svg,.bottomNav button span:first-child svg{width:22px;height:22px;display:block}</style>
 
 <style>
 :root{--green:#173D2C;--green2:#0f2c20;--gold:#C5A15A;--saffron:#D88A32;--ivory:#F5EEDC;--brown:#68452E;--mid:#17283D;--sand:#D8C5A3;--bg:#f7f1df;--surface:#fffaf0;--ink:#21362b;--muted:#68766a;--line:#e2d5b8;--card:#fffdf6}
@@ -1582,12 +1582,11 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 </div></div>
 
 <nav class="bottomNav" id="bottomNav" aria-label="Primary">
-<a href="/" data-sec="top"><span aria-hidden="true">ॐ</span><span data-enh="home">Home</span></a>
-<a href="/pathshala/guru-gyaan" data-sec="guru-gyaan"><span aria-hidden="true">🎓</span><span data-i18n="navBatches">Batches</span></a>
-<a href="/store" data-sec="store"><span aria-hidden="true">🛒</span><span data-i18n="navStore">Store</span></a>
-<a href="/pathshala/tests" data-sec="tests"><span aria-hidden="true">📝</span><span data-i18n="navTests">Tests</span></a>
-<button type="button" onclick="openCart()" style="position:relative"><span aria-hidden="true">🧺</span><span data-i18n="navCart">Cart</span><span class="st-badge" id="bottomCartBadge" hidden>0</span></button>
-<a href="/pathshala" data-sec="adhyayan"><span aria-hidden="true">📚</span><span data-i18n="navAdhyayan">Adhyayan</span></a>
+<a href="/" data-page="home"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></svg></span><span data-enh="home">Home</span></a>
+<a href="/books" data-page="books"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10 4.7 7.5 4.2 4 4.2v13.6c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.2c-3.5 0-6 .5-8 2Z"/><path d="M12 6.2v13.6"/></svg></span><span>Books</span></a>
+<a href="/lectures" data-page="lectures"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.6v6.8l5.8-3.4Z"/></svg></span><span>Lectures</span></a>
+<a href="/pathshala" data-page="pathshala"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c1.1 1.5 1.7 2.7 1.7 3.9a1.7 1.7 0 1 1-3.4 0c0-1.2.6-2.4 1.7-3.9Z"/><path d="M3.5 13.5h17c-.7 3.6-4 6-8.5 6s-7.8-2.4-8.5-6Z"/></svg></span><span>Pathshala</span></a>
+<a href="/store" data-page="store"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span><span data-i18n="navStore">Store</span></a>
 </nav>
 
 <div class="bookReader" id="bookReader" role="dialog" aria-modal="true" aria-label="Book reader"><div class="readProg"><i id="readProgBar"></i></div><div class="bookShell" id="bookShell"></div><div class="readTools" role="group" aria-label="Reading text size"><button type="button" data-font="-1" aria-label="Smaller text">A−</button><button type="button" data-font="0" aria-label="Default text size">A</button><button type="button" data-font="1" aria-label="Larger text">A+</button></div></div>
@@ -1616,7 +1615,7 @@ renderStore();renderLearnAll();buildCredits();
 if(location.hash==='#photo-credits'){var pc=document.getElementById('photoCredits');if(pc)pc.hidden=false}
 </script>
 
-<script src="assets/chunk-08.js?v=20261219z130"></script>
+<script src="assets/chunk-08.js?v=20261219z135"></script>
 <script defer src="/assets/app/part-04.js?v=20261217z56"></script>
 
 <style>
@@ -2593,7 +2592,7 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
 <script defer src="/assets/app/part-31.js?v=20261218z112"></script>
 <link rel="stylesheet" href="/assets/dg-lovable-ditto.css?v=20261218z113">
 <link rel="stylesheet" href="/assets/dg-sections.css?v=20261219z134">
-<script defer src="/assets/app/part-32.js?v=20261218z113"></script>
+<script defer src="/assets/app/part-32.js?v=20261219z135"></script>
 <!-- ===== App experience: tab bar, More sheet, app home (standalone only) ===== -->
 <nav id="dgTabBar" aria-label="App">
   <div class="dgTabs">

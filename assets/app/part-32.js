@@ -7,6 +7,16 @@
   var LOTUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c1.9 2.3 2.8 4.6 2.8 6.9 0 2.9-1.2 5.1-2.8 6.6-1.6-1.5-2.8-3.7-2.8-6.6 0-2.3.9-4.6 2.8-6.9Z"/><path d="M3.8 10.2c2.9.2 5.2 1.2 7 2.9M20.2 10.2c-2.9.2-5.2 1.2-7 2.9"/><path d="M3.2 16.8c2.5 2.1 5.5 3.1 8.8 3.1s6.3-1 8.8-3.1"/></svg>';
   var DIYA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c1.1 1.5 1.7 2.7 1.7 3.9a1.7 1.7 0 1 1-3.4 0c0-1.2.6-2.4 1.7-3.9Z" fill="currentColor" stroke="none"/><path d="M3.5 13.5h17c-.7 3.6-4 6-8.5 6s-7.8-2.4-8.5-6Z"/></svg>';
   var MAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
+  /* z135: distinct Begin-here icons (Sachait: "Symbols same hai") */
+  function ico(paths){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';}
+  var BEGIN_ICONS = [
+    ico('<path d="M12 6.2C10 4.7 7.5 4.2 4 4.2v13.6c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.2c-3.5 0-6 .5-8 2Z"/><path d="M12 6.2v13.6"/>'),
+    ico('<path d="M20 4c-6.2 0-12 4.2-13.6 11L4 20l2.4-2.4C8 11 13.8 5.6 20 4Z"/><path d="M4 20c3-6 8-11 14-14"/>'),
+    ico('<path d="M5 19C5 10.5 10.5 5 19.5 4.5 19 13.5 13.5 19 5 19Z"/><path d="M5 19c2-6 6-10.5 11.5-12.5"/>'),
+    ico('<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>'),
+    ico('<path d="M12 3.2c1.1 1.5 1.7 2.7 1.7 3.9a1.7 1.7 0 1 1-3.4 0c0-1.2.6-2.4 1.7-3.9Z"/><path d="M3.5 13.5h17c-.7 3.6-4 6-8.5 6s-7.8-2.4-8.5-6Z"/>'),
+    ico('<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.6v6.8l5.8-3.4Z"/>')
+  ];
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -192,9 +202,9 @@
   function mountHome() {
     var layer = document.getElementById("homeLayer");
     if (!layer || layer.querySelector(".dgDittoHome")) return;
-    var begin = BEGIN.map(function (b) {
+    var begin = BEGIN.map(function (b, i) {
       return '<a class="dgBeginCard" href="' + b[0] + '"><span class="dgBeginIco" aria-hidden="true">'
-        + LOTUS + '</span><span class="dgBeginHi" data-no-translate>' + b[1] + "</span>"
+        + BEGIN_ICONS[i] + '</span><span class="dgBeginHi" data-no-translate>' + b[1] + "</span>"
         + '<span class="dgBeginEn">' + b[2] + '</span><span class="dgBeginSub">' + b[3] + "</span></a>";
     }).join("");
     var explore = EXPLORE.map(function (e) {
