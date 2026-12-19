@@ -3,7 +3,7 @@
    successful navigation, and /assets/ (scripts + opened book JSON) are
    cache-first, so a book opened once can be reopened with no network.
    Policy pages are never stored as the app shell. */
-const C = "dg-v20261219z139";
+const C = "dg-v20261219z146";
 const POLICY = ["/contact", "/terms", "/refund", "/shipping", "/privacy", "/offline.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -12,8 +12,8 @@ self.addEventListener("install", (e) => {
         c.add("/"),
         c.add("/offline.html"),
         c.add("/manifest.webmanifest"),
-        c.add("/icons/icon-192-v2.png"),
-        c.add("/icons/icon-512-v2.png"),
+        c.add("/icons/icon-192-v4.png"),
+        c.add("/icons/icon-512-v4.png"),
       ])
     ).then(() => self.skipWaiting())
   );

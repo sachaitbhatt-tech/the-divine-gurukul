@@ -8999,3 +8999,727 @@
     shown: shown, inject: inject, paint: paint, parse: parse, label: label
   };
 })();
+
+/* ---------- Aushadhi: shastra (classical source) filter (z140) ----------
+   Research: Ayurveda study resources organise plants by the
+   classical text that cites them — JNU's Ayurveda Search offers
+   separate Charaka, Sushruta and Bhavaprakasha Nighantu searches,
+   and the Singh-Chunekar Brihattrayi glossary index lets a reader
+   start from a text and passage to see every plant cited there
+   (searched this run). Gurukul entries already store their
+   shastra references and the detail page shows them, but the
+   encyclopedia could not be browsed by source text, so a student
+   reading one samhita could not shelve the aushadhis by it.
+   This guarded module adds one quiet "Shastra" select beside the
+   other filters, offering only sources actually present in the
+   stored entries, matching ONLY each entry's stored reference
+   list — it adds no new claim about any plant. The note carries
+   the safety lesson plainly: being mentioned in a classical
+   text does not make anything safe or suitable for anyone, and
+   some cited plants are poisonous. No dosage, no preparation,
+   no treatment advice. Session-only like the other filters;
+   Clear filters and the empty-state Clear all reset it. No
+   counts shown; no entry text, warning badge or saved data is
+   touched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbShastra) return;
+  window.__dgHerbShastra = true;
+  var state = { source: "all" };
+  var HI_NAMES = {
+    "Charaka Samhita": "चरक संहिता",
+    "Sushruta Samhita": "सुश्रुत संहिता",
+    "Ashtanga Hridaya": "अष्टांग हृदय",
+    "Bhavaprakasha Nighantu": "भावप्रकाश निघण्टु",
+    "Dhanvantari Nighantu": "धन्वन्तरि निघण्टु",
+    "Ayurvedic Pharmacopoeia of India": "आयुर्वेदिक फार्माकोपिया ऑफ इंडिया",
+    "Rasa-shastra / Visha tradition": "रस-शास्त्र / विष परंपरा"
+  };
+  function sources() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      ((h && h.refs) || []).forEach(function (r) {
+        var name = String(r || "").trim();
+        if (name && !seen[name]) { seen[name] = 1; out.push(name); }
+      });
+    });
+    return out.sort();
+  }
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function display(name) { return hi() && HI_NAMES[name] ? HI_NAMES[name] : name; }
+  function match(h, key) {
+    var k = key || state.source;
+    if (k === "all") return true;
+    if (!h || !h.refs) return false;
+    return h.refs.some(function (r) { return String(r).trim() === k; });
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgShastra) {
+    var _herbSortedShastra = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedShastra.apply(this, arguments);
+      if (state.source === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgShastra = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbShastraNote");
+    if (state.source === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbShastraNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries whose stored references include \u201c" +
+        display(state.source) + "\u201d. A mention in a classical " +
+        "text does not make anything safe or suitable for anyone " +
+        "\u2014 some cited plants are poisonous. Educational only, " +
+        "not medical advice \u2014 read every entry's own caution " +
+        "and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनके संग्रहित संदर्भों में \u201c" +
+        display(state.source) + "\u201d है। किसी शास्त्र में उल्लेख " +
+        "होने से कोई वस्तु किसी के लिए सुरक्षित या उपयुक्त नहीं हो " +
+        "जाती \u2014 कुछ उल्लिखित पौधे विषैले भी हैं। केवल शैक्षणिक, " +
+        "चिकित्सा सलाह नहीं \u2014 हर प्रविष्टि की अपनी चेतावनी " +
+        "पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.source = "all";
+    var sel = document.getElementById("dgHerbShastraSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbShastraWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbShastraWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Shastra", "शास्त्र");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbShastraSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis by the classical source listed for them",
+      "उनके लिए दर्ज शास्त्र-स्रोत के अनुसार औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All sources", "सभी स्रोत");
+    sel.appendChild(all);
+    sources().forEach(function (name) {
+      var opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = display(name);
+      sel.appendChild(opt);
+    });
+    sel.value = state.source;
+    sel.addEventListener("change", function () {
+      state.source = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbKulWrap") ||
+        document.getElementById("dgHerbAzWrap") ||
+        document.getElementById("dgHerbPartWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgShastraBound) {
+      clear.dataset.dgShastraBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.source === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgShastra) {
+    var _clearAllShastra = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllShastra.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgShastra = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbShastraDebug = {
+    state: function () { return { source: state.source }; },
+    match: match, inject: inject, reset: reset,
+    sources: sources
+  };
+})();
+
+/* ---------- Books: focus reading, bars away (z142) ----------
+   Research: Kindle hides its reading toolbar while you read and
+   brings it back with a tap near the centre/top of the page, and
+   Google Play Books is testing a Focus mode for distraction-free
+   reading (searched this run). Gurukul's clean reader keeps a
+   fixed top bar and a fixed bottom bar over every page, so dense
+   shloka + meaning pages always share the screen with controls.
+   This guarded module adds a "Focus" button in the Aa popover:
+   on, both bars step away and only the page remains, with one
+   small quiet exit chip (and Esc) to bring them back. It is
+   session-only on purpose — never remembered, so nobody can open
+   a book and find the controls mysteriously gone — and it ends
+   by itself when the reader closes. Honest limit: a web page
+   cannot silence phone notifications; that stays the phone's own
+   Do Not Disturb, and the button title says so. No book text,
+   saved place, page turn or voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadFocus) return;
+  window.__dgReadFocus = true;
+  var on = false;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function label() {
+    return on ? L("Focus: On", "ध्यान: चालू")
+              : L("Focus: Off", "ध्यान: बंद");
+  }
+  function readerOpen() {
+    var r = document.getElementById("bookReader");
+    return !!(r && r.classList.contains("dgClean") &&
+              r.classList.contains("open") &&
+              getComputedStyle(r).display !== "none");
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgFocusBtn{white-space:nowrap}" +
+    "html.dgReadFocusOn .dgReaderTop," +
+    "html.dgReadFocusOn .dgReaderBar{display:none!important}" +
+    ".dgFocusExit{position:fixed;right:12px;" +
+    "bottom:max(12px,env(safe-area-inset-bottom));z-index:96;" +
+    "min-width:44px;min-height:44px;border-radius:999px;" +
+    "border:1px solid #c5a15a88;background:#173D2Ce6;" +
+    "color:#f7f1de;font:inherit;font-size:.82rem;" +
+    "padding:8px 14px;cursor:pointer;opacity:.82}" +
+    ".dgFocusExit:active{opacity:1}" +
+    "@media print{.dgFocusExit{display:none!important}}";
+  document.head.appendChild(css);
+  function paint() {
+    document.documentElement.classList.toggle("dgReadFocusOn", on);
+    var chip = document.getElementById("dgFocusExit");
+    if (on && readerOpen()) {
+      if (!chip) {
+        chip = document.createElement("button");
+        chip.type = "button";
+        chip.id = "dgFocusExit";
+        chip.className = "dgFocusExit";
+        chip.addEventListener("click", function () { set(false); });
+        document.body.appendChild(chip);
+      }
+      var text = L("✕ Focus", "✕ ध्यान");
+      if (chip.textContent !== text) chip.textContent = text;
+      chip.setAttribute("aria-label", L(
+        "Leave focus reading and show the reader bars again",
+        "ध्यान-पठन से बाहर आएँ और पाठक पट्टियाँ फिर दिखाएँ"));
+    } else if (chip) chip.remove();
+    document.querySelectorAll(".dgFocusBtn").forEach(function (btn) {
+      var want = label();
+      if (btn.textContent !== want) btn.textContent = want;
+      btn.setAttribute("aria-label", want);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function set(v) {
+    on = !!v;
+    if (on) document.querySelectorAll(".dgLangPop").forEach(
+      function (pop) { pop.hidden = true; });
+    paint();
+  }
+  document.addEventListener("keydown", function (e) {
+    if (on && (e.key === "Escape" || e.key === "Esc")) {
+      /* Esc leaves focus only; it must not also close the book. */
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      set(false);
+    }
+  }, true);
+  function inject() {
+    if (on && !readerOpen()) { on = false; }
+    paint();
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgFocusBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgFocusBtn";
+        btn.title = L(
+          "Hide the reader bars and keep only the page. " +
+          "Phone notifications stay your phone's own setting.",
+          "पाठक पट्टियाँ छिपाकर केवल पृष्ठ रखें। " +
+          "फ़ोन सूचनाएँ आपके फ़ोन की अपनी सेटिंग रहेंगी।");
+        btn.addEventListener("click", function () { set(!on); });
+        var anchor = pop.querySelector(".dgChapterProgressBtn") ||
+                     pop.querySelector(".dgAutoTurnBtn") ||
+                     pop.querySelector(".dgParaSpacingBtn");
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      paint();
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadFocusDebug = {
+    isOn: function () { return on; },
+    set: set, inject: inject, paint: paint, label: label,
+    readerOpen: readerOpen
+  };
+})();
+
+/* ---------- Aushadhi: card density Comfortable / Compact (z143) ----------
+   Research: Gmail and Google Drive offer a Density choice
+   (Comfortable / Compact) so a long list can show more rows on
+   one screen without changing any content (searched this run).
+   Gurukul's Aushadhi grid had one fixed roomy card size, so
+   scanning many entries on a phone meant long scrolling.
+   This guarded module adds one quiet density button beside the
+   result count: Compact makes smaller two-column cards on a
+   phone (name, botanical name, photo and safety badge stay
+   visible; only the long description paragraph steps away),
+   Comfortable is the unchanged default. Remembered on device.
+   No entry text, filter, warning or saved data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbDensity) return;
+  window.__dgHerbDensity = true;
+  var KEY = "dgHerbDensityV1";
+  var mode = "comfortable";
+  try { if (localStorage.getItem(KEY) === "compact") mode = "compact"; } catch (e) {}
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function label() {
+    return mode === "compact"
+      ? L("Cards: Compact", "कार्ड: सघन")
+      : L("Cards: Comfortable", "कार्ड: आरामदायक");
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgHerbDensityBtn{min-height:44px;border:1px solid #c5a15a88;" +
+    "border-radius:999px;background:transparent;color:inherit;" +
+    "font:inherit;font-size:.85rem;padding:8px 14px;cursor:pointer;margin:4px 0}" +
+    "html.dgHerbCompact #ayurveda .herbGrid{" +
+    "grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:10px!important}" +
+    "@media(max-width:560px){html.dgHerbCompact #ayurveda .herbGrid{" +
+    "grid-template-columns:1fr 1fr!important}}" +
+    "html.dgHerbCompact #ayurveda .herbCard{padding:10px!important}" +
+    "html.dgHerbCompact #ayurveda .herbCard p:not(.bot){display:none!important}" +
+    "html.dgHerbCompact #ayurveda .herbCard .herbPhoto," +
+    "html.dgHerbCompact #ayurveda .herbCard img{" +
+    "height:92px!important;width:100%!important;object-fit:cover}" +
+    "@media print{.dgHerbDensityBtn{display:none!important}}";
+  document.head.appendChild(css);
+  function paint() {
+    document.documentElement.classList.toggle("dgHerbCompact", mode === "compact");
+    document.querySelectorAll(".dgHerbDensityBtn").forEach(function (btn) {
+      var want = label();
+      if (btn.textContent !== want) btn.textContent = want;
+      btn.setAttribute("aria-label", L(
+        "Aushadhi card size: " + want + ". Tap to change.",
+        "औषधि कार्ड आकार: " + want + "। बदलने के लिए छुएँ।"));
+      btn.setAttribute("aria-pressed", mode === "compact" ? "true" : "false");
+    });
+  }
+  function set(v) {
+    mode = (v === "compact") ? "compact" : "comfortable";
+    try { localStorage.setItem(KEY, mode); } catch (e) {}
+    paint();
+  }
+  function inject() {
+    var count = document.getElementById("herbCount");
+    if (!count || !count.parentNode) return;
+    var btn = document.getElementById("dgHerbDensityBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbDensityBtn";
+      btn.className = "dgHerbDensityBtn";
+      btn.addEventListener("click", function () {
+        set(mode === "compact" ? "comfortable" : "compact");
+      });
+      count.parentNode.insertBefore(btn, count.nextSibling);
+    }
+    paint();
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  paint();
+  window.dgHerbDensityDebug = {
+    mode: function () { return mode; },
+    set: set, inject: inject, paint: paint, label: label
+  };
+})();
+
+/* ---------- Books: reader brightness in the Aa popover (z145) ----------
+   Research: Kindle reading apps put a screen-brightness slider in
+   the Aa reading settings (Amazon's accessible reading options,
+   searched this run), because a bright page at night strains the
+   eyes even when the page colour is warm. Gurukul's reader already
+   had page colour (dgReadThemeV1), size, font, spacing and focus,
+   but no way to soften the page itself. This guarded module adds
+   one quiet "Brightness" button to the existing Aa text popover:
+   each tap cycles Full -> Soft -> Dim -> Full, dimming only the
+   book page inside the paged reader (never the bars, menus or the
+   rest of the site). The choice is remembered on this device only
+   (dgSettingsV1.readBrightness, other settings preserved) and Full
+   is the unchanged default look. No book text, saved place or
+   voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadBrightness) return;
+  window.__dgReadBrightness = true;
+  var SET_KEY = "dgSettingsV1";
+  var VALUES = ["full", "soft", "dim"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = settings().readBrightness;
+    return VALUES.indexOf(v) > -1 ? v : "full";
+  }
+  function apply(v) {
+    if (v === "full")
+      document.documentElement.removeAttribute("data-read-brightness");
+    else
+      document.documentElement.setAttribute("data-read-brightness", v);
+  }
+  function label(v) {
+    if (v === "soft") return hi() ? "चमक: नरम" : "Brightness: Soft";
+    if (v === "dim") return hi() ? "चमक: धीमी" : "Brightness: Dim";
+    return hi() ? "चमक: पूरी" : "Brightness: Full";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop{flex-wrap:wrap;justify-content:center;" +
+    "max-width:min(560px,96vw);max-height:46vh;overflow-y:auto}" +
+    ".dgLangPop .dgBrightnessBtn{white-space:nowrap}" +
+    "html[data-read-brightness=\"soft\"] #bookReader.dgClean .pageIn.dgPaged" +
+    "{filter:brightness(.86)}" +
+    "html[data-read-brightness=\"dim\"] #bookReader.dgClean .pageIn.dgPaged" +
+    "{filter:brightness(.68)}" +
+    "@media print{#bookReader.dgClean .pageIn.dgPaged{filter:none!important}}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgBrightnessBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgBrightnessBtn";
+        btn.addEventListener("click", function () {
+          var next = VALUES[(VALUES.indexOf(current()) + 1) % VALUES.length];
+          try {
+            var s = settings();
+            s.readBrightness = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next !== "full" ? "true" : "false");
+        });
+        var focus = pop.querySelector(".dgFocusBtn");
+        if (focus && focus.nextSibling)
+          pop.insertBefore(btn, focus.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() !== "full" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadBrightnessDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: saved views, named filter recipes (z146) ----------
+   Research: Notion and Airtable let a reader save a named view —
+   a stored recipe of filters plus sort over the same data, so a
+   useful slice ("my Monday view") returns in one tap instead of
+   being rebuilt control by control (searched this run). Gurukul's
+   Aushadhi shelf has grown many study filters (category, dosha,
+   part, virya, rasa, guna, vipaka, caution, useful part, A-Z,
+   kul, shastra, hide-poisonous, sort, search) but a combination a
+   student returns to — say, Sheeta virya roots in one shastra —
+   had to be set again every visit. This guarded module adds one
+   quiet "Saved views" row under the tools: name the current
+   filter recipe and save it on this device only (dgHerbViewsV1,
+   at most 8, same name overwrites), tap a chip to re-apply the
+   whole recipe through each control's own change handler so
+   every filter module stays in sync, and remove a view with its
+   small x. A view stores filter choices only — never results,
+   never entry text — so cautions and poisonous badges always
+   come from the live entries. Educational only; no dosage, no
+   preparation, no treatment advice is added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbViews) return;
+  window.__dgHerbViews = true;
+  var KEY = "dgHerbViewsV1", MAX = 8;
+  var SELECTS = ["herbCat", "herbDosha", "herbPart", "herbVirya",
+    "herbRasa", "dgHerbSort", "dgHerbGuna", "dgHerbVipaka",
+    "dgHerbCautionSel", "dgHerbPartSel", "dgHerbAzSel",
+    "dgHerbKulSel", "dgHerbShastraSel"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function views() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) {
+        return x && typeof x.name === "string" && x.name &&
+          x.recipe && typeof x.recipe === "object";
+      }) : [];
+    } catch (e) { return []; }
+  }
+  function store(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); }
+    catch (e) {}
+  }
+  function capture() {
+    var recipe = { selects: {}, search: "", hideToxic: false };
+    SELECTS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) recipe.selects[id] = el.value;
+    });
+    var search = document.getElementById("herbSearch");
+    if (search) recipe.search = search.value || "";
+    var pill = document.getElementById("dgHerbHideToxicPill");
+    if (pill) recipe.hideToxic =
+      pill.getAttribute("aria-pressed") === "true";
+    return recipe;
+  }
+  function isPlain(recipe) {
+    if (recipe.search || recipe.hideToxic) return false;
+    return Object.keys(recipe.selects).every(function (id) {
+      var v = recipe.selects[id];
+      return v === "all" || v === "" || v === "az" || v === "name";
+    });
+  }
+  function fire(el, type) {
+    try { el.dispatchEvent(new Event(type, { bubbles: true })); }
+    catch (e) {
+      var ev = document.createEvent("Event");
+      ev.initEvent(type, true, false);
+      el.dispatchEvent(ev);
+    }
+  }
+  function apply(recipe) {
+    if (!recipe) return;
+    SELECTS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || !(id in recipe.selects)) return;
+      var want = recipe.selects[id];
+      var known = Array.prototype.some.call(el.options, function (o) {
+        return o.value === want;
+      });
+      el.value = known ? want : (el.options[0] ? el.options[0].value : "");
+      fire(el, "change");
+    });
+    var search = document.getElementById("herbSearch");
+    if (search) {
+      search.value = recipe.search || "";
+      fire(search, "input");
+    }
+    var pill = document.getElementById("dgHerbHideToxicPill");
+    if (pill && (pill.getAttribute("aria-pressed") === "true") !==
+        !!recipe.hideToxic) pill.click();
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+  }
+  function toast(msg) {
+    if (typeof window.dgToast === "function") dgToast(msg);
+  }
+  function save(name) {
+    name = String(name || "").trim().slice(0, 40);
+    var recipe = capture();
+    if (!name) {
+      toast(L("Give this view a name first.",
+              "पहले इस दृश्य को नाम दें।"));
+      return false;
+    }
+    if (isPlain(recipe)) {
+      toast(L("Set at least one filter or search, then save the view.",
+              "पहले कम से कम एक फ़िल्टर या खोज चुनें, फिर दृश्य सहेजें।"));
+      return false;
+    }
+    var list = views().filter(function (x) {
+      return x.name.toLowerCase() !== name.toLowerCase();
+    });
+    list.unshift({ name: name, recipe: recipe });
+    store(list);
+    paint();
+    toast(L("View saved on this device: " + name,
+            "दृश्य इस उपकरण पर सहेजा गया: " + name));
+    return true;
+  }
+  function remove(name) {
+    store(views().filter(function (x) { return x.name !== name; }));
+    paint();
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgHerbViews{display:flex;flex-wrap:wrap;gap:8px;align-items:center;" +
+    "margin:10px 0 2px}" +
+    ".dgHerbViews .dgViewsLabel{font-size:.85rem;font-weight:700;" +
+    "color:var(--muted,#666)}" +
+    ".dgHerbViewChip{display:inline-flex;align-items:center;gap:2px;" +
+    "border:1px solid #c5a15a88;border-radius:999px;overflow:hidden}" +
+    ".dgHerbViewChip button{min-height:44px;background:transparent;" +
+    "border:none;color:inherit;font:inherit;font-size:.88rem;" +
+    "cursor:pointer;padding:8px 6px 8px 14px}" +
+    ".dgHerbViewChip .dgViewDel{padding:8px 12px 8px 4px;" +
+    "color:var(--muted,#666)}" +
+    ".dgHerbViews input{min-height:44px;border:1px solid var(--line,#ddd);" +
+    "border-radius:999px;background:transparent;color:inherit;" +
+    "font:inherit;font-size:.88rem;padding:8px 14px;max-width:180px}" +
+    ".dgHerbViews .dgViewSave{min-height:44px;border:1px solid #c5a15a88;" +
+    "border-radius:999px;background:transparent;color:inherit;" +
+    "font:inherit;font-size:.88rem;padding:8px 14px;cursor:pointer}" +
+    ".dgHerbViews button:focus-visible,.dgHerbViews input:focus-visible" +
+    "{outline:3px solid #c5a15a55;outline-offset:2px}" +
+    "@media print{.dgHerbViews{display:none!important}}";
+  document.head.appendChild(css);
+  function paint() {
+    var row = document.getElementById("dgHerbViews");
+    if (!row) return;
+    var langMark = hi() ? "hi" : "en";
+    var list = views();
+    var sig = langMark + "|" + list.map(function (x) {
+      return x.name;
+    }).join("|");
+    if (row.getAttribute("data-sig") === sig) return;
+    row.setAttribute("data-sig", sig);
+    row.innerHTML = "";
+    var label = document.createElement("span");
+    label.className = "dgViewsLabel";
+    label.textContent = L("Saved views:", "सहेजे दृश्य:");
+    row.appendChild(label);
+    list.forEach(function (view) {
+      var chip = document.createElement("span");
+      chip.className = "dgHerbViewChip";
+      var main = document.createElement("button");
+      main.type = "button";
+      main.textContent = view.name;
+      main.setAttribute("aria-label", L(
+        "Apply saved Aushadhi view " + view.name +
+          ". Educational only — read every entry's own caution.",
+        "सहेजा औषधि दृश्य लगाएँ " + view.name +
+          "। केवल शैक्षणिक — हर प्रविष्टि की चेतावनी पढ़ें।"));
+      main.addEventListener("click", function () {
+        apply(view.recipe);
+        toast(L("View applied: " + view.name +
+                ". Educational only — read every entry's caution.",
+                "दृश्य लगा: " + view.name +
+                "। केवल शैक्षणिक — हर प्रविष्टि की चेतावनी पढ़ें।"));
+      });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "dgViewDel";
+      del.textContent = "\u00d7";
+      del.setAttribute("aria-label", L(
+        "Remove saved view " + view.name,
+        "सहेजा दृश्य हटाएँ " + view.name));
+      del.addEventListener("click", function () { remove(view.name); });
+      chip.appendChild(main);
+      chip.appendChild(del);
+      row.appendChild(chip);
+    });
+    var input = document.createElement("input");
+    input.type = "text";
+    input.id = "dgHerbViewName";
+    input.maxLength = 40;
+    input.placeholder = L("Name this view", "दृश्य का नाम");
+    input.setAttribute("aria-label", L(
+      "Name for the current Aushadhi filter view",
+      "वर्तमान औषधि फ़िल्टर दृश्य का नाम"));
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dgViewSave";
+    btn.id = "dgHerbViewSave";
+    btn.textContent = L("Save view", "दृश्य सहेजें");
+    function doSave() {
+      if (save(input.value)) input.value = "";
+    }
+    btn.addEventListener("click", doSave);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); doSave(); }
+    });
+    row.appendChild(input);
+    row.appendChild(btn);
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    if (!document.getElementById("dgHerbViews")) {
+      var row = document.createElement("div");
+      row.id = "dgHerbViews";
+      row.className = "dgHerbViews";
+      tools.parentNode.insertBefore(row, tools.nextSibling);
+    }
+    paint();
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbViewsDebug = {
+    views: views, capture: capture, apply: apply, save: save,
+    remove: remove, inject: inject, isPlain: isPlain
+  };
+})();

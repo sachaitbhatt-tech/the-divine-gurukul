@@ -48,6 +48,9 @@ var DG={
  sleepFade:false,       /* z124: gentle volume fade in sleep timer last 30s (opt-in) */
  voiceVol:"full",       /* z127: narration volume full|gentle|soft (device volume untouched) */
  capStyle:"gurukul",    /* z136: caption style gurukul|solid|light (caption-appearance pattern) */
+ capPos:"bottom",       /* z141: caption position bottom|top (movable-captions pattern) */
+ resumeRecap:false,     /* z144: after a long pause, replay previous sentence first (opt-in) */
+ pausedAt:0,            /* z144: when the lecture was last paused (not saved) */
  wakeSentinel:null, wakePending:false,
  tapTimer:null,tapSide:0,
  sleepInt:null
@@ -60,7 +63,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle,capPos:DG.capPos,resumeRecap:DG.resumeRecap}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -79,6 +82,8 @@ function dgSavePrefs(){
   if(saved.sleepFade===true)DG.sleepFade=true;
   if(saved.voiceVol==="full"||saved.voiceVol==="gentle"||saved.voiceVol==="soft")DG.voiceVol=saved.voiceVol;
   if(saved.capStyle==="gurukul"||saved.capStyle==="solid"||saved.capStyle==="light")DG.capStyle=saved.capStyle;
+  if(saved.capPos==="bottom"||saved.capPos==="top")DG.capPos=saved.capPos;
+  if(saved.resumeRecap===true)DG.resumeRecap=true;
  }catch(e){}
 })();
 lecVid.rate=dgQualityRate(); /* steady base rate; Clear is the default */
@@ -151,6 +156,13 @@ var DGT={
  capGurukul:{en:"Gurukul",hi:"गुरुकुल"},
  capSolid:{en:"Solid black",hi:"गहरा काला"},
  capLight:{en:"Light",hi:"हल्का"},
+ capPos:{en:"Caption position",hi:"उपशीर्षक स्थान"},
+ capBottom:{en:"Bottom",hi:"नीचे"},
+ capTop:{en:"Top",hi:"ऊपर"},
+ resumeRecap:{en:"Resume recap",hi:"फिर शुरू पर सार"},
+ resumeRecapNote:{en:"Resume recap on — after a pause of a minute or more, Play first replays the previous sentence so the thread comes back, then continues from where you stopped. Short pauses resume exactly as before. Remembered on this device.",hi:"फिर शुरू पर सार चालू — एक मिनट या अधिक के विराम के बाद Play पहले पिछला वाक्य सुनाएगा ताकि सूत्र वापस आए, फिर वहीं से आगे बढ़ेगा जहाँ रुके थे। छोटे विराम पहले जैसे ही रहेंगे। इस डिवाइस पर सहेजा है।"},
+ resumeRecapDone:{en:"Resuming with the previous sentence, so the thread comes back.",hi:"पिछले वाक्य से फिर शुरू कर रहे हैं, ताकि सूत्र वापस आए।"},
+ capPosNote:{en:"Caption position — Top moves the words to the top of the scene, away from the controls and the lower part of the picture; Bottom is the usual place. Remembered on this device.",hi:"उपशीर्षक स्थान — ऊपर शब्दों को दृश्य के ऊपरी भाग में ले जाता है, नियंत्रणों और तस्वीर के निचले भाग से दूर; नीचे सामान्य स्थान है। इस डिवाइस पर सहेजा है।"},
  capStyleNote:{en:"Caption style — Solid black puts white words on a plain black box for the clearest reading over bright scenes; Light puts dark words on ivory. Gurukul is the usual style. Remembered on this device.",hi:"उपशीर्षक शैली — गहरा काला उजले दृश्यों पर सबसे साफ़ पढ़ने के लिए सफ़ेद शब्द काले बॉक्स पर रखता है; हल्का गहरे शब्द हाथीदांत रंग पर रखता है। गुरुकुल सामान्य शैली है। इस डिवाइस पर सहेजा है।"},
  voiceVolNote:{en:"Voice volume — Gentle and Soft speak more quietly without changing your phone's volume, for night or shared-room listening. Full is the device voice at its normal level; no setting can make it louder than your phone volume. Some device voices ignore volume.",hi:"आवाज़ का वॉल्यूम — हल्का और धीमा फोन का वॉल्यूम बदले बिना आवाज़ धीमी करते हैं, रात या साझा कमरे में सुनने के लिए। पूरा डिवाइस आवाज़ का सामान्य स्तर है; कोई सेटिंग फोन वॉल्यूम से तेज़ नहीं कर सकती। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं।"},
  sleepFadeNote:{en:"Fade out gently on — in the sleep timer's last 30 seconds each new sentence is spoken a little softer, so the voice settles instead of stopping suddenly. Some device voices ignore volume; then it simply pauses as before.",hi:"धीरे-धीरे धीमा करना चालू — स्लीप टाइमर के अंतिम 30 सेकंड में हर नया वाक्य थोड़ा धीमा बोला जाएगा, ताकि आवाज़ अचानक न रुके। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं; तब पहले की तरह ही रुकेगा।"},
@@ -1186,6 +1198,14 @@ lecVideoHTML=function(l,idx){
   +'<label class="lecVidSpeed">'+esc(dgT("capStyle"))+' <select id="dgCapStyleSel" onchange="dgSetCapStyle(this.value)" aria-label="'+dgEscA(dgT("capStyle"))+'" title="'+dgEscA(dgT("capStyleNote"))+'" style="min-height:44px">'
   +[["gurukul","capGurukul"],["solid","capSolid"],["light","capLight"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.capStyle===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
   +'</select></label>'
+  /* z141 (movable-captions pattern): top keeps words clear of the
+     controls/lower picture; bottom stays the default. */
+  +'<label class="lecVidSpeed">'+esc(dgT("capPos"))+' <select id="dgCapPosSel" onchange="dgSetCapPos(this.value)" aria-label="'+dgEscA(dgT("capPos"))+'" title="'+dgEscA(dgT("capPosNote"))+'" style="min-height:44px">'
+  +[["bottom","capBottom"],["top","capTop"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.capPos===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
+  +'</select></label>'
+  /* z144 (Pocket Casts Intelligent Resumption pattern): a long
+     pause loses the thread; opt-in recap replays one sentence. */
+  +'<label class="lecVidVoice" title="'+dgEscA(dgT("resumeRecapNote"))+'" style="min-height:44px"><input type="checkbox" id="dgResumeRecapToggle" '+(DG.resumeRecap?"checked ":"")+'onchange="dgToggleResumeRecap(this.checked)"> '+esc(dgT("resumeRecap"))+'</label>'
   +narrControlsHTML()
   +'<p class="note">'+esc(dgT("deviceVoiceNote"))+'</p></details>'
   +'<p class="note" id="lecVidVoiceNote">'+esc(lv(lecVid.voice?"narrationOn":"narrationOff"))+'</p>'
@@ -1228,7 +1248,7 @@ function dgSetLoading(on){
 }
 function dgCapSizeClass(){return DG.capSize===0?"dgCapS":DG.capSize===2?"dgCapL":"dgCapM"}
 function dgCapStyleClass(){return DG.capStyle==="solid"?"dgCapSolid":DG.capStyle==="light"?"dgCapLight":""}
-function dgCapClass(){return "lecVidCaps "+dgCapSizeClass()+(dgCapStyleClass()?" "+dgCapStyleClass():"")}
+function dgCapClass(){return "lecVidCaps "+dgCapSizeClass()+(dgCapStyleClass()?" "+dgCapStyleClass():"")+(DG.capPos==="top"?" dgCapTop":"")}
 /* z136 caption styles: solid = white on plain black (highest contrast),
    light = forest-green words on ivory; Sanskrit gold adjusted per style
    so it stays readable. Injected here so no other file changes. */
@@ -1239,7 +1259,8 @@ function dgCapClass(){return "lecVidCaps "+dgCapSizeClass()+(dgCapStyleClass()?"
   +".lecVidCaps.dgCapSolid .dgSans{color:#FFD97A!important}"
   +".lecVidCaps.dgCapLight p{background:#FBF6E9!important;color:#173D2C!important;border-color:#C5A15A!important;text-shadow:none!important}"
   +".lecVidCaps.dgCapLight .capSub{color:#173D2C!important}"
-  +".lecVidCaps.dgCapLight .dgSans{color:#8A6414!important}";
+  +".lecVidCaps.dgCapLight .dgSans{color:#8A6414!important}"
+  +".lecVidCaps.dgCapTop{top:12px!important;bottom:auto!important}";
  (document.head||document.documentElement).appendChild(st);
 })();
 window.dgSetCapStyle=function(v){
@@ -1250,6 +1271,21 @@ window.dgSetCapStyle=function(v){
  var note=document.getElementById("lecVidVoiceNote");
  if(note)note.textContent=dgT("capStyleNote");
 };
+window.dgSetCapPos=function(v){
+ if(v!=="bottom"&&v!=="top")return;
+ DG.capPos=v;dgSavePrefs();
+ var sel=document.getElementById("dgCapPosSel");if(sel)sel.value=v;
+ var caps=document.querySelector(".lecVidCaps");if(caps)caps.className=dgCapClass();
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=dgT("capPosNote");
+};
+window.dgToggleResumeRecap=function(on){
+ DG.resumeRecap=!!on;dgSavePrefs();
+ var cb=document.getElementById("dgResumeRecapToggle");if(cb)cb.checked=DG.resumeRecap;
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=DG.resumeRecap?dgT("resumeRecapNote"):lv(lecVid.voice?"narrationOn":"narrationOff");
+};
+window.dgResumeRecapState=function(){return {on:DG.resumeRecap,pausedAt:DG.pausedAt,currentIdx:DG.currentIdx}};
 window.dgCycleCapSize=function(){
  DG.capSize=(DG.capSize+1)%3;dgSavePrefs();
  var caps=document.querySelector(".lecVidCaps");
@@ -2099,6 +2135,7 @@ function dgFinishLecture(){
  dgUpdateBar();
 }
 function dgPauseLecture(){
+ DG.pausedAt=Date.now(); /* z144: long-pause recap measures from here */
  dgSetLoading(false);
  DG.sceneBaseElapsed=dgSceneElapsed();
  lecVid.playing=false;
@@ -2108,6 +2145,18 @@ function dgPauseLecture(){
  dgUpdateBar();
 }
 function dgResumeLecture(){
+ /* z144: opt-in recap — after 60s+ paused, replay the previous
+    sentence first (never at the start, never while a sentence
+    loop is armed); short pauses resume exactly as before. */
+ if(DG.resumeRecap&&DG.pausedAt&&Date.now()-DG.pausedAt>=60000
+    &&DG.currentIdx>0&&!(DG.loopSentenceIdx>=0&&DG.loopLecId===lecVid.id)){
+  DG.pausedAt=0;DG.sceneBaseElapsed=0;
+  dgStartFrom(DG.currentIdx-1);
+  var _n=document.getElementById("lecVidVoiceNote");
+  if(_n)_n.textContent=dgT("resumeRecapDone");
+  return;
+ }
+ DG.pausedAt=0;
  lecVid.playing=true;lecVid.ended=false;
  DG.sceneStartedAt=Date.now();
  dgStartProgress();dgUpdateBar();
