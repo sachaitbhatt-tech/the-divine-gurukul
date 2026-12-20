@@ -52,6 +52,7 @@ var DG={
  capStyle:"gurukul",    /* z136: caption style gurukul|solid|light (caption-appearance pattern) */
  capPos:"bottom",       /* z141: caption position bottom|top (movable-captions pattern) */
  trSize:"normal",       /* z159: transcript text size normal|large|xlarge (resizable-text pattern) */
+ skipSec:10,            /* z169: skip buttons/double-tap/J-L step 10|15|30s (Pocket Casts custom skip pattern); 10 = unchanged default */
  trFollow:true,         /* z162: transcript auto-scrolls to the spoken sentence; off = read ahead freely, highlight stays */
  resumeRecap:false,     /* z144: after a long pause, replay previous sentence first (opt-in) */
  pausedAt:0,            /* z144: when the lecture was last paused (not saved) */
@@ -69,7 +70,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle,capPos:DG.capPos,trSize:DG.trSize,trFollow:DG.trFollow,resumeRecap:DG.resumeRecap,speedByLec:DG.speedByLec,globalSpeed:DG.globalSpeed}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle,capPos:DG.capPos,trSize:DG.trSize,trFollow:DG.trFollow,skipSec:DG.skipSec,resumeRecap:DG.resumeRecap,speedByLec:DG.speedByLec,globalSpeed:DG.globalSpeed}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -91,6 +92,7 @@ function dgSavePrefs(){
   if(saved.capPos==="bottom"||saved.capPos==="top")DG.capPos=saved.capPos;
   if(saved.trSize==="normal"||saved.trSize==="large"||saved.trSize==="xlarge")DG.trSize=saved.trSize;
   if(saved.trFollow===false)DG.trFollow=false;
+  if([10,15,30].indexOf(saved.skipSec)>-1)DG.skipSec=saved.skipSec;
   if(saved.resumeRecap===true)DG.resumeRecap=true;
   if(saved.speedByLec&&typeof saved.speedByLec==="object"){
    Object.keys(saved.speedByLec).forEach(function(k){
@@ -178,6 +180,8 @@ var DGT={
  trSize:{en:"Transcript size",hi:"पाठ आकार"},
  trLarge:{en:"Large",hi:"बड़ा"},
  trXLarge:{en:"Extra large",hi:"अति बड़ा"},
+ skipStep:{en:"Skip step",hi:"आगे-पीछे कदम"},
+ skipStepNote:{en:"Skip step — how far the back and forward buttons, double-tap and J/L keys jump. 10 seconds catches a missed sentence; 15 or 30 seconds moves faster through a long lecture. Remembered on this device.",hi:"आगे-पीछे कदम — पीछे और आगे बटन, डबल-टैप और J/L कुंजियाँ कितनी दूर जाएँ। 10 सेकंड छूटा वाक्य पकड़ता है; 15 या 30 सेकंड लंबे व्याख्यान में तेज़ आगे बढ़ाता है। इस डिवाइस पर सहेजा है।"},
  trFollow:{en:"Follow transcript",hi:"पाठ साथ चले"},
  trFollowNote:{en:"Follow transcript on — the text below scrolls by itself to keep the spoken sentence in view. Turn it off to scroll and read ahead while listening; the spoken sentence still stays highlighted. Remembered on this device.",hi:"पाठ साथ चले चालू — नीचे का पाठ बोले जा रहे वाक्य को सामने रखने के लिए अपने-आप खिसकता है। सुनते समय आगे पढ़ने के लिए इसे बंद करें; बोला जा रहा वाक्य फिर भी चिह्नित रहेगा। इस डिवाइस पर सहेजा है।"},
  trSizeNote:{en:"Transcript size — Large and Extra large make the lecture text below easier to read while listening, for elders and low-vision listeners. Normal is the usual size. Remembered on this device.",hi:"पाठ आकार — बड़ा और अति बड़ा सुनते समय नीचे का व्याख्यान-पाठ पढ़ना आसान करते हैं, बुज़ुर्गों और कम दृष्टि वालों के लिए। सामान्य ही प्रचलित आकार है। इस डिवाइस पर याद रहेगा।"},
@@ -235,6 +239,11 @@ function dgT(k){
  if(typeof lang!=="undefined"&&d[lang])return d[lang];
  var u=(typeof dgUIT==="function")?dgUIT(d.en):null;
  return u||d.en||k;
+}
+function dgSkipLabel(dir){
+ var hi=(typeof lang!=="undefined"&&lang==="hi");
+ if(hi)return DG.skipSec+" सेकंड "+(dir<0?"पीछे":"आगे");
+ return (dir<0?"Back ":"Forward ")+DG.skipSec+" seconds";
 }
 var DG_NOTES_TXT={
  noMen:{en:"No men's voice for this language was found on this device, so the available device voice is used unchanged. Add a men's voice in your device settings to use it here.",
@@ -1185,9 +1194,9 @@ lecVideoHTML=function(l,idx){
      current sentence when well into it (podcast previous-track
      convention), otherwise steps back one. */
   +'<button type="button" class="chip" id="dgPrevSentenceBtn" onclick="dgStepSentence(-1)" aria-label="'+dgEscA(dgT("prevSentence"))+'" title="'+dgEscA(dgT("prevSentenceNote"))+'" style="min-height:44px">\u23ee '+esc(dgT("prevSentence"))+'</button>'
-  +'<button type="button" class="tab dgSkipBtn" onclick="dgSeekBy(-10)" aria-label="'+dgEscA(dgT("back10"))+'" title="'+dgEscA(dgT("back10"))+'">\u23ea 10s</button>'
+  +'<button type="button" class="tab dgSkipBtn" id="dgSkipBackBtn" onclick="dgSeekBy(-dgSkipSecState())" aria-label="'+dgEscA(dgSkipLabel(-1))+'" title="'+dgEscA(dgSkipLabel(-1))+'">\u23ea '+DG.skipSec+'s</button>'
   +'<button type="button" class="cta" id="lecVidPlay" onclick="lecVidPlayPause()">▶ '+esc(lv("play"))+'</button>'
-  +'<button type="button" class="tab dgSkipBtn" onclick="dgSeekBy(10)" aria-label="'+dgEscA(dgT("fwd10"))+'" title="'+dgEscA(dgT("fwd10"))+'">10s \u23e9</button>'
+  +'<button type="button" class="tab dgSkipBtn" id="dgSkipFwdBtn" onclick="dgSeekBy(dgSkipSecState())" aria-label="'+dgEscA(dgSkipLabel(1))+'" title="'+dgEscA(dgSkipLabel(1))+'">'+DG.skipSec+'s \u23e9</button>'
   +'<button type="button" class="chip" id="dgNextSentenceBtn" onclick="dgStepSentence(1)" aria-label="'+dgEscA(dgT("nextSentence"))+'" title="'+dgEscA(dgT("nextSentenceNote"))+'" style="min-height:44px">'+esc(dgT("nextSentence"))+' \u23ed</button>'
   +'<button type="button" class="tab" onclick="lecVidRestart()" aria-label="'+dgEscA(lv("restart"))+'">↺</button>'
   /* z77 (YouTube loop / Spotify repeat pattern): shravan is repetition —
@@ -1284,6 +1293,11 @@ lecVideoHTML=function(l,idx){
   /* z162 (follow-playback pattern): auto-scroll is helpful until the
      listener wants to read ahead; off keeps the highlight, stops the
      yanking. On (today's behaviour) stays the default. */
+  /* z169 (Pocket Casts custom skip pattern): one step choice for
+     buttons, double-tap and J/L; 10s stays the default. */
+  +'<label class="lecVidSpeed">'+esc(dgT("skipStep"))+' <select id="dgSkipStepSel" onchange="dgSetSkipSec(this.value)" aria-label="'+dgEscA(dgT("skipStep"))+'" title="'+dgEscA(dgT("skipStepNote"))+'" style="min-height:44px">'
+  +[10,15,30].map(function(n){return '<option value="'+n+'"'+(DG.skipSec===n?' selected':"")+'>'+n+'s</option>'}).join("")
+  +'</select></label>'
   +'<label class="lecVidVoice" title="'+dgEscA(dgT("trFollowNote"))+'" style="min-height:44px"><input type="checkbox" id="dgTrFollowToggle" '+(DG.trFollow?"checked ":"")+'onchange="dgToggleTrFollow(this.checked)"> '+esc(dgT("trFollow"))+'</label>'
   /* z144 (Pocket Casts Intelligent Resumption pattern): a long
      pause loses the thread; opt-in recap replays one sentence. */
@@ -1651,10 +1665,10 @@ window.dgStageTap=function(ev){
  var side=(ev.clientX-r.left)<r.width/3?-1:(ev.clientX-r.left)>r.width*2/3?1:0;
  if(DG.tapTimer&&side!==0&&side===DG.tapSide){
   clearTimeout(DG.tapTimer);DG.tapTimer=null;
-  dgSeekBy(side*10);
+  dgSeekBy(side*DG.skipSec);
   var rip=document.createElement("div");
   rip.className="dgLecRipple "+(side<0?"dgRipL":"dgRipR");
-  rip.textContent=(side<0?"⏪ ":"⏩ ")+"10s";
+  rip.textContent=(side<0?"⏪ ":"⏩ ")+DG.skipSec+"s";
   stage.appendChild(rip);
   setTimeout(function(){if(rip.parentNode)rip.remove()},650);
   return;
@@ -1749,6 +1763,15 @@ window.dgSetTrSize=function(v){
 window.dgTrSizeState=function(){return DG.trSize};
 window.dgToggleTrFollow=function(on){DG.trFollow=!!on;dgSavePrefs();var t=document.getElementById("dgTrFollowToggle");if(t)t.checked=DG.trFollow;if(DG.trFollow)dgHighlightTranscript()};
 window.dgTrFollowState=function(){return DG.trFollow};
+window.dgSetSkipSec=function(v){
+ var n=parseInt(v,10);if([10,15,30].indexOf(n)<0)return;
+ DG.skipSec=n;dgSavePrefs();
+ var sel=document.getElementById("dgSkipStepSel");if(sel)sel.value=String(n);
+ var b=document.getElementById("dgSkipBackBtn"),f=document.getElementById("dgSkipFwdBtn");
+ if(b){b.textContent="\u23ea "+n+"s";b.setAttribute("aria-label",dgSkipLabel(-1));b.title=dgSkipLabel(-1)}
+ if(f){f.textContent=n+"s \u23e9";f.setAttribute("aria-label",dgSkipLabel(1));f.title=dgSkipLabel(1)}
+};
+window.dgSkipSecState=function(){return DG.skipSec};
 function dgRenderTranscript(){
  var host=document.getElementById("dgTranscript");
  if(!host||!lecVid.scenes.length)return;
@@ -2803,8 +2826,8 @@ document.addEventListener("keydown",function(e){
  if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||(t&&t.isContentEditable))return;
  var k=(e.key||"").toLowerCase();
  if(k==="k"||(k===" "&&tag!=="BUTTON")){e.preventDefault();lecVidPlayPause()}
- else if(k==="j"||k==="arrowleft"){e.preventDefault();dgJumpTo(lecVidSceneAt(Math.max(0,dgCurrentTime()-10)))}
- else if(k==="l"||k==="arrowright"){e.preventDefault();dgJumpTo(lecVidSceneAt(Math.min(lecVid.total-0.1,dgCurrentTime()+10)))}
+ else if(k==="j"||k==="arrowleft"){e.preventDefault();dgJumpTo(lecVidSceneAt(Math.max(0,dgCurrentTime()-DG.skipSec)))}
+ else if(k==="l"||k==="arrowright"){e.preventDefault();dgJumpTo(lecVidSceneAt(Math.min(lecVid.total-0.1,dgCurrentTime()+DG.skipSec)))}
  else if(k==="f"){e.preventDefault();lecVidFullscreen()}
  else if(k==="r"){e.preventDefault();window.dgToggleRepeat()}
  else if(k==="a"){e.preventDefault();window.dgToggleAutoNext()}
@@ -2863,6 +2886,7 @@ window.dgVoiceDebug={
  pauseRepeat:function(){return {on:DG.pauseRepeat,pauseFor:dgRepeatPauseMs(DG.currentIdx)}},
  keepAwake:function(){return {on:DG.keepAwake,supported:dgWakeSupported(),held:!!DG.wakeSentinel,playing:!!lecVid.playing}},
  breath:function(){return DG.breath},
+ skipSec:function(){return DG.skipSec},
  speedMemory:function(){return window.dgSpeedMemoryState()},
  share:function(){return window.dgShareState()},
  capStyle:function(){return DG.capStyle},

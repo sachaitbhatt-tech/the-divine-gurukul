@@ -1244,7 +1244,7 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <div class="kicker" data-i18n="ayuKicker">Ayurveda &amp; Aushadhi</div>
 <div class="secHead"><h2 data-i18n="ayuTitle">The ancient science of life</h2><p data-i18n="ayuDesc">Classical texts such as the Charaka Samhita, Sushruta Samhita and Ashtanga Hridaya describe health as balance — of dosha, season, food, sleep and conduct.</p></div>
 <div class="grid" id="doshaGrid"></div>
-</div><img src="assets/media-005.webp?v=20261215h" srcset="assets/media-005-768.webp?v=20261215h 768w, assets/media-005.webp?v=20261215h 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="720" loading="lazy" decoding="async" alt="Ayurvedic botanical garden with medicinal plants and brass vessels"></div>
+</div><img loading="lazy" decoding="async" src="assets/media-005.webp?v=20261215h" srcset="assets/media-005-768.webp?v=20261215h 768w, assets/media-005.webp?v=20261215h 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="720" loading="lazy" decoding="async" alt="Ayurvedic botanical garden with medicinal plants and brass vessels"></div>
 <h3 class="serif" style="font-size:2.35rem;margin:42px 0 8px" data-i18n="herbTitle">Aushadhi encyclopedia</h3>
 <p class="herbIntro" data-i18n="herbIntro">Aushadhi plants with Sanskrit, Hindi and English names, botanical identity and classical description.</p>
 <div class="herbDisclaimer" role="note"><strong data-i18n="herbWarnTitle">Educational knowledge only — not medical advice.</strong> <span data-i18n="herbWarn">Traditional and historical descriptions are not proof that a plant treats or cures any condition, and modern evidence varies by plant, preparation and condition. Nothing here is a substitute for professional medical care. Do not self-medicate, especially in pregnancy, childhood, chronic illness or alongside regular medicines. Plants marked POISONOUS must never be eaten, applied or prepared at home.</span></div>
@@ -1265,7 +1265,7 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 </section>
 
 <section id="yoga">
-<div class="split"><img src="assets/media-006.webp?v=20261215g" srcset="assets/media-006-768.webp?v=20261215g 768w, assets/media-006.webp?v=20261215g 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="853" loading="lazy" decoding="async" alt="Empty meditation mat on a terrace above a Himalayan river valley at dawn"><div>
+<div class="split"><img loading="lazy" decoding="async" src="assets/media-006.webp?v=20261215g" srcset="assets/media-006-768.webp?v=20261215g 768w, assets/media-006.webp?v=20261215g 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="853" loading="lazy" decoding="async" alt="Empty meditation mat on a terrace above a Himalayan river valley at dawn"><div>
 <div class="kicker" data-i18n="yogaKicker">Yoga &amp; Meditation</div>
 <div class="secHead"><h2 data-i18n="yogaTitle">Eight limbs, one still mind</h2><p data-i18n="yogaDesc">The Yoga Sutras describe a path from conduct and posture to breath, withdrawal, concentration, meditation and absorption.</p></div>
 <div class="grid" id="limbGrid"></div><div class="btnRow"><button class="cta" onclick="openBook('yoga-sutras')">📖 <span data-i18n="openBook">Open book</span>: Yoga Sutras · 196</button><button class="cta" onclick="openBook('hatha-pradipika')">📖 <span data-i18n="openBook">Open book</span>: Hatha Yoga Pradipika · 392</button></div>
@@ -1295,7 +1295,7 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <div class="grid" id="libGrid"></div>
 <!-- Future ad slot 2 of 3 (hidden until AdSense approval): end of Library. -->
 <div class="dgAdSlot" data-dg-ad-slot="library-end" aria-hidden="true"></div>
-</div><img src="assets/media-007.webp?v=20261215h" srcset="assets/media-007-768.webp?v=20261215h 768w, assets/media-007.webp?v=20261215h 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="720" loading="lazy" decoding="async" alt="Ancient manuscript library with palm-leaf texts and brass lamps"></div>
+</div><img loading="lazy" decoding="async" src="assets/media-007.webp?v=20261215h" srcset="assets/media-007-768.webp?v=20261215h 768w, assets/media-007.webp?v=20261215h 1280w" sizes="(max-width:860px) 100vw, 50vw" width="1280" height="720" loading="lazy" decoding="async" alt="Ancient manuscript library with palm-leaf texts and brass lamps"></div>
 </section>
 
 <section id="paths">
@@ -1597,26 +1597,23 @@ html[lang="hi"] body,html[lang="mr"] body,html[lang="sa"] body{font-family:"Noto
 <!-- Day 4: part-01 defines $/lang/I used by the sync chunks below; it must
      NOT be deferred or their first render dies ($ is not defined) and
      Lectures/Library/Ayurveda/Courses sections stay empty. -->
-<script src="/assets/app/part-01.js?v=20261215l"></script>
+<script defer src="/assets/app/part-01.js?v=20261215l"></script>
 <!-- Baked UI translations for languages beyond English/Hindi load lazily from assets/lang-ui.js when such a language is chosen. -->
-<script src="assets/chunk-01.js?v=20261215f"></script>
+<script defer src="assets/chunk-01.js?v=20261215f"></script>
 <!-- Day 4: part-02 defines CHAPTERS/HERBS/VEDAS/LIBRARY used by chunk-04;
      deferring it left Scriptures/Library/Aushadhi empty. -->
-<script src="/assets/app/part-02.js?v=20261215l"></script>
-<script src="assets/chunk-02.js?v=20261217z59"></script>
-<script src="assets/chunk-03.js?v=20261215f"></script>
+<script defer src="/assets/app/part-02.js?v=20261215l"></script>
+<script defer src="assets/chunk-02.js?v=20261217z59"></script>
+<script defer src="assets/chunk-03.js?v=20261215f"></script>
 
-<script src="assets/chunk-04.js?v=20261219z120"></script>
+<script defer src="assets/chunk-04.js?v=20261219z120"></script>
 <script defer src="/assets/app/part-03.js?v=20261215n"></script>
-<script src="assets/chunk-05.js?v=20261217z65"></script>
-<script src="assets/chunk-06.js?v=20261215f"></script>
-<script src="assets/chunk-07.js?v=20261215f"></script>
-<script>
-renderStore();renderLearnAll();buildCredits();
-if(location.hash==='#photo-credits'){var pc=document.getElementById('photoCredits');if(pc)pc.hidden=false}
-</script>
+<script defer src="assets/chunk-05.js?v=20261217z65"></script>
+<script defer src="assets/chunk-06.js?v=20261215f"></script>
+<script defer src="assets/chunk-07.js?v=20261215f"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){renderStore();renderLearnAll();buildCredits();if(location.hash==='#photo-credits'){var pc=document.getElementById('photoCredits');if(pc)pc.hidden=false}})</script>
 
-<script src="assets/chunk-08.js?v=20261219z135"></script>
+<script defer src="assets/chunk-08.js?v=20261219z135"></script>
 <script defer src="/assets/app/part-04.js?v=20261217z56"></script>
 
 <style>
@@ -1746,7 +1743,7 @@ if(location.hash==='#photo-credits'){var pc=document.getElementById('photoCredit
 @media(prefers-reduced-motion:reduce){.dg68BreathCircle{transition:none}}
 </style>
 
-<script src="assets/chunk-09.js?v=20261215f"></script><script src="assets/chunk-10.js?v=20261215f"></script><script src="assets/chunk-11.js?v=20261215z16"></script>
+<script defer src="assets/chunk-09.js?v=20261215f"></script><script defer src="assets/chunk-10.js?v=20261215f"></script><script defer src="assets/chunk-11.js?v=20261215z16"></script>
 
 <style>
 
@@ -1908,14 +1905,14 @@ html{scroll-behavior:smooth}
 
 
 
-<script src="assets/chunk-12.js?v=20261215f"></script>
+<script defer src="assets/chunk-12.js?v=20261215f"></script>
 
-<script src="assets/chunk-13.js?v=20261215f"></script>
+<script defer src="assets/chunk-13.js?v=20261215f"></script>
 
 
-<script src="assets/chunk-14.js?v=20261215f"></script>
+<script defer src="assets/chunk-14.js?v=20261215f"></script>
 
-<script src="assets/chunk-15.js?v=20261215f"></script>
+<script defer src="assets/chunk-15.js?v=20261215f"></script>
 
 <!-- DG9: guided paths, read-on end screens, acharya page, trust strip, unlock offer -->
 <style>
@@ -2000,19 +1997,19 @@ html{scroll-behavior:smooth}
 </style>
 <script defer src="/assets/app/part-10.js?v=20261215i"></script>
 
-<script src="assets/chunk-16.js?v=20261215f"></script>
+<script defer src="assets/chunk-16.js?v=20261215f"></script>
 
-<script src="assets/chunk-17.js?v=20261215f"></script>
+<script defer src="assets/chunk-17.js?v=20261215f"></script>
 
-<script src="assets/chunk-18.js?v=20261215f"></script>
+<script defer src="assets/chunk-18.js?v=20261215f"></script>
 
 <style>#dlUnlockRow[hidden],#dlExhaustedMsg[hidden]{display:none!important}</style>
 
-<script src="assets/chunk-20.js?v=20261215f"></script>
+<script defer src="assets/chunk-20.js?v=20261215f"></script>
 
-<script src="assets/chunk-21.js?v=20261215f"></script>
+<script defer src="assets/chunk-21.js?v=20261215f"></script>
 
-<script src="assets/chunk-22.js?v=20261215f"></script>
+<script defer src="assets/chunk-22.js?v=20261215f"></script>
 
 <style>
 /* Reader layout: one cover, title first, download panel right under the
@@ -2083,7 +2080,7 @@ footer nav .dgPolicyLinks{display:flex;gap:8px;justify-content:center;flex-wrap:
 footer .dgFooterContact{margin:4px 0 10px;color:#e9dec4}
 footer .dgFooterContact a{color:#f3d58b;font-weight:600;text-decoration:none;padding:6px 2px}
 </style>
-<script src="assets/chunk-23.js?v=20261215p"></script>
+<script defer src="assets/chunk-23.js?v=20261215p"></script>
 <style>
 /* Whole-site polish: lecture rails reflow on phones instead of
    sideways scrolling; search filters sit collapsed after results;
@@ -2101,36 +2098,36 @@ footer .dgFooterContact a{color:#f3d58b;font-weight:600;text-decoration:none;pad
 .dgRemindBtn:hover{border-color:var(--gold);background:#c5a15a1f}
 </style>
 <script defer src="/assets/app/part-11.js?v=20261215f"></script>
-<script src="assets/chunk-24.js?v=20261215f"></script>
-<script src="assets/chunk-25.js?v=20261215f"></script>
-<script src="assets/chunk-26.js?v=20261215f"></script>
-<script src="assets/chunk-27.js?v=20261215f"></script>
-<script src="assets/chunk-28.js?v=20261215f"></script>
+<script defer src="assets/chunk-24.js?v=20261215f"></script>
+<script defer src="assets/chunk-25.js?v=20261215f"></script>
+<script defer src="assets/chunk-26.js?v=20261215f"></script>
+<script defer src="assets/chunk-27.js?v=20261215f"></script>
+<script defer src="assets/chunk-28.js?v=20261215f"></script>
 
-<script src="assets/chunk-19.js?v=20261215f"></script><script src="assets/chunk-54.js?v=20261215f"></script><script src="assets/chunk-55.js?v=20261215f"></script>
+<script defer src="assets/chunk-19.js?v=20261215f"></script><script defer src="assets/chunk-54.js?v=20261215f"></script><script defer src="assets/chunk-55.js?v=20261215f"></script>
 
-<script src="assets/chunk-29.js?v=20261215f"></script><script src="assets/chunk-56.js?v=20261215f"></script><script src="assets/chunk-57.js?v=20261215f"></script><script src="assets/chunk-58.js?v=20261215f"></script>
+<script defer src="assets/chunk-29.js?v=20261215f"></script><script defer src="assets/chunk-56.js?v=20261215f"></script><script defer src="assets/chunk-57.js?v=20261215f"></script><script defer src="assets/chunk-58.js?v=20261215f"></script>
 
-<script src="assets/chunk-31.js?v=20261215f"></script>
-<script src="assets/chunk-32.js?v=20261215f"></script>
+<script defer src="assets/chunk-31.js?v=20261215f"></script>
+<script defer src="assets/chunk-32.js?v=20261215f"></script>
 <script defer src="/assets/app/part-12.js?v=20261215f"></script>
 
 <script defer src="/assets/app/part-13.js?v=20261215f"></script>
 
 <script defer src="/assets/app/part-14.js?v=20261215f"></script>
 
-<script src="assets/chunk-33.js?v=20261215f"></script>
-<script src="assets/chunk-34.js?v=20261215f"></script>
-<script src="assets/chunk-35.js?v=20261215f"></script>
-<script src="assets/chunk-36.js?v=20261215f"></script>
+<script defer src="assets/chunk-33.js?v=20261215f"></script>
+<script defer src="assets/chunk-34.js?v=20261215f"></script>
+<script defer src="assets/chunk-35.js?v=20261215f"></script>
+<script defer src="assets/chunk-36.js?v=20261215f"></script>
 <script defer src="/assets/app/part-15.js?v=20261215f"></script>
-<script src="assets/chunk-37.js?v=20261215f"></script>
-<script src="assets/chunk-38.js?v=20261215f"></script>
-<script src="assets/chunk-39.js?v=20261215f"></script>
+<script defer src="assets/chunk-37.js?v=20261215f"></script>
+<script defer src="assets/chunk-38.js?v=20261215f"></script>
+<script defer src="assets/chunk-39.js?v=20261215f"></script>
 <script defer src="/assets/app/part-16.js?v=20261215f"></script>
-<script src="assets/chunk-40.js?v=20261215f"></script>
+<script defer src="assets/chunk-40.js?v=20261215f"></script>
 
-<script src="assets/chunk-41.js?v=20261215f"></script>
+<script defer src="assets/chunk-41.js?v=20261215f"></script>
 
 <script defer src="/assets/app/part-17.js?v=20261215f"></script>
 
@@ -2144,36 +2141,36 @@ footer .dgFooterContact a{color:#f3d58b;font-weight:600;text-decoration:none;pad
 <script defer src="/assets/app/part-21.js?v=20261215f"></script>
 
 
-<script src="assets/chunk-42.js?v=20261215f"></script>
+<script defer src="assets/chunk-42.js?v=20261215f"></script>
 
 
-<script src="assets/chunk-43.js?v=20261215f"></script>
+<script defer src="assets/chunk-43.js?v=20261215f"></script>
 
 
-<script src="assets/chunk-44.js?v=20261215f"></script>
+<script defer src="assets/chunk-44.js?v=20261215f"></script>
 
 
 <script defer src="/assets/app/part-22.js?v=20261215f"></script>
 
 
-<script src="assets/chunk-45.js?v=20261215f"></script>
+<script defer src="assets/chunk-45.js?v=20261215f"></script>
 
-<script src="assets/chunk-46.js?v=20261215f"></script>
+<script defer src="assets/chunk-46.js?v=20261215f"></script>
 
-<script src="assets/chunk-47.js?v=20261215f"></script>
+<script defer src="assets/chunk-47.js?v=20261215f"></script>
 
-<script src="assets/chunk-48.js?v=20261215f"></script>
+<script defer src="assets/chunk-48.js?v=20261215f"></script>
 
-<script src="assets/chunk-49.js?v=20261215f"></script>
+<script defer src="assets/chunk-49.js?v=20261215f"></script>
 
-<script src="assets/chunk-50.js?v=20261215f"></script>
+<script defer src="assets/chunk-50.js?v=20261215f"></script>
 
-<script src="assets/chunk-51.js?v=20261215f"></script>
+<script defer src="assets/chunk-51.js?v=20261215f"></script>
 
 
-<script src="assets/chunk-52.js?v=20261215f"></script>
+<script defer src="assets/chunk-52.js?v=20261215f"></script>
 
-<script src="assets/chunk-53.js?v=20261215f"></script>
+<script defer src="assets/chunk-53.js?v=20261215f"></script>
 
 <!-- Lecture Theatre rebuild (2026-12-14): zero-air-gap narration.
      Voice clarity pass (2026-12-15): device voices are ranked so the
@@ -2228,7 +2225,7 @@ footer .dgFooterContact a{color:#f3d58b;font-weight:600;text-decoration:none;pad
 .lecVidCaps .capSub{color:#ffe9b8;font-size:.92em}
 @media(max-width:560px){.dgVoiceBar label{flex:1 1 140px}.dgTrList{max-height:200px}}
 </style>
-<script defer src="/assets/app/part-23.js?v=20261220z162"></script>
+<script defer src="/assets/app/part-23.js?v=20261220z169"></script>
 
 
 <style>
@@ -2389,7 +2386,7 @@ html[data-read-theme="night"] .bookPage h3{color:#f3d58b}
 </div>
 <script defer src="/assets/app/part-24.js?v=20261215f"></script>
 <script defer src="/assets/app/part-25.js?v=20261217z66"></script>
-<script defer src="/assets/app/part-26.js?v=20261220z167"></script>
+<script defer src="/assets/app/part-26.js?v=20261220z174"></script>
 <style>
 /* ===== Part 81: PW-style home, Settings, Login, partners ===== */
 :root{--readLineHeight:1.8}
@@ -2595,11 +2592,15 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
 <link rel="stylesheet" href="/assets/dg-sections.css?v=20261219z138">
 <link rel="stylesheet" href="/assets/dg-big.css?v=20261220z168">
 <link rel="stylesheet" href="/assets/dg-polish.css?v=20261220z166">
+<link rel="stylesheet" href="/assets/dg-video.css?v=20261220z175">
 <script defer src="/assets/app/part-32.js?v=20261220z168"></script>
 <script defer src="/assets/app/part-33.js?v=20261219z138"></script>
 <script defer src="/assets/app/part-34.js?v=20261220z164"></script>
 <script defer src="/assets/app/part-35.js?v=20261220z168"></script>
 <script defer src="/assets/app/part-36.js?v=20261220z166"></script>
+<script defer src="/assets/app/part-37.js?v=20261220z175"></script>
+<script defer src="/assets/app/part-38.js?v=20261220z176"></script>
+<script defer src="/assets/app/part-39.js?v=20261220z177"></script>
 <!-- ===== App experience: tab bar, More sheet, app home (standalone only) ===== -->
 <nav id="dgTabBar" aria-label="App">
   <div class="dgTabs">
@@ -2623,7 +2624,7 @@ a.st-buy.dgPartnerBuy{display:inline-flex;align-items:center;justify-content:cen
 </div>
 <div id="dgOfflinePill" role="status"></div>
 <div id="dgAppHome"></div>
-<script src="assets/chunk-30.js?v=20261217z53"></script>
+<script defer src="assets/chunk-30.js?v=20261217z53"></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var t=document.body.innerText;});</script>
 <script>
 /* Day 4 navigation: compact mobile header labels, distinct Scripture-tab

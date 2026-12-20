@@ -11256,3 +11256,693 @@
     match: match, hasNote: hasNote, inject: inject, reset: reset
   };
 })();
+
+/* ---------- Books: reading-state filter (z170) ----------
+   Research: Kindle's library filter offers Read / Unread side by
+   side, so a reader can hide what is finished and see only what
+   remains, or revisit only finished books (Kindle user guides,
+   searched this run). Gurukul's shelf had category chips, search,
+   sort and Grid/List, plus Continue Reading, Read later and a
+   Finished shelf — but no way to narrow the main shelf itself by
+   reading state, so finding a grantha not yet started meant
+   scrolling past every opened one. This guarded module adds one
+   quiet "Show" select beside Sort and View: All books (the
+   unchanged default), Not started yet, Started, Finished. State
+   is read only from the existing on-device records — finished
+   from dgFinishedV1, started from dgReadingV1 order, finished
+   winning over started — and nothing is written. Session-only,
+   so the shelf never opens narrowed by surprise. Category heads
+   with no visible book step aside, and an empty result shows a
+   calm note with a Show all books button instead of a blank
+   shelf. No counts are displayed; no book text, saved place,
+   download or favourite is touched. */
+(function () {
+  "use strict";
+  if (window.__dgBookState) return;
+  window.__dgBookState = true;
+  var mode = "all";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function finishedIds() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgFinishedV1") || "null");
+      if (Array.isArray(d)) d.forEach(function (e) {
+        if (e && typeof e.id === "string" && e.id) out[e.id] = true;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function startedIds() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgReadingV1") || "null");
+      if (d && Array.isArray(d.order)) d.order.forEach(function (id) {
+        if (typeof id === "string" && id) out[id] = true;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function stateOf(id, fin, started) {
+    fin = fin || finishedIds();
+    started = started || startedIds();
+    if (fin[id]) return "finished";
+    if (started[id]) return "started";
+    return "new";
+  }
+  function match(id, m, fin, started) {
+    var k = m || mode;
+    if (k === "all") return true;
+    return stateOf(id, fin, started) === k;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgBookStateEmpty{margin:0 0 18px;padding:16px 18px;" +
+    "border:1px solid #c5a15a66;border-radius:14px;text-align:center}" +
+    ".dgBookStateEmpty p{margin:0 0 12px;line-height:1.55}" +
+    ".dgBookStateAll{background:#ffffff12;color:inherit;" +
+    "border:1px solid #c5a15a66;border-radius:26px;padding:10px 16px;" +
+    "min-height:44px;font-size:.95rem;cursor:pointer}";
+  document.head.appendChild(css);
+  function emptyText() {
+    if (mode === "finished") return A(
+      "No grantha is marked finished yet. When you complete one, " +
+        "mark it finished on its card and it will appear here.",
+      "अभी कोई ग्रन्थ पूर्ण चिह्नित नहीं है। जब कोई ग्रन्थ पूरा हो, " +
+        "उसके कार्ड पर पूर्ण चिह्नित करें — वह यहाँ दिखेगा।");
+    if (mode === "started") return A(
+      "No grantha has been started yet. Open any book and it " +
+        "will appear here, ready to continue.",
+      "अभी कोई ग्रन्थ शुरू नहीं हुआ है। कोई भी पुस्तक खोलें — " +
+        "वह यहाँ दिखेगी, आगे पढ़ने के लिए तैयार।");
+    return A(
+      "Every grantha on this shelf has been started or finished. " +
+        "Show all books to browse the whole shelf again.",
+      "इस अलमारी का हर ग्रन्थ शुरू या पूर्ण हो चुका है। पूरी " +
+        "अलमारी फिर देखने के लिए सभी पुस्तकें दिखाएँ।");
+  }
+  function paintEmpty(visible, total) {
+    var shelf = document.getElementById("shelf");
+    if (!shelf || !shelf.parentNode) return;
+    var box = document.getElementById("dgBookStateEmpty");
+    if (mode === "all" || visible > 0 || total === 0) {
+      if (box) box.remove();
+      return;
+    }
+    var sig = mode + "|" + (hi() ? "hi" : "en");
+    if (box && box.getAttribute("data-sig") === sig) return;
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dgBookStateEmpty";
+      box.className = "dgBookStateEmpty";
+      box.setAttribute("role", "note");
+      shelf.parentNode.insertBefore(box, shelf);
+    }
+    box.setAttribute("data-sig", sig);
+    box.innerHTML = "";
+    var p = document.createElement("p");
+    p.textContent = emptyText();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dgBookStateAll";
+    btn.textContent = A("Show all books", "सभी पुस्तकें दिखाएँ");
+    btn.addEventListener("click", function () { setMode("all"); });
+    box.appendChild(p);
+    box.appendChild(btn);
+  }
+  function apply() {
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var fin = finishedIds(), started = startedIds();
+    var visible = 0, total = 0;
+    shelf.querySelectorAll(".dg2Card").forEach(function (card) {
+      var id = cardId(card);
+      if (!id) return;
+      total++;
+      var show = match(id, mode, fin, started);
+      if (show) visible++;
+      var want = show ? "" : "none";
+      if (card.style.display !== want) card.style.display = want;
+      if (show) card.removeAttribute("data-dg-state-hidden");
+      else card.setAttribute("data-dg-state-hidden", "1");
+    });
+    shelf.querySelectorAll(":scope > .shelf").forEach(function (group) {
+      var any = false;
+      group.querySelectorAll(".dg2Card").forEach(function (card) {
+        if (card.style.display !== "none") any = true;
+      });
+      var want = (mode === "all" || any) ? "" : "none";
+      if (group.style.display !== want) group.style.display = want;
+      var head = group.previousElementSibling;
+      if (head && head.classList.contains("dg2ShelfHead") &&
+          head.style.display !== want)
+        head.style.display = want;
+    });
+    paintEmpty(visible, total);
+    return visible;
+  }
+  function setMode(m) {
+    mode = (m === "new" || m === "started" || m === "finished")
+      ? m : "all";
+    var sel = document.getElementById("dgBookStateSel");
+    if (sel && sel.value !== mode) sel.value = mode;
+    return apply();
+  }
+  function inject() {
+    var tools = document.querySelector(".booksSec .tools");
+    if (!tools) return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgBookStateWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      apply();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgBookStateWrap";
+    wrap.className = "dg2SortWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = A("Show", "दिखाएँ");
+    var sel = document.createElement("select");
+    sel.className = "dg2Sort";
+    sel.id = "dgBookStateSel";
+    sel.setAttribute("aria-label", A(
+      "Show all books, or only not started, started or finished",
+      "सभी पुस्तकें दिखाएँ, या केवल शुरू नहीं, शुरू की हुई या पूर्ण"));
+    [["all", A("All books", "सभी पुस्तकें")],
+     ["new", A("Not started yet", "अभी शुरू नहीं")],
+     ["started", A("Started", "शुरू की हुई")],
+     ["finished", A("Finished", "पूर्ण")]].forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o[0];
+      opt.textContent = o[1];
+      sel.appendChild(opt);
+    });
+    sel.value = mode;
+    sel.addEventListener("change", function () { setMode(sel.value); });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else tools.appendChild(wrap);
+    apply();
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgBookStateDebug = {
+    mode: function () { return mode; },
+    setMode: setMode, apply: apply, inject: inject,
+    stateOf: stateOf, match: match
+  };
+})();
+
+/* ---------- Aushadhi: entry text size (z171) ----------
+   Research: WCAG 1.4.4 (Resize Text) — text should be
+   enlargeable up to 200% without loss of content, and
+   providing direct support for resizing is one accepted
+   route (W3C Understanding, searched this run). Gurukul's
+   reader and lecture transcript already offer text size,
+   but the Aushadhi encyclopedia — dense names, properties
+   and safety text — had none. This guarded module adds one
+   quiet "Text size" select beside the other tools: Normal
+   (unchanged default), Large, Extra large. It scales card
+   text, the disclaimer and the open entry's reading text
+   only; controls, badges and layout stay as they are.
+   Remembered on this device; no entry text, warning or
+   saved data touched; no dosage or treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbTextSize) return;
+  window.__dgHerbTextSize = true;
+  var KEY = "dgHerbTextSizeV1";
+  var SIZES = ["normal", "large", "xl"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function valid(v) { return SIZES.indexOf(v) !== -1 ? v : "normal"; }
+  function load() {
+    try { return valid(localStorage.getItem(KEY)); }
+    catch (e) { return "normal"; }
+  }
+  var state = { size: load() };
+  function styleOnce() {
+    if (document.getElementById("dgHerbTextStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbTextStyle";
+    st.textContent =
+      'html[data-dg-herb-text="large"] #ayurveda .herbMeta' +
+      '{font-size:1rem;line-height:1.65}' +
+      'html[data-dg-herb-text="xl"] #ayurveda .herbMeta' +
+      '{font-size:1.14rem;line-height:1.7}' +
+      'html[data-dg-herb-text="large"] #ayurveda .herbCard h3' +
+      '{font-size:1.3rem}' +
+      'html[data-dg-herb-text="xl"] #ayurveda .herbCard h3' +
+      '{font-size:1.45rem}' +
+      'html[data-dg-herb-text="large"] #ayurveda .herbDisclaimer,' +
+      'html[data-dg-herb-text="large"] #ayurveda .herbIntro' +
+      '{font-size:1.06rem;line-height:1.75}' +
+      'html[data-dg-herb-text="xl"] #ayurveda .herbDisclaimer,' +
+      'html[data-dg-herb-text="xl"] #ayurveda .herbIntro' +
+      '{font-size:1.18rem;line-height:1.8}' +
+      'html[data-dg-herb-text="large"] .herbSheet p,' +
+      'html[data-dg-herb-text="large"] .herbSheet li,' +
+      'html[data-dg-herb-text="large"] .herbNames b,' +
+      'html[data-dg-herb-text="large"] .propGrid b' +
+      '{font-size:1.08rem;line-height:1.75}' +
+      'html[data-dg-herb-text="xl"] .herbSheet p,' +
+      'html[data-dg-herb-text="xl"] .herbSheet li,' +
+      'html[data-dg-herb-text="xl"] .herbNames b,' +
+      'html[data-dg-herb-text="xl"] .propGrid b' +
+      '{font-size:1.2rem;line-height:1.8}';
+    document.head.appendChild(st);
+  }
+  function apply() {
+    styleOnce();
+    if (state.size === "normal")
+      document.documentElement.removeAttribute("data-dg-herb-text");
+    else
+      document.documentElement.setAttribute(
+        "data-dg-herb-text", state.size);
+    var sel = document.getElementById("dgHerbTextSel");
+    if (sel && sel.value !== state.size) sel.value = state.size;
+  }
+  function setSize(v) {
+    state.size = valid(v);
+    try {
+      if (state.size === "normal") localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, state.size);
+    } catch (e) {}
+    apply();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") { apply(); return; }
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbTextWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      apply();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbTextWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Text size", "अक्षर आकार");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbTextSel";
+    sel.setAttribute("aria-label", L(
+      "Aushadhi text size: normal, large or extra large",
+      "औषधि अक्षर आकार: सामान्य, बड़ा या बहुत बड़ा"));
+    [["normal", L("Normal", "सामान्य")],
+     ["large", L("Large", "बड़ा")],
+     ["xl", L("Extra large", "बहुत बड़ा")]].forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o[0];
+      opt.textContent = o[1];
+      sel.appendChild(opt);
+    });
+    sel.value = state.size;
+    sel.addEventListener("change", function () { setSize(sel.value); });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else tools.appendChild(wrap);
+    apply();
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  apply();
+  window.dgHerbTextSizeDebug = {
+    state: function () { return { size: state.size }; },
+    setSize: setSize, inject: inject, valid: valid
+  };
+})();
+
+/* ---------- Voice/Lectures: Completed + My List survive reload (z172) ----------
+   Research: Pocket Casts keeps played status and the Up Next queue
+   synced so a listener never loses which episodes are done or
+   saved for later (Pocket Casts support / Smart Playlists,
+   searched this run). Gurukul already persists the listening
+   place (dgLecPosV1) and book state on-device, but lecture
+   Completed (done) and My List (myList) lived only in memory —
+   closing the app wiped the Completed shelf, the check marks
+   and the saved list. This guarded module persists both on
+   this device only (dgLecDoneV1 / dgLecListV1), restores them
+   on load and saves while the page is open and when it hides.
+   Only known lecture ids are kept; unmarking a lecture or
+   removing it from the list removes it here too. No lecture
+   text, voice choice, speed or other saved data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgLecStatePersist) return;
+  window.__dgLecStatePersist = true;
+  var DONE_KEY = "dgLecDoneV1", LIST_KEY = "dgLecListV1", MAX = 100;
+  var restored = false, lastDone = null, lastList = null;
+  function knownId(id) {
+    if (typeof LECTURES === "undefined") return true;
+    return LECTURES.some(function (l) {
+      return String(l.id) === String(id);
+    });
+  }
+  function load(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!Array.isArray(v)) return [];
+      return v.filter(function (id) {
+        return (typeof id === "number" || typeof id === "string") &&
+          knownId(id);
+      }).slice(0, MAX);
+    } catch (e) { return []; }
+  }
+  function restore() {
+    if (restored) return 0;
+    if (typeof done === "undefined" || typeof myList === "undefined" ||
+        typeof LECTURES === "undefined") return 0;
+    restored = true;
+    var n = 0;
+    load(DONE_KEY).forEach(function (id) {
+      if (!done[id]) { done[id] = true; n++; }
+    });
+    load(LIST_KEY).forEach(function (id) {
+      if (!myList[id]) { myList[id] = true; n++; }
+    });
+    if (n) {
+      try {
+        if (typeof renderLectures === "function") renderLectures();
+      } catch (e) {}
+      try {
+        if (typeof renderBillboard === "function") renderBillboard();
+      } catch (e) {}
+    }
+    return n;
+  }
+  function collect(map) {
+    if (!map || typeof map !== "object") return [];
+    return Object.keys(map).filter(function (id) {
+      return map[id] && knownId(id);
+    }).map(function (id) {
+      var num = Number(id);
+      return isNaN(num) ? id : num;
+    }).slice(0, MAX);
+  }
+  function write(key, ids, last) {
+    var s = JSON.stringify(ids);
+    if (s === last) return last;
+    try { localStorage.setItem(key, s); } catch (e) {}
+    return s;
+  }
+  function save() {
+    if (!restored) { restore(); if (!restored) return; }
+    if (typeof done !== "undefined")
+      lastDone = write(DONE_KEY, collect(done), lastDone);
+    if (typeof myList !== "undefined")
+      lastList = write(LIST_KEY, collect(myList), lastList);
+  }
+  restore();
+  var tries = 0;
+  var boot = setInterval(function () {
+    tries++;
+    if (restored || tries > 20) { clearInterval(boot); return; }
+    restore();
+  }, 500);
+  setInterval(save, 2000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") save();
+  });
+  window.addEventListener("pagehide", save);
+  window.dgLecStateDebug = {
+    save: save, restore: restore, load: load,
+    restored: function () { return restored; }
+  };
+})();
+
+/* ---------- Books: Nearly finished first sort (z173) ----------
+   Research: Kindle's library keeps in-progress books easy to
+   reach (Recent sort, Read/Unread filter — Amazon help and
+   library guides, searched this run), but nothing orders the
+   shelf by how close a started book is to completion. Gurukul
+   already tracks read pages on-device and shows a progress
+   line on each card, yet a grantha one chapter from done sat
+   wherever shelf order put it. This guarded module adds one
+   quiet option to the existing Sort select: "Nearly finished
+   first" — started books nearest completion first, then
+   finished, then not started; ties keep title order. It only
+   reorders cards already rendered, reads existing on-device
+   progress, writes nothing new (the sort choice itself uses
+   the existing dgBookSortV1), and shows no counts. Default
+   shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookProgressSort) return;
+  window.__dgBookProgressSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "समापन के निकट पहले" : "Nearly finished first";
+  }
+  function progressOf(id) {
+    try {
+      if (typeof BOOKS === "undefined" ||
+          typeof bookChapters !== "function" ||
+          typeof readPages === "undefined") return 0;
+      var b = null;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) { b = BOOKS[i]; break; }
+      if (!b) return 0;
+      var n = bookChapters(b).length;
+      if (!n) return 0;
+      var read = Object.keys(readPages[id] || {}).length;
+      return Math.min(1, read / n);
+    } catch (e) { return 0; }
+  }
+  function tier(p) { return p > 0 && p < 1 ? 0 : (p >= 1 ? 1 : 2); }
+  function compare(a, b) {
+    var pa = progressOf(a), pb = progressOf(b);
+    if (tier(pa) !== tier(pb)) return tier(pa) - tier(pb);
+    if (pa !== pb) return pb - pa;
+    return String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" && bookSort === "progress";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="progress"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "progress";
+      sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "progress") sel.value = "progress";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    shelf.querySelectorAll(":scope > .shelf").forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  /* The older sort restore whitelists its own values, so a saved
+     "progress" choice is restored here instead. */
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "progress" &&
+        typeof bookSort !== "undefined")
+      bookSort = "progress";
+  } catch (e) {}
+  if (typeof renderBooks === "function" && !renderBooks.__dgProgress) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgProgress = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookProgressSortDebug = {
+    progressOf: progressOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: virya (potency) filter (z174) ----------
+   Research: classical dravyaguna treats virya as the active
+   potency of a dravya, chiefly two-fold — Ushna (hot) and
+   Sheeta (cold) (Ashtanga Hridaya Sutrasthana 1; Charaka
+   Samhita Sutrasthana 26 on the eight viryas, searched this
+   run). Gurukul entries already store virya, but there was no
+   way to browse Ushna and Sheeta entries together for study.
+   This guarded module adds one quiet "Virya" select beside the
+   other filters: All entries (unchanged default), Ushna,
+   Sheeta, or Mixed / Anushna for the few entries whose stored
+   virya is neither plain Ushna nor plain Sheeta (Anushna,
+   stage- or part-dependent) — matched ONLY from the stored
+   field, exactly as written. Session-only; Clear filters and
+   empty-state Clear all reset it; no counts shown; no entry
+   text, warning badge or saved data touched; educational
+   only, no dosage, preparation or treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbVirya) return;
+  window.__dgHerbVirya = true;
+  var state = { mode: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function kindOf(h) {
+    var v = String((h && h.virya) || "").trim();
+    if (v === "Ushna") return "ushna";
+    if (v === "Sheeta") return "sheeta";
+    return v ? "mixed" : "";
+  }
+  function match(h, key) {
+    var k = key || state.mode;
+    if (k === "all") return true;
+    return kindOf(h) === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgVirya) {
+    var _herbSortedVirya = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedVirya.apply(this, arguments);
+      if (state.mode === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgVirya = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbViryaNote");
+    if (state.mode === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbViryaNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries by virya — the potency the classical " +
+        "texts describe as Ushna (hot) or Sheeta (cold); a few " +
+        "entries are mixed or Anushna. This is a study grouping " +
+        "only, not a guide to use: educational only, not " +
+        "medical advice — read every entry's own caution and " +
+        "never self-medicate.",
+      "वीर्य के अनुसार प्रविष्टियाँ दिख रही हैं — शास्त्रों में वर्णित " +
+        "शक्ति, उष्ण (गर्म) या शीत (ठंडी); कुछ प्रविष्टियाँ मिश्रित " +
+        "या अनुष्ण हैं। यह केवल अध्ययन-समूह है, प्रयोग का मार्गदर्शन " +
+        "नहीं: केवल शैक्षणिक, चिकित्सा सलाह नहीं — हर प्रविष्टि की " +
+        "अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.mode = "all";
+    var sel = document.getElementById("dgHerbViryaSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbViryaWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbViryaWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Virya", "वीर्य");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbViryaSel";
+    sel.setAttribute("aria-label", L(
+      "Show all aushadhis, or only Ushna, Sheeta or mixed virya",
+      "सभी औषधियाँ दिखाएँ, या केवल उष्ण, शीत या मिश्रित वीर्य वाली"));
+    [["all", L("All entries", "सभी प्रविष्टियाँ")],
+     ["ushna", L("Ushna (hot)", "उष्ण (गर्म)")],
+     ["sheeta", L("Sheeta (cold)", "शीत (ठंडा)")],
+     ["mixed", L("Mixed / Anushna", "मिश्रित / अनुष्ण")]
+    ].forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o[0];
+      opt.textContent = o[1];
+      sel.appendChild(opt);
+    });
+    sel.value = state.mode;
+    sel.addEventListener("change", function () {
+      state.mode = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbNoteWrap") ||
+        document.getElementById("dgHerbHiAzWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgViryaBound) {
+      clear.dataset.dgViryaBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.mode === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgVirya) {
+    var _clearAllVirya = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllVirya.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgVirya = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbViryaDebug = {
+    state: function () { return { mode: state.mode }; },
+    match: match, kindOf: kindOf, inject: inject, reset: reset
+  };
+})();
