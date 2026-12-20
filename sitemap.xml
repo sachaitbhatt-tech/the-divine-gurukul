@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Verified complete 2026-12-19: routes + BOOKS ids (159) + Aushadhi herb slugs (143) + autobiographies (16). Regenerate when books/herbs/routes change; canonical clean URLs only, no hash URLs. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thedivinegurukul.in/</loc><lastmod>2026-12-17</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://thedivinegurukul.in/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://thedivinegurukul.in/books</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://thedivinegurukul.in/scriptures</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://thedivinegurukul.in/library</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
