@@ -1,9 +1,9 @@
-/* The Divine Gurukul service worker — z188.
+/* The Divine Gurukul service worker — z189.
    Offline reading: app shell precached; opened books cache-first;
    unversioned assets stale-while-revalidate so fixes arrive;
    videos and streaming manifests never cached (range playback + size);
    static topic/policy pages never replace the app shell. */
-const C = "dg-v20261220z188";
+const C = "dg-v20261220z189";
 const CORE_SHELL = ["/", "/offline.html"];
 const SHELL = ["/manifest.webmanifest",
   "/icons/icon-192-v4.png", "/icons/icon-512-v4.png",
@@ -50,7 +50,7 @@ self.addEventListener("message", (e) => {
   const work = caches.open(C).then(async (c) => {
     if (!urls.length) return true;
     const results = await Promise.allSettled(urls.map((u) => c.add(u)));
-    return results.some((result) => result.status === "fulfilled");
+    return results.every((result) => result.status === "fulfilled");
   }).catch(() => false);
 
   e.waitUntil(work.then((ok) => { if (port) port.postMessage({ ok }); }));
