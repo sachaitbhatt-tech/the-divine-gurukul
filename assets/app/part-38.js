@@ -53,12 +53,14 @@ function refresh(d){
   var sel=d.querySelector(":scope>summary .dgFoldSel");
   if(sel)sel.textContent=selectedText(d);
 }
-function fold(nodes,labelEn,labelHi,anchor){
+function fold(nodes,labelEn,labelHi,anchor,closedAlways){
   nodes=nodes.filter(function(n){return n&&!n.closest(".dgFold176")});
   if(!nodes.length||!anchor||!anchor.parentNode)return null;
   var d=document.createElement("details");
   d.className="dgFilterFold dgFold176";
-  if(window.innerWidth>900)d.open=true; /* roomy screens keep options open */
+  /* z184 Sachait: Store filter pehle se khula nahi — desktop+mobile
+     band rahe, tap par khule. Baaki folds badi screen par khule. */
+  if(!closedAlways&&window.innerWidth>900)d.open=true;
   var sum=document.createElement("summary");
   sum.innerHTML='<span class="dgFoldLbl"></span><span class="dgFoldSel"></span>';
   sum.querySelector(".dgFoldLbl").textContent=L(labelEn,labelHi);
@@ -78,7 +80,7 @@ function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function run(){
   /* Store: category tiles + filter panel were ~1600px of always-open mess */
   var cats=q("#storeCats"),filt=q("#storeFilters");
-  if(cats&&filt)fold([cats,filt],"Filters · Categories","छाँटें · श्रेणियाँ",cats);
+  if(cats&&filt)fold([cats,filt],"Filters · Categories","छाँटें · श्रेणियाँ",cats,true);
   /* Books: search stays; category chips, sort, view, reading-state fold */
   var chips=q("#bookChips");
   if(chips){

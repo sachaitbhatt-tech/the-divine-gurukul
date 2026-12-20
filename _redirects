@@ -7,4 +7,6 @@
 # keep working in the client router.
 /wisdom /daily-wisdom 301
 /adhyayan /pathshala 301
+/lectures /pathshala 301
+/lectures/* /pathshala 301
 /* /index.html 200
