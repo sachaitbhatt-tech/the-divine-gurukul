@@ -3,7 +3,7 @@
    unversioned assets stale-while-revalidate so fixes arrive;
    videos and streaming manifests never cached (range playback + size);
    static topic/policy pages never replace the app shell. */
-const C = "dg-v20261220z191";
+const C = "dg-v20261220z193";
 const CORE_SHELL = ["/", "/offline.html"];
 const SHELL = ["/manifest.webmanifest",
   "/icons/icon-192-v4.png", "/icons/icon-512-v4.png",
