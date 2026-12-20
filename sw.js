@@ -1,10 +1,11 @@
-/* The Divine Gurukul service worker — z187.
+/* The Divine Gurukul service worker — z188.
    Offline reading: app shell precached; opened books cache-first;
    unversioned assets stale-while-revalidate so fixes arrive;
    videos and streaming manifests never cached (range playback + size);
    static topic/policy pages never replace the app shell. */
-const C = "dg-v20261220z187";
-const SHELL = ["/", "/offline.html", "/manifest.webmanifest",
+const C = "dg-v20261220z188";
+const CORE_SHELL = ["/", "/offline.html"];
+const SHELL = ["/manifest.webmanifest",
   "/icons/icon-192-v4.png", "/icons/icon-512-v4.png",
   "/assets/dg-big.css?v=20261220z165", "/assets/dg-polish.css?v=20261220z166",
   "/assets/hero-sunrise-480.webp?v=20261220z166"];
@@ -13,7 +14,8 @@ const MEDIA = /\.(mp4|webm|mov|m4v|mkv|avi|m3u8|mpd)$/i;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(C)
-    .then((c) => c.addAll(SHELL))
+    .then((c) => c.addAll(CORE_SHELL)
+      .then(() => Promise.allSettled(SHELL.map((u) => c.add(u)))))
     .then(() => self.skipWaiting()));
 });
 
@@ -47,8 +49,8 @@ self.addEventListener("message", (e) => {
 
   const work = caches.open(C).then(async (c) => {
     if (!urls.length) return true;
-    await c.addAll(urls);
-    return true;
+    const results = await Promise.allSettled(urls.map((u) => c.add(u)));
+    return results.some((result) => result.status === "fulfilled");
   }).catch(() => false);
 
   e.waitUntil(work.then((ok) => { if (port) port.postMessage({ ok }); }));
