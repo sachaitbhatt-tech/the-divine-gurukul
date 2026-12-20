@@ -11011,3 +11011,100 @@
     firstAkshara: firstAkshara
   };
 })();
+
+/* ---------- Books: library Grid / List view (z163) ----------
+   Research: Google Play Books lets readers switch the library
+   between grid and list view (Library > filter view > List view;
+   Google Play Help, searched this run) — covers for browsing,
+   one full-width row per book for scanning titles. The Gurukul
+   shelf was grid-only (three across on a phone), so long grantha
+   names were squeezed. This guarded module adds one quiet
+   "View: Grid / List" button beside Sort in the Books tools.
+   Grid is the unchanged default; List makes each card a single
+   row — small cover, name clearly visible, Download still on
+   the card front. Choice remembered on this device only
+   (dgSettingsV1.bookView, other settings preserved). No book
+   text, saved place or download behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgBookView) return;
+  window.__dgBookView = true;
+  var SET_KEY = "dgSettingsV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    return settings().bookView === "list" ? "list" : "grid";
+  }
+  function apply(v) {
+    if (v === "list")
+      document.documentElement.setAttribute("data-book-view", "list");
+    else
+      document.documentElement.removeAttribute("data-book-view");
+  }
+  function label(v) {
+    if (v === "list") return hi() ? "दिखावट: सूची" : "View: List";
+    return hi() ? "दिखावट: ग्रिड" : "View: Grid";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgBookViewBtn{background:#ffffff12;color:#fff;" +
+    "border:1px solid #c5a15a66;border-radius:26px;padding:10px 14px;" +
+    "min-height:44px;font-size:.95rem;cursor:pointer;white-space:nowrap}" +
+    "html[data-book-view=\"list\"] #shelf .shelf" +
+    "{grid-template-columns:1fr!important;gap:10px}" +
+    "html[data-book-view=\"list\"] #shelf .dg2Card" +
+    "{flex-direction:row;flex-wrap:wrap;align-items:center;" +
+    "gap:8px 12px;height:auto}" +
+    "html[data-book-view=\"list\"] #shelf .dg2CoverBtn" +
+    "{flex:1 1 auto;min-width:0;display:flex;align-items:center;" +
+    "gap:14px;text-align:left}" +
+    "html[data-book-view=\"list\"] #shelf .dg2CoverBtn .cover" +
+    "{flex:0 0 58px;width:58px}" +
+    "html[data-book-view=\"list\"] #shelf .dgBookName" +
+    "{flex:1 1 auto;min-width:0;font-size:1.05rem}" +
+    "html[data-book-view=\"list\"] #shelf .dg2Actions" +
+    "{flex:1 1 100%;margin-top:0}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var tools = document.querySelector(".booksSec .tools");
+    if (!tools) return;
+    var btn = tools.querySelector(".dgBookViewBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dgBookViewBtn";
+      btn.addEventListener("click", function () {
+        var next = current() === "list" ? "grid" : "list";
+        try {
+          var s = settings();
+          s.bookView = next;
+          localStorage.setItem(SET_KEY, JSON.stringify(s));
+        } catch (e) {}
+        apply(next);
+        btn.textContent = label(next);
+        btn.setAttribute("aria-label", label(next));
+        btn.setAttribute("aria-pressed",
+          next === "list" ? "true" : "false");
+      });
+      tools.appendChild(btn);
+    }
+    var want = label(current());
+    if (btn.textContent !== want) {
+      btn.textContent = want;
+      btn.setAttribute("aria-label", want);
+      btn.setAttribute("aria-pressed",
+        current() === "list" ? "true" : "false");
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgBookViewDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
