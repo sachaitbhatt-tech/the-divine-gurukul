@@ -3,7 +3,7 @@
    unversioned assets stale-while-revalidate so fixes arrive;
    videos never cached (range playback + size); static topic/policy
    pages never stored as the app shell. */
-const C = "dg-v20261220z184";
+const C = "dg-v20261220z186";
 const SHELL = ["/", "/offline.html", "/manifest.webmanifest",
   "/icons/icon-192-v4.png", "/icons/icon-512-v4.png",
   "/assets/dg-big.css?v=20261220z165", "/assets/dg-polish.css?v=20261220z166",

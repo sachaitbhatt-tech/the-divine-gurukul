@@ -1,0 +1,83 @@
+/* z185 Voice: course lecture narration speed (Slow / Normal / Fast),
+   remembered on this device. Course narration (part-40) spoke at one
+   fixed pace; lecture players students know (YouTube, PW) let the
+   listener choose the pace. Applies only to course-* narration ids;
+   reader voice, Daily Wisdom and every other spoken item untouched.
+   Women's voice default and pitch are unchanged — only the rate. */
+(function(){
+"use strict";
+function hi(){try{return typeof lang!=='undefined'&&lang==='hi'}catch(e){return false}}
+function T(en,hn){return hi()?hn:en}
+var SPEEDS=[0.85,1,1.15,1.25];
+var speed=1;
+try{
+ var saved=parseFloat(localStorage.getItem('dgCourseSpeedV1'));
+ if(SPEEDS.indexOf(saved)>-1)speed=saved;
+}catch(e){}
+function save(){try{localStorage.setItem('dgCourseSpeedV1',String(speed))}catch(e){}}
+/* wrap dgSpeakText once it exists (part-23 loads earlier, defer order) */
+function wrap(){
+ if(typeof window.dgSpeakText!=='function'||window.dgSpeakText.__dgCourseSpeed)return false;
+ var orig=window.dgSpeakText;
+ var wrapped=function(text,code,opts){
+  opts=opts||{};
+  if(opts.id&&String(opts.id).indexOf('course-')===0&&!opts.rate&&speed!==1){
+   var base=(typeof dgSpeechRate==='function')?dgSpeechRate(false):0.92;
+   opts=Object.assign({},opts,{rate:Math.min(1.8,Math.max(0.5,base*speed))});
+  }
+  return orig(text,code,opts);
+ };
+ wrapped.__dgCourseSpeed=true;
+ window.dgSpeakText=wrapped;
+ return true;
+}
+if(!wrap()){var tries=0;var iv=setInterval(function(){if(wrap()||++tries>40)clearInterval(iv)},250)}
+var style=document.createElement('style');
+style.textContent='.dgLecSpeed{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;cursor:pointer}'
++'.dgLecSpeed select{flex:1;min-height:36px;border:0;background:transparent;color:#173D2C;font:inherit;font-weight:700;cursor:pointer}';
+document.head.appendChild(style);
+function labelFor(v){
+ if(v===0.85)return T('Slow','धीमी')+' · 0.85×';
+ if(v===1)return T('Normal','सामान्य')+' · 1×';
+ if(v===1.15)return T('Fast','तेज़')+' · 1.15×';
+ return T('Faster','और तेज़')+' · 1.25×';
+}
+function syncAll(){
+ document.querySelectorAll('.dgLecSpeed select').forEach(function(s){s.value=String(speed)});
+}
+function inject(bar){
+ if(!bar||bar.querySelector('.dgLecSpeed'))return;
+ var lab=document.createElement('label');
+ lab.className='dgLecSpeed';
+ lab.title=T('Narration speed — remembered on this device. Changing it while listening restarts this lesson at the new pace.',
+             'व्याख्यान गति — इस डिवाइस पर सहेजी रहती है। सुनते समय बदलने पर यह पाठ नई गति से पुनः शुरू होगा।');
+ var span=document.createElement('span');
+ span.textContent=T('Speed','गति');
+ var sel=document.createElement('select');
+ sel.setAttribute('aria-label',T('Narration speed','व्याख्यान गति'));
+ SPEEDS.forEach(function(v){
+  var o=document.createElement('option');
+  o.value=String(v);o.textContent=labelFor(v);
+  if(v===speed)o.selected=true;
+  sel.appendChild(o);
+ });
+ sel.addEventListener('change',function(){
+  var v=parseFloat(sel.value);
+  if(SPEEDS.indexOf(v)<0)return;
+  speed=v;save();syncAll();
+  /* if this lesson is speaking now, restart it at the new pace:
+     same-id tap stops (part-23 toggle), next tap starts fresh */
+  var play=bar.querySelector('.dgLecPlay');
+  if(play&&/Pause|रोकें/.test(play.textContent)){
+   play.click();
+   setTimeout(function(){play.click()},400);
+  }
+ });
+ lab.appendChild(span);lab.appendChild(sel);
+ bar.appendChild(lab);
+}
+function scan(){document.querySelectorAll('.dgLecBar').forEach(inject)}
+scan();
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+window.__dgCourseSpeed={get:function(){return speed},speeds:SPEEDS.slice(),wrapped:function(){return !!(window.dgSpeakText&&window.dgSpeakText.__dgCourseSpeed)}};
+})();
