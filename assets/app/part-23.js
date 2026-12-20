@@ -37,10 +37,12 @@ var DG={
  voiceRefreshTimer:null,
  sleepLeftSec:0,        /* sleep timer: seconds of listening left */
  sleepEndLecture:false, /* z117: stop at this lecture's natural end */
+ sleepEndChapter:false, /* z147: stop when this chapter ends */
  capSize:1,             /* caption size step 0 small, 1 normal, 2 large */
  repeat:false,          /* repeat lecture: loop from the start at the end */
  loopSentenceIdx:-1,    /* z89: sentence being looped, -1 = off (not saved) */
  loopLecId:null, loopCount:0,
+ abA:-1, abB:-1, abLecId:null, abCount:0, /* z150: A-B passage repeat (not saved) */
  autoNext:false,        /* auto-next: open+play the next lecture at the end */
  pauseRepeat:false,     /* z98: pause after each sentence to repeat it aloud */
  keepAwake:false,       /* z101: keep screen awake while lecture plays (opt-in) */
@@ -49,8 +51,12 @@ var DG={
  voiceVol:"full",       /* z127: narration volume full|gentle|soft (device volume untouched) */
  capStyle:"gurukul",    /* z136: caption style gurukul|solid|light (caption-appearance pattern) */
  capPos:"bottom",       /* z141: caption position bottom|top (movable-captions pattern) */
+ trSize:"normal",       /* z159: transcript text size normal|large|xlarge (resizable-text pattern) */
+ trFollow:true,         /* z162: transcript auto-scrolls to the spoken sentence; off = read ahead freely, highlight stays */
  resumeRecap:false,     /* z144: after a long pause, replay previous sentence first (opt-in) */
  pausedAt:0,            /* z144: when the lecture was last paused (not saved) */
+ speedByLec:{},         /* z153: opt-in per-lecture speed (Pocket Casts custom-for-this-podcast pattern) */
+ globalSpeed:1,         /* z153: speed for lectures without their own */
  wakeSentinel:null, wakePending:false,
  tapTimer:null,tapSide:0,
  sleepInt:null
@@ -63,7 +69,7 @@ var DG_PREF_KEY="dgVoicePrefsV1";
 function dgSavePrefs(){
  try{localStorage.setItem(DG_PREF_KEY,JSON.stringify({
   prefs:DG.prefs,narrLang:lecVid.narrLang,narrUserSet:DG.narrUserSet,
-  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle,capPos:DG.capPos,resumeRecap:DG.resumeRecap}))}catch(e){}
+  quality:DG.quality,rate:dgQualityRate(),speed:lecVid.speed,capSize:DG.capSize,repeat:DG.repeat,autoNext:DG.autoNext,pauseRepeat:DG.pauseRepeat,keepAwake:DG.keepAwake,breath:DG.breath,sleepFade:DG.sleepFade,voiceVol:DG.voiceVol,capStyle:DG.capStyle,capPos:DG.capPos,trSize:DG.trSize,trFollow:DG.trFollow,resumeRecap:DG.resumeRecap,speedByLec:DG.speedByLec,globalSpeed:DG.globalSpeed}))}catch(e){}
 }
 (function dgLoadPrefs(){
  try{
@@ -83,12 +89,22 @@ function dgSavePrefs(){
   if(saved.voiceVol==="full"||saved.voiceVol==="gentle"||saved.voiceVol==="soft")DG.voiceVol=saved.voiceVol;
   if(saved.capStyle==="gurukul"||saved.capStyle==="solid"||saved.capStyle==="light")DG.capStyle=saved.capStyle;
   if(saved.capPos==="bottom"||saved.capPos==="top")DG.capPos=saved.capPos;
+  if(saved.trSize==="normal"||saved.trSize==="large"||saved.trSize==="xlarge")DG.trSize=saved.trSize;
+  if(saved.trFollow===false)DG.trFollow=false;
   if(saved.resumeRecap===true)DG.resumeRecap=true;
+  if(saved.speedByLec&&typeof saved.speedByLec==="object"){
+   Object.keys(saved.speedByLec).forEach(function(k){
+    if([0.75,0.85,1,1.15,1.25,1.5].indexOf(saved.speedByLec[k])>-1)DG.speedByLec[k]=saved.speedByLec[k];
+   });
+  }
+  if([0.75,0.85,1,1.15,1.25,1.5].indexOf(saved.globalSpeed)>-1)DG.globalSpeed=saved.globalSpeed;
+  else if([0.75,0.85,1,1.15,1.25,1.5].indexOf(saved.speed)>-1)DG.globalSpeed=saved.speed;
  }catch(e){}
 })();
 lecVid.rate=dgQualityRate(); /* steady base rate; Clear is the default */
 /* z114: 0.75x slow shravan for dense shlokas, 1.5x for revision; pitch stays 1.0 */
 if([0.75,0.85,1,1.15,1.25,1.5].indexOf(lecVid.speed)<0)lecVid.speed=1;
+if([0.75,0.85,1,1.15,1.25,1.5].indexOf(DG.globalSpeed)<0)DG.globalSpeed=lecVid.speed;
 
 function dgPref(code){
  if(!DG.prefs[code])DG.prefs[code]={gender:"female",voiceName:""};
@@ -146,6 +162,8 @@ var DGT={
  sleepLeft:{en:"left",hi:"शेष"},
  sleepDone:{en:"Paused by the sleep timer. Press Play to continue from here.",hi:"स्लीप टाइमर से रोका गया। यहीं से जारी रखने के लिए Play दबाएँ।"},
  sleepEnd:{en:"End of lecture",hi:"व्याख्यान के अंत तक"},
+ sleepChapter:{en:"End of chapter",hi:"अध्याय के अंत तक"},
+ sleepChapterDone:{en:"Sleep timer: this chapter has finished, so playback paused here. Press Play to continue into the next chapter.",hi:"स्लीप टाइमर: यह अध्याय समाप्त हो गया, इसलिए यहाँ रोक दिया गया। अगले अध्याय के लिए Play दबाएँ।"},
  sleepEndDone:{en:"Sleep timer: this lecture has finished, so playback stopped here instead of continuing.",hi:"स्लीप टाइमर: यह व्याख्यान समाप्त हो गया, इसलिए आगे चलने के बजाय यहीं रुक गया।"},
  sleepFade:{en:"Fade out gently",hi:"धीरे-धीरे धीमा करें"},
  voiceVol:{en:"Voice volume",hi:"आवाज़ का वॉल्यूम"},
@@ -157,9 +175,18 @@ var DGT={
  capSolid:{en:"Solid black",hi:"गहरा काला"},
  capLight:{en:"Light",hi:"हल्का"},
  capPos:{en:"Caption position",hi:"उपशीर्षक स्थान"},
+ trSize:{en:"Transcript size",hi:"पाठ आकार"},
+ trLarge:{en:"Large",hi:"बड़ा"},
+ trXLarge:{en:"Extra large",hi:"अति बड़ा"},
+ trFollow:{en:"Follow transcript",hi:"पाठ साथ चले"},
+ trFollowNote:{en:"Follow transcript on — the text below scrolls by itself to keep the spoken sentence in view. Turn it off to scroll and read ahead while listening; the spoken sentence still stays highlighted. Remembered on this device.",hi:"पाठ साथ चले चालू — नीचे का पाठ बोले जा रहे वाक्य को सामने रखने के लिए अपने-आप खिसकता है। सुनते समय आगे पढ़ने के लिए इसे बंद करें; बोला जा रहा वाक्य फिर भी चिह्नित रहेगा। इस डिवाइस पर सहेजा है।"},
+ trSizeNote:{en:"Transcript size — Large and Extra large make the lecture text below easier to read while listening, for elders and low-vision listeners. Normal is the usual size. Remembered on this device.",hi:"पाठ आकार — बड़ा और अति बड़ा सुनते समय नीचे का व्याख्यान-पाठ पढ़ना आसान करते हैं, बुज़ुर्गों और कम दृष्टि वालों के लिए। सामान्य ही प्रचलित आकार है। इस डिवाइस पर याद रहेगा।"},
  capBottom:{en:"Bottom",hi:"नीचे"},
  capTop:{en:"Top",hi:"ऊपर"},
  resumeRecap:{en:"Resume recap",hi:"फिर शुरू पर सार"},
+ speedThisLec:{en:"Speed for this lecture only",hi:"गति केवल इस व्याख्यान के लिए"},
+ speedThisLecNote:{en:"Speed for this lecture only is on — changing the speed now is remembered for this lecture alone, so a slow shloka lecture and a fast revision lecture each keep their own pace. Other lectures keep the usual speed. Remembered on this device.",hi:"गति केवल इस व्याख्यान के लिए चालू है — अब गति बदलना केवल इसी व्याख्यान के लिए सहेजा जाएगा, ताकि धीमा श्लोक-व्याख्यान और तेज़ दोहराव-व्याख्यान अपनी-अपनी गति रखें। अन्य व्याख्यान सामान्य गति पर रहेंगे। इस डिवाइस पर सहेजा है।"},
+ speedThisLecOff:{en:"Speed for this lecture only is off — this lecture is back to the usual speed used for every lecture.",hi:"गति केवल इस व्याख्यान के लिए बंद है — यह व्याख्यान हर व्याख्यान वाली सामान्य गति पर लौट आया है।"},
  resumeRecapNote:{en:"Resume recap on — after a pause of a minute or more, Play first replays the previous sentence so the thread comes back, then continues from where you stopped. Short pauses resume exactly as before. Remembered on this device.",hi:"फिर शुरू पर सार चालू — एक मिनट या अधिक के विराम के बाद Play पहले पिछला वाक्य सुनाएगा ताकि सूत्र वापस आए, फिर वहीं से आगे बढ़ेगा जहाँ रुके थे। छोटे विराम पहले जैसे ही रहेंगे। इस डिवाइस पर सहेजा है।"},
  resumeRecapDone:{en:"Resuming with the previous sentence, so the thread comes back.",hi:"पिछले वाक्य से फिर शुरू कर रहे हैं, ताकि सूत्र वापस आए।"},
  capPosNote:{en:"Caption position — Top moves the words to the top of the scene, away from the controls and the lower part of the picture; Bottom is the usual place. Remembered on this device.",hi:"उपशीर्षक स्थान — ऊपर शब्दों को दृश्य के ऊपरी भाग में ले जाता है, नियंत्रणों और तस्वीर के निचले भाग से दूर; नीचे सामान्य स्थान है। इस डिवाइस पर सहेजा है।"},
@@ -168,6 +195,10 @@ var DGT={
  sleepFadeNote:{en:"Fade out gently on — in the sleep timer's last 30 seconds each new sentence is spoken a little softer, so the voice settles instead of stopping suddenly. Some device voices ignore volume; then it simply pauses as before.",hi:"धीरे-धीरे धीमा करना चालू — स्लीप टाइमर के अंतिम 30 सेकंड में हर नया वाक्य थोड़ा धीमा बोला जाएगा, ताकि आवाज़ अचानक न रुके। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं; तब पहले की तरह ही रुकेगा।"},
  timeLeft:{en:"left",hi:"शेष"},
  timeLeftNote:{en:"Time left at the current speed",hi:"वर्तमान गति पर शेष समय"},
+ shareHere:{en:"Share from here",hi:"यहाँ से साझा करें"},
+ shareHereNote:{en:"Share from here — the link opens this lecture at this very sentence, so the person you send it to hears the same line first. Nothing plays by itself; they press Play.",hi:"यहाँ से साझा करें — लिंक यह व्याख्यान ठीक इसी वाक्य से खुलेगा, ताकि जिसे भेजें वह पहले यही पंक्ति सुने। कुछ अपने-आप नहीं चलेगा; वे Play दबाएँगे।"},
+ shareCopied:{en:"Link copied — it opens this lecture at this sentence:",hi:"लिंक कॉपी हो गया — यह व्याख्यान इस वाक्य से खुलेगा:"},
+ shareArrived:{en:"A shared lecture, opened at the sentence that was shared. Press Play to listen from here.",hi:"साझा किया गया व्याख्यान, उसी वाक्य पर खुला है जो साझा किया गया था। यहाँ से सुनने के लिए Play दबाएँ।"},
  markMoment:{en:"Mark moment",hi:"क्षण सहेजें"},
  markedMoments:{en:"Saved moments",hi:"सहेजे क्षण"},
  markNote:{en:"Tap Mark moment while listening to save this sentence here. Tap a saved moment to hear it again. Saved on this device.",hi:"सुनते समय ‘क्षण सहेजें’ दबाकर यह वाक्य यहाँ सहेजें। सहेजे क्षण को छूकर फिर सुनें। इस डिवाइस पर सहेजा है।"},
@@ -178,6 +209,11 @@ var DGT={
  trNoMatch:{en:"No sentence matches — try another word.",hi:"कोई वाक्य नहीं मिला — दूसरा शब्द आज़माएँ।"},
  trMatches:{en:"sentences match — tap one to play from there",hi:"वाक्य मिले — छूकर वहीं से सुनें"},
  loopSentence:{en:"Loop sentence",hi:"वाक्य दोहराएँ"},
+ abRepeat:{en:"A\u2013B repeat",hi:"A\u2013B दोहराएँ"},
+ abSetA:{en:"A set \u00b7 tap at end",hi:"A तय \u00b7 अंत पर दबाएँ"},
+ abOn:{en:"A\u2013B on \u00b7 tap to clear",hi:"A\u2013B चालू \u00b7 बंद करने को दबाएँ"},
+ abNoteA:{en:"A is set at this sentence. Play or jump to the last sentence of the passage, then tap A\u2013B repeat again to loop the whole passage.",hi:"A इस वाक्य पर तय है। अंश के अंतिम वाक्य तक चलाएँ या जाएँ, फिर पूरा अंश दोहराने के लिए A\u2013B दोहराएँ फिर दबाएँ।"},
+ abNoteOn:{en:"A\u2013B repeat on \u2014 this passage repeats until you tap A\u2013B repeat again to clear it.",hi:"A\u2013B दोहराव चालू \u2014 यह अंश बार-बार सुनाई देगा, बंद करने के लिए A\u2013B दोहराएँ फिर दबाएँ।"},
  loopSentenceNote:{en:"Sentence loop on — this one sentence repeats until you tap Loop sentence again. Jumping to another sentence moves the loop there.",hi:"वाक्य-दोहराव चालू — यही वाक्य बार-बार सुनाई देगा, बंद करने के लिए फिर दबाएँ। दूसरे वाक्य पर जाने से दोहराव वहीं चला जाएगा।"},
  prevSentence:{en:"Previous sentence",hi:"पिछला वाक्य"},
  nextSentence:{en:"Next sentence",hi:"अगला वाक्य"},
@@ -953,7 +989,9 @@ function dgSleepPlaying(){
 function dgSleepRender(){
  var el=document.getElementById("dgSleepLeft");
  if(!el)return;
- if(DG.sleepEndLecture){
+ if(DG.sleepEndChapter){
+  el.textContent="\u00b7 "+dgT("sleepChapter");
+ }else if(DG.sleepEndLecture){
   el.textContent="\u00b7 "+dgT("sleepEnd");
  }else if(DG.sleepLeftSec>0){
   var m=Math.floor(DG.sleepLeftSec/60),sec=DG.sleepLeftSec%60;
@@ -961,7 +999,7 @@ function dgSleepRender(){
  }else el.textContent="";
 }
 function dgSleepExpire(){
- DG.sleepLeftSec=0;DG.sleepEndLecture=false;
+ DG.sleepLeftSec=0;DG.sleepEndLecture=false;DG.sleepEndChapter=false;
  if(DG.sleepInt){clearInterval(DG.sleepInt);DG.sleepInt=null}
  var sel=document.getElementById("dgSleepSel");if(sel)sel.value="0";
  dgSleepRender();
@@ -973,14 +1011,33 @@ function dgSleepExpire(){
  var note=document.getElementById("lecVidVoiceNote");
  if(note)note.textContent=dgT("sleepDone");
 }
+function dgSleepChapterStop(idx){
+ /* z147: pause on the first sentence of the next chapter, place
+    saved there, so Play continues into it. Disarms itself. */
+ DG.sleepEndChapter=false;
+ var sel=document.getElementById("dgSleepSel");if(sel)sel.value="0";
+ dgSleepRender();
+ DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
+ dgRenderScene(idx);
+ dgPauseLecture();
+ var note=document.getElementById("lecVidVoiceNote");
+ if(note)note.textContent=dgT("sleepChapterDone");
+}
 window.dgSetSleepTimer=function(min){
  /* z117 (Audible/Apple Books pattern): "End of lecture" waits for the
     natural finish instead of cutting mid-sentence; Repeat, Auto-next
     and a looped final sentence then stay underneath for that ending. */
  var endOfLecture=(String(min)==="end");
- min=endOfLecture?0:(+min||0);
+ /* z147 (Audible/Apple Books pattern): "End of chapter" beside the
+    fixed minutes — night listening stops at the chapter's natural
+    break, not mid-thought. Manual jumps simply move the boundary
+    to the chapter you land in; only a natural advance across a
+    chapter line pauses. Last chapter ends as end-of-lecture. */
+ var endOfChapter=(String(min)==="chapter");
+ min=(endOfLecture||endOfChapter)?0:(+min||0);
  if(DG.sleepInt){clearInterval(DG.sleepInt);DG.sleepInt=null}
  DG.sleepEndLecture=endOfLecture;
+ DG.sleepEndChapter=endOfChapter;
  DG.sleepLeftSec=min>0?Math.round(min*60):0;
  dgSleepRender();
  if(!DG.sleepLeftSec)return;
@@ -992,7 +1049,7 @@ window.dgSetSleepTimer=function(min){
  },1000);
 };
 window.dgSleepState=function(){
- return {leftSec:DG.sleepLeftSec,endLecture:!!DG.sleepEndLecture,running:!!DG.sleepInt,playing:dgSleepPlaying()};
+ return {leftSec:DG.sleepLeftSec,endLecture:!!DG.sleepEndLecture,endChapter:!!DG.sleepEndChapter,running:!!DG.sleepInt,playing:dgSleepPlaying()};
 };
 /* z124 (Apple Books / audiobook fade-out pattern): opt-in only.
    In the timed sleep timer's last 30 seconds each newly queued
@@ -1091,6 +1148,10 @@ lecVideoHTML=function(l,idx){
  var built=lecScenes(l);
  if(lecVid.id!==l.id){
   DG.loopSentenceIdx=-1;DG.loopLecId=null;DG.loopCount=0; /* z89: loop never follows into another lecture */
+  DG.abA=-1;DG.abB=-1;DG.abLecId=null;DG.abCount=0; /* z150: A-B never follows either */
+  /* z153: a lecture with its own remembered speed opens at that
+     speed; every other lecture opens at the usual global speed. */
+  lecVid.speed=([0.75,0.85,1,1.15,1.25,1.5].indexOf(DG.speedByLec[l.id])>-1)?DG.speedByLec[l.id]:DG.globalSpeed;
   lecVid.id=l.id;
   lecVid.t=(lecPos[l.id]&&lecPos[l.id]>2&&lecPos[l.id]<built.total-2)?lecPos[l.id]:0;
   lecVid.scene=-1;lecVid.ended=false;
@@ -1140,11 +1201,21 @@ lecVideoHTML=function(l,idx){
   +'<button type="button" class="chip'+(DG.autoNext?" on":"")+'" id="dgAutoNextBtn" aria-pressed="'+DG.autoNext+'" onclick="dgToggleAutoNext()" title="'+dgEscA(dgT("autoNextNote"))+'">\u25b6\u25b6 '+esc(dgT("autoNext"))+'</button>'
   /* z83: save this sentence as a moment to return to (see module) */
   +'<button type="button" class="chip" id="dgMarkBtn" onclick="dgMarkMoment()" title="'+dgEscA(dgT("markNote"))+'">\u2691 '+esc(dgT("markMoment"))+'</button>'
+  /* z156 (YouTube "Start at" / Pocket Casts share-at-position
+     pattern): a shared lecture should land on the sentence that
+     mattered, not at the beginning. The link carries the lecture
+     and sentence; opening it never autoplays. */
+  +'<button type="button" class="chip" id="dgShareHereBtn" onclick="dgShareFromHere()" title="'+dgEscA(dgT("shareHereNote"))+'" style="min-height:44px">\u2197 '+esc(dgT("shareHere"))+'</button>'
   /* z89 (shadowing-player pattern: HearLoop/ShadowMate/Rehear —
      tap a sentence to loop just that sentence): shravan and Sanskrit
      practice repeat ONE line, not the whole lecture. Off by default,
      never saved; jumping moves the loop, Restart clears it. */
   +'<button type="button" class="chip'+(DG.loopSentenceIdx>=0?" on":"")+'" id="dgLoopSentenceBtn" aria-pressed="'+(DG.loopSentenceIdx>=0)+'" onclick="dgToggleLoopSentence()" title="'+dgEscA(dgT("loopSentenceNote"))+'" style="min-height:44px">\u21bb\u00b9 '+esc(dgT("loopSentence"))+'</button>'
+  /* z150 (Rehear/Reeplo A-B repeat pattern): one sentence loops
+     (z89), but a shloka with its meaning is a passage — tap once
+     to set A here, tap again at the last sentence to loop A-B,
+     tap a third time to clear. Session only, never saved. */
+  +'<button type="button" class="chip'+(DG.abA>=0?" on":"")+'" id="dgAbRepeatBtn" aria-pressed="'+(DG.abA>=0&&DG.abB>=0)+'" onclick="dgToggleAbRepeat()" title="'+dgEscA(dgT("abNoteA"))+'" style="min-height:44px">\u21bbA\u2013B '+esc(dgT(DG.abB>=0?"abOn":DG.abA>=0?"abSetA":"abRepeat"))+'</button>'
   /* z98 (shadowing pattern: HearLoop/Reprise "pause to speak"):
      after each sentence the voice waits about as long as the
      sentence itself, so the listener says it aloud — shravan
@@ -1159,7 +1230,7 @@ lecVideoHTML=function(l,idx){
   +'<button type="button" class="chip'+(DG.keepAwake?" on":"")+'" id="dgKeepAwakeBtn" aria-pressed="'+DG.keepAwake+'" onclick="dgToggleKeepAwake()" title="'+dgEscA(dgT("keepAwakeNote"))+'" style="min-height:44px">\u2600 '+esc(dgT("keepAwake"))+'</button>'
   +'<span class="lecVidTime" id="lecVidTime" title="'+dgEscA(dgT("timeLeftNote"))+'">'+esc(dgLecTimeText(lecVid.t||0,built.total))+'</span>'
   +'<span class="lecVidPct" id="lecVidPct">0%</span>'
-  +'<label class="lecVidSpeed">'+esc(lv("speed"))+' <select onchange="lecVidSetSpeed(this.value)" aria-label="'+dgEscA(lv("speed"))+'">'
+  +'<label class="lecVidSpeed">'+esc(lv("speed"))+' <select id="dgSpeedSel" onchange="lecVidSetSpeed(this.value)" aria-label="'+dgEscA(lv("speed"))+'">'
   +[0.75,0.85,1,1.15,1.25,1.5].map(function(v){return '<option value="'+v+'"'+(v===lecVid.speed?" selected":"")+">"+v+"×</option>"}).join("")
   +'</select></label>'
   +'<span class="lecVidCc" role="group" aria-label="'+dgEscA(lv("captions"))+'">'
@@ -1178,6 +1249,7 @@ lecVideoHTML=function(l,idx){
   +'<label class="lecVidSpeed">'+esc(dgT("sleepTimer"))+' <select id="dgSleepSel" onchange="dgSetSleepTimer(this.value)" aria-label="'+dgEscA(dgT("sleepTimer"))+'">'
   +'<option value="0">'+esc(dgT("sleepOff"))+'</option>'
   +[5,10,15,30,45,60].map(function(v){return '<option value="'+v+'">'+v+' min</option>'}).join("")
+  +'<option value="chapter"'+(DG.sleepEndChapter?' selected':"")+'>'+esc(dgT("sleepChapter"))+'</option>'
   +'<option value="end"'+(DG.sleepEndLecture?' selected':"")+'>'+esc(dgT("sleepEnd"))+'</option>'
   +'</select> <span id="dgSleepLeft" aria-live="off"></span></label>'
   +'<label class="lecVidVoice" title="'+dgEscA(dgT("sleepFadeNote"))+'" style="min-height:44px"><input type="checkbox" id="dgSleepFadeToggle" '+(DG.sleepFade?"checked ":"")+'onchange="dgToggleSleepFade(this.checked)"> '+esc(dgT("sleepFade"))+'</label>'
@@ -1203,16 +1275,30 @@ lecVideoHTML=function(l,idx){
   +'<label class="lecVidSpeed">'+esc(dgT("capPos"))+' <select id="dgCapPosSel" onchange="dgSetCapPos(this.value)" aria-label="'+dgEscA(dgT("capPos"))+'" title="'+dgEscA(dgT("capPosNote"))+'" style="min-height:44px">'
   +[["bottom","capBottom"],["top","capTop"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.capPos===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
   +'</select></label>'
+  /* z159 (Pocket Casts resizable-text pattern): captions had a size
+     (Aa) but the transcript below did not; elders following the text
+     while listening get Large / Extra large. Normal unchanged. */
+  +'<label class="lecVidSpeed">'+esc(dgT("trSize"))+' <select id="dgTrSizeSel" onchange="dgSetTrSize(this.value)" aria-label="'+dgEscA(dgT("trSize"))+'" title="'+dgEscA(dgT("trSizeNote"))+'" style="min-height:44px">'
+  +[["normal","normal"],["large","trLarge"],["xlarge","trXLarge"]].map(function(o){return '<option value="'+o[0]+'"'+(DG.trSize===o[0]?' selected':"")+'>'+esc(dgT(o[1]))+'</option>'}).join("")
+  +'</select></label>'
+  /* z162 (follow-playback pattern): auto-scroll is helpful until the
+     listener wants to read ahead; off keeps the highlight, stops the
+     yanking. On (today's behaviour) stays the default. */
+  +'<label class="lecVidVoice" title="'+dgEscA(dgT("trFollowNote"))+'" style="min-height:44px"><input type="checkbox" id="dgTrFollowToggle" '+(DG.trFollow?"checked ":"")+'onchange="dgToggleTrFollow(this.checked)"> '+esc(dgT("trFollow"))+'</label>'
   /* z144 (Pocket Casts Intelligent Resumption pattern): a long
      pause loses the thread; opt-in recap replays one sentence. */
   +'<label class="lecVidVoice" title="'+dgEscA(dgT("resumeRecapNote"))+'" style="min-height:44px"><input type="checkbox" id="dgResumeRecapToggle" '+(DG.resumeRecap?"checked ":"")+'onchange="dgToggleResumeRecap(this.checked)"> '+esc(dgT("resumeRecap"))+'</label>'
+  /* z153 (Pocket Casts "Custom for this podcast" pattern): opt-in
+     per-lecture speed — dense shloka lectures slow, revision fast,
+     without changing the usual speed for every other lecture. */
+  +'<label class="lecVidVoice" title="'+dgEscA(dgT("speedThisLecNote"))+'" style="min-height:44px"><input type="checkbox" id="dgSpeedThisLecToggle" '+((lecVid.id!=null&&DG.speedByLec[lecVid.id]!=null)?"checked ":"")+'onchange="dgToggleSpeedThisLec(this.checked)"> '+esc(dgT("speedThisLec"))+'</label>'
   +narrControlsHTML()
   +'<p class="note">'+esc(dgT("deviceVoiceNote"))+'</p></details>'
   +'<p class="note" id="lecVidVoiceNote">'+esc(lv(lecVid.voice?"narrationOn":"narrationOff"))+'</p>'
   +'<div class="dgTranscript" id="dgTranscript"></div>'
   +'<div class="dgTranscript dgMarks" id="dgMarks">'+dgMarksHTML()+'</div>'
   +'<p class="note">'+esc(lv("videoNote"))+'</p>'
-  +'<p class="note">Keyboard: K play/pause · J/L or ←/→ 10s · F fullscreen · M narration · C captions · R repeat · A auto-next · B mark moment · S loop sentence · W keep screen awake · , . prev/next sentence · [ ] speed · 0–9 seek</p>'
+  +'<p class="note">Keyboard: K play/pause · J/L or ←/→ 10s · F fullscreen · M narration · C captions · R repeat · A auto-next · B mark moment · S loop sentence · X A–B repeat · W keep screen awake · , . prev/next sentence · [ ] speed · 0–9 seek</p>'
   +'</div>';
 };
 
@@ -1323,6 +1409,7 @@ window.dgToggleLoopSentence=function(){
  else if(lecVid.scenes&&lecVid.scenes.length){
   DG.loopSentenceIdx=Math.max(0,Math.min(DG.currentIdx,lecVid.scenes.length-1));
   DG.loopLecId=lecVid.id;DG.loopCount=0;
+  DG.abA=-1;DG.abB=-1;DG.abLecId=null;dgSyncAbRepeatBtn(); /* z150: one loop at a time */
  }
  dgSyncLoopSentenceBtn();
  var note=document.getElementById("lecVidVoiceNote");
@@ -1332,6 +1419,33 @@ window.dgToggleLoopSentence=function(){
 function dgLoopArmedFor(idx){
  return DG.loopSentenceIdx===idx&&DG.loopLecId===lecVid.id;
 }
+/* z150: A-B passage repeat. Tap 1 sets A at the current sentence,
+   tap 2 sets B (earlier tap swaps, so the range is always A..B)
+   and loops the passage; tap 3 clears. Arming it clears the
+   one-sentence loop — only one loop ever runs. */
+function dgAbArmed(){return DG.abA>=0&&DG.abB>=DG.abA&&DG.abLecId===lecVid.id}
+function dgSyncAbRepeatBtn(){
+ var b=document.getElementById("dgAbRepeatBtn");if(!b)return;
+ var on=DG.abA>=0;
+ b.classList.toggle("on",on);
+ b.setAttribute("aria-pressed",dgAbArmed());
+ b.textContent="\u21bbA\u2013B "+dgT(DG.abB>=0?"abOn":DG.abA>=0?"abSetA":"abRepeat");
+}
+window.dgToggleAbRepeat=function(){
+ if(!lecVid.scenes||!lecVid.scenes.length)return;
+ var cur=Math.max(0,Math.min(DG.currentIdx,lecVid.scenes.length-1));
+ var note=document.getElementById("lecVidVoiceNote");
+ if(DG.abA>=0&&DG.abB>=0){DG.abA=-1;DG.abB=-1;DG.abLecId=null;DG.abCount=0}
+ else if(DG.abA>=0&&DG.abLecId===lecVid.id){
+  DG.abB=Math.max(DG.abA,cur);DG.abA=Math.min(DG.abA,cur);DG.abCount=0;
+  DG.loopSentenceIdx=-1;DG.loopLecId=null;dgSyncLoopSentenceBtn();
+ }else{
+  DG.abA=cur;DG.abB=-1;DG.abLecId=lecVid.id;DG.abCount=0;
+  DG.loopSentenceIdx=-1;DG.loopLecId=null;dgSyncLoopSentenceBtn();
+ }
+ dgSyncAbRepeatBtn();
+ if(note)note.textContent=dgAbArmed()?dgT("abNoteOn"):DG.abA>=0?dgT("abNoteA"):lv(lecVid.voice?"narrationOn":"narrationOff");
+};
 function dgSyncPauseRepeatBtn(){
  var b=document.getElementById("dgPauseRepeatBtn");
  if(b){b.classList.toggle("on",DG.pauseRepeat);b.setAttribute("aria-pressed",DG.pauseRepeat)}
@@ -1451,6 +1565,39 @@ window.dgMarkDelete=function(idx){
  dgMarksSave(all);dgRenderMarks();
 };
 window.dgMarksState=function(){return dgMarksFor(lecVid.id)};
+/* z156: share this lecture from this sentence. Sentence index, not
+   seconds — narration pace differs per device voice, but the
+   sentence is the same line for everyone. */
+function dgShareLink(){
+ if(!lecVid.id||!lecVid.scenes||!lecVid.scenes.length)return "";
+ var idx=Math.max(0,Math.min(DG.currentIdx,lecVid.scenes.length-1));
+ var origin=(location.protocol==="http:"||location.protocol==="https:")
+  ?location.origin:"https://thedivinegurukul.in";
+ return origin+"/lectures?lec="+encodeURIComponent(lecVid.id)+"&s="+idx;
+}
+window.dgShareFromHere=function(){
+ var url=dgShareLink();if(!url)return;
+ var l=dgLecture();
+ var title=l?L(l.title):"The Divine Gurukul";
+ var note=document.getElementById("lecVidVoiceNote");
+ function copied(){
+  if(note)note.textContent=dgT("shareCopied")+" "+url;
+ }
+ if(navigator.share){
+  navigator.share({title:title,text:title+" — The Divine Gurukul",url:url})
+   .then(function(){if(note)note.textContent=dgT("shareHereNote")})
+   .catch(function(){/* listener closed the share sheet: stay quiet */});
+ }else if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(copied,function(){
+   if(note)note.textContent=dgT("shareHereNote")+" "+url;
+  });
+ }else if(note){
+  note.textContent=dgT("shareHereNote")+" "+url;
+ }
+};
+window.dgShareState=function(){
+ return {lecId:lecVid.id,idx:DG.currentIdx,link:dgShareLink()};
+};
 function dgRenderScene(idx){
  var stage=document.getElementById("lecVidStage");
  if(!stage||!lecVid.scenes.length)return;
@@ -1580,9 +1727,35 @@ window.dgTrClearSearch=function(){
  dgTrSearch("");
 };
 window.dgTrSearchState=function(){return DG_TR_Q};
+function dgTrSizeClass(){return DG.trSize==="large"?" dgTrLarge":DG.trSize==="xlarge"?" dgTrXLarge":""}
+function dgTrSizeCss(){
+ if(document.getElementById("dgTrSizeCss"))return;
+ var st=document.createElement("style");st.id="dgTrSizeCss";
+ st.textContent=".dgTranscript.dgTrLarge .dgTrList button,.dgTranscript.dgTrLarge .dgMarkJump{font-size:1.08rem;line-height:1.6}"
+  +".dgTranscript.dgTrXLarge .dgTrList button,.dgTranscript.dgTrXLarge .dgMarkJump{font-size:1.22rem;line-height:1.65}"
+  +".dgTranscript.dgTrLarge .dgTrHint{font-size:.9rem}"
+  +".dgTranscript.dgTrXLarge .dgTrHint{font-size:1rem}";
+ document.head.appendChild(st);
+}
+window.dgSetTrSize=function(v){
+ if(v!=="normal"&&v!=="large"&&v!=="xlarge")return;
+ DG.trSize=v;dgSavePrefs();dgTrSizeCss();
+ var sel=document.getElementById("dgTrSizeSel");if(sel)sel.value=v;
+ ["dgTranscript","dgMarks"].forEach(function(id){
+  var host=document.getElementById(id);
+  if(host)host.className=host.className.replace(/\s*dgTr(Large|XLarge)/g,"")+dgTrSizeClass();
+ });
+};
+window.dgTrSizeState=function(){return DG.trSize};
+window.dgToggleTrFollow=function(on){DG.trFollow=!!on;dgSavePrefs();var t=document.getElementById("dgTrFollowToggle");if(t)t.checked=DG.trFollow;if(DG.trFollow)dgHighlightTranscript()};
+window.dgTrFollowState=function(){return DG.trFollow};
 function dgRenderTranscript(){
  var host=document.getElementById("dgTranscript");
  if(!host||!lecVid.scenes.length)return;
+ dgTrSizeCss();
+ host.className="dgTranscript"+dgTrSizeClass();
+ var marks=document.getElementById("dgMarks");
+ if(marks)marks.className="dgTranscript dgMarks"+dgTrSizeClass();
  host.innerHTML="<h5>"+esc(dgT("transcript"))+'</h5>'
   /* z92 (audiobook-player pattern: AudioM/Bloox export the
      transcript): shravan notes belong to the listener — one tap
@@ -1616,7 +1789,7 @@ function dgHighlightTranscript(){
  for(var i=0;i<btns.length;i++){
   var on=+btns[i].getAttribute("data-dgtr")===DG.currentIdx;
   btns[i].classList.toggle("on",on);
-  if(on&&(lecVid.playing)){
+  if(on&&DG.trFollow&&(lecVid.playing)){
    var top=btns[i].offsetTop-list.offsetTop;
    if(top<list.scrollTop||top>list.scrollTop+list.clientHeight-60)
     list.scrollTop=Math.max(0,top-40);
@@ -2035,6 +2208,15 @@ function dgQueueVoice(fromIdx,isRetry){
       &&dgLoopArmedFor(DG.loopSentenceIdx)){
     DG.loopCount++;dgStartFrom(DG.loopSentenceIdx);return;
    }
+   /* z150: advancing past B restarts the passage at A */
+   if(dgAbArmed()&&idx===DG.abB+1){DG.abCount++;dgStartFrom(DG.abA);return;}
+   /* z147: natural advance across a chapter line pauses there;
+      a manual jump sets currentIdx first, so it never triggers */
+   if(DG.sleepEndChapter&&idx===DG.currentIdx+1
+      &&lecVid.scenes[idx]&&lecVid.scenes[idx-1]
+      &&lecVid.scenes[idx].chapter!==lecVid.scenes[idx-1].chapter){
+    dgSleepChapterStop(idx);return;
+   }
    DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
    dgRenderScene(idx);
   },
@@ -2061,7 +2243,12 @@ function dgCaptionStep(idx){
  DG.captionTimer=setTimeout(function(){
   if(!lecVid.playing||DG.mode!=="caption")return;
   if(dgLoopArmedFor(idx)){DG.loopCount++;dgStartFrom(idx);return} /* z89 */
+  if(dgAbArmed()&&idx===DG.abB){DG.abCount++;dgStartFrom(DG.abA);return} /* z150 */
   if(idx>=lecVid.scenes.length-1){dgFinishLecture();return}
+  if(DG.sleepEndChapter&&lecVid.scenes[idx+1]
+     &&lecVid.scenes[idx+1].chapter!==lecVid.scenes[idx].chapter){
+   dgSleepChapterStop(idx+1);return; /* z147 */
+  }
   DG.sceneBaseElapsed=0;DG.sceneStartedAt=Date.now();
   dgRenderScene(idx+1);
   dgCaptionStep(idx+1);
@@ -2093,9 +2280,10 @@ function dgStartFrom(idx){
 function dgFinishLecture(){
  /* z117: an armed end-of-lecture sleep timer wins over every
     keep-going setting for this ending, then disarms itself. */
- var _sleepEnd=!!DG.sleepEndLecture;
+ var _sleepChap=!!DG.sleepEndChapter;
+ var _sleepEnd=!!DG.sleepEndLecture||_sleepChap;
  if(_sleepEnd){
-  DG.sleepEndLecture=false;
+  DG.sleepEndLecture=false;DG.sleepEndChapter=false;
   var _sel=document.getElementById("dgSleepSel");if(_sel)_sel.value="0";
   dgSleepRender();
  }
@@ -2103,6 +2291,9 @@ function dgFinishLecture(){
     completion/streak recorded, Repeat/Auto-next stay underneath */
  if(!_sleepEnd&&lecVid.scenes&&dgLoopArmedFor(lecVid.scenes.length-1)){
   DG.loopCount++;dgStartFrom(DG.loopSentenceIdx);return;
+ }
+ if(!_sleepEnd&&lecVid.scenes&&dgAbArmed()&&DG.abB>=lecVid.scenes.length-1){
+  DG.abCount++;dgStartFrom(DG.abA);return; /* z150 */
  }
  dgSetLoading(false);
  lecVid.playing=false;lecVid.ended=true;DG.mode=null;DG.queueActive=false;
@@ -2130,7 +2321,7 @@ function dgFinishLecture(){
  if(end)end.style.display="flex";
  if(_sleepEnd){
   var _note=document.getElementById("lecVidVoiceNote");
-  if(_note)_note.textContent=dgT("sleepEndDone");
+  if(_note)_note.textContent=dgT(_sleepChap?"sleepChapterDone":"sleepEndDone");
  }
  dgUpdateBar();
 }
@@ -2149,7 +2340,7 @@ function dgResumeLecture(){
     sentence first (never at the start, never while a sentence
     loop is armed); short pauses resume exactly as before. */
  if(DG.resumeRecap&&DG.pausedAt&&Date.now()-DG.pausedAt>=60000
-    &&DG.currentIdx>0&&!(DG.loopSentenceIdx>=0&&DG.loopLecId===lecVid.id)){
+    &&DG.currentIdx>0&&!(DG.loopSentenceIdx>=0&&DG.loopLecId===lecVid.id)&&!dgAbArmed()){
   DG.pausedAt=0;DG.sceneBaseElapsed=0;
   dgStartFrom(DG.currentIdx-1);
   var _n=document.getElementById("lecVidVoiceNote");
@@ -2172,6 +2363,7 @@ lecVidPlayPause=function(){
 };
 lecVidRestart=function(){
  DG.loopSentenceIdx=-1;DG.loopLecId=null;dgSyncLoopSentenceBtn(); /* z89 */
+ DG.abA=-1;DG.abB=-1;DG.abLecId=null;dgSyncAbRepeatBtn(); /* z150 */
  DG.seq++;dgCancelSpeech();dgClearCaptionTimer();dgClearWatchdog();
  if(lecVid.id)delete lecPos[lecVid.id];
  lecVid.t=0;lecVid.ended=false;DG.mode=null;DG.sceneBaseElapsed=0;
@@ -2215,7 +2407,13 @@ lecVidJumpChapter=function(ch){
   if(lecVid.scenes[i].chapter===ch){dgJumpTo(i);return}
 };
 lecVidSetSpeed=function(v){
- lecVid.speed=+v||1;dgSavePrefs();dgInvalidatePausedQueue();
+ lecVid.speed=+v||1;
+ if([0.75,0.85,1,1.15,1.25,1.5].indexOf(lecVid.speed)<0)lecVid.speed=1;
+ /* z153: with per-lecture speed on, only this lecture remembers
+    the change; otherwise it becomes the usual speed everywhere. */
+ if(lecVid.id!=null&&DG.speedByLec[lecVid.id]!=null)DG.speedByLec[lecVid.id]=lecVid.speed;
+ else DG.globalSpeed=lecVid.speed;
+ dgSavePrefs();dgInvalidatePausedQueue();
  if(lecVid.playing&&DG.mode==="voice"&&DG.run&&DG.run.kind==="lecture"){
   /* same phrase, new speed — no scene restart, no repeated sentence */
   if(dgPauseRun()){DG.run.rate=dgSpeechRate(true);dgResumeRun();return}
@@ -2572,8 +2770,28 @@ if(window.speechSynthesis&&speechSynthesis.addEventListener){
   },250);
  });
 }
+window.dgToggleSpeedThisLec=function(on){
+ if(lecVid.id==null)return;
+ var note=document.getElementById("lecVidVoiceNote");
+ if(on){
+  DG.speedByLec[lecVid.id]=lecVid.speed;dgSavePrefs();
+  if(note)note.textContent=dgT("speedThisLecNote");
+ }else{
+  delete DG.speedByLec[lecVid.id];dgSavePrefs();
+  if(note)note.textContent=dgT("speedThisLecOff");
+  lecVidSetSpeed(DG.globalSpeed); /* back to the usual speed now */
+  var sel=document.getElementById("dgSpeedSel");if(sel)sel.value=String(lecVid.speed);
+ }
+ var cb=document.getElementById("dgSpeedThisLecToggle");
+ if(cb)cb.checked=DG.speedByLec[lecVid.id]!=null;
+};
+window.dgSpeedMemoryState=function(){
+ return {lecId:lecVid.id,speed:lecVid.speed,globalSpeed:DG.globalSpeed,
+  thisLec:(lecVid.id!=null&&DG.speedByLec[lecVid.id]!=null)?DG.speedByLec[lecVid.id]:null,
+  speedByLec:Object.assign({},DG.speedByLec)};
+};
 function dgSyncSpeedSel(){
- var sel=document.querySelector(".lecVidSpeed select");
+ var sel=document.getElementById("dgSpeedSel")||document.querySelector(".lecVidSpeed select");
  if(sel)sel.value=String(lecVid.speed);
 }
 document.addEventListener("keydown",function(e){
@@ -2592,6 +2810,7 @@ document.addEventListener("keydown",function(e){
  else if(k==="a"){e.preventDefault();window.dgToggleAutoNext()}
  else if(k==="b"){e.preventDefault();window.dgMarkMoment()}
  else if(k==="s"){e.preventDefault();window.dgToggleLoopSentence()}
+ else if(k==="x"){e.preventDefault();window.dgToggleAbRepeat()}
  else if(k==="w"){e.preventDefault();window.dgToggleKeepAwake()}
  else if(k===","){e.preventDefault();window.dgStepSentence(-1)}
  else if(k==="."){e.preventDefault();window.dgStepSentence(1)}
@@ -2603,15 +2822,49 @@ document.addEventListener("keydown",function(e){
   ["EN","HI"].forEach(function(w){var b=document.getElementById("lecCc"+w);if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}});
   dgRenderScene(DG.currentIdx)}
 });
+/* z156 receiver: /lectures?lec=<id>&s=<sentence> opens that lecture
+   paused at the shared sentence. The receiver's own saved place for
+   the lecture is restored afterwards, so a shared link never steals
+   where they themselves had reached. No autoplay, ever. */
+(function dgOpenSharedLecture(){
+ try{
+  var q=new URLSearchParams(location.search||"");
+  var lecId=parseInt(q.get("lec"),10),s=parseInt(q.get("s"),10);
+  if(!isFinite(lecId)||!isFinite(s)||s<0)return;
+  if(!LECTURES.filter(function(x){return x.id===lecId})[0])return;
+  var tries=0;
+  (function attempt(){
+   tries++;
+   if(typeof openLectureVideo==="function"){
+    var savedPlace=(typeof lecPos!=="undefined")?lecPos[lecId]:undefined;
+    openLectureVideo(lecId);
+    if(lecVid.id===lecId&&lecVid.scenes&&lecVid.scenes.length){
+     dgJumpTo(Math.min(s,lecVid.scenes.length-1));
+     if(typeof lecPos!=="undefined"){
+      if(savedPlace==null)delete lecPos[lecId];
+      else lecPos[lecId]=savedPlace;
+     }
+     var note=document.getElementById("lecVidVoiceNote");
+     if(note)note.textContent=dgT("shareArrived");
+     return;
+    }
+   }
+   if(tries<60)setTimeout(attempt,100);
+  })();
+ }catch(e){}
+})();
 /* Invisible verification hooks: ranking, cleaning, rate, last queue. */
 window.dgVoiceDebug={
  sleep:function(){return window.dgSleepState()},
  finishLecture:function(){dgFinishLecture()},
  repeat:function(){return !!DG.repeat},
  loopSentence:function(){return {idx:DG.loopSentenceIdx,lecId:DG.loopLecId,count:DG.loopCount,currentIdx:DG.currentIdx}},
+ abRepeat:function(){return {a:DG.abA,b:DG.abB,lecId:DG.abLecId,count:DG.abCount,armed:dgAbArmed(),currentIdx:DG.currentIdx}},
  pauseRepeat:function(){return {on:DG.pauseRepeat,pauseFor:dgRepeatPauseMs(DG.currentIdx)}},
  keepAwake:function(){return {on:DG.keepAwake,supported:dgWakeSupported(),held:!!DG.wakeSentinel,playing:!!lecVid.playing}},
  breath:function(){return DG.breath},
+ speedMemory:function(){return window.dgSpeedMemoryState()},
+ share:function(){return window.dgShareState()},
  capStyle:function(){return DG.capStyle},
  sleepFade:function(){return {on:DG.sleepFade,volume:dgSleepVolume()}},
  pauseAfter:function(text,sameIdx){var r={kind:"lecture",rate:1,plan:[{idx:0,text:text},{idx:sameIdx?0:1,text:"next"}]};return dgPauseAfterMs(r,0)},

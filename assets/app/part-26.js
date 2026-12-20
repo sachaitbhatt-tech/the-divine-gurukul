@@ -9723,3 +9723,1291 @@
     remove: remove, inject: inject, isPlain: isPlain
   };
 })();
+
+/* ---------- Books: gentle page-turn animation (z148) ----------
+   Research: Kindle and Apple Books offer a page-turn animation in
+   the Aa reading settings — the new page slides in instead of
+   snapping, so the page boundary is clear and reading feels like
+   turning a real book page (searched this run). Gurukul's paged
+   reader changed pages instantly. This guarded module adds one
+   quiet "Page turn" button to the existing Aa text popover:
+   Gentle (default) plays a short slide-and-settle when the page
+   actually changes, in the direction turned; Off restores the
+   instant change. The choice is remembered on this device only
+   (dgSettingsV1.pageTurn, other settings preserved). Devices set
+   to reduced motion never animate, print is unaffected, and no
+   book text, saved place or voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgPageTurn) return;
+  window.__dgPageTurn = true;
+  var SET_KEY = "dgSettingsV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    return settings().pageTurn === "off" ? "off" : "gentle";
+  }
+  function label(v) {
+    if (v === "off") return hi() ? "पृष्ठ पलटना: बंद" : "Page turn: Off";
+    return hi() ? "पृष्ठ पलटना: नरम" : "Page turn: Gentle";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgPageTurnBtn{white-space:nowrap}" +
+    "@keyframes dgTurnNext{from{opacity:.25;transform:translateX(26px)}" +
+    "to{opacity:1;transform:translateX(0)}}" +
+    "@keyframes dgTurnPrev{from{opacity:.25;transform:translateX(-26px)}" +
+    "to{opacity:1;transform:translateX(0)}}" +
+    "#bookReader.dgClean .pageIn.dgPaged.dgTurnNext" +
+    "{animation:dgTurnNext .32s ease-out}" +
+    "#bookReader.dgClean .pageIn.dgPaged.dgTurnPrev" +
+    "{animation:dgTurnPrev .32s ease-out}" +
+    "@media (prefers-reduced-motion:reduce){" +
+    "#bookReader.dgClean .pageIn.dgPaged.dgTurnNext," +
+    "#bookReader.dgClean .pageIn.dgPaged.dgTurnPrev{animation:none}}" +
+    "@media print{#bookReader.dgClean .pageIn.dgPaged{animation:none!important}}";
+  document.head.appendChild(css);
+  var lastSig = null, lastNum = null, turns = 0;
+  function pageEl() {
+    return document.querySelector("#bookReader.open #bookPage .pageIn.dgPaged");
+  }
+  function signature(page) {
+    var num = page.querySelector(".dgPageNum");
+    var head = page.querySelector("h3");
+    var first = page.querySelector(".verseItem:not(.dgPgHide), p:not(.dgPgHide)");
+    return {
+      sig: ((head && head.textContent) || "") + "|" +
+        ((num && num.textContent) || "") + "|" +
+        (((first && first.textContent) || "").trim().slice(0, 80)),
+      num: num ? parseInt((num.textContent || "").replace(/[^0-9/]/g, "")
+        .split("/")[0], 10) : NaN
+    };
+  }
+  function watch() {
+    var page = pageEl();
+    if (!page) { lastSig = null; lastNum = null; return; }
+    var now = signature(page);
+    if (lastSig === null) { lastSig = now.sig; lastNum = now.num; return; }
+    if (now.sig === lastSig) return;
+    var dir = (isFinite(now.num) && isFinite(lastNum) && now.num < lastNum)
+      ? "dgTurnPrev" : "dgTurnNext";
+    lastSig = now.sig; lastNum = now.num;
+    if (current() !== "gentle") return;
+    page.classList.remove("dgTurnNext", "dgTurnPrev");
+    void page.offsetWidth;
+    page.classList.add(dir);
+    turns++;
+    setTimeout(function () { page.classList.remove(dir); }, 400);
+  }
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgPageTurnBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgPageTurnBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "gentle" ? "off" : "gentle";
+          try {
+            var s = settings();
+            s.pageTurn = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed",
+            next === "gentle" ? "true" : "false");
+        });
+        var bright = pop.querySelector(".dgBrightnessBtn");
+        if (bright && bright.nextSibling)
+          pop.insertBefore(btn, bright.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() === "gentle" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(function () { inject(); watch(); }, 300);
+  setTimeout(function () { inject(); watch(); }, 500);
+  window.dgPageTurnDebug = {
+    current: current, inject: inject, watch: watch, label: label,
+    turns: function () { return turns; }
+  };
+})();
+
+/* ---------- Aushadhi: not yet studied (z149) ----------
+   Research: Kindle's library filter offers Read / Unread side by
+   side, so a reader can hide what is finished and see only what
+   remains (Amazon help / Kindle guides, searched this run).
+   Gurukul Aushadhi had "Studied only" (z94) but no inverse: a
+   student working through the encyclopaedia still scrolled past
+   every entry already ticked off. This guarded module adds a
+   quiet "Not yet studied" pill beside it. The two pills are
+   mutually exclusive (turning one on turns the other off), the
+   pill appears only once something is marked studied (before
+   that it would show the whole shelf unchanged), Clear resets
+   it, and it is session-only like its neighbour. It reads the
+   same on-device studied list (dgHerbStudiedV1) and touches no
+   entry text, caution badge or safety note; no counts are
+   displayed and no dosage or treatment claim is made —
+   educational only. */
+(function () {
+  "use strict";
+  if (window.__dgHerbNotStudied) return;
+  window.__dgHerbNotStudied = true;
+  var KEY = "dgHerbStudiedV1", onlyNew = false;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function studied() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) {
+        return typeof x === "string" && x;
+      }) : [];
+    } catch (e) { return []; }
+  }
+  function styleOnce() {
+    if (document.getElementById("dgHerbNotStudiedStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbNotStudiedStyle";
+    st.textContent =
+      ".dgHerbNotStudiedPill{min-height:44px;padding:8px 16px;" +
+      "border-radius:999px;border:1px solid #C5A15A;background:transparent;" +
+      "color:var(--ink,#222);font-weight:700;cursor:pointer;" +
+      "margin:10px 0 2px 8px}" +
+      ".dgHerbNotStudiedPill[aria-pressed=\"true\"]" +
+      "{background:#173D2C;color:#f7f1de}" +
+      "@media print{.dgHerbNotStudiedPill{display:none!important}}";
+    document.head.appendChild(st);
+  }
+  function rerender() {
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+    paintPill();
+  }
+  function paintPill() {
+    var alpha = document.getElementById("herbAlpha");
+    if (!alpha) return;
+    var pill = document.getElementById("dgHerbNotStudiedPill");
+    if (!studied().length) {
+      if (onlyNew) { onlyNew = false; }
+      if (pill) pill.remove();
+      return;
+    }
+    styleOnce();
+    if (!pill) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "dgHerbNotStudiedPill";
+      pill.className = "dgHerbNotStudiedPill";
+      pill.addEventListener("click", function () {
+        var turningOn = !onlyNew;
+        if (turningOn) {
+          var other = document.getElementById("dgHerbStudiedPill");
+          if (other && other.getAttribute("aria-pressed") === "true")
+            other.click();
+        }
+        onlyNew = turningOn;
+        rerender();
+      });
+      var studiedPill = document.getElementById("dgHerbStudiedPill");
+      if (studiedPill && studiedPill.nextSibling)
+        alpha.parentNode.insertBefore(pill, studiedPill.nextSibling);
+      else if (studiedPill)
+        alpha.parentNode.insertBefore(pill, alpha);
+      else
+        alpha.parentNode.insertBefore(pill, alpha);
+    }
+    var label = A("Not yet studied", "अभी अध्ययन नहीं किया");
+    if (pill.textContent !== label) pill.textContent = label;
+    pill.setAttribute("aria-pressed", onlyNew ? "true" : "false");
+    pill.setAttribute("aria-label", A(
+      "Show only aushadhis not yet marked as studied",
+      "केवल वे औषधियाँ दिखाएँ जिनका अध्ययन अभी चिह्नित नहीं है"));
+  }
+  /* If "Studied only" is switched on while this pill is on, the
+     two would cancel out to an empty shelf — yield to it. */
+  function yieldToStudied() {
+    if (!onlyNew) return;
+    var other = document.getElementById("dgHerbStudiedPill");
+    if (other && other.getAttribute("aria-pressed") === "true") {
+      onlyNew = false;
+      rerender();
+    }
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgNotStudied) {
+    var _herbSortedNs = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedNs.apply(this, arguments);
+      if (!onlyNew) return list;
+      var done = studied();
+      return list.filter(function (x) {
+        return x.h && done.indexOf(x.h.n) === -1;
+      });
+    };
+    herbSorted.__dgNotStudied = true;
+  }
+  if (typeof renderHerbs === "function" && !renderHerbs.__dgNotStudied) {
+    var _renderHerbsNs = renderHerbs;
+    renderHerbs = function () {
+      var r = _renderHerbsNs.apply(this, arguments);
+      try { paintPill(); } catch (e) {}
+      return r;
+    };
+    renderHerbs.__dgNotStudied = true;
+  }
+  var clear = document.getElementById("herbClear");
+  if (clear && !clear.dataset.dgNotStudiedBound) {
+    clear.dataset.dgNotStudiedBound = "1";
+    clear.addEventListener("click", function () {
+      if (!onlyNew) return;
+      onlyNew = false;
+      rerender();
+    });
+  }
+  setInterval(function () {
+    try { yieldToStudied(); paintPill(); } catch (e) {}
+  }, 1200);
+  window.dgHerbNotStudiedDebug = {
+    paintPill: paintPill,
+    onlyNew: function () { return onlyNew; },
+    studied: studied
+  };
+})();
+
+/* ---------- Books: word breaks / hyphenation (z151) ----------
+   Research: justified ebook text needs hyphenation or the word
+   gaps stretch into "rivers" of white space, especially on a
+   narrow phone page at a larger font size; Kindle hyphenates
+   automatically with built-in dictionaries, and reading systems
+   hyphenate only text whose language is declared (searched this
+   run). Gurukul's reader offers justified alignment but never
+   broke a long English word, so justified pages could show wide
+   uneven gaps. This guarded module adds one quiet "Word breaks"
+   button to the existing Aa text popover: On lets the browser
+   hyphenate English paragraphs and list items inside the paged
+   reader only; Off (the unchanged default) keeps every word
+   whole. Sanskrit shloka and Hindi text are never touched: the
+   rule applies only when the page language is English and verse
+   items are explicitly excluded, so Devanagari conjuncts and
+   matras are never pulled apart. The choice is remembered on
+   this device only (dgSettingsV1.wordBreaks, other settings
+   preserved). No book text, saved place or voice behaviour is
+   touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadWordBreaks) return;
+  window.__dgReadWordBreaks = true;
+  var SET_KEY = "dgSettingsV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    return settings().wordBreaks === "on" ? "on" : "off";
+  }
+  function apply(v) {
+    if (v === "on")
+      document.documentElement.setAttribute("data-read-word-breaks", "on");
+    else
+      document.documentElement.removeAttribute("data-read-word-breaks");
+  }
+  function label(v) {
+    if (v === "on") return hi() ? "शब्द-विभाजन: चालू" : "Word breaks: On";
+    return hi() ? "शब्द-विभाजन: बंद" : "Word breaks: Off";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgWordBreaksBtn{white-space:nowrap}" +
+    "html[lang=\"en\"][data-read-word-breaks=\"on\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged p," +
+    "html[lang=\"en\"][data-read-word-breaks=\"on\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged li" +
+    "{hyphens:auto;-webkit-hyphens:auto}" +
+    "html[lang=\"en\"][data-read-word-breaks=\"on\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged .verseItem," +
+    "html[lang=\"en\"][data-read-word-breaks=\"on\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged .verseItem p," +
+    "html[lang=\"en\"][data-read-word-breaks=\"on\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged h2," +
+    "html[lang=\"en\"][data-read-word-breaks=\"on\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged h3" +
+    "{hyphens:none;-webkit-hyphens:none}" +
+    "@media print{#bookReader.dgClean .pageIn.dgPaged p," +
+    "#bookReader.dgClean .pageIn.dgPaged li" +
+    "{hyphens:none!important;-webkit-hyphens:none!important}}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgWordBreaksBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgWordBreaksBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "on" ? "off" : "on";
+          try {
+            var s = settings();
+            s.wordBreaks = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next === "on" ? "true" : "false");
+        });
+        var turn = pop.querySelector(".dgPageTurnBtn");
+        if (turn && turn.nextSibling)
+          pop.insertBefore(btn, turn.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() === "on" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadWordBreaksDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: applied-filter chips (z152) ----------
+   Research: faceted-search practice (applied-filter chips guides,
+   searched this run) — every active filter should appear as a
+   removable chip above the results, so the reader sees why the
+   list looks as it does and can drop one filter without hunting
+   through the controls or clearing everything. Gurukul's
+   Aushadhi shelf now has many filters (category, dosha, part,
+   virya, rasa, guna, vipaka, caution, useful part, A-Z, kul,
+   shastra, hide-poisonous, search) but no such summary. This
+   guarded module derives chips from the live controls themselves
+   (never a separate copy, so they cannot drift): one quiet chip
+   per active filter, labelled "Filter: value x", 44px, with a
+   full remove name for screen readers; removing one resets only
+   that control through its own change/input handler, focus moves
+   to the next chip (or the row label), and the row hides itself
+   when nothing is active. Sort is not a filter and gets no chip.
+   No entry text, caution or safety badge is touched; educational
+   only, no dosage or treatment advice is added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbChips) return;
+  window.__dgHerbChips = true;
+  var SELECTS = ["herbCat", "herbDosha", "herbPart", "herbVirya",
+    "herbRasa", "dgHerbGuna", "dgHerbVipaka", "dgHerbCautionSel",
+    "dgHerbPartSel", "dgHerbAzSel", "dgHerbKulSel",
+    "dgHerbShastraSel"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function fire(el, type) {
+    try { el.dispatchEvent(new Event(type, { bubbles: true })); }
+    catch (e) {
+      var ev = document.createEvent("Event");
+      ev.initEvent(type, true, false);
+      el.dispatchEvent(ev);
+    }
+  }
+  function selectLabel(el) {
+    var wrap = el.closest ? el.closest("label") : null;
+    var span = wrap ? wrap.querySelector("span") : null;
+    var text = span ? (span.textContent || "").trim() : "";
+    return text || el.getAttribute("aria-label") || el.id;
+  }
+  function active() {
+    var chips = [];
+    var search = document.getElementById("herbSearch");
+    if (search && (search.value || "").trim()) {
+      chips.push({
+        key: "search",
+        text: L("Search", "खोज") + ": " + search.value.trim(),
+        remove: function () {
+          search.value = "";
+          fire(search, "input");
+        }
+      });
+    }
+    SELECTS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || !el.value || el.value === "all") return;
+      var opt = el.options[el.selectedIndex];
+      var valueText = opt ? (opt.textContent || "").trim() : el.value;
+      chips.push({
+        key: id,
+        text: selectLabel(el) + ": " + valueText,
+        remove: function () {
+          var all = Array.prototype.filter.call(el.options,
+            function (o) { return o.value === "all"; })[0];
+          el.value = all ? "all" :
+            (el.options[0] ? el.options[0].value : "");
+          fire(el, "change");
+        }
+      });
+    });
+    var pill = document.getElementById("dgHerbHideToxicPill");
+    if (pill && pill.getAttribute("aria-pressed") === "true") {
+      chips.push({
+        key: "hideToxic",
+        text: (pill.textContent || "").trim(),
+        remove: function () { pill.click(); }
+      });
+    }
+    return chips;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgHerbChips{display:flex;flex-wrap:wrap;gap:8px;" +
+    "align-items:center;margin:10px 0 2px}" +
+    ".dgHerbChips[hidden]{display:none!important}" +
+    ".dgHerbChips .dgChipsLabel{font-size:.85rem;font-weight:700;" +
+    "color:var(--muted,#666)}" +
+    ".dgHerbChip{display:inline-flex;align-items:center;gap:2px;" +
+    "border:1px solid #c5a15a88;border-radius:999px;overflow:hidden}" +
+    ".dgHerbChip .dgChipText{font-size:.88rem;padding:8px 2px 8px 14px}" +
+    ".dgHerbChip button{min-height:44px;min-width:44px;background:transparent;" +
+    "border:none;color:var(--muted,#666);font:inherit;font-size:1rem;" +
+    "cursor:pointer;padding:8px 10px 8px 4px}" +
+    ".dgHerbChips button:focus-visible" +
+    "{outline:3px solid #c5a15a55;outline-offset:2px}" +
+    "@media print{.dgHerbChips{display:none!important}}";
+  document.head.appendChild(css);
+  function paint(focusKey) {
+    var row = document.getElementById("dgHerbChips");
+    if (!row) return;
+    var chips = active();
+    var sig = (hi() ? "hi" : "en") + "|" + chips.map(function (c) {
+      return c.key + "=" + c.text;
+    }).join("|");
+    if (row.getAttribute("data-sig") === sig && !focusKey) return;
+    row.setAttribute("data-sig", sig);
+    row.innerHTML = "";
+    row.hidden = chips.length === 0;
+    if (!chips.length) return;
+    var label = document.createElement("span");
+    label.className = "dgChipsLabel";
+    label.id = "dgHerbChipsLabel";
+    label.tabIndex = -1;
+    label.textContent = L("Active filters:", "लागू फ़िल्टर:");
+    row.appendChild(label);
+    chips.forEach(function (chip, index) {
+      var wrap = document.createElement("span");
+      wrap.className = "dgHerbChip";
+      wrap.setAttribute("data-key", chip.key);
+      var text = document.createElement("span");
+      text.className = "dgChipText";
+      text.textContent = chip.text;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "\u00d7";
+      btn.setAttribute("aria-label", L(
+        "Remove filter " + chip.text,
+        "फ़िल्टर हटाएँ " + chip.text));
+      btn.addEventListener("click", function () {
+        var next = chips[index + 1] || chips[index - 1];
+        chip.remove();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+        paint(next ? next.key : "label");
+      });
+      wrap.appendChild(text);
+      wrap.appendChild(btn);
+      row.appendChild(wrap);
+    });
+    if (focusKey) {
+      var target = focusKey === "label"
+        ? document.getElementById("dgHerbChipsLabel")
+        : row.querySelector('[data-key="' + focusKey + '"] button');
+      if (target) target.focus();
+    }
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    if (!document.getElementById("dgHerbChips")) {
+      var row = document.createElement("div");
+      row.id = "dgHerbChips";
+      row.className = "dgHerbChips";
+      row.hidden = true;
+      /* The tools sit inside a closed filter fold; chips must stay
+         visible outside it, or they cannot do their job. */
+      var anchor = (tools.closest && tools.closest("details")) || tools;
+      anchor.parentNode.insertBefore(row, anchor.nextSibling);
+    }
+    paint();
+  }
+  setInterval(inject, 500);
+  setTimeout(inject, 500);
+  window.dgHerbChipsDebug = { active: active, paint: paint, inject: inject };
+})();
+
+/* ---------- Books: paragraph style, spaced or book indent (z154) ----------
+   Research: book typography has two legitimate ways to mark a new
+   paragraph — block paragraphs (flush left, a measured space
+   between, the web/document way) and the printed-book way (first
+   line indented about 1-1.25em, paragraphs run tight with no gap);
+   using both signals at once is the classic mistake, and the first
+   paragraph after a heading sits flush left because the heading
+   already signals the new start (book-typography guides and Kindle
+   formatting references, searched this run). Gurukul's reader only
+   ever offered the spaced style, so long prose and commentary never
+   read like a printed grantha page. This guarded module adds one
+   quiet "Paragraph style" button to the existing Aa text popover:
+   Spaced is the unchanged default; Book indent indents the first
+   line of prose paragraphs inside the paged reader only and pulls
+   the paragraph gap tight (even when Paragraphs: Roomy is chosen,
+   so the two signals never stack). Verse items, headings, lists
+   and the first paragraph after a heading are never indented, so
+   shloka layout is untouched. The choice is remembered on this
+   device only (dgSettingsV1.paraStyle, other settings preserved).
+   No book text, saved place or voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadParaStyle) return;
+  window.__dgReadParaStyle = true;
+  var SET_KEY = "dgSettingsV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    return settings().paraStyle === "indent" ? "indent" : "spaced";
+  }
+  function apply(v) {
+    if (v === "indent")
+      document.documentElement.setAttribute("data-read-para-style", "indent");
+    else
+      document.documentElement.removeAttribute("data-read-para-style");
+  }
+  function label(v) {
+    if (v === "indent")
+      return hi() ? "अनुच्छेद शैली: पुस्तक जैसी" : "Paragraph style: Book indent";
+    return hi() ? "अनुच्छेद शैली: अंतर वाली" : "Paragraph style: Spaced";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgParaStyleBtn{white-space:nowrap}" +
+    "html[data-read-para-style=\"indent\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged p" +
+    "{text-indent:1.25em;margin-bottom:.35em}" +
+    "html[data-read-para-style=\"indent\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged .verseItem p," +
+    "html[data-read-para-style=\"indent\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged h2 + p," +
+    "html[data-read-para-style=\"indent\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged h3 + p," +
+    "html[data-read-para-style=\"indent\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged h4 + p" +
+    "{text-indent:0}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgParaStyleBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgParaStyleBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "indent" ? "spaced" : "indent";
+          try {
+            var s = settings();
+            s.paraStyle = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed", next === "indent" ? "true" : "false");
+        });
+        var anchor = pop.querySelector(".dgParaSpacingBtn") ||
+          pop.querySelector(".dgWordBreaksBtn");
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() === "indent" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadParaStyleDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: download the saved list (z155) ----------
+   Research: herb references let readers take their own collection
+   with them — Dr.Herb exports favourites and notes (searched this
+   run), MSK About Herbs saves favourites "to discuss with your
+   physician". Gurukul could download one entry's study sheet but
+   the saved-aushadhi strip had no way to keep the whole list
+   offline or show it to a practitioner. This guarded module adds
+   a quiet "Download saved list (.txt)" button to the saved strip,
+   joining the same safety-carrying summary used for copy/study
+   sheet (names, botanical identity, classical frame, poison
+   warning first for toxic herbs, safety note, references,
+   disclaimer, link back) for every saved aushadhi. No dosage,
+   preparation or cure claims; saved data is only read. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSavedList) return;
+  window.__dgHerbSavedList = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function savedIndices() {
+    if (typeof HERBS === "undefined") return [];
+    var names = [];
+    try {
+      names = (window.dgHerbSavedDebug && dgHerbSavedDebug.load)
+        ? dgHerbSavedDebug.load()
+        : JSON.parse(localStorage.getItem("dgHerbSavedV1") || "[]");
+    } catch (e) { names = []; }
+    if (!Array.isArray(names)) names = [];
+    var out = [], seen = {};
+    names.forEach(function (name) {
+      for (var i = 0; i < HERBS.length; i++) {
+        if (HERBS[i].n === name && !seen[i]) { seen[i] = true; out.push(i); }
+      }
+    });
+    return out;
+  }
+  function listText() {
+    var idx = savedIndices();
+    if (!idx.length) return "";
+    var summary = (window.dgHerbCopyDebug && dgHerbCopyDebug.summary)
+      ? dgHerbCopyDebug.summary : null;
+    if (!summary) return "";
+    var head = A("The Divine Gurukul — Saved Aushadhi Study List",
+                 "The Divine Gurukul — सहेजी औषधि अध्ययन-सूची");
+    var parts = [head, "=".repeat(head.length), "",
+      A("Educational information only, not medical advice. Discuss any use with a qualified practitioner.",
+        "केवल शैक्षणिक जानकारी, चिकित्सा सलाह नहीं। किसी भी प्रयोग पर योग्य चिकित्सक से चर्चा करें।"),
+      ""];
+    idx.forEach(function (i, k) {
+      if (k) parts.push("", "— — —", "");
+      parts.push(summary(i));
+    });
+    return parts.join("\n") + "\n";
+  }
+  function download() {
+    var text = listText();
+    if (!text) return false;
+    var blob = new Blob(["﻿" + text],
+      { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "saved-aushadhi-study-list.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    return true;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgHerbSavedDl{margin-top:10px}" +
+    ".dgHerbSavedDl button{min-height:44px;padding:8px 16px;" +
+    "border:1px solid #c5a15a88;border-radius:999px;background:transparent;" +
+    "color:inherit;font:inherit;font-weight:600;cursor:pointer}" +
+    ".dgHerbSavedDl button:focus-visible" +
+    "{outline:3px solid #c5a15a55;outline-offset:2px}" +
+    "@media print{.dgHerbSavedDl{display:none!important}}";
+  document.head.appendChild(css);
+  function label() {
+    return A("⬇ Download saved list (.txt)",
+             "⬇ सहेजी सूची डाउनलोड करें (.txt)");
+  }
+  function inject() {
+    var box = document.getElementById("dgHerbSaved");
+    if (!box) return;
+    var row = box.querySelector(".dgHerbSavedDl");
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "dgHerbSavedDl";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.addEventListener("click", function () { download(); });
+      row.appendChild(b);
+      box.appendChild(row);
+    }
+    var btn = row.querySelector("button");
+    if (btn && btn.textContent !== label()) btn.textContent = label();
+  }
+  setInterval(inject, 700);
+  setTimeout(inject, 600);
+  window.dgHerbSavedListDebug = {
+    savedIndices: savedIndices, listText: listText,
+    download: download, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: letter spacing in the reader Aa popover (z157) ----------
+   Research: Kindle's Aa Layout tab adjusts the spacing between
+   lines, paragraphs, words and characters (Amazon's text-display
+   guide, searched this run), and dyslexia style guidance finds a
+   little extra space between letters helps some readers, with a
+   warning that too much reads worse. Gurukul already offered line,
+   paragraph and word spacing but not letter spacing. This guarded
+   module adds one quiet "Letters" button to the existing Aa text
+   popover: Normal (unchanged default) -> Wide -> Wider, small
+   steps only. Devanagari shaping must never be disturbed, so the
+   spacing is applied only to paragraphs whose text contains no
+   Devanagari; Sanskrit and Hindi lines keep their natural form
+   exactly. Choice remembered on this device only
+   (dgSettingsV1.letterSpacing, other settings preserved). No book
+   text, saved place or voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadLetterSpacing) return;
+  window.__dgReadLetterSpacing = true;
+  var SET_KEY = "dgSettingsV1";
+  var ORDER = ["normal", "wide", "wider"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    var v = settings().letterSpacing;
+    return ORDER.indexOf(v) >= 0 ? v : "normal";
+  }
+  function apply(v) {
+    if (v === "normal")
+      document.documentElement.removeAttribute("data-read-letters");
+    else
+      document.documentElement.setAttribute("data-read-letters", v);
+    tag();
+  }
+  function label(v) {
+    if (v === "wide") return hi() ? "अक्षर अंतर: चौड़ा" : "Letters: Wide";
+    if (v === "wider") return hi() ? "अक्षर अंतर: और चौड़ा" : "Letters: Wider";
+    return hi() ? "अक्षर अंतर: सामान्य" : "Letters: Normal";
+  }
+  var DEVANAGARI = /[\u0900-\u097F]/;
+  function tag() {
+    var paras = document.querySelectorAll(
+      "#bookReader.dgClean .pageIn.dgPaged p");
+    paras.forEach(function (p) {
+      var latin = !DEVANAGARI.test(p.textContent || "");
+      if (latin !== p.classList.contains("dgLatinPara"))
+        p.classList.toggle("dgLatinPara", latin);
+    });
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgLetterSpacingBtn{white-space:nowrap}" +
+    "html[data-read-letters=\"wide\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged p.dgLatinPara" +
+    "{letter-spacing:.02em}" +
+    "html[data-read-letters=\"wider\"] " +
+    "#bookReader.dgClean .pageIn.dgPaged p.dgLatinPara" +
+    "{letter-spacing:.045em}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    tag();
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgLetterSpacingBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgLetterSpacingBtn";
+        btn.addEventListener("click", function () {
+          var next = ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length];
+          try {
+            var s = settings();
+            s.letterSpacing = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed",
+            next === "normal" ? "false" : "true");
+        });
+        var anchor = pop.querySelector(".dgWordSpacingBtn") ||
+          pop.querySelector(".dgParaStyleBtn");
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() === "normal" ? "false" : "true");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadLetterSpacingDebug = {
+    current: current, apply: apply, inject: inject,
+    label: label, tag: tag
+  };
+})();
+
+/* ---------- Aushadhi: botanical-name A-Z index (z158) ----------
+   Research: Plants For A Future browses Latin (botanical) names
+   and common names as two separate A-Z indexes, because a
+   student often remembers one name system and not the other
+   (pfaf.org plant database search, searched this run). Gurukul
+   had the entry-name letter index (z126) and botanical sort,
+   but no way to jump by the first letter of the botanical
+   name itself (Ocimum..., Withania...). This guarded module
+   adds one quiet "Botanical starts with" select beside the
+   other filters, offering only letters actually present in
+   stored botanical names, matching ONLY that first letter.
+   Session-only; Clear filters and empty-state Clear all reset
+   it; no counts shown; no entry text, warning badge or saved
+   data touched; no dosage, preparation or treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbBotAz) return;
+  window.__dgHerbBotAz = true;
+  var state = { letter: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function letters() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      var c = String((h && h.s) || "").trim().charAt(0).toUpperCase();
+      if (c >= "A" && c <= "Z" && !seen[c]) { seen[c] = 1; out.push(c); }
+    });
+    return out.sort();
+  }
+  function match(h, key) {
+    var k = key || state.letter;
+    if (k === "all") return true;
+    if (!h || !h.s) return false;
+    return String(h.s).trim().charAt(0).toUpperCase() === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgBotAz) {
+    var _herbSortedBotAz = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedBotAz.apply(this, arguments);
+      if (state.letter === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgBotAz = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbBotAzNote");
+    if (state.letter === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbBotAzNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries whose botanical name starts with “" +
+        state.letter + "”. Educational only, not medical advice — " +
+        "read every entry's own caution and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनका वानस्पतिक नाम “" + state.letter +
+        "” से शुरू होता है। केवल शैक्षणिक, चिकित्सा सलाह नहीं — " +
+        "हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.letter = "all";
+    var sel = document.getElementById("dgHerbBotAzSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbBotAzWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbBotAzWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Botanical starts with", "वानस्पतिक नाम अक्षर");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbBotAzSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis whose botanical name starts with this letter",
+      "इस अक्षर से शुरू होने वाले वानस्पतिक नाम की औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All letters", "सभी अक्षर");
+    sel.appendChild(all);
+    letters().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    sel.value = state.letter;
+    sel.addEventListener("change", function () {
+      state.letter = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbAzWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgBotAzBound) {
+      clear.dataset.dgBotAzBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.letter === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgBotAz) {
+    var _clearAllBotAz = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllBotAz.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgBotAz = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbBotAzDebug = {
+    state: function () { return { letter: state.letter }; },
+    match: match, inject: inject, reset: reset, letters: letters
+  };
+})();
+
+/* ---------- Books: page slider show / hide (z160) ----------
+   Research: Kindle's reading-progress choices include "None" --
+   hiding the progress strip entirely for a quieter page
+   (Kindle user guide / Pocket-lint settings round-up, searched
+   this run). Gurukul's reader always shows the drag-to-page
+   slider under the page foot (z115), with no way to quiet it;
+   the page number itself stays, since it is the way back
+   (go-to-page, bookmarks), and Prev/Next and tap-the-edge
+   turning are unaffected. This guarded module adds one quiet
+   "Page slider: Shown / Hidden" button to the existing Aa
+   text popover. Shown is the unchanged default. Choice
+   remembered on this device only (dgSettingsV1.pageSlider,
+   other settings preserved). No book text, saved place or
+   voice behaviour is touched. */
+(function () {
+  "use strict";
+  if (window.__dgReadPageSlider) return;
+  window.__dgReadPageSlider = true;
+  var SET_KEY = "dgSettingsV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function settings() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SET_KEY) || "null");
+      return (s && typeof s === "object") ? s : {};
+    } catch (e) { return {}; }
+  }
+  function current() {
+    return settings().pageSlider === "hide" ? "hide" : "show";
+  }
+  function apply(v) {
+    if (v === "hide")
+      document.documentElement.setAttribute("data-read-page-slider", "hide");
+    else
+      document.documentElement.removeAttribute("data-read-page-slider");
+  }
+  function label(v) {
+    if (v === "hide") return hi() ? "पृष्ठ स्लाइडर: छिपा" : "Page slider: Hidden";
+    return hi() ? "पृष्ठ स्लाइडर: दिखा" : "Page slider: Shown";
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgLangPop .dgPageSliderBtn{white-space:nowrap}" +
+    "html[data-read-page-slider=\"hide\"] .dgScrubRow" +
+    "{display:none!important}";
+  document.head.appendChild(css);
+  apply(current());
+  function inject() {
+    var pops = document.querySelectorAll(".dgLangPop");
+    for (var i = 0; i < pops.length; i++) {
+      var pop = pops[i], isTextPop = false;
+      pop.querySelectorAll("button").forEach(function (b) {
+        if ((b.textContent || "").trim() === "A−") isTextPop = true;
+      });
+      if (!isTextPop) continue;
+      var btn = pop.querySelector(".dgPageSliderBtn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dgPageSliderBtn";
+        btn.addEventListener("click", function () {
+          var next = current() === "hide" ? "show" : "hide";
+          try {
+            var s = settings();
+            s.pageSlider = next;
+            localStorage.setItem(SET_KEY, JSON.stringify(s));
+          } catch (e) {}
+          apply(next);
+          btn.textContent = label(next);
+          btn.setAttribute("aria-label", label(next));
+          btn.setAttribute("aria-pressed",
+            next === "hide" ? "true" : "false");
+        });
+        var anchor = pop.querySelector(".dgChapterProgressBtn") ||
+          pop.querySelector(".dgLetterSpacingBtn");
+        if (anchor && anchor.nextSibling)
+          pop.insertBefore(btn, anchor.nextSibling);
+        else pop.appendChild(btn);
+      }
+      var want = label(current());
+      if (btn.textContent !== want) {
+        btn.textContent = want;
+        btn.setAttribute("aria-label", want);
+        btn.setAttribute("aria-pressed",
+          current() === "hide" ? "true" : "false");
+      }
+      return;
+    }
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgReadPageSliderDebug = {
+    current: current, apply: apply, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: Hindi-name first-letter index (z161) ----------
+   Research: Hindi dictionaries order words by the Devanagari
+   varnamala, and a reader who remembers a plant by its Hindi
+   name (तुलसी, अश्वगंधा, गिलोय) looks under that first akshara;
+   joined letters sit under their first letter, as क्ष under क
+   (Hindi varnamala / dictionary-order references, searched
+   this run). Gurukul had the entry-name letter index (z126)
+   and the botanical-name index (z158), but no way to browse
+   by the first letter of the Hindi name itself. This guarded
+   module adds one quiet "Hindi name starts with" select beside
+   the other filters, offering only aksharas actually present
+   in stored Hindi names, in varnamala order, matching ONLY
+   that first akshara. Session-only; Clear filters and
+   empty-state Clear all reset it; no counts shown; no entry
+   text, warning badge or saved data touched; no dosage,
+   preparation or treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbHiAz) return;
+  window.__dgHerbHiAz = true;
+  var ORDER = "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह";
+  var state = { letter: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function firstAkshara(h) {
+    var s = String((h && h.hi) || "").trim();
+    if (!s) return "";
+    var c = s.charAt(0);
+    return ORDER.indexOf(c) >= 0 ? c : "";
+  }
+  function letters() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      var c = firstAkshara(h);
+      if (c && !seen[c]) { seen[c] = 1; out.push(c); }
+    });
+    return out.sort(function (a, b) {
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+  }
+  function match(h, key) {
+    var k = key || state.letter;
+    if (k === "all") return true;
+    return firstAkshara(h) === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgHiAz) {
+    var _herbSortedHiAz = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedHiAz.apply(this, arguments);
+      if (state.letter === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgHiAz = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbHiAzNote");
+    if (state.letter === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbHiAzNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries whose Hindi name starts with “" +
+        state.letter + "”. Educational only, not medical advice — " +
+        "read every entry's own caution and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनका हिंदी नाम “" + state.letter +
+        "” से शुरू होता है। केवल शैक्षणिक, चिकित्सा सलाह नहीं — " +
+        "हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.letter = "all";
+    var sel = document.getElementById("dgHerbHiAzSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbHiAzWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbHiAzWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Hindi name starts with", "हिंदी नाम अक्षर");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbHiAzSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis whose Hindi name starts with this letter",
+      "इस अक्षर से शुरू होने वाले हिंदी नाम की औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All letters", "सभी अक्षर");
+    sel.appendChild(all);
+    letters().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    sel.value = state.letter;
+    sel.addEventListener("change", function () {
+      state.letter = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbBotAzWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgHiAzBound) {
+      clear.dataset.dgHiAzBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.letter === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgHiAz) {
+    var _clearAllHiAz = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllHiAz.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgHiAz = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbHiAzDebug = {
+    state: function () { return { letter: state.letter }; },
+    match: match, inject: inject, reset: reset, letters: letters,
+    firstAkshara: firstAkshara
+  };
+})();
