@@ -1051,10 +1051,11 @@ function renderLectures(){
   var finished=LECTURES.filter(function(l){return done[l.id]});
   html+=rail(dg2('completedWord'),finished,false);
  }
- $('#rails').innerHTML=html;
+ var _r=$('#rails');if(_r)_r.innerHTML=html;
 }
 function setCat(c){catFilter=c;renderLectures()}
 function renderBillboard(){
+ if(!$('#billboard'))return; /* z188: section park hai toh chup */
  var feats=[LECTURES[0],LECTURES[6],LECTURES[10]];var l=feats[bbIdx%feats.length];
  var pct=lecProgressPct(l);
  var started=lecPos[l.id]&&lecPos[l.id]>2&&!done[l.id];

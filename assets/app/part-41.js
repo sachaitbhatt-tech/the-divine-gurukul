@@ -1,3 +1,4 @@
+/* z188: poster/src data- mein, screen ke paas aane par part-42 load karega */
 /* z180 Course card: guru video, Hindi name, lessons line, Enroll + Buy.
    Sachait design: photo ki jagah guru padhate hue video, niche sirf
    Hindi naam + "N lessons · Guidance: recorded Gurukul lessons",
@@ -104,7 +105,7 @@ function cardHTML(c){
     +'<button type="button" class="dgCrBuy" onclick="dgCourseBuy(\''+c.id+'\')">'+T('Buy','खरीदें')+'</button>';
  return '<article class="cr-card dgCrCard">'
   +'<div class="dgCrVid"><video playsinline muted loop data-dg-no-controls preload="none"'
-  +' poster="/assets/videos/guru-'+gid+'.jpg" src="/assets/videos/guru-'+gid+'.mp4"'
+  +' data-dg-poster="/assets/videos/guru-'+gid+'.jpg" data-dg-src="/assets/videos/guru-'+gid+'.mp4"'
   +' aria-label="'+esc2(T('Guru teaching — ','गुरु पढ़ा रहे हैं — ')+c.en)+'"></video></div>'
   +'<div class="dgCrBody">'
   +'<button type="button" class="dgCrName" onclick="openCourse(\''+c.id+'\')" title="'+esc2(c.en)+'">'+esc2(c.hi)+'</button>'

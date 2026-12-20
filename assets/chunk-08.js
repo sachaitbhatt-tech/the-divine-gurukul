@@ -496,6 +496,7 @@ function readerIsOpen(){
 
 function showPage(page,sectionId,smooth){
  if(!PAGES[page])page="home";
+ if(window.dgRestorePage)window.dgRestorePage(page,sectionId); /* z188 parked sections wapas */
  curPage=page;
  if(page==="home")renderHome();
  document.body.classList.toggle("notHome",page!=="home");
@@ -925,5 +926,5 @@ route(false);
 
 
 var _applyLang2=applyLang;
-applyLang=function(code){_applyLang2(code);renderAll();if(window.dgAutoRerender&&(location.pathname||"").indexOf("/autobiographies")===0)window.dgAutoRerender();if(bookRouteId)applyBookMeta(bookRouteId);else if(herbRouteId)applyHerbMeta(herbRouteId);else metaForPath(curPath)};
+applyLang=function(code){if(window.dgRestoreAll)window.dgRestoreAll();_applyLang2(code);renderAll();if(window.dgSchedulePark)window.dgSchedulePark(4000);if(window.dgAutoRerender&&(location.pathname||"").indexOf("/autobiographies")===0)window.dgAutoRerender();if(bookRouteId)applyBookMeta(bookRouteId);else if(herbRouteId)applyHerbMeta(herbRouteId);else metaForPath(curPath)};
 })();

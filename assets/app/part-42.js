@@ -40,8 +40,13 @@ function pauseAuto(v){
  v.pause();
  if(current===v)current=null;
 }
+function hydrate(v){
+ if(v.dataset.dgPoster&&!v.getAttribute('poster'))v.poster=v.dataset.dgPoster;
+ if(v.dataset.dgSrc&&!v.getAttribute('src')){v.src=v.dataset.dgSrc;}
+}
 function playPreview(v,how){
  if(!autoOK||!v)return;
+ hydrate(v);
  if(current&&current!==v)pauseAuto(current);
  document.querySelectorAll('.dgCrVid video').forEach(function(o){
   if(o!==v&&!o.paused)pauseAuto(o);
@@ -77,8 +82,12 @@ if('IntersectionObserver' in window){
  },{threshold:[0,0.1,0.25,0.4,0.55,0.7,0.85,1]});
 }
 
+var nearIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(en){if(en.isIntersecting){hydrate(en.target);nearIO.unobserve(en.target);}});
+},{rootMargin:'500px 0px'}):null;
 function wire(v){
  stripControls(v);
+ if(nearIO)nearIO.observe(v);else hydrate(v);
  if(v.dataset.dgAuto181)return;
  v.dataset.dgAuto181='1';
  var box=v.closest('.dgCrVid')||v.parentElement;
