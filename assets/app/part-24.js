@@ -15,8 +15,8 @@
         return navigator.serviceWorker.register(url, scope ? {scope: scope} : undefined);
       };
       var attempt = onLiveDomain
-        ? register("/sw.js", "/").catch(function(){ return register("assets/pwa/sw.js"); })
-        : register("assets/pwa/sw.js");
+        ? register("/sw.js", "/").catch(function(){ return register("/assets/pwa/sw.js", "/"); })
+        : register("/assets/pwa/sw.js", "/");
       attempt.catch(function(){ /* offline support is an enhancement only */ });
     });
   }

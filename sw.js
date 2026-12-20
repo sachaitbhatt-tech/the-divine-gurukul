@@ -1,115 +1,232 @@
-/* The Divine Gurukul service worker — z189.
-   Offline reading: app shell precached; opened books cache-first;
-   unversioned assets stale-while-revalidate so fixes arrive;
-   videos and streaming manifests never cached (range playback + size);
-   static topic/policy pages never replace the app shell. */
-const C = "dg-v20261220z193";
-const CORE_SHELL = ["/", "/offline.html"];
-const SHELL = ["/manifest.webmanifest",
-  "/icons/icon-192-v4.png", "/icons/icon-512-v4.png",
-  "/assets/dg-big.css?v=20261220z165", "/assets/dg-polish.css?v=20261220z166",
-  "/assets/hero-sunrise-480.webp?v=20261220z166"];
-const NO_SHELL = /^\/(contact|terms|refund|shipping|privacy|offline\.html|topics\/|ads\.txt|sitemap\.xml|robots\.txt)/;
-const MEDIA = /\.(mp4|webm|mov|m4v|mkv|avi|m3u8|mpd)$/i;
+/*
+ * Divine Gurukul service worker.
+ * - Precaches the core app shell for offline use.
+ * - Uses cache-first for versioned assets.
+ * - Uses stale-while-revalidate for unversioned assets.
+ * - Never caches media or streaming range requests.
+ */
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(C)
-    .then((c) => c.addAll(CORE_SHELL)
-      .then(() => Promise.allSettled(SHELL.map((u) => c.add(u)))))
-    .then(() => self.skipWaiting()));
-});
+const CACHE_NAME = "dg-v20261220z193";
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil((async () => {
-    if (self.registration.navigationPreload) {
-      try { await self.registration.navigationPreload.enable(); } catch (_) {}
-    }
-    const ks = await caches.keys();
-    await Promise.all(ks.filter((k) => k !== C && k.startsWith("dg-v")).map((k) => caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
+const CORE_SHELL_URLS = [
+  "/",
+  "/offline.html",
+];
 
-self.addEventListener("message", (e) => {
-  const d = e.data || {};
-  if (d.type !== "dg-cache-urls" || !Array.isArray(d.urls)) return;
+const OPTIONAL_SHELL_URLS = [
+  "/manifest.webmanifest",
+  "/icons/icon-192-v4.png",
+  "/icons/icon-512-v4.png",
+  "/assets/dg-big.css?v=20261220z165",
+  "/assets/dg-polish.css?v=20261220z166",
+  "/assets/hero-sunrise-480.webp?v=20261220z166",
+];
 
-  const port = e.ports && e.ports[0];
-  const urls = d.urls.flatMap((value) => {
-    if (typeof value !== "string") return [];
-    try {
-      const u = new URL(value, self.location.origin);
-      if (u.origin !== self.location.origin) return [];
-      if (!u.pathname.startsWith("/assets/") || MEDIA.test(u.pathname)) return [];
-      return [u.href];
-    } catch (_) {
-      return [];
-    }
-  });
+const STATIC_PAGE_PATTERN =
+  /^\/(contact|terms|refund|shipping|privacy|offline\.html|topics\/|ads\.txt|sitemap\.xml|robots\.txt)/;
 
-  const work = caches.open(C).then(async (c) => {
-    if (!urls.length) return true;
-    const results = await Promise.allSettled(urls.map((u) => c.add(u)));
-    return results.every((result) => result.status === "fulfilled");
-  }).catch(() => false);
+const MEDIA_FILE_PATTERN =
+  /\.(mp4|webm|mov|m4v|mkv|avi|m3u8|mpd)$/i;
 
-  e.waitUntil(work.then((ok) => { if (port) port.postMessage({ ok }); }));
-});
+async function openCache() {
+  return caches.open(CACHE_NAME);
+}
 
-self.addEventListener("fetch", (e) => {
-  const r = e.request;
-  if (r.method !== "GET") return;
+async function precacheShell() {
+  const cache = await openCache();
 
-  const u = new URL(r.url);
-  if (u.origin !== self.location.origin) return;
-  if (r.headers.has("Range") || MEDIA.test(u.pathname)) {
-    return; /* Video and streaming requests use HTTP range playback, no SW cache. */
-  }
+  await cache.addAll(CORE_SHELL_URLS);
+  await Promise.allSettled(
+    OPTIONAL_SHELL_URLS.map((url) => cache.add(url)),
+  );
+}
 
-  if (r.mode === "navigate") {
-    e.respondWith((async () => {
-      try {
-        const preload = await e.preloadResponse;
-        const res = preload || await fetch(r);
-        if (!res || !res.ok) throw new Error("Navigation fetch failed");
-        return res;
-      } catch (_) {
-        const cache = await caches.open(C);
-        if (!NO_SHELL.test(u.pathname)) {
-          return (await cache.match("/")) || (await cache.match("/offline.html")) || Response.error();
-        }
-        return (await cache.match("/offline.html")) || Response.error();
-      }
-    })());
+async function enableNavigationPreload() {
+  if (!self.registration.navigationPreload) {
     return;
   }
 
-  if (u.pathname.startsWith("/assets/") || u.pathname.startsWith("/icons/")) {
-    const versioned = u.searchParams.has("v");
-    e.respondWith(caches.open(C).then(async (c) => {
-      const hit = await c.match(r);
+  try {
+    await self.registration.navigationPreload.enable();
+  } catch (_) {
+    // Navigation preload is optional.
+  }
+}
 
-      const refresh = async () => {
-        try {
-          const res = await fetch(r);
-          if (res.ok) await c.put(r, res.clone());
-          return res.ok ? res : (hit || res);
-        } catch (_) {
-          return hit;
-        }
-      };
+async function removeOldCaches() {
+  const cacheNames = await caches.keys();
+  const oldCacheNames = cacheNames.filter(
+    (name) => name !== CACHE_NAME && name.startsWith("dg-v"),
+  );
 
-      /* Versioned files never change: cache-first. Unversioned: serve
-         instantly, refresh quietly for next visit. */
-      if (hit) {
-        if (versioned) return hit;
-        e.waitUntil(refresh());
-        return hit;
+  await Promise.all(oldCacheNames.map((name) => caches.delete(name)));
+}
+
+function isMediaRequest(request, url) {
+  return request.headers.has("Range")
+    || MEDIA_FILE_PATTERN.test(url.pathname)
+    || url.pathname.includes("/videos/");
+}
+
+function isAllowedBookAsset(value) {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  try {
+    const url = new URL(value, self.location.origin);
+
+    if (url.origin !== self.location.origin) {
+      return null;
+    }
+
+    if (!url.pathname.startsWith("/assets/") || MEDIA_FILE_PATTERN.test(url.pathname)) {
+      return null;
+    }
+
+    return url.href;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function cacheRequestedUrls(urls) {
+  if (urls.length === 0) {
+    return true;
+  }
+
+  const cache = await openCache();
+  const results = await Promise.allSettled(
+    urls.map((url) => cache.add(url)),
+  );
+
+  return results.every((result) => result.status === "fulfilled");
+}
+
+async function handleNavigation(event, url) {
+  try {
+    const preloadResponse = event.preloadResponse
+      ? await event.preloadResponse.catch(() => null)
+      : null;
+    const networkResponse = preloadResponse
+      || await fetch(event.request);
+
+    if (networkResponse && networkResponse.ok) {
+      return networkResponse;
+    }
+
+    throw new Error("Navigation response was not successful.");
+  } catch (_) {
+    const cache = await openCache();
+
+    if (!STATIC_PAGE_PATTERN.test(url.pathname)) {
+      const appShell = await cache.match("/");
+      if (appShell) {
+        return appShell;
+      }
+    }
+
+    const offlinePage = await cache.match("/offline.html");
+    return offlinePage || Response.error();
+  }
+}
+
+async function handleAsset(event, url) {
+  const request = event.request;
+  const cache = await openCache();
+  const cachedResponse = await cache.match(request);
+  const isVersioned = url.searchParams.has("v");
+
+  async function refreshCache() {
+    try {
+      const networkResponse = await fetch(request);
+
+      if (networkResponse.ok) {
+        await cache.put(request, networkResponse.clone());
+        return networkResponse;
       }
 
-      const res = await refresh();
-      if (res) return res;
-      return Response.error();
-    }));
+      return cachedResponse || networkResponse;
+    } catch (_) {
+      return cachedResponse;
+    }
+  }
+
+  if (cachedResponse) {
+    if (isVersioned) {
+      return cachedResponse;
+    }
+
+    // Refresh unversioned assets in the background.
+    event.waitUntil(refreshCache().catch(() => undefined));
+    return cachedResponse;
+  }
+
+  return await refreshCache() || Response.error();
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    precacheShell().then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      await enableNavigationPreload();
+      await removeOldCaches();
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  const data = event.data || {};
+
+  if (data.type !== "dg-cache-urls" || !Array.isArray(data.urls)) {
+    return;
+  }
+
+  const urls = data.urls
+    .map(isAllowedBookAsset)
+    .filter(Boolean);
+
+  const work = cacheRequestedUrls(urls).catch(() => false);
+  event.waitUntil(
+    work.then((ok) => {
+      const port = event.ports && event.ports[0];
+      if (port) {
+        port.postMessage({ ok });
+      }
+    }),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+
+  if (request.method !== "GET") {
+    return;
+  }
+
+  const url = new URL(request.url);
+
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (isMediaRequest(request, url)) {
+    return;
+  }
+
+  if (request.mode === "navigate") {
+    event.respondWith(handleNavigation(event, url));
+    return;
+  }
+
+  if (url.pathname.startsWith("/assets/")
+    || url.pathname.startsWith("/icons/")) {
+    event.respondWith(handleAsset(event, url));
   }
 });

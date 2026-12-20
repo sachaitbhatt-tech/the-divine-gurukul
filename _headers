@@ -1,3 +1,9 @@
+/assets/books/*.json
+  Cache-Control: no-cache
+/assets/*.json
+  Cache-Control: no-cache
+/assets/autobiographies.js
+  Cache-Control: no-cache
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /icons/*
@@ -6,6 +12,7 @@
   Cache-Control: no-cache
 /assets/pwa/sw.js
   Cache-Control: no-cache
+  Service-Worker-Allowed: /
 /
   Cache-Control: no-cache
 /index.html
@@ -24,3 +31,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Permitted-Cross-Domain-Policies: none
