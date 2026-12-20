@@ -171,7 +171,7 @@
     ["/kalas", "चौंसठ कलाएँ", "The 64 Kalas"],
     ["/ayurveda", "औषधि", "Aushadhi herbs"],
     ["/autobiographies", "आत्मकथाएँ", "Autobiographies"],
-    ["/daily-wisdom", "आज का श्लोक", "Today's shloka"]
+    ["/daily-wisdom", "दैनिक ज्ञान", "Daily Wisdom"]
   ];
   function todayHTML() {
     if (typeof WISDOM === "undefined" || !WISDOM.length) return "";
@@ -187,9 +187,9 @@
       + '<div class="dgTodayShade" aria-hidden="true"></div>'
       + '<div class="dgWrap">' + head("आज गुरुकुल में", "Today at the Gurukul")
       + '<article class="dgTodayPanel"><div class="dgDiya" aria-hidden="true">' + DIYA + "</div>"
-      + '<p class="dgTodayKicker">आज का श्लोक · DAILY SHLOKA</p>'
+      + '<p class="dgTodayKicker">दैनिक ज्ञान · DAILY WISDOM</p>'
       + '<p class="dgTodayShloka" data-no-translate>' + esc(w.shloka) + "</p>"
-      + (w.gita ? '<p class="dgTodaySource" data-no-translate>भगवद्गीता · ' + esc(w.gita) + "</p>" : "")
+      + (w.gita ? '<p class="dgTodaySource" data-no-translate>श्रीमद्भगवद्गीता · ' + esc(w.gita) + "</p>" : "")
       + '<p class="dgTodayHi" data-no-translate>' + esc(w.hi) + "</p>"
       + '<p class="dgTodayEn">' + esc(w.en) + "</p>"
       + (lesson ? '<p class="dgTodayPractice"><b>' + (hi() ? "आज का अभ्यास" : "Today's practice")

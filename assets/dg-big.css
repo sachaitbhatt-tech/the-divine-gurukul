@@ -48,3 +48,11 @@
 .dgShareBtns .dgBigBtn{text-decoration:none}
 .dgShareWa{background:#1faa55!important;color:#fff!important;border-color:#1faa55!important}
 .dgShareNote{font-size:.88rem;opacity:.85;margin:12px 4px 2px}
+.dgShareStyles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.dgShareStyle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #C5A15A;background:#fffdf6;color:#173D2C;font:600 .9rem Georgia,serif;cursor:pointer}
+.dgShareStyle i{width:20px;height:20px;border-radius:50%;border:2px solid #C5A15A;display:inline-block}
+.dgShareStyle-hara i{background:linear-gradient(135deg,#24573d,#0c2418)}
+.dgShareStyle-subah i{background:linear-gradient(135deg,#fdf6e3,#e8a441)}
+.dgShareStyle-raat i{background:linear-gradient(135deg,#16283f,#071220)}
+.dgShareStyle.on{background:#173D2C;color:#F7F2E7;box-shadow:0 4px 14px rgba(23,61,44,.35)}
+.dgShareCanvas{width:min(100%,340px)}

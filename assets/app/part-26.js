@@ -11108,3 +11108,151 @@
     current: current, apply: apply, inject: inject, label: label
   };
 })();
+
+/* ---------- Aushadhi: special-note entries (z167) ----------
+   Research: one Ayurvedic name can cover several species in
+   different regions (Brahmi, Shankhpushpi, Guduchi), so correct
+   botanical identification is the first safety check, and
+   look-alike/substitute plants are a real risk (botanical
+   identification references, searched this run). Gurukul
+   already stores a special note on entries where identity,
+   substitution or a part-specific caution needs extra care,
+   but there was no way to browse just those entries to study
+   them together. This guarded module adds one quiet
+   "Special note" select beside the other filters: All entries
+   (unchanged default) or With special note, matching ONLY a
+   stored non-empty note. Session-only; Clear filters and
+   empty-state Clear all reset it; no counts shown; no entry
+   text, warning badge or saved data touched; no dosage,
+   preparation or treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSpecialNote) return;
+  window.__dgHerbSpecialNote = true;
+  var state = { mode: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function hasNote(h) {
+    if (!h || !h.note) return false;
+    return !!(String(h.note.en || "").trim() ||
+      String(h.note.hi || "").trim());
+  }
+  function match(h, key) {
+    var k = key || state.mode;
+    if (k !== "note") return true;
+    return hasNote(h);
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgNote) {
+    var _herbSortedNote = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedNote.apply(this, arguments);
+      if (state.mode !== "note") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgNote = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbNoteNote");
+    if (state.mode !== "note") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbNoteNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries with a special note — identity, " +
+        "substitution or part-specific caution needs extra care " +
+        "here. Educational only, not medical advice — read every " +
+        "entry's own caution and never self-medicate.",
+      "विशेष टिप्पणी वाली प्रविष्टियाँ दिख रही हैं — यहाँ पहचान, " +
+        "प्रतिस्थापन या भाग-विशेष सावधानी पर अतिरिक्त ध्यान चाहिए। " +
+        "केवल शैक्षणिक, चिकित्सा सलाह नहीं — हर प्रविष्टि की अपनी " +
+        "चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.mode = "all";
+    var sel = document.getElementById("dgHerbNoteSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbNoteWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbNoteWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Special note", "विशेष टिप्पणी");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbNoteSel";
+    sel.setAttribute("aria-label", L(
+      "Show all aushadhis, or only those with a special note",
+      "सभी औषधियाँ दिखाएँ, या केवल विशेष टिप्पणी वाली"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All entries", "सभी प्रविष्टियाँ");
+    sel.appendChild(all);
+    var only = document.createElement("option");
+    only.value = "note";
+    only.textContent = L("With special note", "टिप्पणी वाली");
+    sel.appendChild(only);
+    sel.value = state.mode;
+    sel.addEventListener("change", function () {
+      state.mode = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbHiAzWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgNoteBound) {
+      clear.dataset.dgNoteBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.mode === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgNote) {
+    var _clearAllNote = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllNote.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgNote = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbSpecialNoteDebug = {
+    state: function () { return { mode: state.mode }; },
+    match: match, hasNote: hasNote, inject: inject, reset: reset
+  };
+})();
