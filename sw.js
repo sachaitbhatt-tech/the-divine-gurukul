@@ -6,7 +6,7 @@
  * - Never caches media or streaming range requests.
  */
 
-const CACHE_NAME = "dg-v20261220z193";
+const CACHE_NAME = "dg-v20261221z193b";
 
 const CORE_SHELL_URLS = [
   "/",
