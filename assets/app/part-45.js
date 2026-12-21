@@ -49,8 +49,8 @@ function inject(bar){
  if(!bar||bar.querySelector('.dgLecSpeed'))return;
  var lab=document.createElement('label');
  lab.className='dgLecSpeed';
- lab.title=T('Narration speed — remembered on this device. Changing it while listening restarts this lesson at the new pace.',
-             'व्याख्यान गति — इस डिवाइस पर सहेजी रहती है। सुनते समय बदलने पर यह पाठ नई गति से पुनः शुरू होगा।');
+ lab.title=T('Narration speed — remembered on this device. Changing it while listening continues from the same sentence at the new pace.',
+             'व्याख्यान गति — इस डिवाइस पर सहेजी रहती है। सुनते समय बदलने पर यही वाक्य नई गति से जारी रहेगा।');
  var span=document.createElement('span');
  span.textContent=T('Speed','गति');
  var sel=document.createElement('select');
@@ -65,10 +65,10 @@ function inject(bar){
   var v=parseFloat(sel.value);
   if(SPEEDS.indexOf(v)<0)return;
   speed=v;save();syncAll();
-  /* if this lesson is speaking now, restart it at the new pace:
-     same-id tap stops (part-23 toggle), next tap starts fresh */
+  /* if this lesson is speaking now, continue it at the new pace:
+     same-id tap stops and saves the sentence (z204), next tap resumes */
   var play=bar.querySelector('.dgLecPlay');
-  if(play&&/Pause|रोकें/.test(play.textContent)){
+  if(play&&/Pause|Stop|रोकें|बंद करें/.test(play.textContent)){
    play.click();
    setTimeout(function(){play.click()},400);
   }

@@ -11352,7 +11352,9 @@
     var shelf = document.getElementById("shelf");
     if (!shelf || !shelf.parentNode) return;
     var box = document.getElementById("dgBookStateEmpty");
-    if (mode === "all" || visible > 0 || total === 0) {
+    var textSel = document.getElementById("dgBookTextSel");
+    if (mode === "all" || visible > 0 || total === 0 ||
+        (textSel && textSel.value !== "all")) {
       if (box) box.remove();
       return;
     }
@@ -11386,7 +11388,8 @@
       var id = cardId(card);
       if (!id) return;
       total++;
-      var show = match(id, mode, fin, started);
+      var show = match(id, mode, fin, started) &&
+        !card.hasAttribute("data-dg-text-hidden");
       if (show) visible++;
       var want = show ? "" : "none";
       if (card.style.display !== want) card.style.display = want;
@@ -11398,7 +11401,7 @@
       group.querySelectorAll(".dg2Card").forEach(function (card) {
         if (card.style.display !== "none") any = true;
       });
-      var want = (mode === "all" || any) ? "" : "none";
+      var want = any ? "" : "none";
       if (group.style.display !== want) group.style.display = want;
       var head = group.previousElementSibling;
       if (head && head.classList.contains("dg2ShelfHead") &&
@@ -11944,5 +11947,1474 @@
   window.dgHerbViryaDebug = {
     state: function () { return { mode: state.mode }; },
     match: match, kindOf: kindOf, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- Books: Shortest first sort (z196) ----------
+   Research: Kindle Reading Insights / Apple Books reading goals
+   (searched this run) show readers plan by available time; a
+   short sitting needs a small grantha. Gurukul's Sort offered
+   featured/recent/title/complete/category/nearly-finished, but
+   no way to surface the smallest granthas first. This guarded
+   module adds one quiet option, "Shortest first" — fewest
+   chapters first (from the catalogue's own chapter list),
+   ties keep title order. It only reorders cards already
+   rendered, writes nothing new (the choice uses the existing
+   dgBookSortV1), and shows no counts. Default order unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookShortestSort) return;
+  window.__dgBookShortestSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() { return hi() ? "छोटे ग्रंथ पहले" : "Shortest first"; }
+  function chaptersOf(id) {
+    try {
+      if (typeof BOOKS === "undefined" ||
+          typeof bookChapters !== "function") return Infinity;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) {
+          var n = bookChapters(BOOKS[i]).length;
+          return n > 0 ? n : Infinity;
+        }
+      return Infinity;
+    } catch (e) { return Infinity; }
+  }
+  function compare(a, b) {
+    var ca = chaptersOf(a), cb = chaptersOf(b);
+    if (ca !== cb) return ca - cb;
+    return String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" && bookSort === "shortest";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="shortest"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "shortest";
+      sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "shortest") sel.value = "shortest";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "shortest" &&
+        typeof bookSort !== "undefined")
+      bookSort = "shortest";
+  } catch (e) {}
+  if (typeof renderBooks === "function" && !renderBooks.__dgShortest) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgShortest = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookShortestSortDebug = {
+    chaptersOf: chaptersOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: same genus, different plant (z197) ----------
+   Research: botanical-identification guidance for Ayurvedic herbs
+   (searched this run) stresses that related species in one genus
+   are easily mixed up, especially dried, and that only the full
+   two-part botanical name identifies one plant; a shared genus
+   does not mean shared properties or safety. Gurukul entries
+   printed the botanical name and Related linked by family, but
+   nothing warned inside an entry when another entry shares its
+   genus — including a toxic/non-toxic pair. This guarded module
+   adds one quiet note under the entry head, only for such
+   entries, naming the other same-genus entries from stored
+   HERBS fields alone (toxic ones flagged), each tappable to open
+   that entry. No new claim, no dosage, no preparation, no
+   treatment advice; saved data untouched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbGenus) return;
+  window.__dgHerbGenus = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function genusOf(h) {
+    var first = String((h && h.s) || "").trim().split(/\s+/)[0] || "";
+    return first.replace(/[^A-Za-z-]/g, "");
+  }
+  function sameGenus(i) {
+    if (typeof HERBS === "undefined" || !HERBS[i]) return [];
+    var g = genusOf(HERBS[i]);
+    if (!g) return [];
+    var out = [];
+    HERBS.forEach(function (h, j) {
+      if (j !== i && h && genusOf(h) === g) out.push({ i: j, h: h });
+    });
+    out.sort(function (a, b) {
+      return String(a.h.n).localeCompare(String(b.h.n));
+    });
+    return out;
+  }
+  function style() {
+    if (document.getElementById("dgHerbGenusStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbGenusStyle";
+    st.textContent =
+      ".dgHerbGenus{margin:12px 0 2px;padding:12px 14px;" +
+      "border:1px solid #C5A15A;border-radius:12px;" +
+      "background:var(--card,#fff);color:var(--ink,#222)}" +
+      ".dgHerbGenus b.t{display:block;color:var(--green,#173D2C);" +
+      "font-size:.95rem;margin-bottom:4px}" +
+      ".dgHerbGenus p{margin:0 0 10px;font-size:.88rem;" +
+      "line-height:1.55;color:var(--muted,#555)}" +
+      ".dgHerbGenus .row{display:flex;flex-wrap:wrap;gap:8px}" +
+      ".dgHerbGenus button{min-height:44px;padding:8px 12px;" +
+      "border:1px solid var(--line,#ddd);border-radius:999px;" +
+      "background:transparent;color:var(--green,#173D2C);" +
+      "cursor:pointer;font:inherit;font-size:.88rem;text-align:left}" +
+      ".dgHerbGenus button:hover{border-color:#C5A15A}" +
+      ".dgHerbGenus button:focus-visible{outline:3px solid " +
+      "#c5a15a55;outline-offset:2px}" +
+      ".dgHerbGenus .tox{color:#b3261e;font-weight:800}";
+    document.head.appendChild(st);
+  }
+  function inject() {
+    var sheet = document.getElementById("herbSheet");
+    if (!sheet || typeof curHerb === "undefined" || curHerb === null) return;
+    if (typeof HERBS === "undefined" || !HERBS[curHerb]) return;
+    var others = sameGenus(curHerb);
+    var stamp = curHerb + ":" + (hi() ? "hi" : "en");
+    var old = sheet.querySelector("#dgHerbGenus");
+    if (!others.length) { if (old) old.remove(); return; }
+    if (old && old.getAttribute("data-stamp") === stamp) return;
+    if (old) old.remove();
+    style();
+    var me = HERBS[curHerb], g = genusOf(me);
+    var box = document.createElement("div");
+    box.id = "dgHerbGenus";
+    box.className = "dgHerbGenus";
+    box.setAttribute("role", "note");
+    box.setAttribute("data-stamp", stamp);
+    var title = document.createElement("b");
+    title.className = "t";
+    title.textContent = A("Same genus, different plant — do not confuse",
+      "एक ही वंश, अलग वनस्पति — भ्रम न करें");
+    box.appendChild(title);
+    var p = document.createElement("p");
+    p.textContent = A(
+      "This entry is " + me.n + " (" + me.s + "). Other Gurukul " +
+      "entries in the genus " + g + " are listed below. A shared " +
+      "genus does not mean the same properties or the same safety — " +
+      "always check the full botanical name. Educational only, " +
+      "not medical advice.",
+      "यह प्रविष्टि " + me.n + " (" + me.s + ") है। " + g +
+      " वंश की अन्य गुरुकुल प्रविष्टियाँ नीचे हैं। एक ही वंश का अर्थ " +
+      "एक जैसे गुण या एक जैसी सुरक्षा नहीं है — पूरा वनस्पति-नाम " +
+      "हमेशा जाँचें। केवल शैक्षणिक जानकारी, चिकित्सा सलाह नहीं।");
+    box.appendChild(p);
+    var row = document.createElement("div");
+    row.className = "row";
+    others.forEach(function (o) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", A("Open ", "खोलें: ") +
+        o.h.n + " (" + o.h.s + ")" +
+        (o.h.toxic ? " — " + A("POISONOUS", "विषाक्त") : ""));
+      btn.appendChild(document.createTextNode(
+        o.h.n + " · " + o.h.s + " "));
+      if (o.h.toxic) {
+        var tox = document.createElement("span");
+        tox.className = "tox";
+        tox.textContent = A("POISONOUS", "विषाक्त");
+        btn.appendChild(tox);
+      }
+      btn.addEventListener("click", function () {
+        if (typeof openHerb === "function") openHerb(o.i);
+      });
+      row.appendChild(btn);
+    });
+    box.appendChild(row);
+    var fam = sheet.querySelector(".dgHerbFamily");
+    var head = sheet.querySelector(".herbDetailHead");
+    var anchor = fam || head;
+    if (anchor && anchor.parentNode)
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    else sheet.insertBefore(box, sheet.firstChild);
+  }
+  setInterval(inject, 700);
+  setTimeout(inject, 600);
+  window.dgHerbGenusDebug = {
+    inject: inject, genusOf: genusOf, sameGenus: sameGenus
+  };
+})();
+
+/* ---------- Books: A-Z letter index in Title sort (z199) ----------
+   Research: Google Play Books shows an alphabetical index in
+   list view sorted by Title/Author when the library is large
+   (Google Play Help, searched this run); Kindle sorts by
+   Recent/Title/Author. Gurukul's shelf is long and Title A-Z
+   sort existed, but reaching "Y" meant scrolling the whole
+   shelf. This guarded module adds a quiet letter strip above
+   the shelf ONLY while Title A-Z sort is active (default shelf
+   stays clean): one button per starting letter actually on
+   the shelf, from each grantha's stored English title; tapping
+   scrolls to the first such card and briefly outlines it.
+   It reorders nothing, writes nothing, shows no counts, and
+   honours reduced-motion.
+   z208: the same index now also serves Author A-Z sort
+   (z205), as Google Play Books offers the index for both
+   Title and Author sorts — letters come from each grantha's
+   stored English author name ("Attributed to" set aside, so
+   Vyasa sits under V; granthas with no stored author simply
+   have no letter and are never given an invented one). */
+(function () {
+  "use strict";
+  if (window.__dgBookAzIndex) return;
+  window.__dgBookAzIndex = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function mode() {
+    if (typeof bookSort === "undefined") return "";
+    return (bookSort === "title" || bookSort === "author")
+      ? bookSort : "";
+  }
+  function active() { return mode() !== ""; }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function letterOf(id) {
+    try {
+      if (!id) return "";
+      var name = "";
+      if (mode() === "author") {
+        if (typeof BOOK_AUTHORS === "undefined") return "";
+        var a = BOOK_AUTHORS[id];
+        name = String((a && a.en) || "")
+          .replace(/^Attributed to\s+/i, "");
+      } else {
+        if (typeof BOOKS === "undefined") return "";
+        for (var i = 0; i < BOOKS.length; i++)
+          if (BOOKS[i].id === id) {
+            var t = BOOKS[i].t;
+            name = (t && (t.en || t.hi)) || "";
+            break;
+          }
+      }
+      var ch = String(name).trim().charAt(0).toUpperCase();
+      return /[A-Z]/.test(ch) ? ch : "";
+    } catch (e) {}
+    return "";
+  }
+  function cards() {
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return [];
+    return Array.prototype.slice.call(
+      shelf.querySelectorAll(".dg2Card")).filter(function (c) {
+        return c.style.display !== "none";
+      });
+  }
+  function letters() {
+    var seen = {};
+    cards().forEach(function (c) {
+      var l = letterOf(cardId(c));
+      if (l) seen[l] = true;
+    });
+    return Object.keys(seen).sort();
+  }
+  function jump(letter) {
+    var list = cards();
+    for (var i = 0; i < list.length; i++) {
+      if (letterOf(cardId(list[i])) === letter) {
+        var card = list[i];
+        card.style.scrollMarginTop = "96px";
+        var reduce = false;
+        try {
+          reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)").matches;
+        } catch (e) {}
+        card.scrollIntoView({
+          behavior: reduce ? "auto" : "smooth", block: "start"
+        });
+        card.classList.add("dgAzHit");
+        setTimeout(function () {
+          card.classList.remove("dgAzHit");
+        }, 1800);
+        return cardId(card);
+      }
+    }
+    return null;
+  }
+  function style() {
+    if (document.getElementById("dgBookAzStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgBookAzStyle";
+    st.textContent =
+      ".dgBookAz{display:flex;flex-wrap:wrap;gap:6px;" +
+      "align-items:center;margin:10px 0 4px}" +
+      ".dgBookAz .lbl{font-size:.85rem;color:var(--muted,#555);" +
+      "margin-right:2px}" +
+      ".dgBookAz button{min-width:38px;min-height:44px;" +
+      "padding:6px 8px;border:1px solid #C5A15A;" +
+      "border-radius:10px;background:var(--card,#fff);" +
+      "color:var(--green,#173D2C);font-weight:600;cursor:pointer}" +
+      ".dg2Card.dgAzHit{outline:3px solid #C5A15A;" +
+      "outline-offset:3px}";
+    document.head.appendChild(st);
+  }
+  var lastSig = "";
+  function inject() {
+    var shelf = document.getElementById("shelf");
+    if (!shelf || !shelf.parentNode) return;
+    var strip = document.getElementById("dgBookAz");
+    if (!active()) {
+      if (strip) strip.remove();
+      lastSig = "";
+      return;
+    }
+    var ls = letters();
+    if (ls.length < 2) {
+      if (strip) strip.remove();
+      lastSig = "";
+      return;
+    }
+    var sig = ls.join("") + "|" + mode() + (hi() ? "|hi" : "|en");
+    if (strip && sig === lastSig) return;
+    lastSig = sig;
+    style();
+    if (!strip) {
+      strip = document.createElement("nav");
+      strip.id = "dgBookAz";
+      strip.className = "dgBookAz";
+      shelf.parentNode.insertBefore(strip, shelf);
+    }
+    var byAuthor = mode() === "author";
+    strip.setAttribute("aria-label", byAuthor
+      ? (hi() ? "रचयिता के अक्षर से जाएँ"
+              : "Jump to an author by letter")
+      : (hi() ? "अक्षर से ग्रंथ तक जाएँ"
+              : "Jump to a grantha by letter"));
+    strip.innerHTML = "";
+    var lbl = document.createElement("span");
+    lbl.className = "lbl";
+    lbl.textContent = byAuthor
+      ? (hi() ? "रचयिता अक्षर:" : "Author letter:")
+      : (hi() ? "अक्षर से जाएँ:" : "Jump to letter:");
+    strip.appendChild(lbl);
+    ls.forEach(function (letter) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = letter;
+      b.setAttribute("aria-label", byAuthor
+        ? (hi() ? letter + " से शुरू होने वाले पहले रचयिता तक जाएँ"
+                : "Jump to the first author starting with " + letter)
+        : (hi() ? letter + " से शुरू होने वाले पहले ग्रंथ तक जाएँ"
+                : "Jump to the first grantha starting with " + letter));
+      b.addEventListener("click", function () { jump(letter); });
+      strip.appendChild(b);
+    });
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgBookAzDebug = {
+    letters: letters, jump: jump, inject: inject,
+    active: active, letterOf: letterOf, mode: mode
+  };
+})();
+
+/* ---------- Aushadhi: older botanical name (z200) ----------
+   Research: Kew's Plants of the World Online gives full
+   synonymy so a plant can be found under any name it has been
+   published under, with data attached to the accepted name
+   (Kew POWO About, searched this run). Gurukul entries stored
+   an older name inside the botanical string, e.g. "(syn. O.
+   sanctum)", but nothing explained it — a reader meeting the
+   older name in a book or on a label could think it a
+   different plant. This guarded module adds one quiet note
+   under the entry head, only where a synonym is stored,
+   naming it exactly as stored and saying it is an older name
+   for this same plant. No new claim, no dosage, no
+   preparation, no treatment advice; saved data untouched. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSynonym) return;
+  window.__dgHerbSynonym = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function synonymOf(h) {
+    var m = /\(syn\.\s*([^)]+)\)/.exec(String((h && h.s) || ""));
+    return m ? m[1].trim() : "";
+  }
+  function style() {
+    if (document.getElementById("dgHerbSynonymStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgHerbSynonymStyle";
+    st.textContent =
+      ".dgHerbSynonym{margin:12px 0 2px;padding:12px 14px;" +
+      "border:1px solid var(--line,#ddd);border-radius:12px;" +
+      "background:var(--card,#fff);color:var(--ink,#222)}" +
+      ".dgHerbSynonym b.t{display:block;color:var(--green,#173D2C);" +
+      "font-size:.95rem;margin-bottom:4px}" +
+      ".dgHerbSynonym p{margin:0;font-size:.88rem;" +
+      "line-height:1.55;color:var(--muted,#555)}" +
+      ".dgHerbSynonym i{color:var(--ink,#222)}";
+    document.head.appendChild(st);
+  }
+  function inject() {
+    var sheet = document.getElementById("herbSheet");
+    if (!sheet || typeof curHerb === "undefined" || curHerb === null) return;
+    if (typeof HERBS === "undefined" || !HERBS[curHerb]) return;
+    var syn = synonymOf(HERBS[curHerb]);
+    var stamp = curHerb + ":" + (hi() ? "hi" : "en");
+    var old = sheet.querySelector("#dgHerbSynonym");
+    if (!syn) { if (old) old.remove(); return; }
+    if (old && old.getAttribute("data-stamp") === stamp) return;
+    if (old) old.remove();
+    style();
+    var me = HERBS[curHerb];
+    var box = document.createElement("div");
+    box.id = "dgHerbSynonym";
+    box.className = "dgHerbSynonym";
+    box.setAttribute("role", "note");
+    box.setAttribute("data-stamp", stamp);
+    var t = document.createElement("b");
+    t.className = "t";
+    t.textContent = A("Older botanical name — same plant",
+      "पुराना वनस्पति-नाम — यही वनस्पति");
+    box.appendChild(t);
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode(A(
+      "Older books and labels may call " + me.n + " ",
+      "पुरानी पुस्तकों और लेबल पर " + me.n + " को ")));
+    var i = document.createElement("i");
+    i.textContent = syn;
+    p.appendChild(i);
+    p.appendChild(document.createTextNode(A(
+      ". That is an older name for this same plant, not a " +
+      "different one — always match the full botanical name " +
+      "before trusting an identification. Educational only.",
+      " भी कहा गया है। यह इसी वनस्पति का पुराना नाम है, कोई " +
+      "अलग वनस्पति नहीं — पहचान पर भरोसा करने से पहले पूरा " +
+      "वनस्पति-नाम मिलाएँ। केवल शैक्षणिक जानकारी।")));
+    box.appendChild(p);
+    var genus = sheet.querySelector("#dgHerbGenus");
+    var fam = sheet.querySelector(".dgHerbFamily");
+    var head = sheet.querySelector(".herbDetailHead");
+    var anchor = genus || fam || head;
+    if (anchor && anchor.parentNode)
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    else sheet.insertBefore(box, sheet.firstChild);
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 700);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 600);
+  window.dgHerbSynonymDebug = { inject: inject, synonymOf: synonymOf };
+})();
+
+/* ---------- Books: complete text / guided selection filter (z202) ----------
+   Research: Kindle filters a library by content type, including
+   Samples separately from Books (Kindle User's Guide, searched
+   this run); Apple Books likewise keeps My Samples as its own
+   collection, and Google Play Books filters a large library by
+   genre, author, progress and more (Apple/Google support,
+   searched this run). Gurukul's honest equivalent is complete
+   text versus guided selection, but the compact card showed
+   only name and Download — a reader had to open a grantha to
+   learn which it was, and "Complete texts first" still mixed
+   both on one shelf. This guarded module adds one quiet
+   "Text" select inside the existing Books filter fold: All
+   texts (unchanged default), Complete text only, Guided
+   selections. Classification reuses the shelf's own
+   bookIsCompleteShelf check, so it can never disagree with
+   the Complete-texts-first sort or the label inside the book.
+   Session-only; it combines with category, search, sort and
+   the reading-state filter instead of fighting them; empty
+   shelf heads step aside; no counts are shown and no book
+   text, saved place, download or favourite is touched. */
+(function () {
+  "use strict";
+  if (window.__dgBookText) return;
+  window.__dgBookText = true;
+  var mode = "all";
+  var byId = null, byIdLen = -1;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function bookOf(id) {
+    if (typeof BOOKS === "undefined" || !id) return null;
+    if (!byId || byIdLen !== BOOKS.length) {
+      byId = {}; byIdLen = BOOKS.length;
+      BOOKS.forEach(function (b) { if (b && b.id) byId[b.id] = b; });
+    }
+    return byId[id] || null;
+  }
+  function statusOf(id) {
+    var b = bookOf(id);
+    if (!b) return "";
+    var complete = (typeof bookIsCompleteShelf === "function")
+      ? bookIsCompleteShelf(b) : !!b.full;
+    return complete ? "complete" : "guided";
+  }
+  function match(id, m) {
+    var k = m || mode;
+    if (k === "all") return true;
+    return statusOf(id) === k;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    ".dgBookTextEmpty{margin:0 0 18px;padding:16px 18px;" +
+    "border:1px solid #c5a15a66;border-radius:14px;text-align:center}" +
+    ".dgBookTextEmpty p{margin:0 0 12px;line-height:1.55}" +
+    ".dgBookTextAll{background:#ffffff12;color:inherit;" +
+    "border:1px solid #c5a15a66;border-radius:26px;padding:10px 16px;" +
+    "min-height:44px;font-size:.95rem;cursor:pointer}";
+  document.head.appendChild(css);
+  function emptyText() {
+    if (mode === "complete") return A(
+      "No complete text matches this shelf view yet. Show all " +
+        "texts, or clear the search and filters above.",
+      "इस दृश्य में अभी कोई संपूर्ण पाठ नहीं मिल रहा। सभी पाठ " +
+        "दिखाएँ, या ऊपर की खोज और छाँट साफ़ करें।");
+    return A(
+      "No guided selection matches this shelf view yet. Show " +
+        "all texts, or clear the search and filters above.",
+      "इस दृश्य में अभी कोई चयनित पाठ नहीं मिल रहा। सभी पाठ " +
+        "दिखाएँ, या ऊपर की खोज और छाँट साफ़ करें।");
+  }
+  function paintEmpty(visible, total) {
+    var shelf = document.getElementById("shelf");
+    if (!shelf || !shelf.parentNode) return;
+    var box = document.getElementById("dgBookTextEmpty");
+    if (mode === "all" || visible > 0 || total === 0) {
+      if (box) box.remove();
+      return;
+    }
+    var sig = mode + "|" + (hi() ? "hi" : "en");
+    if (box && box.getAttribute("data-sig") === sig) return;
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dgBookTextEmpty";
+      box.className = "dgBookTextEmpty";
+      box.setAttribute("role", "note");
+      shelf.parentNode.insertBefore(box, shelf);
+    }
+    box.setAttribute("data-sig", sig);
+    box.innerHTML = "";
+    var p = document.createElement("p");
+    p.textContent = emptyText();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dgBookTextAll";
+    btn.textContent = A("Show all texts", "सभी पाठ दिखाएँ");
+    btn.addEventListener("click", function () { setMode("all"); });
+    box.appendChild(p);
+    box.appendChild(btn);
+  }
+  function apply() {
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var visible = 0, total = 0;
+    shelf.querySelectorAll(".dg2Card").forEach(function (card) {
+      var id = cardId(card);
+      if (!id) return;
+      total++;
+      if (match(id)) card.removeAttribute("data-dg-text-hidden");
+      else card.setAttribute("data-dg-text-hidden", "1");
+      var show = !card.hasAttribute("data-dg-text-hidden") &&
+        !card.hasAttribute("data-dg-state-hidden");
+      if (show) visible++;
+      var want = show ? "" : "none";
+      if (card.style.display !== want) card.style.display = want;
+    });
+    shelf.querySelectorAll(":scope > .shelf").forEach(function (group) {
+      var any = false;
+      group.querySelectorAll(".dg2Card").forEach(function (card) {
+        if (card.style.display !== "none") any = true;
+      });
+      var want = any ? "" : "none";
+      if (group.style.display !== want) group.style.display = want;
+      var head = group.previousElementSibling;
+      if (head && head.classList.contains("dg2ShelfHead") &&
+          head.style.display !== want)
+        head.style.display = want;
+    });
+    paintEmpty(visible, total);
+    return visible;
+  }
+  function setMode(m) {
+    mode = (m === "complete" || m === "guided") ? m : "all";
+    var sel = document.getElementById("dgBookTextSel");
+    if (sel && sel.value !== mode) sel.value = mode;
+    var visible = apply();
+    if (window.dgBookStateDebug &&
+        typeof window.dgBookStateDebug.apply === "function")
+      window.dgBookStateDebug.apply();
+    return visible;
+  }
+  function inject() {
+    var tools = document.querySelector(".booksSec .tools");
+    if (!tools) return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgBookTextWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      apply();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgBookTextWrap";
+    wrap.className = "dg2SortWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = A("Text", "पाठ");
+    var sel = document.createElement("select");
+    sel.className = "dg2Sort";
+    sel.id = "dgBookTextSel";
+    sel.setAttribute("aria-label", A(
+      "Show all texts, or only complete texts or guided selections",
+      "सभी पाठ दिखाएँ, या केवल संपूर्ण पाठ या चयनित पाठ"));
+    [["all", A("All texts", "सभी पाठ")],
+     ["complete", A("Complete text only", "केवल संपूर्ण पाठ")],
+     ["guided", A("Guided selections", "चयनित पाठ")]]
+      .forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+    sel.value = mode;
+    sel.addEventListener("change", function () { setMode(sel.value); });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else tools.appendChild(wrap);
+    apply();
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgBookTextDebug = {
+    mode: function () { return mode; },
+    setMode: setMode, apply: apply, inject: inject,
+    statusOf: statusOf, match: match
+  };
+})();
+
+/* ---------- Aushadhi: English common-name sort (z203) ----------
+   Research: plant databases treat the common name as a first-
+   class way in — Missouri Botanical Garden's Plant Finder
+   profiles carry the common name beside the scientific name
+   and can be searched by either (searched this run), and
+   Plants For A Future browses common names and Latin names
+   as separate A-Z indexes. Gurukul search already accepts
+   English names, and the Sort select offered Name, Hindi,
+   Botanical and Family — but a reader who thinks "Holy
+   basil" or "Sandalwood" could not browse the shelf in
+   English-name order. This guarded module adds one quiet
+   "English name" option to the existing Sort select (no new
+   control, no clutter), sorting by the stored English name
+   (HERBS.en) with the entry name as tie-break. It wraps
+   herbSorted(), so search, every filter, the Show-more limit
+   and Previous/Next entry navigation follow the chosen
+   order; the choice persists in the same on-device key the
+   other sort modes use (dgHerbSortV1) and Clear filters
+   keeps it, like every sort. No entry text, caution badge,
+   safety note or saved data is touched, and no dosage,
+   preparation or treatment advice is added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbEnglishSort) return;
+  window.__dgHerbEnglishSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "english"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "अंग्रेज़ी नाम" : "English name"; }
+  function compare(a, b) {
+    var c = String((a.h && a.h.en) || "").localeCompare(
+      String((b.h && b.h.en) || ""), "en");
+    if (c) return c;
+    return String((a.h && a.h.n) || "").localeCompare(
+      String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgEnglishSort) {
+    var _herbSortedEnglish = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedEnglish.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgEnglishSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="english"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "english";
+      var hindi = sel.querySelector('option[value="hindi"]');
+      if (hindi && hindi.nextSibling)
+        sel.insertBefore(opt, hindi.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "english") sel.value = "english";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbEnglishSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: Author A-Z sort (z205) ----------
+   Research: Apple Books library Sort offers Recent, Title,
+   Author or Manually (Apple Support, searched this run) and
+   Kindle's library likewise sorts by Recent, Title or Author,
+   so one author's books sit together. Gurukul's Sort offered
+   shelf order, recently opened, title, complete texts first,
+   category, nearly finished and shortest — but no author
+   order, even though the catalogue already stores an honest
+   author/rishi line per grantha (BOOK_AUTHORS) and search
+   already matches it. This guarded module adds one quiet
+   option, "Author A-Z", after Title: books group by their
+   stored author name in the current language ("Attributed
+   to" set aside so Vyasa sorts under V), ties keep title
+   order, and granthas with no stored author rest at the end
+   rather than being given an invented one. It only reorders
+   cards already rendered, writes nothing new (the choice
+   uses the existing dgBookSortV1), and shows no counts.
+   Default order unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookAuthorSort) return;
+  window.__dgBookAuthorSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() { return hi() ? "रचयिता अ–ज्ञ" : "Author A–Z"; }
+  function bookOf(id) {
+    try {
+      if (typeof BOOKS === "undefined") return null;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) return BOOKS[i];
+    } catch (e) {}
+    return null;
+  }
+  function authorOf(id) {
+    try {
+      if (typeof BOOK_AUTHORS === "undefined") return "";
+      var a = BOOK_AUTHORS[id];
+      if (!a) return "";
+      var s = String((hi() ? a.hi : a.en) || a.en || "").trim();
+      s = s.replace(/^Attributed to\s+/i, "")
+           .replace(/\s+को आरोपित$/, "");
+      return s;
+    } catch (e) { return ""; }
+  }
+  function titleOf(id) {
+    var b = bookOf(id);
+    if (!b || !b.t) return String(id || "");
+    return String((hi() ? b.t.hi : b.t.en) || b.t.en || id || "");
+  }
+  function compare(a, b) {
+    var aa = authorOf(a), ab = authorOf(b);
+    if (!aa && ab) return 1;
+    if (aa && !ab) return -1;
+    var loc = hi() ? "hi" : "en";
+    var c = aa.localeCompare(ab, loc);
+    if (c) return c;
+    return titleOf(a).localeCompare(titleOf(b), loc);
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" && bookSort === "author";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="author"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "author";
+      var title = sel.querySelector('option[value="title"]');
+      if (title && title.nextSibling)
+        sel.insertBefore(opt, title.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "author") sel.value = "author";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  /* The older sort restore whitelists its own values, so a saved
+     "author" choice is restored here instead. */
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "author" &&
+        typeof bookSort !== "undefined")
+      bookSort = "author";
+  } catch (e) {}
+  if (typeof renderBooks === "function" && !renderBooks.__dgAuthor) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgAuthor = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookAuthorSortDebug = {
+    authorOf: authorOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Sanskrit-name sort (z206) ----------
+   Research: Ayurvedic plant references are commonly browsed by
+   Sanskrit name — ayushvedah lists medicinal plants by Sanskrit
+   name with botanical name and family, and the Charaka Samhita
+   herb list is headed Sanskrit Name / Synonyms / Botanical Name
+   (searched this run). Gurukul's Sort offered Name, Hindi,
+   English, Botanical and Family, but not the Sanskrit name
+   itself, even though every entry stores one (HERBS.sa) and it
+   often differs from the Hindi name (Amalaki आमलकी vs आँवला,
+   Haridra हरिद्रा vs हल्दी). This guarded module adds one quiet
+   "Sanskrit name" option to the existing Sort select (no new
+   control, no clutter), sorting by the stored Sanskrit name in
+   Devanagari order with the entry name as tie-break. It wraps
+   herbSorted(), so search, every filter, the Show-more limit
+   and Previous/Next entry navigation follow the chosen order;
+   the choice persists in the same on-device key the other sort
+   modes use (dgHerbSortV1) and Clear filters keeps it, like
+   every sort. No entry text, caution badge, safety note or
+   saved data is touched, and no dosage, preparation or
+   treatment advice is added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSanskritSort) return;
+  window.__dgHerbSanskritSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "sanskrit"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "संस्कृत नाम" : "Sanskrit name"; }
+  function compare(a, b) {
+    var c = String((a.h && a.h.sa) || "").localeCompare(
+      String((b.h && b.h.sa) || ""), "hi");
+    if (c) return c;
+    return String((a.h && a.h.n) || "").localeCompare(
+      String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgSanskritSort) {
+    var _herbSortedSanskrit = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedSanskrit.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgSanskritSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="sanskrit"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "sanskrit";
+      var english = sel.querySelector('option[value="english"]');
+      if (english && english.nextSibling)
+        sel.insertBefore(opt, english.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "sanskrit") sel.value = "sanskrit";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbSanskritSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Aushadhi: English-name A-Z index (z209) ----------
+   Research: plant references keep a common-name A-Z index
+   beside the botanical one — Useful Tropical Plants indexes
+   common names A-Z separately from Latin names, and Plants
+   For A Future likewise lists common names in their own
+   alphabetical lists (searched this run), because a reader
+   often remembers "Holy basil" or "Sandalwood" and nothing
+   else. Gurukul had letter indexes for the entry name
+   (z126), the botanical name (z158) and the Hindi name
+   (z161), plus English-name sort (z203) — but no way to jump
+   straight to the entries whose English name starts with a
+   chosen letter. This guarded module adds one quiet
+   "English name starts with" select beside the other
+   filters, offering only letters actually present in stored
+   English names (HERBS.en), matching ONLY that first letter.
+   Session-only; Clear filters and empty-state Clear all
+   reset it; no counts shown; no entry text, warning badge
+   or saved data touched; no dosage, preparation or
+   treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbEnAz) return;
+  window.__dgHerbEnAz = true;
+  var state = { letter: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function letters() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      var c = String((h && h.en) || "").trim().charAt(0).toUpperCase();
+      if (c >= "A" && c <= "Z" && !seen[c]) { seen[c] = 1; out.push(c); }
+    });
+    return out.sort();
+  }
+  function match(h, key) {
+    var k = key || state.letter;
+    if (k === "all") return true;
+    if (!h || !h.en) return false;
+    return String(h.en).trim().charAt(0).toUpperCase() === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgEnAz) {
+    var _herbSortedEnAz = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedEnAz.apply(this, arguments);
+      if (state.letter === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgEnAz = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbEnAzNote");
+    if (state.letter === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbEnAzNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries whose English name starts with “" +
+        state.letter + "”. Educational only, not medical advice — " +
+        "read every entry's own caution and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनका अंग्रेज़ी नाम “" + state.letter +
+        "” से शुरू होता है। केवल शैक्षणिक, चिकित्सा सलाह नहीं — " +
+        "हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.letter = "all";
+    var sel = document.getElementById("dgHerbEnAzSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbEnAzWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbEnAzWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("English name starts with", "अंग्रेज़ी नाम अक्षर");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbEnAzSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis whose English name starts with this letter",
+      "इस अक्षर से शुरू होने वाले अंग्रेज़ी नाम की औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All letters", "सभी अक्षर");
+    sel.appendChild(all);
+    letters().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    sel.value = state.letter;
+    sel.addEventListener("change", function () {
+      state.letter = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbBotAzWrap") ||
+        document.getElementById("dgHerbAzWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgEnAzBound) {
+      clear.dataset.dgEnAzBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.letter === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgEnAz) {
+    var _clearAllEnAz = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllEnAz.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgEnAz = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbEnAzDebug = {
+    state: function () { return { letter: state.letter }; },
+    match: match, inject: inject, reset: reset, letters: letters
+  };
+})();
+
+/* ---------- Books: Longest first sort (z211) ----------
+   Research: Goodreads shelves sort by number of pages
+   (Goodreads Help, searched this run), so a reader planning
+   deep study can surface the biggest granthas first, not only
+   the smallest. Gurukul had Shortest first (z196) but no
+   reverse. This guarded module adds one quiet option,
+   "Longest first" — most chapters first (from the catalogue's
+   own chapter list), unknown length last, ties keep title
+   order. It only reorders cards already rendered, writes
+   nothing new (the choice uses the existing dgBookSortV1),
+   and shows no counts. Default order unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookLongestSort) return;
+  window.__dgBookLongestSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() { return hi() ? "बड़े ग्रंथ पहले" : "Longest first"; }
+  function chaptersOf(id) {
+    try {
+      if (typeof BOOKS === "undefined" ||
+          typeof bookChapters !== "function") return 0;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) {
+          var n = bookChapters(BOOKS[i]).length;
+          return n > 0 ? n : 0;
+        }
+      return 0;
+    } catch (e) { return 0; }
+  }
+  function compare(a, b) {
+    var ca = chaptersOf(a), cb = chaptersOf(b);
+    if (ca !== cb) return cb - ca;
+    return String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" && bookSort === "longest";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="longest"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "longest";
+      sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "longest") sel.value = "longest";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "longest" &&
+        typeof bookSort !== "undefined")
+      bookSort = "longest";
+  } catch (e) {}
+  if (typeof renderBooks === "function" && !renderBooks.__dgLongest) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgLongest = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookLongestSortDebug = {
+    chaptersOf: chaptersOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Sanskrit-name first-letter index (z212) ----------
+   Research: Ayurvedic plant references are browsed by Sanskrit
+   name letter — ayushvedah lists medicinal plants by Sanskrit
+   name in A-Z letter pages with botanical name and family, and
+   the Charaka Samhita herb list is headed Sanskrit Name /
+   Synonyms / Botanical Name (searched this run). Gurukul had
+   letter indexes for the entry name (z126), botanical name
+   (z158), Hindi name (z161) and English name (z209), plus
+   Sanskrit-name sort (z206) — but no way to jump straight to
+   entries whose Sanskrit name (HERBS.sa, often unlike the Hindi
+   name: Amalaki आमलकी vs आँवला) starts with a chosen akshara.
+   This guarded module adds one quiet "Sanskrit name starts
+   with" select beside the other filters, offering only
+   aksharas actually present in stored Sanskrit names, in
+   varnamala order, matching ONLY that first akshara (joined
+   letters under their first letter, as क्ष under क).
+   Session-only; Clear filters and empty-state Clear all reset
+   it; no counts shown; no entry text, warning badge or saved
+   data touched; no dosage, preparation or treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSaAz) return;
+  window.__dgHerbSaAz = true;
+  var ORDER = "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह";
+  var state = { letter: "all" };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function firstAkshara(h) {
+    var s = String((h && h.sa) || "").trim();
+    if (!s) return "";
+    var c = s.charAt(0);
+    return ORDER.indexOf(c) >= 0 ? c : "";
+  }
+  function letters() {
+    var seen = {}, out = [];
+    if (typeof HERBS === "undefined") return out;
+    HERBS.forEach(function (h) {
+      var c = firstAkshara(h);
+      if (c && !seen[c]) { seen[c] = 1; out.push(c); }
+    });
+    return out.sort(function (a, b) {
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+  }
+  function match(h, key) {
+    var k = key || state.letter;
+    if (k === "all") return true;
+    return firstAkshara(h) === k;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgSaAz) {
+    var _herbSortedSaAz = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedSaAz.apply(this, arguments);
+      if (state.letter === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgSaAz = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbSaAzNote");
+    if (state.letter === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbSaAzNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries whose Sanskrit name starts with “" +
+        state.letter + "”. Educational only, not medical advice — " +
+        "read every entry's own caution and never self-medicate.",
+      "वे प्रविष्टियाँ दिख रही हैं जिनका संस्कृत नाम “" + state.letter +
+        "” से शुरू होता है। केवल शैक्षणिक, चिकित्सा सलाह नहीं — " +
+        "हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.letter = "all";
+    var sel = document.getElementById("dgHerbSaAzSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbSaAzWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbSaAzWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Sanskrit name starts with", "संस्कृत नाम अक्षर");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbSaAzSel";
+    sel.setAttribute("aria-label", L(
+      "Show aushadhis whose Sanskrit name starts with this letter",
+      "इस अक्षर से शुरू होने वाले संस्कृत नाम की औषधियाँ दिखाएँ"));
+    var all = document.createElement("option");
+    all.value = "all";
+    all.textContent = L("All letters", "सभी अक्षर");
+    sel.appendChild(all);
+    letters().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    sel.value = state.letter;
+    sel.addEventListener("change", function () {
+      state.letter = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbEnAzWrap") ||
+        document.getElementById("dgHerbBotAzWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgSaAzBound) {
+      clear.dataset.dgSaAzBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.letter === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgSaAz) {
+    var _clearAllSaAz = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllSaAz.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgSaAz = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbSaAzDebug = {
+    state: function () { return { letter: state.letter }; },
+    match: match, inject: inject, reset: reset, letters: letters,
+    firstAkshara: firstAkshara
+  };
+})();
+
+/* ---------- Books: Title Z-A sort (z214) ---------- */
+(function () {
+  "use strict";
+  if (window.__dgBookTitleDescSort) return;
+  window.__dgBookTitleDescSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() { return hi() ? "शीर्षक Z–A" : "Title Z–A"; }
+  function titleOf(id) {
+    try {
+      if (typeof BOOKS === "undefined") return "";
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) {
+          var t = BOOKS[i].t;
+          return String((t && (t.en || t.hi)) || "");
+        }
+    } catch (e) {}
+    return "";
+  }
+  function compare(a, b) {
+    var ta = titleOf(a), tb = titleOf(b);
+    if (!ta && !tb) return String(a).localeCompare(String(b));
+    if (!ta) return 1;
+    if (!tb) return -1;
+    var c = tb.localeCompare(ta, "en", { sensitivity: "base" });
+    return c !== 0 ? c : String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" && bookSort === "title-desc";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="title-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "title-desc";
+      sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "title-desc") sel.value = "title-desc";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "title-desc" &&
+        typeof bookSort !== "undefined")
+      bookSort = "title-desc";
+  } catch (e) {}
+  if (typeof renderBooks === "function" && !renderBooks.__dgTitleDesc) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgTitleDesc = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookTitleDescSortDebug = {
+    titleOf: titleOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
   };
 })();

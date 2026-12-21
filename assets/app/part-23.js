@@ -2034,6 +2034,9 @@ function dgChunkDone(run,pos,failed){
  if(run.current===pos||run.current==null){
   var nextEntry=run.plan[pos+1];
   run.current=pos+1;
+  /* z204: some engines skip onstart; report the sentence now current
+     so a caller can remember the listening place without guessing. */
+  if(!repeatWait&&run.onChunk)run.onChunk(pos+1,run.plan.length);
   if(!repeatWait&&nextEntry&&run.onScene&&nextEntry.firstOfScene&&nextEntry.idx!==run.renderedIdx){
    run.renderedIdx=nextEntry.idx;run.onScene(nextEntry.idx);
   }
@@ -2070,6 +2073,7 @@ function dgEnqueueChunk(run,pos){
  run.chunkStartedAt=Date.now();run.idleChecks=0;
   if(run.startTimer){clearTimeout(run.startTimer);run.startTimer=null}
   dgArmWatchdog(run,pos);
+  if(run.onChunk)run.onChunk(pos,run.plan.length);
   if(run.onScene&&(entry.firstOfScene||entry.idx!==run.renderedIdx)){
    run.renderedIdx=entry.idx;run.onScene(entry.idx);
   }
@@ -2123,7 +2127,7 @@ function dgStartRun(opts){
   lang:opts.lang,rate:opts.rate,next:0,fromPos:0,current:null,
   queued:{},paused:false,startedAny:false,neverStartedRetries:0,
   retries:{},renderedIdx:opts.renderedIdx,
-  onScene:opts.onScene||null,onDone:opts.onDone||null,
+  onScene:opts.onScene||null,onChunk:opts.onChunk||null,onDone:opts.onDone||null,
   onNeverStarted:opts.onNeverStarted||null,
   watchdogTimer:null,startTimer:null,refillTimer:null,idleTimer:null,
   chunkStartedAt:Date.now(),idleChecks:0
@@ -2610,7 +2614,10 @@ readListenStop=function(){
    a different item speaks that one. Returns true when speech started,
    false when it stopped or no voice exists for the language (the
    caller then shows the honest no-voice note — never a wrong-language
-   voice). opts: {id, rate, onState('playing'|'stopped'|'novoice')} */
+   voice). opts: {id, rate, startChunk, onChunk(index,total),
+   onDone(), onState('playing'|'stopped'|'novoice')}. onDone fires
+   only when the item finishes by itself, never on a manual stop, so
+   callers can remember a resume place and clear it at the true end. */
 window.dgSpeakText=function(text,code,opts){
  opts=opts||{};
  var id=opts.id||"speak";
@@ -2633,18 +2640,21 @@ window.dgSpeakText=function(text,code,opts){
   if(opts.onState)opts.onState("stopped");
   return false;
  }
+ var startChunk=Math.max(0,Math.min(chunks.length-1,parseInt(opts.startChunk,10)||0));
  if(lecVid.playing&&DG.mode==="voice")dgPauseLecture();
  if(typeof readSpeak!=="undefined"&&readSpeak.on){
   readSpeak.on=false;readSpeak.paused=false;readListenBtn();
  }
  dgStartRun({
   kind:"speak",
-  plan:chunks.map(function(c){return {idx:-1,text:c,firstOfScene:false}}),
+  plan:chunks.slice(startChunk).map(function(c){return {idx:-1,text:c,firstOfScene:false}}),
   voice:pick.voice,lang:dgBcpFor(code),
   rate:opts.rate||dgSpeechRate(false),renderedIdx:-1,scenes:1,
+  onChunk:opts.onChunk?function(pos){opts.onChunk(startChunk+pos,chunks.length)}:null,
   onDone:function(){
    if(DG.speakId===id){
     var cb=DG.speakOnState;DG.speakId=null;DG.speakOnState=null;
+    if(opts.onDone)opts.onDone();
     if(cb)cb("stopped");
    }
   },

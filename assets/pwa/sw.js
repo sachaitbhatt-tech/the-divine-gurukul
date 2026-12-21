@@ -1,6 +1,3 @@
-/*
- * Fallback entry point for deployments that cannot register /sw.js.
- * Keep the implementation in the root canonical worker.
- */
-
+/* Shim: the canonical worker is /sw.js (root scope). This fallback
+   registration path simply imports it so there is one implementation. */
 importScripts("/sw.js");
