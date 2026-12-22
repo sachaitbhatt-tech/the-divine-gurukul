@@ -3,7 +3,14 @@
    fixed pace; lecture players students know (YouTube, PW) let the
    listener choose the pace. Applies only to course-* narration ids;
    reader voice, Daily Wisdom and every other spoken item untouched.
-   Women's voice default and pitch are unchanged — only the rate. */
+   Women's voice default and pitch are unchanged — only the rate.
+   z241: quiet "Volume" (Full / Gentle / Soft) beside Speed —
+   podcast players (Pocket Casts Playback Effects) keep speed
+   and volume together in the player. The choice already existed
+   (z127) but its only control sat in the removed Lectures
+   section, so course listeners could not reach it; this reuses
+   the same saved preference (dgSetVoiceVol), honestly capped
+   at the phone's own volume, never above it. */
 (function(){
 "use strict";
 function hi(){try{return typeof lang!=='undefined'&&lang==='hi'}catch(e){return false}}
@@ -33,8 +40,8 @@ function wrap(){
 }
 if(!wrap()){var tries=0;var iv=setInterval(function(){if(wrap()||++tries>40)clearInterval(iv)},250)}
 var style=document.createElement('style');
-style.textContent='.dgLecSpeed{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;cursor:pointer}'
-+'.dgLecSpeed select{flex:1;min-height:36px;border:0;background:transparent;color:#173D2C;font:inherit;font-weight:700;cursor:pointer}';
+style.textContent='.dgLecSpeed,.dgLecVol{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;cursor:pointer}'
++'.dgLecSpeed select,.dgLecVol select{flex:1;min-height:36px;border:0;background:transparent;color:#173D2C;font:inherit;font-weight:700;cursor:pointer}';
 document.head.appendChild(style);
 function labelFor(v){
  if(v===0.85)return T('Slow','धीमी')+' · 0.85×';
@@ -45,7 +52,55 @@ function labelFor(v){
 function syncAll(){
  document.querySelectorAll('.dgLecSpeed select').forEach(function(s){s.value=String(speed)});
 }
+/* z241: narration volume, same saved preference as z127 */
+var VOLS=['full','gentle','soft'];
+var vol='full';
+try{
+ var savedPrefs=JSON.parse(localStorage.getItem('dgVoicePrefsV1')||'null');
+ if(savedPrefs&&VOLS.indexOf(savedPrefs.voiceVol)>-1)vol=savedPrefs.voiceVol;
+}catch(e){}
+function volLabel(v){
+ if(v==='gentle')return T('Gentle','हल्का');
+ if(v==='soft')return T('Soft','धीमा');
+ return T('Full','पूरा');
+}
+function syncVol(){
+ document.querySelectorAll('.dgLecVol select').forEach(function(s){s.value=vol});
+}
+function injectVol(bar){
+ if(!bar||bar.querySelector('.dgLecVol'))return;
+ var lab=document.createElement('label');
+ lab.className='dgLecVol';
+ lab.title=T('Narration volume — Gentle and Soft speak more quietly without changing your phone\u2019s volume, for night or shared-room listening. Full is the normal level; no setting can make it louder than your phone volume. Some device voices ignore volume. Remembered on this device.',
+             'व्याख्यान वॉल्यूम — हल्का और धीमा फोन का वॉल्यूम बदले बिना आवाज़ धीमी करते हैं, रात या साझा कमरे में सुनने के लिए। पूरा सामान्य स्तर है; कोई सेटिंग फोन वॉल्यूम से तेज़ नहीं कर सकती। कुछ डिवाइस आवाज़ें वॉल्यूम नहीं मानतीं। इस डिवाइस पर सहेजा रहता है।');
+ var span=document.createElement('span');
+ span.textContent=T('Volume','वॉल्यूम');
+ var sel=document.createElement('select');
+ sel.setAttribute('aria-label',T('Narration volume','व्याख्यान वॉल्यूम'));
+ VOLS.forEach(function(v){
+  var o=document.createElement('option');
+  o.value=v;o.textContent=volLabel(v);
+  if(v===vol)o.selected=true;
+  sel.appendChild(o);
+ });
+ sel.addEventListener('change',function(){
+  if(VOLS.indexOf(sel.value)<0)return;
+  vol=sel.value;
+  if(typeof window.dgSetVoiceVol==='function')window.dgSetVoiceVol(vol);
+  syncVol();
+  /* if this lesson is speaking now, continue it at the new level:
+     same-id tap stops and saves the sentence (z204), next tap resumes */
+  var play=bar.querySelector('.dgLecPlay');
+  if(play&&/Pause|Stop|रोकें|बंद करें/.test(play.textContent)){
+   play.click();
+   setTimeout(function(){play.click()},400);
+  }
+ });
+ lab.appendChild(span);lab.appendChild(sel);
+ bar.appendChild(lab);
+}
 function inject(bar){
+ injectVol(bar);
  if(!bar||bar.querySelector('.dgLecSpeed'))return;
  var lab=document.createElement('label');
  lab.className='dgLecSpeed';
@@ -80,4 +135,5 @@ function scan(){document.querySelectorAll('.dgLecBar').forEach(inject)}
 scan();
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 window.__dgCourseSpeed={get:function(){return speed},speeds:SPEEDS.slice(),wrapped:function(){return !!(window.dgSpeakText&&window.dgSpeakText.__dgCourseSpeed)}};
+window.__dgCourseVol={get:function(){return vol},vols:VOLS.slice()};
 })();

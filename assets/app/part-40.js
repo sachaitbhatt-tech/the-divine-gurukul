@@ -55,7 +55,24 @@
    from its first sentence; a manual Stop and a sleep-timer
    stop never repeat it. When both this and "Next lesson
    automatically" are on, repeating this lesson comes first,
-   so a lesson being practised is never left behind. */
+   so a lesson being practised is never left behind.
+   z232: Sleep timer gains "End of lesson" (Audible / Play Books
+   "End of chapter" pattern) beside the fixed minutes — the
+   lesson finishes in full, then narration stops: Repeat this
+   lesson and Next lesson automatically both stay quiet that
+   once, and the timer returns to Off. A manual Stop keeps it
+   armed for Resume, so the same lesson still ends the stretch.
+   z235: a fixed-minute sleep timer now quietly shows the time
+   left beside the select (audiobook countdown pattern) — the
+   chosen minutes alone never said how much of the stretch
+   remained. It counts the same wall-clock deadline the timer
+   already honours, disappears for Off and End of lesson, and
+   adds no new control.
+   z238: a quiet "+5 min" beside the time left (Audible extend
+   pattern) — shown only while a fixed-minute timer is counting,
+   it adds five minutes to the same deadline, so a listener who
+   is still awake need not reset the whole timer and lose the
+   stretch already heard. Off and End of lesson never show it. */
 (function(){
 "use strict";
 function hi(){try{return typeof lang!=='undefined'&&lang==='hi'}catch(e){return false}}
@@ -88,6 +105,9 @@ style.textContent='.dgLecBar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}'
 +'.dgLecAuto{display:flex;align-items:center;gap:8px;flex:1;min-width:170px;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;cursor:pointer}'
 +'.dgLecAuto input{width:20px;height:20px;accent-color:#173D2C;cursor:pointer}'
 +'.dgLecSleep select{font:inherit;font-weight:700;color:#173D2C;background:#fff;border:1px solid #C5A15A;border-radius:999px;padding:6px 10px;cursor:pointer}'
++'.dgLecSleep{flex-wrap:wrap}'
++'.dgLecSleepLeft{white-space:nowrap}'
++'.dgLecSleepExtend{font:inherit;font-weight:700;color:#173D2C;background:#fff;border:1px solid #C5A15A;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}'
 +'#courses .tag,#courses .chip,#pathshala .courseCard .tag,#stDetailSheet .tag{display:none!important}'
 +'#stDetailSheet .st-actions{display:none!important}'
 +'#stDetailSheet .st-priceRow{display:none!important}'
@@ -215,10 +235,39 @@ function syncRestart(bar,c,f){
 }
 function cancelAuto(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null}}
 /* z226: sleep timer state */
-var SLEEP_CHOICES=[0,5,10,15,30,45,60];
+var SLEEP_CHOICES=[0,-1,5,10,15,30,45,60]; /* -1 = end of lesson (z232) */
 var sleepMinutes=0; /* one-shot: never restored armed on a new visit */
 var sleepDeadline=0,sleepTimer=null,currentCtx=null;
-function syncSleep(){document.querySelectorAll('.dgLecSleep select').forEach(function(x){x.value=String(sleepMinutes)})}
+function syncSleep(){document.querySelectorAll('.dgLecSleep select').forEach(function(x){x.value=String(sleepMinutes)});syncSleepLeft()}
+/* z235: quiet time-left beside the sleep select */
+function sleepLeftMs(){
+ if(!(sleepMinutes>0)||!sleepDeadline)return null;
+ return Math.max(0,sleepDeadline-Date.now());
+}
+function syncSleepLeft(){
+ var left=sleepLeftMs(),txt='';
+ if(left!==null){
+  var sec=Math.ceil(left/1000);
+  txt='\u00b7 '+(sec>=60?Math.ceil(sec/60)+' '+T('min left','मिनट शेष'):sec+' '+T('sec left','सेकंड शेष'));
+ }
+ document.querySelectorAll('.dgLecSleepLeft').forEach(function(x){
+  if(x.textContent!==txt)x.textContent=txt;
+  x.style.display=txt?'':'none';
+ });
+ document.querySelectorAll('.dgLecSleepExtend').forEach(function(x){
+  x.style.display=txt?'':'none';
+ });
+}
+/* z238: extend a counting fixed-minute timer by five minutes */
+function extendSleep(){
+ if(sleepLeftMs()===null)return false;
+ sleepDeadline=Math.max(Date.now(),sleepDeadline)+5*60000;
+ clearSleepTimer();
+ sleepTimer=setTimeout(expireSleep,Math.max(0,sleepDeadline-Date.now()));
+ syncSleepLeft();
+ return true;
+}
+setInterval(syncSleepLeft,5000);
 function clearSleepTimer(){if(sleepTimer){clearTimeout(sleepTimer);sleepTimer=null}}
 function expireSleep(){
  sleepTimer=null;sleepDeadline=0;sleepMinutes=0;syncSleep();
@@ -232,9 +281,10 @@ function armSleep(){
  var now=Date.now();
  if(!sleepDeadline||sleepDeadline<=now)sleepDeadline=now+sleepMinutes*60000;
  sleepTimer=setTimeout(expireSleep,Math.max(0,sleepDeadline-now));
+ syncSleepLeft();
 }
 function setSleep(min){
- sleepMinutes=(typeof min==='number'&&min>0)?min:0;
+ sleepMinutes=(min===-1||(typeof min==='number'&&min>0))?min:0;
  sleepDeadline=0;clearSleepTimer();armSleep();syncSleep();
 }
 function flatOf(c){var f=[];c.modules.forEach(function(m,mi){m.lessons.forEach(function(l,li){f.push({m:m,l:l,mi:mi,li:li})})});return f}
@@ -272,6 +322,9 @@ function speakLesson(c,f,btn,idx,total,forceStart,startOverride){
   if(st!=='playing'){
    if(playingId===id)playingId=null;
    if(st==='stopped'&&suppressAutoId===id){suppressAutoId=null;return}
+   /* z232: end-of-lesson sleep — this natural finish is the stop:
+      neither Repeat nor auto-next fires, timer returns to Off */
+   if(st==='stopped'&&sleepMinutes===-1){sleepMinutes=0;sleepDeadline=0;syncSleep();return}
    if(st==='stopped'&&repeatLesson&&typeof idx==='number'){
     cancelRepeat();
     repeatTimer=setTimeout(function(){
@@ -483,23 +536,32 @@ function openLessonAt(c,idx,autoplay,forceStart){
   repLab.appendChild(repBox);repLab.appendChild(repSpan);
   bar.appendChild(repLab);
   var sleepLab=document.createElement('label');sleepLab.className='dgLecAuto dgLecSleep';
-  sleepLab.title=T('Stop narration after the chosen time. Your place stays saved for Resume, and the next lesson never starts by itself after a sleep-timer stop.',
-                   'चुने समय के बाद व्याख्यान बंद हो जाएगा। आपका स्थान जारी रखने के लिए सहेजा रहेगा, और नींद टाइमर से बंद होने पर अगला पाठ अपने आप कभी नहीं चलेगा।');
+  sleepLab.title=T('Stop narration after the chosen time, or at the end of this lesson. The time left is shown beside the timer, and +5 min adds five minutes while it counts. Your place stays saved for Resume, and after a sleep-timer stop neither this lesson repeats nor the next lesson starts by itself.',
+                   'चुने समय के बाद, या इस पाठ के अंत पर, व्याख्यान बंद हो जाएगा। शेष समय टाइमर के पास दिखेगा, और +5 मिनट चल रहे टाइमर में पाँच मिनट जोड़ देगा। आपका स्थान जारी रखने के लिए सहेजा रहेगा, और नींद टाइमर से बंद होने पर न यह पाठ दोहराया जाएगा, न अगला पाठ अपने आप चलेगा।');
   var sleepSpan=document.createElement('span');
   sleepSpan.textContent=T('Sleep timer','नींद टाइमर');
   var sleepSel=document.createElement('select');
   sleepSel.setAttribute('aria-label',T('Sleep timer: stop narration after the chosen time','नींद टाइमर: चुने समय के बाद व्याख्यान बंद करें'));
   SLEEP_CHOICES.forEach(function(m){
    var o=document.createElement('option');o.value=String(m);
-   o.textContent=m===0?T('Off','बंद'):(m+' '+T('min','मिनट'));
+   o.textContent=m===0?T('Off','बंद'):m===-1?T('End of lesson','पाठ के अंत तक'):(m+' '+T('min','मिनट'));
    sleepSel.appendChild(o);
   });
   sleepSel.value=String(sleepMinutes);
   sleepSel.addEventListener('change',function(){setSleep(parseInt(sleepSel.value,10)||0)});
-  sleepLab.appendChild(sleepSpan);sleepLab.appendChild(sleepSel);
-  bar.appendChild(sleepLab);
+  var sleepLeft=document.createElement('span');sleepLeft.className='dgLecSleepLeft';
+  sleepLeft.style.display='none';sleepLeft.setAttribute('aria-live','off');
+  sleepLab.appendChild(sleepSpan);sleepLab.appendChild(sleepSel);sleepLab.appendChild(sleepLeft);
+  var sleepExtend=document.createElement('button');sleepExtend.type='button';sleepExtend.className='dgLecSleepExtend';
+  sleepExtend.textContent='+5 '+T('min','मिनट');
+  sleepExtend.style.display='none';
+  sleepExtend.setAttribute('aria-label',T('Add five minutes to the sleep timer','नींद टाइमर में पाँच मिनट जोड़ें'));
+  sleepExtend.title=T('Add five minutes to the running sleep timer.','चल रहे नींद टाइमर में पाँच मिनट जोड़ें।');
+  sleepExtend.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();extendSleep()});
+  sleepLab.appendChild(sleepExtend);
+  bar.appendChild(sleepLab);syncSleepLeft();
   var note=document.createElement('p');note.className='dgLecNote';
-  note.textContent=T('Narration in a clear women\u2019s voice. Stop remembers your place on this device; Resume continues from that sentence, First sentence returns to the opening line, Previous sentence repeats the line before it, Repeat this sentence hears the present line again, Next sentence moves one line ahead, Last sentence goes straight to the closing line, the Sleep timer stops narration after the chosen time while keeping your place, and Repeat this lesson hears a finished lesson again from the beginning until you switch it off.','स्पष्ट महिला स्वर में व्याख्यान। बंद करने पर आपका स्थान इस डिवाइस पर सहेजा रहेगा; जारी रखें उसी वाक्य से आगे बढ़ाएगा, प्रथम वाक्य आरम्भिक पंक्ति पर ले जाएगा, पिछला वाक्य उससे पहले की पंक्ति दोहराएगा, यही वाक्य फिर सुनें वर्तमान पंक्ति फिर सुनाएगा, अगला वाक्य एक पंक्ति आगे बढ़ाएगा, अन्तिम वाक्य सीधे अन्तिम पंक्ति पर ले जाएगा, नींद टाइमर चुने समय के बाद आपका स्थान सहेजकर व्याख्यान बंद कर देगा, और यह पाठ दोहराएँ समाप्त पाठ को आरम्भ से फिर सुनाएगा जब तक आप इसे बंद न करें।');
+  note.textContent=T('Narration in a clear women\u2019s voice. Stop remembers your place on this device; Resume continues from that sentence, First sentence returns to the opening line, Previous sentence repeats the line before it, Repeat this sentence hears the present line again, Next sentence moves one line ahead, Last sentence goes straight to the closing line, the Sleep timer stops narration after the chosen time (with the time left shown beside it, and +5 min to add five minutes while it counts) or at the end of this lesson while keeping your place, and Repeat this lesson hears a finished lesson again from the beginning until you switch it off.','स्पष्ट महिला स्वर में व्याख्यान। बंद करने पर आपका स्थान इस डिवाइस पर सहेजा रहेगा; जारी रखें उसी वाक्य से आगे बढ़ाएगा, प्रथम वाक्य आरम्भिक पंक्ति पर ले जाएगा, पिछला वाक्य उससे पहले की पंक्ति दोहराएगा, यही वाक्य फिर सुनें वर्तमान पंक्ति फिर सुनाएगा, अगला वाक्य एक पंक्ति आगे बढ़ाएगा, अन्तिम वाक्य सीधे अन्तिम पंक्ति पर ले जाएगा, नींद टाइमर चुने समय के बाद (शेष समय उसके पास दिखेगा, और चल रहे टाइमर में +5 मिनट जोड़ने का विकल्प रहेगा) या इस पाठ के अंत पर आपका स्थान सहेजकर व्याख्यान बंद कर देगा, और यह पाठ दोहराएँ समाप्त पाठ को आरम्भ से फिर सुनाएगा जब तक आप इसे बंद न करें।');
   el.appendChild(bar);el.appendChild(note);
  }
  var lessonId='course-'+c.id+'-'+f.mi+'-'+f.li;
@@ -541,6 +603,6 @@ window.__dgCourseFwd={sync:syncNext,total:function(id){return (id in currentTota
 window.__dgCourseRepeat={sync:syncRepeat};
 window.__dgCourseLast={sync:syncLast};
 window.__dgCourseFirst={sync:syncFirst};
-window.__dgCourseSleep={get:function(){return sleepMinutes},deadline:function(){return sleepDeadline},set:setSleep,expire:expireSleep};
+window.__dgCourseSleep={get:function(){return sleepMinutes},deadline:function(){return sleepDeadline},set:setSleep,expire:expireSleep,left:sleepLeftMs,refreshLeft:syncSleepLeft,extend:extendSleep};
 window.__dgCourseRepeatLesson={get:function(){return repeatLesson},pending:function(){return !!repeatTimer}};
 })();

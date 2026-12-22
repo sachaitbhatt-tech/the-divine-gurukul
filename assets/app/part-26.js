@@ -14247,3 +14247,1037 @@
     label: label, savedOrder: savedOrder
   };
 })();
+
+/* ---------- Books: Bookmarked first sort (z230) ----------
+   Research: Kindle and Google Play Books keep bookmarks one tap
+   away — Kindle gathers them in its annotation notebook beside
+   notes and highlights, Play Books lists them in the book's
+   contents (searched this run). Gurukul already keeps page
+   bookmarks on this device (dgPageBookmarksV1, z93) with a list
+   inside the reader, but on the Books shelf a grantha the reader
+   has marked still sat wherever the category order put it. This
+   adds one quiet "Bookmarked first" option after Finished first
+   in the existing Books Sort select: granthas with a bookmarked
+   page come first, most recently bookmarked first (the bookmark
+   list's own order), then the rest of the shelf. It only
+   reorders rendered cards, reads the existing on-device bookmark
+   list, writes nothing new (the sort choice uses the existing
+   dgBookSortV1), and shows no counts. Default shelf order is
+   unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookBookmarkedSort) return;
+  window.__dgBookBookmarkedSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "बुकमार्क पहले" : "Bookmarked first";
+  }
+  function bookmarkedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgPageBookmarksV1") || "null");
+      if (Array.isArray(d)) d.forEach(function (e, i) {
+        if (e && typeof e.book === "string" && e.book && !(e.book in out))
+          out[e.book] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || bookmarkedOrder();
+    var ia = (a in order) ? order[a] : -1;
+    var ib = (b in order) ? order[b] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return 0;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "bookmarked-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="bookmarked-first"]');
+    var near = sel.querySelector('option[value="finished-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "bookmarked-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "bookmarked-first")
+      sel.value = "bookmarked-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var order = bookmarkedOrder();
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      /* First paint can be the grouped featured shelf (rendered
+         before this module loaded); re-render once so this sort
+         gets the flat shelf it orders. */
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "", order);
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "bookmarked-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "bookmarked-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgBookmarkedSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgBookmarkedSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookBookmarkedSortDebug = {
+    bookmarkedOrder: bookmarkedOrder, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Family Z-A sort (z231) ----------
+   Research: plant references organise their lists by family as
+   a first-class order — Ohio State's seed workshop offers
+   "A-Z sorted by Family", herbaria browse by family A-B to
+   Y-Z, and plant-list tables order by the Family column
+   (searched this run). Gurukul already sorted by family A-Z,
+   and by name, Hindi, English, Sanskrit and botanical names
+   both ways, but families near the end of the alphabet meant
+   scrolling the whole shelf. This adds one quiet "Family Z-A"
+   option after Family in the existing Sort select: descending
+   by the stored family (kul), entries with no stored family
+   last, ties keep entry-name order. It wraps herbSorted(), so
+   search, filters, Show-more and Previous/Next follow; choice
+   remembered via existing dgHerbSortV1, Clear filters keeps
+   it like every sort, no counts. No entry text, caution,
+   safety note or saved data touched; no dosage, preparation
+   or treatment advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbFamilyDescSort) return;
+  window.__dgHerbFamilyDescSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "family-desc"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "कुल (परिवार) Z–A" : "Family Z–A"; }
+  function compare(a, b) {
+    var fa = String((a.h && a.h.fam) || ""), fb = String((b.h && b.h.fam) || "");
+    if (!fa && !fb) return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+    if (!fa) return 1;
+    if (!fb) return -1;
+    var c = fb.localeCompare(fa, "en", { sensitivity: "base" });
+    if (c) return c;
+    return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgFamilyDescSort) {
+    var _herbSortedFamDesc = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedFamDesc.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgFamilyDescSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="family-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "family-desc";
+      var family = sel.querySelector('option[value="family"]');
+      if (family && family.nextSibling)
+        sel.insertBefore(opt, family.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "family-desc")
+      sel.value = "family-desc";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbFamilyDescSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: Saved verses first sort (z233) ----------
+   Research: Kindle's highlights notebook puts the most recently
+   updated books first, and Play Books gathers notes, highlights
+   and bookmarks per book in its contents/annotations view
+   (searched this run). Gurukul already keeps saved verses in a
+   calm notebook on this device (dgSavedVersesV1), but on the
+   Books shelf a grantha the reader has saved verses from still
+   sat wherever the category order put it. This adds one quiet
+   "Saved verses first" option after Bookmarked first in the
+   existing Books Sort select: granthas with a saved verse come
+   first, the book of the most recently saved verse first (the
+   notebook's own order), then the rest of the shelf in its
+   existing order. It only reorders rendered cards, reads the
+   existing on-device notebook, writes nothing new (the sort
+   choice uses the existing dgBookSortV1), and shows no counts.
+   Default shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookSavedVersesSort) return;
+  window.__dgBookSavedVersesSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "सहेजे श्लोक पहले" : "Saved verses first";
+  }
+  function savedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgSavedVersesV1") || "null");
+      if (Array.isArray(d)) d.forEach(function (e, i) {
+        if (e && typeof e.book === "string" && e.book && !(e.book in out))
+          out[e.book] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || savedOrder();
+    var ia = (a in order) ? order[a] : -1;
+    var ib = (b in order) ? order[b] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return 0;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "saved-verses-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="saved-verses-first"]');
+    var near = sel.querySelector('option[value="bookmarked-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "saved-verses-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "saved-verses-first")
+      sel.value = "saved-verses-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var order = savedOrder();
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "", order);
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "saved-verses-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "saved-verses-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgSavedVersesSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgSavedVersesSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookSavedVersesSortDebug = {
+    savedOrder: savedOrder, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Studied first sort (z234) ----------
+   Research: learning apps keep what you have already studied
+   within easy reach for revision — Anki separates new, learning
+   and review cards and offers review sort orders so learnt
+   material comes back first (Anki manual, searched this run).
+   Gurukul's calm equivalent has no score, streak or timer: a
+   reader can already mark an aushadhi as studied on this device
+   (dgHerbStudiedV1, most recently marked first) and narrow to
+   studied only, but on the full shelf a studied aushadhi still
+   sat wherever the name order put it. This adds one quiet
+   "Studied first" option after Saved first in the existing Sort
+   select: studied aushadhi come first, most recently marked
+   first (the studied list's own order), then the rest of the
+   shelf in entry-name order. It wraps herbSorted(), so search,
+   filters, Show-more and Previous/Next follow; choice
+   remembered via existing dgHerbSortV1, Clear filters keeps it
+   like every sort, no counts. It only reads the existing
+   studied list — no entry text, caution, safety note or saved
+   data touched; no dosage, preparation or treatment advice
+   added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbStudiedSort) return;
+  window.__dgHerbStudiedSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "studied-first"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "अध्ययन की गई पहले" : "Studied first"; }
+  function studiedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgHerbStudiedV1") || "[]");
+      if (Array.isArray(d)) d.forEach(function (name, i) {
+        if (typeof name === "string" && name && !(name in out))
+          out[name] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || studiedOrder();
+    var na = String((a.h && a.h.n) || ""), nb = String((b.h && b.h.n) || "");
+    var ia = (na in order) ? order[na] : -1;
+    var ib = (nb in order) ? order[nb] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return na.localeCompare(nb, "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgStudiedSort) {
+    var _herbSortedStudied = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedStudied.apply(this, arguments);
+      if (!active()) return list;
+      var order = studiedOrder();
+      return list.slice().sort(function (a, b) {
+        return compare(a, b, order);
+      });
+    };
+    herbSorted.__dgStudiedSort = true;
+  }
+  var appliedOnce = false;
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="studied-first"]');
+    var near = sel.querySelector('option[value="saved-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "studied-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "studied-first")
+      sel.value = "studied-first";
+    /* A remembered choice must order the shelf on arrival too,
+       not only after the reader touches the select. */
+    if (active() && !appliedOnce &&
+        document.querySelector("#herbGrid .herbCard")) {
+      appliedOnce = true;
+      if (typeof renderHerbs === "function") {
+        try { renderHerbs(); } catch (e) {}
+      }
+    }
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbStudiedSortDebug = {
+    active: active, compare: compare, inject: inject,
+    label: label, studiedOrder: studiedOrder
+  };
+})();
+
+/* ---------- Books: recent searches (z236) ----------
+   Research: Kindle search keeps recent searches one tap away with a
+   Clear History control (Kindle Paperwhite guide, searched this
+   run). Gurukul's Aushadhi search already remembers recent lookups
+   (z91), but the Books shelf forgot every grantha search. This
+   guarded module mirrors that calm pattern: only searches that
+   actually found a grantha are remembered, on this device only
+   (dgBookSearchHistV1, max 6), shown as quiet chips under the
+   Books search box; tap to search again, Clear removes them.
+   No book text, sort, filter or saved reading data is touched. */
+(function () {
+  "use strict";
+  if (window.__dgBookSearchHist) return;
+  window.__dgBookSearchHist = true;
+  var KEY = "dgBookSearchHistV1", MAX = 6, timer = null;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function A(en, h) { return hi() && h ? h : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) {
+        return typeof x === "string" && x;
+      }) : [];
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); }
+    catch (e) {}
+  }
+  function styleOnce() {
+    if (document.getElementById("dgBookSearchHistStyle")) return;
+    var st = document.createElement("style");
+    st.id = "dgBookSearchHistStyle";
+    st.textContent =
+      ".dgBookSearchHist{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}" +
+      ".dgBookSearchHist .lbl{font-size:.85rem;color:var(--muted,#666);font-weight:600}" +
+      ".dgBookSearchChip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px dashed #C5A15A;background:transparent;color:var(--ink,#222);font-weight:600;cursor:pointer}" +
+      ".dgBookSearchChip:hover,.dgBookSearchChip:focus-visible{border-style:solid;outline:3px solid #c5a15a55;outline-offset:2px}" +
+      ".dgBookSearchClear{background:none;border:none;color:var(--muted,#666);text-decoration:underline;cursor:pointer;min-height:40px}";
+    document.head.appendChild(st);
+  }
+  function render() {
+    var q = document.getElementById("bookSearch");
+    if (!q) return;
+    var old = document.getElementById("dgBookSearchHist");
+    var items = load().filter(function (s) {
+      return s.toLowerCase() !== q.value.trim().toLowerCase();
+    });
+    if (!items.length) { if (old) old.remove(); return; }
+    styleOnce();
+    var box = old || document.createElement("div");
+    box.id = "dgBookSearchHist"; box.className = "dgBookSearchHist";
+    box.setAttribute("aria-label",
+      A("Recent book searches", "हाल की ग्रन्थ खोजें"));
+    box.innerHTML = '<span class="lbl">' +
+      esc(A("Recent searches:", "हाल की खोजें:")) + "</span>" +
+      items.map(function (s) {
+        return '<button type="button" class="dgBookSearchChip" data-q="' +
+          esc(s) + '" aria-label="' +
+          esc(A("Search again: ", "फिर खोजें: ") + s) + '">' +
+          esc(s) + "</button>";
+      }).join("") +
+      '<button type="button" class="dgBookSearchClear">' +
+      esc(A("Clear", "हटाएँ")) + "</button>";
+    box.querySelectorAll(".dgBookSearchChip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        run(b.getAttribute("data-q"));
+      });
+    });
+    box.querySelector(".dgBookSearchClear").addEventListener("click",
+      function () { save([]); render(); });
+    if (!old) {
+      var wrap = q.closest(".tools") || q.parentNode;
+      wrap.parentNode.insertBefore(box, wrap.nextSibling);
+    }
+  }
+  function foundSomething() {
+    var empty = document.getElementById("shelfEmpty");
+    var shelf = document.getElementById("shelf");
+    if (empty && empty.style.display !== "none" &&
+        empty.textContent.trim()) return false;
+    return !!(shelf && shelf.children.length);
+  }
+  function run(term) {
+    var q = document.getElementById("bookSearch");
+    if (!q || !term) return;
+    q.value = term;
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    if (typeof renderBooks === "function") renderBooks();
+    record(term);
+    render();
+  }
+  function record(term) {
+    term = String(term || "").trim();
+    if (term.length < 2) return;
+    var list = load().filter(function (s) {
+      return s.toLowerCase() !== term.toLowerCase();
+    });
+    list.unshift(term); save(list);
+  }
+  function maybeRecord() {
+    var q = document.getElementById("bookSearch");
+    if (!q) return;
+    var term = q.value.trim();
+    if (term.length >= 2 && foundSomething()) { record(term); render(); }
+  }
+  function wire() {
+    var q = document.getElementById("bookSearch");
+    if (!q || q.dataset.dgBookSearchHist) return !!q;
+    q.dataset.dgBookSearchHist = "1";
+    q.addEventListener("input", function () {
+      render();
+      clearTimeout(timer); timer = setTimeout(maybeRecord, 1200);
+    });
+    q.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        clearTimeout(timer); setTimeout(maybeRecord, 60);
+      }
+    });
+    render();
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function () {
+    if (wire() || ++tries > 40) clearInterval(iv);
+  }, 500);
+  setInterval(render, 3000);
+  window.dgBookSearchHistDebug = {
+    load: load, record: record, run: run, render: render,
+    foundSomething: foundSomething,
+    clear: function () { save([]); render(); }
+  };
+})();
+
+/* ---------- Aushadhi: Recently viewed first sort (z237) ----------
+   Research: Google Play Books sorts a library by Recent beside
+   Title and Author, so what was opened last is found first
+   (Google Play Help, searched this run). Gurukul already
+   remembers recently viewed aushadhi on this device
+   (dgHerbRecentV1, most recently opened first, shown as chips),
+   but the shelf itself could not follow that order. This adds
+   one quiet "Recently viewed first" option after Studied first
+   in the existing Sort select: recently viewed aushadhi first,
+   most recently opened first (the history's own order), then
+   the rest of the shelf in entry-name order. It wraps
+   herbSorted(), so search, filters, Show-more and Previous/Next
+   follow; choice remembered via existing dgHerbSortV1, Clear
+   filters keeps it like every sort, no counts. It only reads
+   the existing history list — no entry text, caution, safety
+   note or saved data touched; no dosage, preparation or
+   treatment advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbRecentSort) return;
+  window.__dgHerbRecentSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "recent-first"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "हाल में देखी पहले" : "Recently viewed first"; }
+  function recentOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgHerbRecentV1") || "[]");
+      if (Array.isArray(d)) d.forEach(function (name, i) {
+        if (typeof name === "string" && name && !(name in out))
+          out[name] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || recentOrder();
+    var na = String((a.h && a.h.n) || ""), nb = String((b.h && b.h.n) || "");
+    var ia = (na in order) ? order[na] : -1;
+    var ib = (nb in order) ? order[nb] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return na.localeCompare(nb, "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgRecentSort) {
+    var _herbSortedRecent = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedRecent.apply(this, arguments);
+      if (!active()) return list;
+      var order = recentOrder();
+      return list.slice().sort(function (a, b) {
+        return compare(a, b, order);
+      });
+    };
+    herbSorted.__dgRecentSort = true;
+  }
+  var appliedOnce = false;
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="recent-first"]');
+    var near = sel.querySelector('option[value="studied-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "recent-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "recent-first")
+      sel.value = "recent-first";
+    /* A remembered choice must order the shelf on arrival too,
+       not only after the reader touches the select. */
+    if (active() && !appliedOnce &&
+        document.querySelector("#herbGrid .herbCard")) {
+      appliedOnce = true;
+      if (typeof renderHerbs === "function") {
+        try { renderHerbs(); } catch (e) {}
+      }
+    }
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbRecentSortDebug = {
+    active: active, compare: compare, inject: inject,
+    label: label, recentOrder: recentOrder
+  };
+})();
+
+/* ---------- Books: Recently read first sort (z239) ----------
+   Research: Google Play Books sorts a library by Recent beside
+   Title and Author, so what was opened last is found first
+   (Google Play Help, searched this run). Gurukul already
+   remembers recently read granthas on-device (dgReadingV1,
+   most recently opened last in its order list, shown in
+   Continue Reading), and Aushadhi gained this shelf order in
+   z237, but the Books shelf itself could not follow it. This
+   adds one quiet "Recently read first" option after Saved
+   verses first in the existing Books Sort select: recently
+   read granthas first, most recently opened first, then the
+   rest of the shelf in its existing order. It only reorders
+   rendered cards, reads the existing on-device history,
+   writes nothing new (the sort choice uses the existing
+   dgBookSortV1), and shows no counts. Default shelf order
+   is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookRecentSort) return;
+  window.__dgBookRecentSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "हाल में पढ़े पहले" : "Recently read first";
+  }
+  function recentOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgReadingV1") || "null");
+      if (d && Array.isArray(d.order))
+        d.order.slice().reverse().forEach(function (id, i) {
+          if (typeof id === "string" && id && !(id in out))
+            out[id] = i;
+        });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || recentOrder();
+    var ia = (a in order) ? order[a] : -1;
+    var ib = (b in order) ? order[b] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return 0;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "recently-read-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="recently-read-first"]');
+    var near = sel.querySelector('option[value="saved-verses-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "recently-read-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "recently-read-first")
+      sel.value = "recently-read-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var order = recentOrder();
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "", order);
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "recently-read-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "recently-read-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgRecentSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgRecentSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookRecentSortDebug = {
+    recentOrder: recentOrder, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: rasa (taste) filter (z240) ----------
+   Research: classical Dravyaguna understands a dravya first by
+   its rasa — the six tastes (shad-rasa: Madhura, Amla, Lavana,
+   Katu, Tikta, Kashaya) described in Charaka Samhita
+   Sutrasthana 26 and the other Brihat Trayi texts (searched
+   this run). Gurukul entries already store rasa and the shelf
+   could be filtered by guna, virya and vipaka, but not by
+   rasa, so the first classical quality had no study grouping.
+   This guarded module adds one quiet "Rasa" select beside the
+   other filters: All entries (unchanged default) or one of
+   the six rasas. An entry whose stored rasa names several
+   tastes appears under each of them — matched ONLY from the
+   stored field, word by word, exactly as written. Session-
+   only; Clear filters and empty-state Clear all reset it; no
+   counts shown; no entry text, warning badge or saved data
+   touched; educational only, no dosage, preparation or
+   treatment advice. */
+(function () {
+  "use strict";
+  if (window.__dgHerbRasa) return;
+  window.__dgHerbRasa = true;
+  var state = { mode: "all" };
+  var RASAS = ["Madhura", "Amla", "Lavana", "Katu", "Tikta", "Kashaya"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function rasasOf(h) {
+    return String((h && h.rasa) || "").split(/[^A-Za-z]+/)
+      .filter(function (w) { return RASAS.indexOf(w) !== -1; });
+  }
+  function match(h, key) {
+    var k = key || state.mode;
+    if (k === "all") return true;
+    return rasasOf(h).indexOf(k) !== -1;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgRasa) {
+    var _herbSortedRasa = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedRasa.apply(this, arguments);
+      if (state.mode === "all") return list;
+      return list.filter(function (x) { return match(x.h); });
+    };
+    herbSorted.__dgRasa = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbRasaNote");
+    if (state.mode === "all") {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbRasaNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries by rasa — the taste the classical texts " +
+        "describe first among a dravya's qualities. An entry " +
+        "with several rasas appears under each of them. This " +
+        "is a study grouping only, not a guide to use: " +
+        "educational only, not medical advice — read every " +
+        "entry's own caution and never self-medicate.",
+      "रस के अनुसार प्रविष्टियाँ दिख रही हैं — वह स्वाद जिसे " +
+        "शास्त्र द्रव्य के गुणों में सबसे पहले बताते हैं। कई रस " +
+        "वाली प्रविष्टि उन सभी में दिखती है। यह केवल " +
+        "अध्ययन-समूह है, प्रयोग का मार्गदर्शन नहीं: केवल " +
+        "शैक्षणिक, चिकित्सा सलाह नहीं — हर प्रविष्टि की अपनी " +
+        "चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function reset() {
+    state.mode = "all";
+    var sel = document.getElementById("dgHerbRasaSel");
+    if (sel) sel.value = "all";
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var langMark = hi() ? "hi" : "en";
+    var existing = document.getElementById("dgHerbRasaWrap");
+    if (existing && existing.getAttribute("data-lang") === langMark) {
+      paintNote();
+      return;
+    }
+    var wrap = document.createElement("label");
+    wrap.id = "dgHerbRasaWrap";
+    wrap.setAttribute("data-lang", langMark);
+    var span = document.createElement("span");
+    span.textContent = L("Rasa", "रस");
+    var sel = document.createElement("select");
+    sel.className = "herbSelect";
+    sel.id = "dgHerbRasaSel";
+    sel.setAttribute("aria-label", L(
+      "Show all aushadhis, or only one rasa (taste)",
+      "सभी औषधियाँ दिखाएँ, या केवल एक रस (स्वाद) वाली"));
+    [["all", L("All entries", "सभी प्रविष्टियाँ")],
+     ["Madhura", L("Madhura (sweet)", "मधुर (मीठा)")],
+     ["Amla", L("Amla (sour)", "अम्ल (खट्टा)")],
+     ["Lavana", L("Lavana (salty)", "लवण (नमकीन)")],
+     ["Katu", L("Katu (pungent)", "कटु (तीखा)")],
+     ["Tikta", L("Tikta (bitter)", "तिक्त (कड़वा)")],
+     ["Kashaya", L("Kashaya (astringent)", "कषाय (कसैला)")]
+    ].forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o[0];
+      opt.textContent = o[1];
+      sel.appendChild(opt);
+    });
+    sel.value = state.mode;
+    sel.addEventListener("change", function () {
+      state.mode = sel.value;
+      if (typeof herbLimit !== "undefined") herbLimit = 24;
+      if (typeof renderHerbs === "function") renderHerbs();
+      paintNote();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(sel);
+    if (existing) existing.parentNode.replaceChild(wrap, existing);
+    else {
+      var anchor = document.getElementById("dgHerbViryaWrap") ||
+        document.getElementById("dgHerbNoteWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(wrap, anchor.nextSibling);
+      else tools.appendChild(wrap);
+    }
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgRasaBound) {
+      clear.dataset.dgRasaBound = "1";
+      clear.addEventListener("click", function () {
+        if (state.mode === "all") return;
+        reset();
+        if (typeof herbLimit !== "undefined") herbLimit = 24;
+        if (typeof renderHerbs === "function") renderHerbs();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgRasa) {
+    var _clearAllRasa = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllRasa.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgRasa = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbRasaDebug = {
+    state: function () { return { mode: state.mode }; },
+    match: match, rasasOf: rasasOf, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- Books: random grantha, discovery within the shelf (z242) ----------
+   Research: Goodreads' random/sort-random route and Wikipedia's
+   Random article show the same pattern — one tap meets a book
+   you would never have searched for, ending endless shelf
+   scrolling (searched this run). Gurukul Aushadhi already has
+   this serendipity; Books had search, filters and many sorts
+   but no way to simply be given a grantha. This guarded module
+   adds one quiet "Random grantha" pill in the Books tools. It
+   picks only from the cards currently on the shelf, so active
+   search/filters steer the surprise; with none it draws from
+   the whole shelf. It never repeats the grantha just opened
+   when the shelf holds more than one, and disables itself on
+   an empty shelf. Opening goes through the existing openBook,
+   so reading, progress and download behave exactly as usual.
+   No book text or saved data is touched; no counts shown. */
+(function () {
+  "use strict";
+  if (window.__dgBookRandom) return;
+  window.__dgBookRandom = true;
+  var lastPick = null;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function pool() {
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return [];
+    var ids = [];
+    shelf.querySelectorAll('button[onclick^="openBookDownload("]')
+      .forEach(function (btn) {
+        var m = /openBookDownload\('([^']+)'\)/
+          .exec(btn.getAttribute("onclick") || "");
+        if (m && ids.indexOf(m[1]) === -1) ids.push(m[1]);
+      });
+    return ids;
+  }
+  function pick() {
+    var ids = pool();
+    if (!ids.length || typeof openBook !== "function") return null;
+    var choices = ids.filter(function (id) { return id !== lastPick; });
+    if (!choices.length) choices = ids;
+    var id = choices[Math.floor(Math.random() * choices.length)];
+    lastPick = id;
+    openBook(id);
+    return id;
+  }
+  function label() { return hi() ? "कोई भी ग्रन्थ" : "Random grantha"; }
+  function aria() {
+    return hi()
+      ? "वर्तमान सूची से कोई भी एक ग्रन्थ खोलें"
+      : "Open a random grantha from the current list";
+  }
+  function inject() {
+    var search = document.getElementById("bookSearch");
+    if (!search || !search.parentNode) return;
+    var btn = document.getElementById("dgBookRandom");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgBookRandom";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", pick);
+      var sortWrap = document.querySelector(".dg2SortWrap");
+      if (sortWrap && sortWrap.parentNode === search.parentNode &&
+          sortWrap.nextSibling)
+        search.parentNode.insertBefore(btn, sortWrap.nextSibling);
+      else search.parentNode.appendChild(btn);
+    }
+    if (btn.textContent !== label()) btn.textContent = label();
+    if (btn.getAttribute("aria-label") !== aria())
+      btn.setAttribute("aria-label", aria());
+    btn.title = hi()
+      ? "चुने हुए फ़िल्टर के भीतर से कोई भी ग्रन्थ"
+      : "A surprise grantha, within your current filters";
+    var empty = pool().length === 0;
+    if (btn.disabled !== empty) btn.disabled = empty;
+    btn.style.opacity = empty ? "0.45" : "";
+    btn.style.cursor = empty ? "default" : "pointer";
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgBookRandomDebug = {
+    pick: pick, pool: pool, inject: inject,
+    lastPick: function () { return lastPick; }
+  };
+})();
