@@ -227,7 +227,7 @@ if(typeof renderAdhyayan==="function"){
   var box=document.getElementById("dashBox");if(!box)return;
   var links=[
    ["#guru-gyaan",T("Guru Gyaan Batches","गुरु ज्ञान बैच"),T("Annual syllabus, dincharya, timetable","वार्षिक पाठ्यक्रम, दिनचर्या, समय-सारणी")],
-   ["#courses",T("Courses","कोर्स"),T("13 courses · first lesson free","13 कोर्स · पहला पाठ मुफ़्त")],
+   ["#courses",T("Courses","कोर्स"),T("Courses · ₹199 each · All ₹499","कोर्स · प्रति कोर्स ₹199 · सभी ₹499")],
    ["#live",T("Live Classes","लाइव कक्षाएँ"),T("This week's timetable","इस सप्ताह की समय-सारणी")],
    ["#material",T("Study Material & DPP","अध्ययन सामग्री व DPP"),T("Notes and daily practice","नोट्स व दैनिक अभ्यास")],
    ["#tests",T("Test Series","परीक्षा शृंखला"),T("Timed tests with instant result","समयबद्ध परीक्षा, तुरंत परिणाम")],

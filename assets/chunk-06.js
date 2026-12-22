@@ -2,20 +2,20 @@
 
 var CR={q:'',level:'all',cat:'all',done:{},quizAns:{},detail:null};
 var CR_UI={
- note:{en:'Every course here is free to read — sample courses with a real syllabus and linked books and lectures open to read. No payment is taken.',hi:'यहाँ हर कोर्स निःशुल्क पढ़ सकते हैं — नमूना कोर्स, असली पाठ-क्रम तथा जुड़े ग्रंथ व व्याख्यान खुले हैं। कोई भुगतान नहीं लिया जाता।'},
+ note:{en:'Courses are taught by the subject guru, lesson by lesson — ₹199 per course, all courses ₹499. Online payment is coming very soon.',hi:'विषय के गुरु द्वारा पाठ-दर-पाठ अध्ययन — प्रति कोर्स ₹199, सभी कोर्स ₹499। ऑनलाइन भुगतान बहुत जल्द आ रहा है।'},
  search:{en:'Search courses…',hi:'कोर्स खोजें…'},allLevels:{en:'All levels',hi:'सभी स्तर'},
  allCats:{en:'All categories',hi:'सभी श्रेणियाँ'},beginner:{en:'Beginner',hi:'प्रारंभिक'},
  intermediate:{en:'Intermediate',hi:'मध्यम'},advanced:{en:'Advanced',hi:'उन्नत'},
- lessons:{en:'lessons',hi:'पाठ'},free:{en:'FREE',hi:'मुफ़्त'},preview:{en:'Free preview',hi:'मुफ़्त झलक'},
+ lessons:{en:'lessons',hi:'पाठ'},free:{en:'₹199',hi:'₹199'},preview:{en:'Start Lecture',hi:'व्याख्यान शुरू करें'},
  avail:{en:'Availability',hi:'उपलब्धता'},
- sevaNote:{en:'All lessons and the syllabus are open to read here; linked books and lectures open in the Granthagar and Lecture Theatre.',hi:'सभी पाठ व पाठ-क्रम यहाँ खुले हैं; जुड़े ग्रंथ व व्याख्यान ग्रन्थागार व व्याख्यान-गृह में खुलते हैं।'},
+ sevaNote:{en:'₹199 per course · All courses ₹499. Online payment is coming very soon; linked books open in the Granthagar.',hi:'प्रति कोर्स ₹199 · सभी कोर्स ₹499। ऑनलाइन भुगतान बहुत जल्द आ रहा है; जुड़े ग्रंथ ग्रन्थागार में खुलते हैं।'},
  learn:{en:'What you will learn',hi:'आप क्या सीखेंगे'},curriculum:{en:'Curriculum',hi:'पाठ्यक्रम'},
  guidance:{en:'Guidance: recorded Gurukul lessons',hi:'मार्गदर्शन: रिकॉर्डेड गुरुकुल पाठ'},
  markDone:{en:'Mark complete',hi:'पूर्ण चिह्नित करें'},done:{en:'Completed',hi:'पूर्ण हुआ'},
  openLinked:{en:'Open linked lesson',hi:'जुड़ा पाठ खोलें'},downloadNotes:{en:'Download notes',hi:'नोट्स डाउनलोड करें'},
  quiz:{en:'Module quiz',hi:'मॉड्यूल प्रश्नोत्तरी'},
  related:{en:'Related courses',hi:'संबंधित कोर्स'},progress:{en:'Progress in this visit',hi:'इस यात्रा में प्रगति'},
- samplePrice:{en:'sample price',hi:'नमूना मूल्य'},assignment:{en:'Reflection / assignment',hi:'चिंतन / अभ्यास-कार्य'},
+ samplePrice:{en:'course price',hi:'कोर्स मूल्य'},assignment:{en:'Reflection / assignment',hi:'चिंतन / अभ्यास-कार्य'},
  video:{en:'Video',hi:'वीडियो'},audio:{en:'Audio',hi:'ऑडियो'},read:{en:'Read',hi:'पठन'},mins:{en:'min',hi:'मिनट'}
 };
 function crT(k){return su(CR_UI[k]||{en:k,hi:k})}
@@ -116,7 +116,7 @@ function courseProgress(c){var total=courseLessons(c),done=0;
  c.modules.forEach(function(m,mi){m.lessons.forEach(function(l,li){if(CR.done[c.id+':'+mi+':'+li])done++})});
  return{done:done,total:total,pct:total?Math.round(done/total*100):0}}
 function courseCard(c){var pr=courseProgress(c);
- var freeLbl=(lang==='hi'?'यहाँ निःशुल्क पढ़ें · नमूना कोर्स, कोई भुगतान नहीं':'Free to read here · sample course, no payment');
+ var freeLbl=(lang==='hi'?'प्रति कोर्स ₹199 · सभी कोर्स ₹499':'₹199 per course · All courses ₹499');
  var paceLbl=(lang==='hi'?'स्व-गति · हिन्दी + English':'Self-paced · Hindi + English');
  return '<article class="cr-card"><button type="button" class="ph" onclick="openCourse(\''+c.id+'\')" aria-label="'+esc(c.en)+'"><img src="'+c.img+'" alt="'+esc(c.en)+'" loading="lazy"></button>'
  +'<div class="st-body"><span class="cr-meta"><span class="cr-chip">'+esc(c.cat)+'</span><span class="cr-chip">'+crT(c.level)+'</span><span class="cr-chip">'+esc(su(c.dur))+'</span><span class="cr-chip">'+paceLbl+'</span></span>'
@@ -147,7 +147,7 @@ function openCourse(id){var c=courseById(id);if(!c)return;CR.detail=id;var pr=co
  var related=COURSES.filter(function(x){return x.cat===c.cat&&x.id!==c.id}).slice(0,3);
  var html='<button class="closeX" onclick="closeDetail()" aria-label="'+stT('close')+'">✕</button>'
  +'<div class="st-detailGrid"><div style="position:sticky;top:12px;align-self:start"><img loading="lazy" decoding="async" class="st-mainImg" src="'+c.img+'" alt="'+esc(c.en)+'">'
- +'<p class="st-priceRow" style="margin-top:14px"><span class="st-del">'+(lang==='hi'?'यहाँ निःशुल्क पढ़ें · नमूना कोर्स, कोई भुगतान नहीं':'Free to read here · sample course, no payment')+'</span></p>'
+ +'<p class="st-priceRow" style="margin-top:14px"><span class="st-del">'+(lang==='hi'?'प्रति कोर्स ₹199 · सभी कोर्स ₹499':'₹199 per course · All courses ₹499')+'</span></p>'
  +'<p>'+crT('guidance')+'<br>'+crT(c.level)+' · '+esc(su(c.dur))+' · '+courseLessons(c)+' '+crT('lessons')+'<br>'+(lang==='hi'?'स्व-गति · हिन्दी + English':'Self-paced · Hindi + English')+'</p>'
  +'<div class="st-actions" style="flex-direction:column;align-items:stretch">'
  +'<button type="button" class="st-buy" onclick="var el=document.getElementById(\'crPathKram\');if(el)el.scrollIntoView({behavior:\'smooth\'})">'+(pr.done?(lang==='hi'?'पढ़ना जारी रखें':'Continue'):crT('preview'))+' →</button>'
@@ -165,7 +165,7 @@ function openCourse(id){var c=courseById(id);if(!c)return;CR.detail=id;var pr=co
  +'<h3 id="crPathKram" style="font-family:Cormorant Garamond,serif;font-size:1.7rem;margin:24px 0 4px">'+crT('curriculum')+'</h3>';
  c.modules.forEach(function(m,mi){
   html+='<div class="cr-mod"><b>'+esc(su(m.t))+'</b>';
-  m.lessons.forEach(function(l,li){var key=c.id+':'+mi+':'+li;var isFree=(mi===0&&li===0);
+  m.lessons.forEach(function(l,li){var key=c.id+':'+mi+':'+li;var isFree=false;
    html+='<div class="cr-lesson"><span aria-hidden="true">'+(l.type==='video'?'▶':l.type==='audio'?'🎧':'📖')+'</span>'
    +'<span class="t"><b>'+esc(su(l.t))+'</b>'+(isFree?' <span class="cr-free">'+crT('free')+'</span>':'')
    +'<br><small>'+crT(l.type)+' · '+l.mins+' '+crT('mins')+'</small></span>'

@@ -18,7 +18,7 @@ var GG_UI={
  languages:{en:'Languages track',hi:'भाषा-पथ'},exams:{en:'Assessments & promotion',hi:'मूल्यांकन व प्रोन्नति'},
  studySummary:{en:'Study summary (this visit)',hi:'अध्ययन-सार (इस यात्रा)'},
  downloadSyllabus:{en:'Download syllabus',hi:'पाठ्यक्रम डाउनलोड करें'},
- affordable:{en:'Gyaan for every home — open to read for everyone. Sample fees only show how a batch could be structured; there is no admission form and no payment anywhere in the Gurukul.',hi:'हर घर हेतु ज्ञान — सबके लिए पढ़ने को खुला। नमूना शुल्क केवल बैच की संरचना दिखाते हैं; गुरुकुल में कहीं कोई प्रवेश-फ़ॉर्म या भुगतान नहीं है।'}
+ affordable:{en:'Gyaan for every home. Courses are ₹199 each, all courses ₹499 together; online payment is coming very soon.',hi:'हर घर हेतु ज्ञान। प्रति कोर्स ₹199, सभी कोर्स एक साथ ₹499; ऑनलाइन भुगतान बहुत जल्द आ रहा है।'}
 };
 function ggT(k){return su(GG_UI[k]||{en:k,hi:k})}
 var GG_LEVELS=[
@@ -64,7 +64,7 @@ function ggBatchCard(cls){var lvl=GG_LEVELS.filter(function(l){return l.classes.
  +'<button type="button" class="st-title" onclick="openBatch('+cls+')">'+(lang==='hi'?'कक्षा '+cls+' बैच — गुरु ज्ञान':'Class '+cls+' Batch — Guru Gyaan')+'</button>'
  +'<span class="st-hi">'+ggT('starts')+': '+(lang==='hi'?'अप्रैल (नया शैक्षणिक वर्ष)':'April (new academic year)')+' · '+ggT('validity')+'</span>'
  +'<span class="st-hi">✓ '+GG_SUBJECTS.length+' '+ggT('subjects')+' · ✓ '+(lang==='hi'?'साप्ताहिक समय-सारणी':'Weekly timetable')+' · ✓ '+(lang==='hi'?'परीक्षा व अध्ययन-सार':'Exams & study summary')+'</span>'
- +'<span class="st-priceRow"><span class="st-del">'+(lang==='hi'?'यहाँ निःशुल्क पढ़ें · नमूना पाठ्यक्रम, कोई भुगतान नहीं':'Free to read here · sample syllabus, no payment')+'</span></span>'
+ +'<span class="st-priceRow"><span class="st-del">'+(lang==='hi'?'मार्गदर्शित पाठ्यक्रम · प्रति कोर्स ₹199':'Guided syllabus · ₹199 per course')+'</span></span>'
  +'<span class="st-actions"><button type="button" class="st-add" onclick="openBatch('+cls+')">'+ggT('viewSyllabus')+'</button>'
  +'<button type="button" class="st-buy" onclick="batchSeva('+cls+')">'+(GG.picked[cls]?'✓ '+ggT('picked'):ggT('pickBatch'))+'</button></span></div></article>'}
 function renderGuruGyaan(){var grid=document.getElementById('ggGrid');if(!grid)return;
@@ -126,7 +126,7 @@ function openBatch(cls){var lvl=GG_LEVELS.filter(function(l){return l.classes.in
  +'<span class="tag">'+esc(su(lvl))+'</span><h3 style="font-family:Cormorant Garamond,serif;font-size:2.1rem;margin:6px 0">'
  +(hi?'कक्षा '+cls+' — वार्षिक पाठ्यक्रम':'Class '+cls+' — Annual Syllabus')+'</h3>'
  +'<p>'+ggT('para')+'</p><p><b>'+ggT('starts')+':</b> '+(hi?'अप्रैल':'April')+' · <b>'+ggT('validity')+'</b> · '+ggT('medium')
- '</p><p class="st-hi">'+(hi?'यहाँ निःशुल्क पढ़ें · नमूना पाठ्यक्रम, कोई भुगतान नहीं':'Free to read here · sample syllabus, no payment')+'</p>'
+ '</p><p class="st-hi">'+(hi?'मार्गदर्शित पाठ्यक्रम · प्रति कोर्स ₹199':'Guided syllabus · ₹199 per course')+'</p>'
  +'<div class="st-actions" style="max-width:560px"><button type="button" class="st-buy" onclick="batchSeva('+cls+')">'+(GG.picked[cls]?'✓ '+ggT('picked'):ggT('pickBatch'))+'</button>'
  +'<button type="button" class="st-add" onclick="downloadSyllabus('+cls+')">'+ggT('downloadSyllabus')+'</button></div>'
  +'<p class="st-hi">'+ggT('sevaNote')+'</p>'

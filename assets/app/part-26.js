@@ -13418,3 +13418,832 @@
     apply: apply, injectOption: injectOption, active: active
   };
 })();
+
+/* ---------- Aushadhi: Botanical name Z-A sort (z216) ----------
+   Research: plant references such as Kew Plants of the World
+   Online are organised around the scientific (botanical) name,
+   and alphabetical lists are browsed from either end. Gurukul
+   already sorted by botanical name A-Z, but reaching genera
+   near the end of the alphabet (Withania, Zingiber) meant
+   scrolling the whole shelf. This adds one quiet reverse
+   option to the existing Sort select, persisted in dgHerbSortV1
+   like the other modes; Clear filters keeps it. No entry text,
+   caution, safety note or saved data touched; no dosage,
+   preparation or treatment advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbBotanicalDescSort) return;
+  window.__dgHerbBotanicalDescSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "botanical-desc"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "वनस्पति नाम Z–A" : "Botanical name Z–A"; }
+  function compare(a, b) {
+    var sa = String((a.h && a.h.s) || ""), sb = String((b.h && b.h.s) || "");
+    if (!sa && !sb) return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+    if (!sa) return 1;
+    if (!sb) return -1;
+    var c = sb.localeCompare(sa, "en", { sensitivity: "base" });
+    if (c) return c;
+    return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgBotanicalDescSort) {
+    var _herbSortedBotDesc = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedBotDesc.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgBotanicalDescSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="botanical-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "botanical-desc";
+      var botanical = sel.querySelector('option[value="botanical"]');
+      if (botanical && botanical.nextSibling)
+        sel.insertBefore(opt, botanical.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "botanical-desc")
+      sel.value = "botanical-desc";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbBotanicalDescSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: Author Z-A sort (z218) ----------
+   Research: Kindle's library sorts by Author with an ascending
+   or descending order choice (searched this run). Gurukul had
+   Author A-Z (z205, with letter index z208) and Title Z-A
+   (z214) but no reverse author order, so rishis near the end
+   of the alphabet meant scrolling the whole shelf. This adds
+   one quiet "Author Z-A" option after Author A-Z in the
+   existing Books Sort select: descending by the stored author
+   name in the current language ("Attributed to" set aside,
+   same key as Author A-Z), granthas with no stored author
+   last, ties keep title order. Only reorders rendered cards
+   within each shelf group, choice remembered via existing
+   dgBookSortV1, no counts, saved data untouched. */
+(function () {
+  "use strict";
+  if (window.__dgBookAuthorDescSort) return;
+  window.__dgBookAuthorDescSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() { return hi() ? "रचयिता ज्ञ–अ" : "Author Z–A"; }
+  function bookOf(id) {
+    try {
+      if (typeof BOOKS === "undefined") return null;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) return BOOKS[i];
+    } catch (e) {}
+    return null;
+  }
+  function authorOf(id) {
+    try {
+      if (typeof BOOK_AUTHORS === "undefined") return "";
+      var a = BOOK_AUTHORS[id];
+      if (!a) return "";
+      var s = String((hi() ? a.hi : a.en) || a.en || "").trim();
+      s = s.replace(/^Attributed to\s+/i, "")
+           .replace(/\s+को आरोपित$/, "");
+      return s;
+    } catch (e) { return ""; }
+  }
+  function titleOf(id) {
+    var b = bookOf(id);
+    if (!b || !b.t) return String(id || "");
+    return String((hi() ? b.t.hi : b.t.en) || b.t.en || id || "");
+  }
+  function compare(a, b) {
+    var aa = authorOf(a), ab = authorOf(b);
+    if (!aa && ab) return 1;
+    if (aa && !ab) return -1;
+    var loc = hi() ? "hi" : "en";
+    var c = ab.localeCompare(aa, loc);
+    if (c) return c;
+    return titleOf(a).localeCompare(titleOf(b), loc);
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" && bookSort === "author-desc";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="author-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "author-desc";
+      var author = sel.querySelector('option[value="author"]');
+      if (author && author.nextSibling)
+        sel.insertBefore(opt, author.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "author-desc") sel.value = "author-desc";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "author-desc" &&
+        typeof bookSort !== "undefined")
+      bookSort = "author-desc";
+  } catch (e) {}
+  if (typeof renderBooks === "function" && !renderBooks.__dgAuthorDesc) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgAuthorDesc = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookAuthorDescSortDebug = {
+    authorOf: authorOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Hindi name Z-A sort (z219) ---------- */
+   /* Research: library apps such as Kindle sort by a chosen key
+   in ascending or descending order (searched this run).
+   Gurukul already sorted Aushadhi by Hindi name A-Z (with a
+   Hindi first-letter index, z161) and by botanical name both
+   ways (z216), but a reader thinking in Hindi names near the
+   end of the varnamala had to scroll the whole shelf. This
+   adds one quiet reverse option after Hindi name in the
+   existing Sort select, persisted in dgHerbSortV1 like the
+   other modes; Clear filters keeps it. It wraps herbSorted(),
+   so search, filters, Show-more and Previous/Next follow.
+   No entry text, caution, safety note or saved data touched;
+   no dosage, preparation or treatment advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbHindiDescSort) return;
+  window.__dgHerbHindiDescSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "hindi-desc"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "हिन्दी नाम ज्ञ–अ" : "Hindi name Z–A"; }
+  function compare(a, b) {
+    var sa = String((a.h && a.h.hi) || ""), sb = String((b.h && b.h.hi) || "");
+    if (!sa && !sb) return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+    if (!sa) return 1;
+    if (!sb) return -1;
+    var c = sb.localeCompare(sa, "hi");
+    if (c) return c;
+    return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgHindiDescSort) {
+    var _herbSortedHindiDesc = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedHindiDesc.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgHindiDescSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="hindi-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "hindi-desc";
+      var hindi = sel.querySelector('option[value="hindi"]');
+      if (hindi && hindi.nextSibling)
+        sel.insertBefore(opt, hindi.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "hindi-desc")
+      sel.value = "hindi-desc";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbHindiDescSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: Just started first sort (z221) ----------
+   Research: Kindle's library separates Read and Unread and shows
+   percent read on in-progress covers (Amazon help and library
+   guides, searched this run), but nothing orders the shelf by
+   least progress. Gurukul already has "Nearly finished first"
+   (z173) for granthas close to done; the opposite need is just
+   as real — a grantha only just begun is easy to lose among
+   finished and untouched ones. This adds one quiet "Just
+   started first" option after Nearly finished first in the
+   existing Books Sort select: started books with the least
+   progress first, then not started, then finished; ties keep
+   title order. It only reorders rendered cards, reads existing
+   on-device progress, writes nothing new (the sort choice uses
+   the existing dgBookSortV1), and shows no counts. Default
+   shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookJustStartedSort) return;
+  window.__dgBookJustStartedSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "अभी शुरू किए पहले" : "Just started first";
+  }
+  function progressOf(id) {
+    try {
+      if (typeof BOOKS === "undefined" ||
+          typeof bookChapters !== "function" ||
+          typeof readPages === "undefined") return 0;
+      var b = null;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) { b = BOOKS[i]; break; }
+      if (!b) return 0;
+      var n = bookChapters(b).length;
+      if (!n) return 0;
+      var read = Object.keys(readPages[id] || {}).length;
+      return Math.min(1, read / n);
+    } catch (e) { return 0; }
+  }
+  function tier(p) { return p > 0 && p < 1 ? 0 : (p === 0 ? 1 : 2); }
+  function compare(a, b) {
+    var pa = progressOf(a), pb = progressOf(b);
+    if (tier(pa) !== tier(pb)) return tier(pa) - tier(pb);
+    if (pa !== pb) return pa - pb;
+    return String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "progress-asc";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="progress-asc"]');
+    var near = sel.querySelector('option[value="progress"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "progress-asc";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "progress-asc")
+      sel.value = "progress-asc";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "progress-asc" &&
+        typeof bookSort !== "undefined")
+      bookSort = "progress-asc";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgJustStarted) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgJustStarted = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookJustStartedSortDebug = {
+    progressOf: progressOf, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: English name Z-A sort (z222) ----------
+   Research: plant references treat the English common name as a
+   first-class browsing key — Plants For A Future keeps separate
+   alphabetical common-name indexes (searched this run). Gurukul
+   already sorts Aushadhi by English name A-Z (z203, with an
+   English first-letter index, z209) and by Hindi and botanical
+   names both ways (z216, z219), but a reader thinking of names
+   near the end of the alphabet ("Turmeric", "Winter cherry")
+   had to scroll the whole shelf. This adds one quiet reverse
+   option after English name in the existing Sort select,
+   persisted in dgHerbSortV1 like the other modes; Clear
+   filters keeps it. It wraps herbSorted(), so search, filters,
+   Show-more and Previous/Next follow. Entries with no stored
+   English name rest at the end. No entry text, caution, safety
+   note or saved data touched; no dosage, preparation or
+   treatment advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbEnglishDescSort) return;
+  window.__dgHerbEnglishDescSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "english-desc"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "अंग्रेज़ी नाम Z–A" : "English name Z–A"; }
+  function compare(a, b) {
+    var sa = String((a.h && a.h.en) || ""), sb = String((b.h && b.h.en) || "");
+    if (!sa && !sb) return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+    if (!sa) return 1;
+    if (!sb) return -1;
+    var c = sb.localeCompare(sa, "en", { sensitivity: "base" });
+    if (c) return c;
+    return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgEnglishDescSort) {
+    var _herbSortedEnglishDesc = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedEnglishDesc.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgEnglishDescSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="english-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "english-desc";
+      var english = sel.querySelector('option[value="english"]');
+      if (english && english.nextSibling)
+        sel.insertBefore(opt, english.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "english-desc")
+      sel.value = "english-desc";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbEnglishDescSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: Read later first sort (z224) ----------
+   Research: Google Play Books keeps a wishlist / "want to read"
+   list separate from books already opened, and its library can
+   be organised and sorted so saved books are easy to find again
+   (Google Play Help, searched this run). Gurukul already has a
+   Read later shelf, but on the main shelf a saved grantha still
+   sits wherever the category order puts it. This adds one quiet
+   "Read later first" option after Just started first in the
+   existing Books Sort select: granthas saved for later come
+   first, most recently saved first (the Read later shelf's own
+   order), then the rest of the shelf. It only reorders rendered
+   cards, reads the existing on-device dgReadLaterV1 list, writes
+   nothing new (the sort choice uses the existing dgBookSortV1),
+   and shows no counts. Default shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookReadLaterSort) return;
+  window.__dgBookReadLaterSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "बाद में पढ़ें पहले" : "Read later first";
+  }
+  function savedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgReadLaterV1") || "null");
+      if (Array.isArray(d)) d.forEach(function (id, i) {
+        if (typeof id === "string" && id && !(id in out)) out[id] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || savedOrder();
+    var ia = (a in order) ? order[a] : -1;
+    var ib = (b in order) ? order[b] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "read-later";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="read-later"]');
+    var near = sel.querySelector('option[value="progress-asc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "read-later";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "read-later")
+      sel.value = "read-later";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var order = savedOrder();
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "", order);
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "read-later" &&
+        typeof bookSort !== "undefined")
+      bookSort = "read-later";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgReadLaterSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgReadLaterSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookReadLaterSortDebug = {
+    savedOrder: savedOrder, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Sanskrit name Z-A sort (z225) ----------
+   Research: Ayurvedic plant references browse by Sanskrit
+   name as a first-class key — ayushvedah lists medicinal
+   plants by Sanskrit name letter by letter with botanical
+   name and family (searched this run). Gurukul already sorts
+   Aushadhi by Sanskrit name A-Z (z206) and by English, Hindi
+   and botanical names both ways (z216, z219, z222), but a
+   reader thinking of names near the end of the Devanagari
+   order (e.g. Haridra, Shatavari) had to scroll the whole
+   shelf. This adds one quiet reverse option after Sanskrit
+   name in the existing Sort select, persisted in dgHerbSortV1
+   like the other modes; Clear filters keeps it. It wraps
+   herbSorted(), so search, filters, Show-more and
+   Previous/Next follow. Entries with no stored Sanskrit name
+   rest at the end. No entry text, caution, safety note or
+   saved data touched; no dosage, preparation or treatment
+   advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSanskritDescSort) return;
+  window.__dgHerbSanskritDescSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "sanskrit-desc"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "संस्कृत नाम Z–A" : "Sanskrit name Z–A"; }
+  function compare(a, b) {
+    var sa = String((a.h && a.h.sa) || ""), sb = String((b.h && b.h.sa) || "");
+    if (!sa && !sb) return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+    if (!sa) return 1;
+    if (!sb) return -1;
+    var c = sb.localeCompare(sa, "hi");
+    if (c) return c;
+    return String((a.h && a.h.n) || "")
+      .localeCompare(String((b.h && b.h.n) || ""), "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgSanskritDescSort) {
+    var _herbSortedSanskritDesc = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedSanskritDesc.apply(this, arguments);
+      if (!active()) return list;
+      return list.slice().sort(compare);
+    };
+    herbSorted.__dgSanskritDescSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="sanskrit-desc"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "sanskrit-desc";
+      var sanskrit = sel.querySelector('option[value="sanskrit"]');
+      if (sanskrit && sanskrit.nextSibling)
+        sel.insertBefore(opt, sanskrit.nextSibling);
+      else sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "sanskrit-desc")
+      sel.value = "sanskrit-desc";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbSanskritDescSortDebug = {
+    active: active, compare: compare, inject: inject, label: label
+  };
+})();
+
+/* ---------- Books: Finished first sort (z227) ----------
+   Research: Kindle treats read/finished state as a first-class
+   library key — its Filter menu offers Read/Unread beside
+   Recent/Title/Author sorting (searched this run). Gurukul can
+   already narrow the shelf to Finished via the Show select and
+   keeps a Finished shelf, but on the full shelf a completed
+   grantha still sat wherever the category order put it. This
+   adds one quiet "Finished first" option after Read later
+   first in the existing Books Sort select: finished granthas
+   come first, most recently finished first (the Finished
+   shelf's own order), then the rest of the shelf. It only
+   reorders rendered cards, reads the existing on-device
+   dgFinishedV1 list, writes nothing new (the sort choice uses
+   the existing dgBookSortV1), and shows no counts. Default
+   shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookFinishedSort) return;
+  window.__dgBookFinishedSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "पूर्ण पहले" : "Finished first";
+  }
+  function finishedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgFinishedV1") || "null");
+      if (Array.isArray(d)) d.forEach(function (e, i) {
+        if (e && typeof e.id === "string" && e.id && !(e.id in out))
+          out[e.id] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || finishedOrder();
+    var ia = (a in order) ? order[a] : -1;
+    var ib = (b in order) ? order[b] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return String(a).localeCompare(String(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "finished-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="finished-first"]');
+    var near = sel.querySelector('option[value="read-later"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "finished-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "finished-first")
+      sel.value = "finished-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var order = finishedOrder();
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "", order);
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "finished-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "finished-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgFinishedSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgFinishedSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookFinishedSortDebug = {
+    finishedOrder: finishedOrder, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Saved first sort (z228) ----------
+   Research: herb references keep favourites at hand — HerbList
+   marks favourite herbs "for quick recall", HerbBloom saves a
+   personal collection "for quick access anytime" (searched this
+   run). Gurukul already saves aushadhi on this device
+   (dgHerbSavedV1) and can narrow to favourites, but on the full
+   shelf a saved aushadhi still sat wherever the name order put
+   it. This adds one quiet "Saved first" option at the end of
+   the existing Sort select: saved aushadhi come first, most
+   recently saved first (the saved list's own order), then the
+   rest of the shelf in entry-name order. It wraps herbSorted(),
+   so search, filters, Show-more and Previous/Next follow;
+   choice remembered via existing dgHerbSortV1, Clear filters
+   keeps it like every sort, no counts. It only reads the
+   existing saved list — no entry text, caution, safety note or
+   saved data touched; no dosage, preparation or treatment
+   advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbSavedSort) return;
+  window.__dgHerbSavedSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "saved-first"; }
+    catch (e) { return false; }
+  }
+  function label() { return hi() ? "सहेजी गई पहले" : "Saved first"; }
+  function savedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgHerbSavedV1") || "[]");
+      if (Array.isArray(d)) d.forEach(function (name, i) {
+        if (typeof name === "string" && name && !(name in out))
+          out[name] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || savedOrder();
+    var na = String((a.h && a.h.n) || ""), nb = String((b.h && b.h.n) || "");
+    var ia = (na in order) ? order[na] : -1;
+    var ib = (nb in order) ? order[nb] : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return na.localeCompare(nb, "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgSavedSort) {
+    var _herbSortedSaved = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedSaved.apply(this, arguments);
+      if (!active()) return list;
+      var order = savedOrder();
+      return list.slice().sort(function (a, b) {
+        return compare(a, b, order);
+      });
+    };
+    herbSorted.__dgSavedSort = true;
+  }
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="saved-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "saved-first";
+      sel.appendChild(opt);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "saved-first")
+      sel.value = "saved-first";
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbSavedSortDebug = {
+    active: active, compare: compare, inject: inject,
+    label: label, savedOrder: savedOrder
+  };
+})();

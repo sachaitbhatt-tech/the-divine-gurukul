@@ -72,8 +72,8 @@ window.dgCourseBuy=function(id){
  var m=document.createElement('div');m.className='dgBuyModal';
  m.innerHTML='<div class="dgBuyBox" role="dialog" aria-modal="true"><h3>'
   +T('Buy this course','कोर्स खरीदें')+'</h3><p>'
-  +T('Online payment is coming very soon. Until then, you can enroll and study this course here — no payment is needed to begin.',
-     'ऑनलाइन भुगतान बहुत जल्द आ रहा है। तब तक आप यहाँ नामांकन करके यह कोर्स पढ़ सकते हैं — शुरू करने के लिए कोई भुगतान आवश्यक नहीं है।')
+  +T('₹199 per course, all courses ₹499. Online payment is coming very soon. Until then, you can enroll and study this course here.',
+     'प्रति कोर्स ₹199, सभी कोर्स ₹499। ऑनलाइन भुगतान बहुत जल्द आ रहा है। तब तक आप यहाँ नामांकन करके यह कोर्स पढ़ सकते हैं।')
   +'</p><button type="button">'+T('Enroll and start','नामांकन करके शुरू करें')+'</button></div>';
  document.body.appendChild(m);
  m.addEventListener('click',function(e){if(e.target===m)m.remove()});
