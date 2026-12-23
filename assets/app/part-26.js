@@ -16566,3 +16566,154 @@
     apply: apply, injectOption: injectOption, active: active
   };
 })();
+
+/* ---------- Aushadhi: Trikatu study grouping (z258) ----------
+   Research: Trikatu, literally "three pungents", is the
+   classical grouping of Shunthi (dried ginger), Maricha and
+   Pippali, recognised in the Sushruta Samhita's Mishraka Gana
+   and studied together as one set (searched this run).
+   Gurukul holds all three entries, but a student could not
+   bring just this classical trio together to compare their
+   rasa, guna, virya and vipaka side by side. This guarded
+   module adds one quiet "Trikatu" toggle pill beside the
+   filters: on, only the three named entries remain, in the
+   classical naming order Shunthi, Maricha, Pippali; off, the
+   shelf is unchanged. Matched ONLY by the stored entry name,
+   exactly as written ("Shunthi / Ardraka" is the stored
+   ginger entry). Session-only; Clear filters and empty-state
+   Clear all reset it; no counts shown; no entry text,
+   warning badge or saved data touched; educational only, no
+   dosage, preparation or treatment advice, and being one of
+   the three pungents is no promise of suitability. */
+(function () {
+  "use strict";
+  if (window.__dgHerbTrikatu) return;
+  window.__dgHerbTrikatu = true;
+  var state = { on: false };
+  var NAMES = ["Shunthi / Ardraka", "Maricha", "Pippali"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function rank(h) {
+    if (!h || typeof h.n !== "string") return -1;
+    return NAMES.indexOf(h.n);
+  }
+  function isTrikatu(h) { return rank(h) !== -1; }
+  if (typeof herbSorted === "function" && !herbSorted.__dgTrikatu) {
+    var _herbSortedTrikatu = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedTrikatu.apply(this, arguments);
+      if (!state.on) return list;
+      return list.filter(function (x) { return isTrikatu(x.h); })
+        .sort(function (a, b) { return rank(a.h) - rank(b.h); });
+    };
+    herbSorted.__dgTrikatu = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbTrikatuNote");
+    if (!state.on) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbTrikatuNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing the three pungents of Trikatu — Shunthi " +
+        "(dried ginger), Maricha and Pippali — studied " +
+        "together as one classical set. This is a study " +
+        "grouping only; being one of the three pungents is " +
+        "no promise that any entry suits any person: " +
+        "educational only, not medical advice — read every " +
+        "entry's own caution and never self-medicate.",
+      "त्रिकटु के तीन कटु द्रव्य दिख रहे हैं — शुण्ठी (सूखी " +
+        "अदरक), मरिच और पिप्पली — एक शास्त्रीय समूह के रूप " +
+        "में साथ अध्ययन के लिए। यह केवल अध्ययन-समूह है; तीन " +
+        "कटु द्रव्यों में से एक होना किसी के लिए उपयुक्त होने " +
+        "का वादा नहीं: केवल शैक्षणिक, चिकित्सा सलाह नहीं — " +
+        "हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function paintBtn() {
+    var btn = document.getElementById("dgHerbTrikatuBtn");
+    if (!btn) return;
+    var label = L("Trikatu", "त्रिकटु");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-pressed", state.on ? "true" : "false");
+    btn.setAttribute("aria-label", L(
+      "Show only Shunthi, Maricha and Pippali, the three " +
+        "pungents of Trikatu",
+      "केवल शुण्ठी, मरिच और पिप्पली दिखाएँ, त्रिकटु के " +
+        "तीन कटु द्रव्य"));
+    btn.style.background = state.on ? "#173D2C" : "transparent";
+    btn.style.color = state.on ? "#F5EEDC" : "var(--ink,#222)";
+  }
+  function refresh() {
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+    paintBtn();
+    paintNote();
+  }
+  function reset() {
+    state.on = false;
+    paintBtn();
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var btn = document.getElementById("dgHerbTrikatuBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbTrikatuBtn";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () {
+        state.on = !state.on;
+        refresh();
+      });
+      var anchor = document.getElementById("dgHerbTriphalaBtn") ||
+        document.getElementById("dgHerbNighantuBtn") ||
+        document.getElementById("dgHerbTrayiBtn") ||
+        document.getElementById("dgHerbTridoshaBtn") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(btn, anchor.nextSibling);
+      else tools.appendChild(btn);
+    }
+    paintBtn();
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgTrikatuBound) {
+      clear.dataset.dgTrikatuBound = "1";
+      clear.addEventListener("click", function () {
+        if (!state.on) return;
+        reset();
+        refresh();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgTrikatu) {
+    var _clearAllTrikatu = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllTrikatu.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgTrikatu = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbTrikatuDebug = {
+    state: function () { return { on: state.on }; },
+    isTrikatu: isTrikatu, rank: rank, inject: inject, reset: reset
+  };
+})();

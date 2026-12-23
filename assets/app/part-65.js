@@ -1,0 +1,138 @@
+
+/* Kavyakalpalata continued:
+   Pratana 3, Shlesha-siddhi,
+   Stabaka 3, Uddishta-varnana
+   (entries 3.23-3.30, pp. 67-75,
+   printed sutra verses 52-79),
+   complete here with its
+   colophon, transcribed and
+   proofread from the printed
+   Hoshinga edition; Pratanas 1-2
+   done and Pratana 3 Stabakas
+   1-3 done, the remaining nine
+   stabakas (Pratana 3 two,
+   Pratana 4 seven) awaited part
+   by part, never fabricated;
+   book still NOT counted among
+   the complete texts. Contents/
+   reader/search/downloads pick
+   up the twelfth section and
+   the closing Source section
+   from /assets/books/
+   9329d39f1985620e5a55.json
+   through the generic systems;
+   reference-jump extended to
+   entries 3.1-3.30 (sections
+   10-12). */
+(function(){
+ if(typeof BOOKS==="undefined")return;
+ var b=BOOKS.filter(function(x){return x.id==="kavyakalpalata"})[0];
+ if(!b)return;
+ if(b.about){
+  if(b.about.en)b.about.en=b.about.en
+   .replace("and sarva-varnana, the colour, support, shape, action and adheya word sets, the parts of the body, the description of a person by limb and sub-limb, and the description of animals. The remaining ten stabakas are awaited part by part;",
+   "sarva-varnana, the colour, support, shape, action and adheya word sets, the parts of the body, the description of a person by limb and sub-limb, and the description of animals; and uddishta-varnana, two specified things of unlike colour, shape or action made non-different through shlesha, the six colour pairs with their word-stores, the general colour, shape and action devices, and the one-side-fixed colour, support, shape and action word lists. The remaining nine stabakas are awaited part by part;");
+  if(b.about.hi)b.about.hi=b.about.hi
+   .replace("और सर्ववर्णन, वर्ण-आधार-आकार-क्रिया-आधेय शब्दसमूह, शरीराङ्ग, अङ्गोपाङ्ग से पुरुषवर्णन और तिर्यग्वर्णन। शेष दस स्तबक भागशः प्रतीक्षित हैं;",
+   "सर्ववर्णन, वर्ण-आधार-आकार-क्रिया-आधेय शब्दसमूह, शरीराङ्ग, अङ्गोपाङ्ग से पुरुषवर्णन और तिर्यग्वर्णन; और उद्दिष्टवर्णन, भिन्न वर्ण, आकार या क्रिया वाली दो निर्दिष्ट वस्तुओं का श्लेष से अभेद-वर्णन, छह वर्णयुग्म अपने शब्दभण्डारों सहित, वर्ण-आकार-क्रिया के सामान्य उपाय, और एकपक्ष-नियत वर्ण-आधार-आकार-क्रिया शब्दसूचियाँ। शेष नौ स्तबक भागशः प्रतीक्षित हैं;");
+ }
+ if(typeof LAZY_BOOK_SECTIONS!=="undefined")LAZY_BOOK_SECTIONS["kavyakalpalata"]=13;
+ if(typeof LAZY_BOOK_EXTENT!=="undefined")
+  LAZY_BOOK_EXTENT["kavyakalpalata"]={en:"4 pratānas · 21 stabakas · guided opening — Pratana 1 complete here, Stabakas 1–5 (entries 1.1–1.48), Pratana 2 complete here, Stabakas 1–4 (entries 2.1–2.45), and Pratana 3, Stabakas 1–3 complete here (entries 3.1–3.30) · complete text awaited",hi:"4 प्रतान · 21 स्तबक · मार्गदर्शित आरम्भ — प्रथम प्रतान यहाँ संपूर्ण, स्तबक 1–5 (प्रविष्टियाँ 1.1–1.48), द्वितीय प्रतान यहाँ संपूर्ण, स्तबक 1–4 (प्रविष्टियाँ 2.1–2.45), और तृतीय प्रतान, स्तबक 1–3 यहाँ संपूर्ण (प्रविष्टियाँ 3.1–3.30) · संपूर्ण पाठ प्रतीक्षित"};
+ if(typeof STRUCT!=="undefined"&&STRUCT["kavyakalpalata"]){
+  STRUCT["kavyakalpalata"].t={en:"4 pratānas · 21 stabakas · guided opening — Pratana 1 complete here, Stabakas 1–5 (entries 1.1–1.48), Pratana 2 complete here, Stabakas 1–4 (entries 2.1–2.45), and Pratana 3, Stabakas 1–3 complete here (entries 3.1–3.30) · complete text awaited",hi:"4 प्रतान · 21 स्तबक · मार्गदर्शित आरम्भ — प्रथम प्रतान यहाँ संपूर्ण, स्तबक 1–5 (प्रविष्टियाँ 1.1–1.48), द्वितीय प्रतान यहाँ संपूर्ण, स्तबक 1–4 (प्रविष्टियाँ 2.1–2.45), और तृतीय प्रतान, स्तबक 1–3 यहाँ संपूर्ण (प्रविष्टियाँ 3.1–3.30) · संपूर्ण पाठ प्रतीक्षित"};
+  ["Pratana 3 · Shlesha-siddhi, Stabaka 3 · Uddishta-varnana — Complete Here (Entries 3.23–3.30)",
+   "Source"].forEach(function(it){
+   if(STRUCT["kavyakalpalata"].items.indexOf(it)<0)STRUCT["kavyakalpalata"].items.push(it);
+  });
+ }
+ if(typeof BOOK_ALIASES!=="undefined"&&BOOK_ALIASES["kavyakalpalata"]&&BOOK_ALIASES["kavyakalpalata"].indexOf("uddishta varnana")<0)
+  BOOK_ALIASES["kavyakalpalata"]+=" uddishta varnana uddishtavarnana uddiṣṭavarṇana shveta shyama shveta rakta shveta pita rakta shyama pita shyama pita rakta shvetashyama raktashveta pitashveta raktashyama pitashyama pitarakta chandrahasa kalakantha vidhu shambhu nagendra ghanasara arishta kamalena dhama bhava prabhava vibhava उद्दिष्टवर्णन श्वेतश्याम रक्तश्वेत पीतश्वेत रक्तश्याम पीतश्याम पीतरक्त चन्द्रहास कलकण्ठ विधु शम्भु नागेन्द्र घनसार अरिष्ट कमलेन धाम भाव प्रभाव विभाव";
+ try{
+  ["sahityamimamsa","kavyamimamsa"].forEach(function(id){
+   var ob=BOOKS.filter(function(x){return x.id===id})[0];
+   if(ob&&ob.about){
+    if(ob.about.en)ob.about.en=ob.about.en.replace("Pratanas 1–2 complete and Pratana 3, Stabakas 1–2, the rest awaited part by part","Pratanas 1–2 complete and Pratana 3, Stabakas 1–3, the rest awaited part by part");
+    if(ob.about.hi)ob.about.hi=ob.about.hi.replace("प्रथम दो प्रतान संपूर्ण और तृतीय प्रतान के स्तबक १–२, शेष भागशः प्रतीक्षित","प्रथम दो प्रतान संपूर्ण और तृतीय प्रतान के स्तबक १–३, शेष भागशः प्रतीक्षित");
+   }
+  });
+ }catch(e){}
+ if(typeof parseVerseRef==="function"){
+  var _parseVerseRefKk9=parseVerseRef;
+  parseVerseRef=function(raw){
+   var q=(typeof latinDigits==="function")?latinDigits(String(raw||"").trim()):String(raw||"").trim();
+   var m=/^(.+?)\s+(\d{1,2})\.(\d{1,3})$/i.exec(q);
+   if(m){
+    var name=(typeof fold==="function")?fold(m[1].trim()):m[1].toLowerCase();
+    if(/kavyakalpalata|kavya kalpalata|arisimha|amarachandra|amaracandra|काव्यकल्पलता|अरिसिंह|अमरचन्द्र/.test(name)&&+m[2]===3&&+m[3]>=1&&+m[3]<=30){
+     var targetRef="3."+(+m[3]),targetSec=(+m[3]<=16)?9:((+m[3]<=22)?10:11);
+     return {kind:"verse",glyph:"लता",
+      title:T("Kavyakalpalata","काव्यकल्पलता")+" "+targetRef,
+      sub:T("Entry ","प्रविष्टि ")+targetRef+" · "+T("Arisimha and Amarachandra","अरिसिंह और अमरचन्द्र"),
+      kw:(typeof fold==="function")?fold("Kavyakalpalata "+targetRef+" arisimha amarachandra pratana stabaka shlesha siddhi sarva varnana uddishta varnana"):("kavyakalpalata "+targetRef),
+      act:function(){
+       var tries=0,opened=false;
+       function goKk9(){
+        tries++;
+        var reader=document.getElementById("bookReader");
+        var isOpen=!!(reader&&reader.classList.contains("open"));
+        var isCur=(typeof curBook!=="undefined"&&!!curBook&&curBook.id==="kavyakalpalata");
+        if(isOpen&&isCur)opened=true;
+        if(!isOpen||!isCur){
+         if(opened&&tries>12)return true;
+         if(typeof ensureVerseBook==="function")ensureVerseBook("kavyakalpalata");
+         openBook("kavyakalpalata",targetSec);
+         reader=document.getElementById("bookReader");
+         if(reader&&reader.classList.contains("open"))opened=true;
+        }
+        if(typeof UP_DATA!=="undefined"&&UP_DATA["kavyakalpalata"]){
+         upGoRef(targetRef);
+         var el=document.getElementById("upm-"+targetRef.replace(/\./g,"-"));
+         if(el&&typeof upSec!=="undefined"&&upSec===targetSec)return true;
+        }
+        return false;
+       }
+       if(goKk9())return;
+       var waitKk9=setInterval(function(){if(goKk9()||tries>80)clearInterval(waitKk9)},150);
+      }};
+    }
+   }
+   return _parseVerseRefKk9(raw);
+  };
+ }
+ try{
+  if(typeof POPULAR!=="undefined"&&POPULAR.indexOf("Kavyakalpalata 3.23")<0)
+   POPULAR.splice(2,0,"Kavyakalpalata 3.23","Kavyakalpalata 3.30");
+ }catch(e){}
+ function kk9BooksDesc(){
+  try{
+   var bd=document.querySelector('[data-i18n="booksDesc"]');
+   if(!bd)return;
+   var t=bd.textContent
+    .replace("Pratanas 1–2 complete and Pratana 3, Stabakas 1–2, the rest awaited part by part","Pratanas 1–2 complete and Pratana 3, Stabakas 1–3, the rest awaited part by part")
+    .replace("प्रथम दो प्रतान संपूर्ण और तृतीय प्रतान के स्तबक १–२, शेष भागशः प्रतीक्षित","प्रथम दो प्रतान संपूर्ण और तृतीय प्रतान के स्तबक १–३, शेष भागशः प्रतीक्षित");
+   if(t!==bd.textContent)bd.textContent=t;
+  }catch(e){}
+ }
+ kk9BooksDesc();setTimeout(kk9BooksDesc,500);setTimeout(kk9BooksDesc,3500);setTimeout(kk9BooksDesc,4500);
+ try{
+  if(typeof window.applyLang==="function"&&!window.__kk9LangWrap){
+   window.__kk9LangWrap=1;
+   var _applyLangKk9=window.applyLang;
+   window.applyLang=function(code){
+    var r=_applyLangKk9.apply(this,arguments);
+    setTimeout(kk9BooksDesc,3200);setTimeout(kk9BooksDesc,4200);
+    return r;
+   };
+  }
+ }catch(e){}
+ if(typeof bookBadge==="function"){
+  var _bookBadgeKk9=bookBadge;
+  bookBadge=function(bk2){
+   if(bk2.id==="kavyakalpalata")
+    return '<span class="selBadge">'+(hi()?"मार्गदर्शित आरम्भ · प्रथम दो प्रतान संपूर्ण, तृतीय के स्तबक १–३ · 123 प्रविष्टियाँ · संपूर्ण पाठ प्रतीक्षित · खण्ड-सार अर्थ":"Guided opening · Pratanas 1–2 complete, Pratana 3 Stabakas 1–3 · 123 entries · complete text awaited · section-summary meaning")+"</span>";
+   return _bookBadgeKk9(bk2);
+  };
+ }
+ try{if(typeof renderBooks==="function")renderBooks();}catch(e){}
+})();
