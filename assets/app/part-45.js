@@ -10,7 +10,15 @@
    (z127) but its only control sat in the removed Lectures
    section, so course listeners could not reach it; this reuses
    the same saved preference (dgSetVoiceVol), honestly capped
-   at the phone's own volume, never above it. */
+   at the phone's own volume, never above it.
+   z244: quiet "Voice" (Women's / Men's) in the same bar —
+   read-aloud players (Google Play Books) keep voice choice
+   beside speed where listening happens. The choice already
+   existed (Settings / removed Lectures controls) but course
+   listeners had to leave the lesson to reach it; this reuses
+   the same saved preference (dgSetVoiceGender). Women's
+   voice stays the default, men's is optional, pitch is
+   never shifted to fake either. */
 (function(){
 "use strict";
 function hi(){try{return typeof lang!=='undefined'&&lang==='hi'}catch(e){return false}}
@@ -40,8 +48,8 @@ function wrap(){
 }
 if(!wrap()){var tries=0;var iv=setInterval(function(){if(wrap()||++tries>40)clearInterval(iv)},250)}
 var style=document.createElement('style');
-style.textContent='.dgLecSpeed,.dgLecVol{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;cursor:pointer}'
-+'.dgLecSpeed select,.dgLecVol select{flex:1;min-height:36px;border:0;background:transparent;color:#173D2C;font:inherit;font-weight:700;cursor:pointer}';
+style.textContent='.dgLecSpeed,.dgLecVol,.dgLecVoice{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;cursor:pointer}'
++'.dgLecSpeed select,.dgLecVol select,.dgLecVoice select{flex:1;min-height:36px;border:0;background:transparent;color:#173D2C;font:inherit;font-weight:700;cursor:pointer}';
 document.head.appendChild(style);
 function labelFor(v){
  if(v===0.85)return T('Slow','धीमी')+' · 0.85×';
@@ -99,7 +107,63 @@ function injectVol(bar){
  lab.appendChild(span);lab.appendChild(sel);
  bar.appendChild(lab);
 }
+/* z244: women's/men's voice, same saved preference as Settings */
+var GENDERS=['female','male'];
+var gender='female';
+try{
+ var vp=JSON.parse(localStorage.getItem('dgVoicePrefsV1')||'null');
+ var narrCode=(vp&&vp.narrLang)||(hi()?'hi':'en');
+ if(vp&&vp.prefs&&vp.prefs[narrCode]&&GENDERS.indexOf(vp.prefs[narrCode].gender)>-1)gender=vp.prefs[narrCode].gender;
+}catch(e){}
+function genderLabel(v){
+ if(v==='male')return T("Men's",'पुरुष');
+ return T("Women's",'महिला');
+}
+function syncVoice(){
+ document.querySelectorAll('.dgLecVoice select').forEach(function(s){s.value=gender});
+}
+function injectVoice(bar){
+ if(!bar||bar.querySelector('.dgLecVoice'))return;
+ var lab=document.createElement('label');
+ lab.className='dgLecVoice';
+ lab.title=T('Narration voice — women\u2019s voice is the default, men\u2019s is optional. Gurukul picks the clearest matching voice on this device and never pitch-shifts a voice to fake one; if the device has no matching voice, the closest clear voice speaks. Remembered on this device.',
+             'व्याख्यान आवाज़ — महिला स्वर डिफ़ॉल्ट है, पुरुष स्वर वैकल्पिक है। गुरुकुल इस डिवाइस की सबसे स्पष्ट मिलती आवाज़ चुनता है और किसी आवाज़ की पिच बदलकर नकली आवाज़ नहीं बनाता; मिलती आवाज़ न हो तो सबसे निकट स्पष्ट आवाज़ बोलेगी। इस डिवाइस पर सहेजा रहता है।');
+ var span=document.createElement('span');
+ span.textContent=T('Voice','आवाज़');
+ var sel=document.createElement('select');
+ sel.setAttribute('aria-label',T('Narration voice','व्याख्यान आवाज़'));
+ GENDERS.forEach(function(v){
+  var o=document.createElement('option');
+  o.value=v;o.textContent=genderLabel(v);
+  if(v===gender)o.selected=true;
+  sel.appendChild(o);
+ });
+ sel.addEventListener('change',function(){
+  if(GENDERS.indexOf(sel.value)<0)return;
+  gender=sel.value;
+  var play=bar.querySelector('.dgLecPlay');
+  var wasPlaying=!!(play&&/Pause|Stop|रोकें|बंद करें/.test(play.textContent));
+  if(typeof window.dgSetVoiceGender==='function')window.dgSetVoiceGender(gender);
+  syncVoice();
+  /* if this lesson was speaking, continue it in the new voice from
+     the same sentence. dgSetVoiceGender invalidates the paused
+     queue, which flips the button to Resume — one tap resumes.
+     If it is somehow still playing, same-id tap stops and saves
+     the sentence (z204), next tap resumes. */
+  if(wasPlaying&&play){
+   if(/Pause|Stop|रोकें|बंद करें/.test(play.textContent)){
+    play.click();
+    setTimeout(function(){play.click()},400);
+   }else{
+    setTimeout(function(){play.click()},400);
+   }
+  }
+ });
+ lab.appendChild(span);lab.appendChild(sel);
+ bar.appendChild(lab);
+}
 function inject(bar){
+ injectVoice(bar);
  injectVol(bar);
  if(!bar||bar.querySelector('.dgLecSpeed'))return;
  var lab=document.createElement('label');
@@ -136,4 +200,5 @@ scan();
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 window.__dgCourseSpeed={get:function(){return speed},speeds:SPEEDS.slice(),wrapped:function(){return !!(window.dgSpeakText&&window.dgSpeakText.__dgCourseSpeed)}};
 window.__dgCourseVol={get:function(){return vol},vols:VOLS.slice()};
+window.__dgCourseVoice={get:function(){return gender},genders:GENDERS.slice()};
 })();

@@ -15281,3 +15281,1288 @@
     lastPick: function () { return lastPick; }
   };
 })();
+
+/* ---------- Aushadhi: Tridosha (all three doshas) study grouping (z243) ----------
+   Research: classical Dravyaguna singles out dravyas described
+   as tridosha-hara / tridosha-shamaka — traditionally said to
+   pacify Vata, Pitta and Kapha together, where most entries
+   address only one or two doshas (searched this run). Gurukul
+   entries already store the dosha code and the shelf could be
+   filtered by one dosha at a time, but the all-three grouping
+   itself could not be studied as a set. This guarded module
+   adds one quiet "Tridosha" toggle pill beside the filters:
+   on, only entries whose stored code names all three doshas
+   remain; off, the shelf is unchanged. Matched ONLY from the
+   stored field, exactly as written. Session-only; Clear
+   filters and empty-state Clear all reset it; no counts
+   shown; no entry text, warning badge or saved data touched;
+   educational only, no dosage, preparation or treatment
+   advice, and no promise that any entry suits any person. */
+(function () {
+  "use strict";
+  if (window.__dgHerbTridosha) return;
+  window.__dgHerbTridosha = true;
+  var state = { on: false };
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function isTridosha(h) {
+    var d = String((h && h.dosha) || "");
+    return d.indexOf("V") !== -1 && d.indexOf("P") !== -1 &&
+      d.indexOf("K") !== -1;
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgTridosha) {
+    var _herbSortedTri = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedTri.apply(this, arguments);
+      if (!state.on) return list;
+      return list.filter(function (x) { return isTridosha(x.h); });
+    };
+    herbSorted.__dgTridosha = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbTridoshaNote");
+    if (!state.on) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbTridoshaNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing tridosha entries — those the classical tradition " +
+        "describes as pacifying Vata, Pitta and Kapha together. " +
+        "This is a study grouping only, not a guide to use and " +
+        "no promise that any entry suits any person: educational " +
+        "only, not medical advice — read every entry's own " +
+        "caution and never self-medicate.",
+      "त्रिदोष प्रविष्टियाँ दिख रही हैं — जिन्हें शास्त्रीय परंपरा " +
+        "वात, पित्त और कफ तीनों को शांत करने वाली बताती है। यह " +
+        "केवल अध्ययन-समूह है, प्रयोग का मार्गदर्शन नहीं और किसी " +
+        "के लिए उपयुक्त होने का वादा नहीं: केवल शैक्षणिक, " +
+        "चिकित्सा सलाह नहीं — हर प्रविष्टि की अपनी चेतावनी पढ़ें " +
+        "और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function paintBtn() {
+    var btn = document.getElementById("dgHerbTridoshaBtn");
+    if (!btn) return;
+    var label = L("Tridosha (all three)", "त्रिदोष (तीनों)");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-pressed", state.on ? "true" : "false");
+    btn.setAttribute("aria-label", L(
+      "Show only entries traditionally described as pacifying " +
+        "all three doshas — Vata, Pitta and Kapha",
+      "केवल वे प्रविष्टियाँ दिखाएँ जिन्हें परंपरा वात, पित्त और " +
+        "कफ तीनों को शांत करने वाली बताती है"));
+    btn.style.background = state.on ? "#173D2C" : "transparent";
+    btn.style.color = state.on ? "#F5EEDC" : "var(--ink,#222)";
+  }
+  function refresh() {
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+    paintBtn();
+    paintNote();
+  }
+  function reset() {
+    state.on = false;
+    paintBtn();
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var btn = document.getElementById("dgHerbTridoshaBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbTridoshaBtn";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () {
+        state.on = !state.on;
+        refresh();
+      });
+      var anchor = document.getElementById("dgHerbRasaWrap") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(btn, anchor.nextSibling);
+      else tools.appendChild(btn);
+    }
+    paintBtn();
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgTridoshaBound) {
+      clear.dataset.dgTridoshaBound = "1";
+      clear.addEventListener("click", function () {
+        if (!state.on) return;
+        reset();
+        refresh();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgTridosha) {
+    var _clearAllTri = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllTri.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgTridosha = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbTridoshaDebug = {
+    state: function () { return { on: state.on }; },
+    isTridosha: isTridosha, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- Books: Favourites first sort (z245) ----------
+   Research: Google Play Books custom shelves let a reader keep
+   an "All-time favorites" shelf always at hand, and Kindle
+   Collections likewise keep favourite titles from being buried
+   in the full library (searched this run). Gurukul already
+   remembers heart favourites on-device (favBooks) and can
+   narrow to favourites only, but the full shelf itself could
+   not bring them to the front while keeping every grantha in
+   view. This adds one quiet "Favourites first" option after
+   Recently read first in the existing Books Sort select:
+   favourited granthas first, then the rest of the shelf in
+   its existing order. It only reorders rendered cards, reads
+   the existing on-device favourites, writes nothing new (the
+   sort choice uses the existing dgBookSortV1), and shows no
+   counts. Default shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookFavSort) return;
+  window.__dgBookFavSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "पसंदीदा पहले" : "Favourites first";
+  }
+  function isFav(id) {
+    return !!(id && typeof favBooks !== "undefined" &&
+      favBooks && favBooks[id]);
+  }
+  function compare(a, b) {
+    var fa = isFav(a), fb = isFav(b);
+    if (fa && !fb) return -1;
+    if (!fa && fb) return 1;
+    return 0;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "favourites-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="favourites-first"]');
+    var near = sel.querySelector('option[value="recently-read-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "favourites-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "favourites-first")
+      sel.value = "favourites-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "favourites-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "favourites-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgFavSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgFavSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookFavSortDebug = {
+    isFav: isFav, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Brihat Trayi study grouping (z246) ----------
+   Research: the Brihat Trayi — Charaka Samhita, Sushruta
+   Samhita and Vagbhata's Ashtanga Hridaya — are the three
+   foundational classical texts of Ayurveda (searched this
+   run). Gurukul entries store their classical references and
+   the shelf can filter by one shastra at a time, but entries
+   named in all three great texts could not be studied as a
+   set. This guarded module adds one quiet "Brihat Trayi"
+   toggle pill beside the filters: on, only entries whose
+   stored references name all three texts remain; off, the
+   shelf is unchanged. Matched ONLY from the stored refs,
+   exactly as written. Session-only; Clear filters and
+   empty-state Clear all reset it; no counts shown; no entry
+   text, warning badge or saved data touched; educational
+   only, no dosage, preparation or treatment advice, and
+   being named in the classics is no promise of suitability. */
+(function () {
+  "use strict";
+  if (window.__dgHerbTrayi) return;
+  window.__dgHerbTrayi = true;
+  var state = { on: false };
+  var TEXTS = ["Charaka Samhita", "Sushruta Samhita",
+    "Ashtanga Hridaya"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function isTrayi(h) {
+    var refs = (h && h.refs) || [];
+    if (!Array.isArray(refs)) return false;
+    return TEXTS.every(function (t) { return refs.indexOf(t) !== -1; });
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgTrayi) {
+    var _herbSortedTrayi = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedTrayi.apply(this, arguments);
+      if (!state.on) return list;
+      return list.filter(function (x) { return isTrayi(x.h); });
+    };
+    herbSorted.__dgTrayi = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbTrayiNote");
+    if (!state.on) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbTrayiNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing Brihat Trayi entries — those whose stored " +
+        "references name all three great classical texts: " +
+        "Charaka Samhita, Sushruta Samhita and Ashtanga " +
+        "Hridaya. This is a study grouping only; being named " +
+        "in the classics is no promise that any entry suits " +
+        "any person: educational only, not medical advice — " +
+        "read every entry's own caution and never self-medicate.",
+      "बृहत् त्रयी प्रविष्टियाँ दिख रही हैं — जिनके संग्रहीत " +
+        "संदर्भ तीनों महान शास्त्रीय ग्रंथों का नाम देते हैं: " +
+        "चरक संहिता, सुश्रुत संहिता और अष्टांग हृदय। यह केवल " +
+        "अध्ययन-समूह है; शास्त्रों में नाम होना किसी के लिए " +
+        "उपयुक्त होने का वादा नहीं: केवल शैक्षणिक, चिकित्सा " +
+        "सलाह नहीं — हर प्रविष्टि की अपनी चेतावनी पढ़ें और " +
+        "स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function paintBtn() {
+    var btn = document.getElementById("dgHerbTrayiBtn");
+    if (!btn) return;
+    var label = L("Brihat Trayi", "बृहत् त्रयी");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-pressed", state.on ? "true" : "false");
+    btn.setAttribute("aria-label", L(
+      "Show only entries whose references name all three " +
+        "Brihat Trayi texts — Charaka Samhita, Sushruta " +
+        "Samhita and Ashtanga Hridaya",
+      "केवल वे प्रविष्टियाँ दिखाएँ जिनके संदर्भ बृहत् त्रयी के " +
+        "तीनों ग्रंथों का नाम देते हैं — चरक संहिता, सुश्रुत " +
+        "संहिता और अष्टांग हृदय"));
+    btn.style.background = state.on ? "#173D2C" : "transparent";
+    btn.style.color = state.on ? "#F5EEDC" : "var(--ink,#222)";
+  }
+  function refresh() {
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+    paintBtn();
+    paintNote();
+  }
+  function reset() {
+    state.on = false;
+    paintBtn();
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var btn = document.getElementById("dgHerbTrayiBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbTrayiBtn";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () {
+        state.on = !state.on;
+        refresh();
+      });
+      var anchor = document.getElementById("dgHerbTridoshaBtn") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(btn, anchor.nextSibling);
+      else tools.appendChild(btn);
+    }
+    paintBtn();
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgTrayiBound) {
+      clear.dataset.dgTrayiBound = "1";
+      clear.addEventListener("click", function () {
+        if (!state.on) return;
+        reset();
+        refresh();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgTrayi) {
+    var _clearAllTrayi = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllTrayi.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgTrayi = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbTrayiDebug = {
+    state: function () { return { on: state.on }; },
+    isTrayi: isTrayi, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- Books: Offline first sort (z248) ----------
+   Research: Kindle's Library has a Downloaded view so books
+   already on the device are one tap away before a journey or
+   where there is no network, and Google Play Books likewise
+   marks downloaded titles (searched this run). Gurukul already
+   remembers downloaded granthas on-device (dgAppStateV1
+   downloads, with an Offline badge on the card), but the full
+   shelf could not bring them to the front while keeping every
+   grantha in view. This adds one quiet "Offline first"
+   option after Favourites first in the existing Books Sort
+   select: downloaded granthas first, then the rest of the
+   shelf in its existing order. It only reorders rendered
+   cards, reads the existing on-device downloads record,
+   writes nothing new (the sort choice uses the existing
+   dgBookSortV1), and shows no counts. Default shelf order
+   is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookOfflineSort) return;
+  window.__dgBookOfflineSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "ऑफ़लाइन पहले" : "Offline first";
+  }
+  function downloads() {
+    try {
+      var s = JSON.parse(localStorage.getItem("dgAppStateV1") || "null");
+      return (s && s.downloads) || {};
+    } catch (e) { return {}; }
+  }
+  function isOffline(id) {
+    return !!(id && downloads()[id]);
+  }
+  function compare(a, b) {
+    var fa = isOffline(a), fb = isOffline(b);
+    if (fa && !fb) return -1;
+    if (!fa && fb) return 1;
+    return 0;
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "offline-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="offline-first"]');
+    var near = sel.querySelector('option[value="favourites-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "offline-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "offline-first")
+      sel.value = "offline-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "offline-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "offline-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgOfflineSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgOfflineSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookOfflineSortDebug = {
+    isOffline: isOffline, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: In both Nighantus study grouping (z249) ----------
+   Research: a nighantu is the classical Ayurvedic lexicon of
+   medicinal substances — compendia of synonyms, properties and
+   actions, central to Dravyaguna study; the Dhanvantari and
+   Bhavaprakasha Nighantus are its best-known examples (searched
+   this run). Gurukul entries store their classical references
+   and the Shastra filter shelves by one source at a time, but
+   entries named in BOTH lexicons could not be studied as one
+   set. This guarded module adds one quiet "In both Nighantus"
+   toggle pill beside the filters: on, only entries whose
+   stored references name both the Bhavaprakasha Nighantu and
+   the Dhanvantari Nighantu remain; off, the shelf is unchanged.
+   Matched ONLY from the stored refs, exactly as written.
+   Session-only; Clear filters and empty-state Clear all reset
+   it; no counts shown; no entry text, warning badge or saved
+   data touched; educational only, no dosage, preparation or
+   treatment advice, and being named in a lexicon is no promise
+   of suitability. */
+(function () {
+  "use strict";
+  if (window.__dgHerbNighantu) return;
+  window.__dgHerbNighantu = true;
+  var state = { on: false };
+  var TEXTS = ["Bhavaprakasha Nighantu", "Dhanvantari Nighantu"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function isNighantu(h) {
+    var refs = (h && h.refs) || [];
+    if (!Array.isArray(refs)) return false;
+    return TEXTS.every(function (t) { return refs.indexOf(t) !== -1; });
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgNighantu) {
+    var _herbSortedNighantu = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedNighantu.apply(this, arguments);
+      if (!state.on) return list;
+      return list.filter(function (x) { return isNighantu(x.h); });
+    };
+    herbSorted.__dgNighantu = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbNighantuNote");
+    if (!state.on) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbNighantuNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing entries named in both classical lexicons of " +
+        "medicinal substances — the Bhavaprakasha Nighantu " +
+        "and the Dhanvantari Nighantu. This is a study " +
+        "grouping only; " +
+        "being named in a lexicon is no promise that any entry " +
+        "suits any person: educational only, not medical " +
+        "advice — read every entry's own caution and never " +
+        "self-medicate.",
+      "दोनों शास्त्रीय कोशों में नामित प्रविष्टियाँ दिख रही " +
+        "हैं — भावप्रकाश निघण्टु और धन्वन्तरि निघण्टु। यह केवल " +
+        "अध्ययन-समूह है; कोश में नाम होना किसी के लिए उपयुक्त " +
+        "होने का वादा नहीं: केवल शैक्षणिक, चिकित्सा सलाह " +
+        "नहीं — हर प्रविष्टि की अपनी चेतावनी पढ़ें और स्वयं " +
+        "औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function paintBtn() {
+    var btn = document.getElementById("dgHerbNighantuBtn");
+    if (!btn) return;
+    var label = L("In both Nighantus", "दोनों निघण्टुओं में");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-pressed", state.on ? "true" : "false");
+    btn.setAttribute("aria-label", L(
+      "Show only entries whose references name both the " +
+        "Bhavaprakasha Nighantu and the Dhanvantari Nighantu",
+      "केवल वे प्रविष्टियाँ दिखाएँ जिनके संदर्भ भावप्रकाश " +
+        "निघण्टु और धन्वन्तरि निघण्टु दोनों का नाम देते हैं"));
+    btn.style.background = state.on ? "#173D2C" : "transparent";
+    btn.style.color = state.on ? "#F5EEDC" : "var(--ink,#222)";
+  }
+  function refresh() {
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+    paintBtn();
+    paintNote();
+  }
+  function reset() {
+    state.on = false;
+    paintBtn();
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var btn = document.getElementById("dgHerbNighantuBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbNighantuBtn";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () {
+        state.on = !state.on;
+        refresh();
+      });
+      var anchor = document.getElementById("dgHerbTrayiBtn") ||
+        document.getElementById("dgHerbTridoshaBtn") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(btn, anchor.nextSibling);
+      else tools.appendChild(btn);
+    }
+    paintBtn();
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgNighantuBound) {
+      clear.dataset.dgNighantuBound = "1";
+      clear.addEventListener("click", function () {
+        if (!state.on) return;
+        reset();
+        refresh();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgNighantu) {
+    var _clearAllNighantu = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllNighantu.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgNighantu = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbNighantuDebug = {
+    state: function () { return { on: state.on }; },
+    isNighantu: isNighantu, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- Books: Not started first sort (z251) ----------
+   Research: Kindle's Library filter offers Read / Unread so
+   books not yet begun are easy to find when choosing what to
+   read next (searched this run). Gurukul's reading-state
+   filter can hide everything else, but the full shelf could
+   not bring never-opened granthas to the front while keeping
+   every grantha in view. This adds one quiet "Not started
+   first" option after Offline first in the existing Books
+   Sort select: granthas with no read pages first, then those
+   in progress, then finished; within each group the existing
+   shelf order is kept. It only reorders rendered cards, reads
+   existing on-device progress, writes nothing new (the sort
+   choice uses the existing dgBookSortV1), and shows no
+   counts. Default shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookNotStartedSort) return;
+  window.__dgBookNotStartedSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "शुरू न किए पहले" : "Not started first";
+  }
+  function progressOf(id) {
+    try {
+      if (typeof BOOKS === "undefined" ||
+          typeof bookChapters !== "function" ||
+          typeof readPages === "undefined") return 0;
+      var b = null;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) { b = BOOKS[i]; break; }
+      if (!b) return 0;
+      var n = bookChapters(b).length;
+      if (!n) return 0;
+      var read = Object.keys(readPages[id] || {}).length;
+      return Math.min(1, read / n);
+    } catch (e) { return 0; }
+  }
+  function tier(p) { return p <= 0 ? 0 : (p < 1 ? 1 : 2); }
+  function compare(a, b) {
+    return tier(progressOf(a)) - tier(progressOf(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "not-started-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="not-started-first"]');
+    var near = sel.querySelector('option[value="offline-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "not-started-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "not-started-first")
+      sel.value = "not-started-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "not-started-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "not-started-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgNotStartedSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgNotStartedSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookNotStartedSortDebug = {
+    progressOf: progressOf, tier: tier, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Not yet studied first sort (z252) ----------
+   Research: learning apps treat never-studied material as its
+   own state — Anki separates "New" cards (never studied
+   before) from learning and review cards, so a session can
+   begin with what is still unseen (Anki manual, searched this
+   run). Gurukul's calm equivalent has no score, streak or
+   timer: a reader can already mark an aushadhi as studied on
+   this device (dgHerbStudiedV1) and narrow the shelf to not
+   yet studied only, but the full shelf could not bring the
+   still-unstudied entries to the front while keeping every
+   entry in view. This adds one quiet "Not yet studied first"
+   option after Recently viewed first in the existing Sort
+   select: entries not marked studied come first in entry-name
+   order, then studied entries in the studied list's own order
+   (most recently marked first) for revision. It wraps
+   herbSorted(), so search, filters, Show-more and
+   Previous/Next follow; choice remembered via existing
+   dgHerbSortV1, Clear filters keeps it like every sort, no
+   counts. It only reads the existing studied list — no entry
+   text, caution, safety note or saved data touched; no
+   dosage, preparation or treatment advice added. */
+(function () {
+  "use strict";
+  if (window.__dgHerbNotStudiedSort) return;
+  window.__dgHerbNotStudiedSort = true;
+  var KEY = "dgHerbSortV1";
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function active() {
+    try { return localStorage.getItem(KEY) === "not-studied-first"; }
+    catch (e) { return false; }
+  }
+  function label() {
+    return hi() ? "अभी अध्ययन नहीं किया पहले" : "Not yet studied first";
+  }
+  function studiedOrder() {
+    var out = {};
+    try {
+      var d = JSON.parse(localStorage.getItem("dgHerbStudiedV1") || "[]");
+      if (Array.isArray(d)) d.forEach(function (name, i) {
+        if (typeof name === "string" && name && !(name in out))
+          out[name] = i;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function compare(a, b, order) {
+    order = order || studiedOrder();
+    var na = String((a.h && a.h.n) || ""), nb = String((b.h && b.h.n) || "");
+    var ia = (na in order) ? order[na] : -1;
+    var ib = (nb in order) ? order[nb] : -1;
+    if (ia < 0 && ib >= 0) return -1;
+    if (ia >= 0 && ib < 0) return 1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    return na.localeCompare(nb, "en");
+  }
+  if (typeof herbSorted === "function" && !herbSorted.__dgNotStudiedSort) {
+    var _herbSortedNotStudied = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedNotStudied.apply(this, arguments);
+      if (!active()) return list;
+      var order = studiedOrder();
+      return list.slice().sort(function (a, b) {
+        return compare(a, b, order);
+      });
+    };
+    herbSorted.__dgNotStudiedSort = true;
+  }
+  var appliedOnce = false;
+  function inject() {
+    var sel = document.getElementById("dgHerbSort");
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="not-studied-first"]');
+    var near = sel.querySelector('option[value="recent-first"]') ||
+      sel.querySelector('option[value="studied-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "not-studied-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "not-studied-first")
+      sel.value = "not-studied-first";
+    /* A remembered choice must order the shelf on arrival too,
+       not only after the reader touches the select. */
+    if (active() && !appliedOnce &&
+        document.querySelector("#herbGrid .herbCard")) {
+      appliedOnce = true;
+      if (typeof renderHerbs === "function") {
+        try { renderHerbs(); } catch (e) {}
+      }
+    }
+  }
+  setInterval(function () { try { inject(); } catch (e) {} }, 800);
+  setTimeout(function () { try { inject(); } catch (e) {} }, 500);
+  window.dgHerbNotStudiedSortDebug = {
+    active: active, compare: compare, inject: inject,
+    label: label, studiedOrder: studiedOrder
+  };
+})();
+
+/* ---------- Books: In progress first sort (z254) ----------
+   Research: Kindle separates books already read from those
+   still in progress or not yet started, so a reader can find
+   what they are midway through (Amazon help, searched this
+   run). Gurukul could bring not-started (z251) or finished
+   (z227) granthas first, but not the ones actually being
+   read. This adds one quiet "In progress first" option after
+   Not started first in the existing Books Sort select:
+   granthas partly read first, then not started, then
+   finished; within each group the existing shelf order is
+   kept. It only reorders rendered cards, reads existing
+   on-device progress, writes nothing new (the sort choice
+   uses the existing dgBookSortV1), and shows no counts.
+   Default shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookInProgressSort) return;
+  window.__dgBookInProgressSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "पढ़ रहे ग्रन्थ पहले" : "In progress first";
+  }
+  function progressOf(id) {
+    try {
+      if (typeof BOOKS === "undefined" ||
+          typeof bookChapters !== "function" ||
+          typeof readPages === "undefined") return 0;
+      var b = null;
+      for (var i = 0; i < BOOKS.length; i++)
+        if (BOOKS[i].id === id) { b = BOOKS[i]; break; }
+      if (!b) return 0;
+      var n = bookChapters(b).length;
+      if (!n) return 0;
+      var read = Object.keys(readPages[id] || {}).length;
+      return Math.min(1, read / n);
+    } catch (e) { return 0; }
+  }
+  function tier(p) { return (p > 0 && p < 1) ? 0 : (p <= 0 ? 1 : 2); }
+  function compare(a, b) {
+    return tier(progressOf(a)) - tier(progressOf(b));
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "in-progress-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="in-progress-first"]');
+    var near = sel.querySelector('option[value="not-started-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "in-progress-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "in-progress-first")
+      sel.value = "in-progress-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "in-progress-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "in-progress-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgInProgressSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgInProgressSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookInProgressSortDebug = {
+    progressOf: progressOf, tier: tier, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();
+
+/* ---------- Aushadhi: Triphala study grouping (z255) ----------
+   Research: Triphala, literally "three fruits", is the classical
+   grouping of Haritaki, Bibhitaki and Amalaki, described in the
+   Charaka Samhita and Ashtanga Hridayam and studied together as
+   one set (searched this run). Gurukul holds all three entries,
+   but a student could not bring just this classical trio
+   together to compare their rasa, guna, virya and vipaka side
+   by side. This guarded module adds one quiet "Triphala"
+   toggle pill beside the filters: on, only the three named
+   entries remain, in the classical naming order Haritaki,
+   Bibhitaki, Amalaki; off, the shelf is unchanged. Matched
+   ONLY by the stored entry name, exactly as written.
+   Session-only; Clear filters and empty-state Clear all reset
+   it; no counts shown; no entry text, warning badge or saved
+   data touched; educational only, no dosage, preparation or
+   treatment advice, and being one of the three fruits is no
+   promise of suitability. */
+(function () {
+  "use strict";
+  if (window.__dgHerbTriphala) return;
+  window.__dgHerbTriphala = true;
+  var state = { on: false };
+  var NAMES = ["Haritaki", "Bibhitaki", "Amalaki"];
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function L(en, h) { return hi() ? h : en; }
+  function rank(h) {
+    if (!h || typeof h.n !== "string") return -1;
+    return NAMES.indexOf(h.n);
+  }
+  function isTriphala(h) { return rank(h) !== -1; }
+  if (typeof herbSorted === "function" && !herbSorted.__dgTriphala) {
+    var _herbSortedTriphala = herbSorted;
+    herbSorted = function () {
+      var list = _herbSortedTriphala.apply(this, arguments);
+      if (!state.on) return list;
+      return list.filter(function (x) { return isTriphala(x.h); })
+        .sort(function (a, b) { return rank(a.h) - rank(b.h); });
+    };
+    herbSorted.__dgTriphala = true;
+  }
+  function paintNote() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || !tools.parentNode) return;
+    var note = document.getElementById("dgHerbTriphalaNote");
+    if (!state.on) {
+      if (note) note.remove();
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "dgHerbTriphalaNote";
+      note.className = "note";
+      note.setAttribute("role", "note");
+      tools.parentNode.insertBefore(note, tools.nextSibling);
+    }
+    var text = L(
+      "Showing the three fruits of Triphala — Haritaki, " +
+        "Bibhitaki and Amalaki — studied together as one " +
+        "classical set. This is a study grouping only; " +
+        "being one of the three fruits is no promise that " +
+        "any entry suits any person: educational only, not " +
+        "medical advice — read every entry's own caution and " +
+        "never self-medicate.",
+      "त्रिफला के तीन फल दिख रहे हैं — हरीतकी, बिभीतकी और " +
+        "आमलकी — एक शास्त्रीय समूह के रूप में साथ अध्ययन के " +
+        "लिए। यह केवल अध्ययन-समूह है; तीन फलों में से एक " +
+        "होना किसी के लिए उपयुक्त होने का वादा नहीं: केवल " +
+        "शैक्षणिक, चिकित्सा सलाह नहीं — हर प्रविष्टि की " +
+        "अपनी चेतावनी पढ़ें और स्वयं औषधि न लें।");
+    if (note.textContent !== text) note.textContent = text;
+  }
+  function paintBtn() {
+    var btn = document.getElementById("dgHerbTriphalaBtn");
+    if (!btn) return;
+    var label = L("Triphala", "त्रिफला");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-pressed", state.on ? "true" : "false");
+    btn.setAttribute("aria-label", L(
+      "Show only Haritaki, Bibhitaki and Amalaki, the three " +
+        "fruits of Triphala",
+      "केवल हरीतकी, बिभीतकी और आमलकी दिखाएँ, त्रिफला के " +
+        "तीन फल"));
+    btn.style.background = state.on ? "#173D2C" : "transparent";
+    btn.style.color = state.on ? "#F5EEDC" : "var(--ink,#222)";
+  }
+  function refresh() {
+    if (typeof herbLimit !== "undefined") herbLimit = 24;
+    if (typeof renderHerbs === "function") renderHerbs();
+    paintBtn();
+    paintNote();
+  }
+  function reset() {
+    state.on = false;
+    paintBtn();
+    paintNote();
+  }
+  function inject() {
+    var tools = document.querySelector("#ayurveda .herbTools");
+    if (!tools || typeof HERBS === "undefined") return;
+    var btn = document.getElementById("dgHerbTriphalaBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "dgHerbTriphalaBtn";
+      btn.style.cssText =
+        "min-height:44px;padding:8px 16px;border-radius:999px;" +
+        "border:1px solid #C5A15A;background:transparent;" +
+        "color:var(--ink,#222);font-weight:700;cursor:pointer";
+      btn.addEventListener("click", function () {
+        state.on = !state.on;
+        refresh();
+      });
+      var anchor = document.getElementById("dgHerbNighantuBtn") ||
+        document.getElementById("dgHerbTrayiBtn") ||
+        document.getElementById("dgHerbTridoshaBtn") ||
+        document.getElementById("herbClear");
+      if (anchor && anchor.parentNode === tools && anchor.nextSibling)
+        tools.insertBefore(btn, anchor.nextSibling);
+      else tools.appendChild(btn);
+    }
+    paintBtn();
+    var clear = document.getElementById("herbClear");
+    if (clear && !clear.dataset.dgTriphalaBound) {
+      clear.dataset.dgTriphalaBound = "1";
+      clear.addEventListener("click", function () {
+        if (!state.on) return;
+        reset();
+        refresh();
+      });
+    }
+    paintNote();
+  }
+  if (typeof window.dgHerbClearAll === "function" &&
+      !window.dgHerbClearAll.__dgTriphala) {
+    var _clearAllTriphala = window.dgHerbClearAll;
+    window.dgHerbClearAll = function () {
+      reset();
+      return _clearAllTriphala.apply(this, arguments);
+    };
+    window.dgHerbClearAll.__dgTriphala = true;
+  }
+  setInterval(inject, 800);
+  setTimeout(inject, 500);
+  window.dgHerbTriphalaDebug = {
+    state: function () { return { on: state.on }; },
+    isTriphala: isTriphala, rank: rank, inject: inject, reset: reset
+  };
+})();
+
+/* ---------- Books: Most pages read first sort (z257) ----------
+   Research: Kindle's Library sort (Recent, Title, Author)
+   surfaces what a reader actually spends time with, and its
+   covers show how far each book has been read (searched this
+   run). Gurukul could bring recently read (z239), nearly
+   finished (z173) or in-progress (z254) granthas first, but
+   not the granthas a reader has read the most pages of —
+   the ones they return to again and again. This adds one
+   quiet "Most pages read first" option after In progress
+   first in the existing Books Sort select: granthas ordered
+   by pages read on this device, most first, existing shelf
+   order kept on ties. It only reorders rendered cards,
+   reads existing on-device progress, writes nothing new
+   (the sort choice uses the existing dgBookSortV1), and
+   shows no counts. Default shelf order is unchanged. */
+(function () {
+  "use strict";
+  if (window.__dgBookMostReadSort) return;
+  window.__dgBookMostReadSort = true;
+  function hi() { return (typeof lang !== "undefined" && lang === "hi"); }
+  function label() {
+    return hi() ? "सबसे अधिक पढ़े पृष्ठ पहले" : "Most pages read first";
+  }
+  function pagesRead(id) {
+    try {
+      if (!id || typeof readPages === "undefined") return 0;
+      return Object.keys(readPages[id] || {}).length;
+    } catch (e) { return 0; }
+  }
+  function compare(a, b) {
+    return pagesRead(b) - pagesRead(a);
+  }
+  function cardId(card) {
+    var dl = card.querySelector('button[onclick^="openBookDownload("]');
+    if (!dl) return null;
+    var m = /openBookDownload\('([^']+)'\)/
+      .exec(dl.getAttribute("onclick") || "");
+    return m ? m[1] : null;
+  }
+  function active() {
+    return typeof bookSort !== "undefined" &&
+      bookSort === "most-pages-read-first";
+  }
+  function injectOption() {
+    var sel = document.getElementById("bookSort");
+    if (!sel) return false;
+    var opt = sel.querySelector('option[value="most-pages-read-first"]');
+    var near = sel.querySelector('option[value="in-progress-first"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "most-pages-read-first";
+      if (near && near.nextSibling)
+        sel.insertBefore(opt, near.nextSibling);
+      else sel.appendChild(opt);
+    } else if (near && opt.previousSibling !== near) {
+      sel.insertBefore(opt, near.nextSibling);
+    }
+    if (opt.textContent !== label()) opt.textContent = label();
+    if (active() && sel.value !== "most-pages-read-first")
+      sel.value = "most-pages-read-first";
+    return true;
+  }
+  function apply() {
+    injectOption();
+    if (!active()) return 0;
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return 0;
+    var moved = 0;
+    var groups = shelf.querySelectorAll(":scope > .shelf");
+    if (groups.length > 1 && typeof renderBooks === "function" &&
+        !apply.__rerendering) {
+      apply.__rerendering = true;
+      try { renderBooks(); } catch (e) {}
+      apply.__rerendering = false;
+      groups = shelf.querySelectorAll(":scope > .shelf");
+    }
+    var hosts = groups.length ? groups : [shelf];
+    hosts.forEach(function (group) {
+      var cards = Array.prototype.slice.call(
+        group.querySelectorAll(":scope > .dg2Card"));
+      if (cards.length < 2) return;
+      var sorted = cards.slice().sort(function (x, y) {
+        return compare(cardId(x) || "", cardId(y) || "");
+      });
+      var same = cards.every(function (c, i) { return c === sorted[i]; });
+      if (same) return;
+      sorted.forEach(function (c) { group.appendChild(c); moved++; });
+    });
+    return moved;
+  }
+  try {
+    if (localStorage.getItem("dgBookSortV1") === "most-pages-read-first" &&
+        typeof bookSort !== "undefined")
+      bookSort = "most-pages-read-first";
+  } catch (e) {}
+  if (typeof renderBooks === "function" &&
+      !renderBooks.__dgMostReadSort) {
+    var _renderBooks = renderBooks;
+    renderBooks = function () {
+      var r = _renderBooks.apply(this, arguments);
+      try { apply(); } catch (e) {}
+      return r;
+    };
+    renderBooks.__dgMostReadSort = true;
+  }
+  setInterval(function () { try { apply(); } catch (e) {} }, 800);
+  setTimeout(function () { try { apply(); } catch (e) {} }, 500);
+  window.dgBookMostReadSortDebug = {
+    pagesRead: pagesRead, compare: compare,
+    apply: apply, injectOption: injectOption, active: active
+  };
+})();

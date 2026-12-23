@@ -72,7 +72,34 @@
    pattern) — shown only while a fixed-minute timer is counting,
    it adds five minutes to the same deadline, so a listener who
    is still awake need not reset the whole timer and lose the
-   stretch already heard. Off and End of lesson never show it. */
+   stretch already heard. Off and End of lesson never show it.
+   z247: quiet "Sentence X of Y" position in the lesson bar
+   (Audible chapter-progress pattern) — while listening, or
+   beside Resume when a place is saved, it says where in the
+   lesson the voice is, so the remaining stretch is never a
+   guess. It is position only, never a score or statistic,
+   and it stays hidden before the first sentence.
+   z250: the same pill quietly adds "about … left" (audiobook
+   time-left pattern, Audible / Libby) — estimated from the
+   lesson text still to be spoken at the chosen speed, so a
+   listener can tell whether this lesson fits the time they
+   have. It always says "about": device voices differ, so it
+   is an honest estimate, never a promise, and it adds no
+   new control.
+   z253: quiet read-along caption under the lesson bar
+   (Kindle/Audible immersion-reading pattern) — while
+   listening, the sentence being spoken is shown in full,
+   so eyes can follow the voice and a half-heard line is
+   never lost. It shows only when the lesson text splits
+   into exactly the sentences the voice is speaking, so
+   the caption can never claim a line the voice is not on;
+   it adds no control and touches no saved data.
+   z256: quiet "Save this sentence" while listening (Audible
+   clip/bookmark pattern) — one saved sentence per lesson on
+   this device, so a line worth revisiting is not lost when
+   narration moves on. Beside Resume it becomes "Hear saved
+   sentence" and starts narration from that sentence; saving
+   again replaces it. It never interrupts the voice. */
 (function(){
 "use strict";
 function hi(){try{return typeof lang!=='undefined'&&lang==='hi'}catch(e){return false}}
@@ -108,6 +135,8 @@ style.textContent='.dgLecBar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}'
 +'.dgLecSleep{flex-wrap:wrap}'
 +'.dgLecSleepLeft{white-space:nowrap}'
 +'.dgLecSleepExtend{font:inherit;font-weight:700;color:#173D2C;background:#fff;border:1px solid #C5A15A;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}'
++'.dgLecCaption{flex:1 1 100%;border-radius:16px;border:1px solid #C5A15A;background:#173D2C;color:#fffaf0;padding:10px 14px;line-height:1.55}'
++'.dgLecProgress{display:flex;align-items:center;min-height:50px;border-radius:999px;border:1px solid #C5A15A;background:#fffaf0;color:#173D2C;font-weight:700;padding:6px 14px;white-space:nowrap}'
 +'#courses .tag,#courses .chip,#pathshala .courseCard .tag,#stDetailSheet .tag{display:none!important}'
 +'#stDetailSheet .st-actions{display:none!important}'
 +'#stDetailSheet .st-priceRow{display:none!important}'
@@ -223,6 +252,146 @@ function syncRepeat(bar,c,f){
  rb.setAttribute('aria-label',T('Hear this sentence again from its start','यही वाक्य आरम्भ से फिर सुनें'));
  rb.title=T('Hear the sentence being spoken again from its start.','बोला जा रहा वाक्य आरम्भ से फिर सुनें।');
 }
+/* z250: honest time-left estimate. Remaining spoken characters
+   at a typical device-voice pace for the language, divided by
+   the effective rate (voice quality pace × chosen course
+   speed). Returns null when the chunking cannot be matched to
+   the position, so the pill then shows position only. */
+function leftSeconds(chars,code,rate){
+ if(!(chars>0)||!(rate>0))return null;
+ var cps=(code==='hi'?12.5:14.5)*rate;
+ return chars/cps;
+}
+function leftLabel(sec){
+ if(typeof sec!=='number'||!(sec>0))return '';
+ if(sec<90){
+  var s=Math.max(5,Math.round(sec/5)*5);
+  return T('about ','लगभग ')+s+T(' sec left',' सेकंड शेष');
+ }
+ return T('about ','लगभग ')+Math.round(sec/60)+T(' min left',' मिनट शेष');
+}
+function sentencesOf(text){
+ return (text.match(/[^.!?\u0964]+[.!?\u0964]+|[^.!?\u0964]+$/g)||[])
+  .map(function(x){return x.trim()})
+  .filter(function(x){return x&&!/^[.!?\u0964,\s]+$/.test(x)});
+}
+/* z253: the sentence being spoken, only when the split matches
+   the voice's own sentence count exactly */
+function captionText(c,f,cur,tot){
+ try{
+  if(!(tot>1)||cur<0||cur>=tot)return '';
+  var sentences=sentencesOf(lessonText(c,f));
+  if(sentences.length!==tot)return '';
+  return sentences[cur]||'';
+ }catch(e){return ''}
+}
+function syncCaption(bar,c,f){
+ if(!bar)return;
+ var el=bar.querySelector('.dgLecCaption');if(!el)return;
+ var id='course-'+c.id+'-'+f.mi+'-'+f.li;
+ var txt=(playingId===id&&typeof currentChunk[id]==='number')
+  ?captionText(c,f,currentChunk[id],currentTotal[id]):'';
+ el.style.display=txt?'':'none';
+ if(txt){
+  if(el.textContent!==txt)el.textContent=txt;
+  el.setAttribute('aria-label',T('Now speaking: ','अभी बोला जा रहा है: ')+txt);
+  el.title=T('The sentence being spoken. Read along with the voice.','बोला जा रहा वाक्य। आवाज़ के साथ-साथ पढ़ें।');
+ }
+}
+/* z256: one saved sentence per lesson, on this device only */
+var savedSentences={};
+try{
+ var savedMarks=JSON.parse(localStorage.getItem('dgCourseSavedSentenceV1')||'{}');
+ if(savedMarks&&typeof savedMarks==='object'&&!Array.isArray(savedMarks))savedSentences=savedMarks;
+}catch(e){}
+function saveMarks(){
+ try{
+  var ids=Object.keys(savedSentences).sort(function(a,b){return (savedSentences[b].at||0)-(savedSentences[a].at||0)});
+  ids.slice(80).forEach(function(id){delete savedSentences[id]});
+  localStorage.setItem('dgCourseSavedSentenceV1',JSON.stringify(savedSentences));
+ }catch(e){}
+}
+function markFor(id,text,code){
+ var m=savedSentences[id];
+ if(!m||m.key!==textKey(text,code)||!(m.chunk>=0))return null;
+ return m;
+}
+function syncSaved(bar,c,f){
+ if(!bar)return;
+ var sb=bar.querySelector('.dgLecSaved');if(!sb)return;
+ var id='course-'+c.id+'-'+f.mi+'-'+f.li;
+ var mark=markFor(id,lessonText(c,f),hi()?'hi':'en');
+ if(playingId===id&&typeof currentChunk[id]==='number'){
+  sb.style.display='';
+  var here=!!(mark&&mark.chunk===currentChunk[id]);
+  sb.textContent=here?T('Sentence saved','वाक्य सहेजा गया'):T('Save this sentence','यह वाक्य सहेजें');
+  sb.setAttribute('aria-pressed',here?'true':'false');
+  sb.setAttribute('aria-label',here
+   ?T('This sentence is saved on this device','यह वाक्य इस डिवाइस पर सहेजा है')
+   :T('Save the sentence being spoken, to hear it again later','बोला जा रहा वाक्य सहेजें, ताकि बाद में फिर सुन सकें'));
+  sb.title=T('Save this sentence on this device. One saved sentence per lesson; saving again replaces it. The voice keeps speaking.',
+             'यह वाक्य इस डिवाइस पर सहेजें। प्रति पाठ एक सहेजा वाक्य; फिर सहेजने पर वह बदल जाएगा। आवाज़ चलती रहेगी।');
+ }else if(mark){
+  sb.style.display='';
+  sb.textContent=T('Hear saved sentence','सहेजा वाक्य सुनें');
+  sb.setAttribute('aria-pressed','false');
+  sb.setAttribute('aria-label',T('Hear the saved sentence of this lesson','इस पाठ का सहेजा वाक्य सुनें'));
+  sb.title=T('Start narration from the sentence you saved in this lesson.',
+             'इस पाठ में सहेजे गए वाक्य से व्याख्यान शुरू करें।');
+ }else{
+  sb.style.display='none';
+ }
+}
+function estimateLeft(c,f,cur,tot){
+ try{
+  if(!(tot>1)||cur<0||cur>=tot)return '';
+  var code=hi()?'hi':'en';
+  var text=lessonText(c,f);
+  /* the speech engine's chunker is private to its module, so
+     split the same lesson text into sentences here; when the
+     counts match, remaining characters are exact, and when a
+     long sentence was split further, fall back to the share
+     of sentences still to come */
+  var sentences=sentencesOf(text);
+  var chars=0,i;
+  if(sentences.length===tot){
+   for(i=cur;i<sentences.length;i++)chars+=sentences[i].length+1;
+  }else{
+   chars=text.length*(tot-cur)/tot;
+  }
+  var rate=0.92; /* Clear voice-quality pace, the default */
+  try{
+   var prefs=JSON.parse(localStorage.getItem('dgVoicePrefsV1')||'null');
+   if(prefs&&prefs.quality==='normal')rate=1;
+  }catch(e){}
+  var sp=1;
+  try{
+   var saved=parseFloat(localStorage.getItem('dgCourseSpeedV1'));
+   if([0.85,1,1.15,1.25].indexOf(saved)>-1)sp=saved;
+  }catch(e){}
+  return leftLabel(leftSeconds(chars,code,rate*sp));
+ }catch(e){return ''}
+}
+/* z247: sentence position, shown only while listening or beside
+   Resume; position only, read from the same chunk state the
+   sentence jumps already use. */
+function syncProgress(bar,c,f){
+ if(!bar)return;
+ var el=bar.querySelector('.dgLecProgress');if(!el)return;
+ var id='course-'+c.id+'-'+f.mi+'-'+f.li;
+ var place=placeFor(id,lessonText(c,f),hi()?'hi':'en');
+ var cur=(playingId===id)?currentChunk[id]:(place||{}).chunk;
+ var tot=(playingId===id)?currentTotal[id]:(place||{}).total;
+ var show=(typeof cur==='number'&&typeof tot==='number'&&tot>1&&cur>=0&&cur<tot);
+ el.style.display=show?'':'none';
+ if(show){
+  var left=estimateLeft(c,f,cur,tot);
+  var txt=T('Sentence ','वाक्य ')+(cur+1)+T(' of ',' / ')+tot+(left?' \u00b7 '+left:'');
+  if(el.textContent!==txt)el.textContent=txt;
+  el.setAttribute('aria-label',T('Narration position: sentence ','व्याख्यान स्थान: वाक्य ')+(cur+1)+T(' of ',' / ')+tot+(left?', '+left:''));
+  el.title=T('Where the narration is in this lesson, and about how long the rest takes at your chosen speed. Device voices differ, so the time is an estimate.','इस पाठ में व्याख्यान कहाँ है, और आपकी चुनी गति पर शेष भाग में लगभग कितना समय लगेगा। डिवाइस की आवाज़ें अलग होती हैं, इसलिए समय अनुमान है।');
+ }
+}
 function syncRestart(bar,c,f){
  if(!bar)return;
  var rb=bar.querySelector('.dgLecRestart');if(!rb)return;
@@ -313,12 +482,12 @@ function speakLesson(c,f,btn,idx,total,forceStart,startOverride){
  var started=dgSpeakText(text,code,{id:id,startChunk:startAt,
   onChunk:function(chunk,chunkTotal){
    currentChunk[id]=chunk;currentTotal[id]=chunkTotal;rememberPlace(id,text,code,chunk,chunkTotal);
-   if(btn&&btn.parentNode){syncFirst(btn.parentNode,c,f);syncBack(btn.parentNode,c,f);syncRepeat(btn.parentNode,c,f);syncNext(btn.parentNode,c,f);syncLast(btn.parentNode,c,f)}
+   if(btn&&btn.parentNode){syncFirst(btn.parentNode,c,f);syncBack(btn.parentNode,c,f);syncRepeat(btn.parentNode,c,f);syncNext(btn.parentNode,c,f);syncLast(btn.parentNode,c,f);syncProgress(btn.parentNode,c,f);syncCaption(btn.parentNode,c,f);syncSaved(btn.parentNode,c,f)}
   },
   onDone:function(){clearPlace(id);delete currentChunk[id];delete currentTotal[id]},
   onState:function(st){
   if(btn)btn.textContent=st==='playing'?T('Stop Lecture','व्याख्यान बंद करें'):playLabel(id,text,code);
-  if(btn&&btn.parentNode){syncRestart(btn.parentNode,c,f);syncFirst(btn.parentNode,c,f);syncBack(btn.parentNode,c,f);syncRepeat(btn.parentNode,c,f);syncNext(btn.parentNode,c,f);syncLast(btn.parentNode,c,f)}
+  if(btn&&btn.parentNode){syncRestart(btn.parentNode,c,f);syncFirst(btn.parentNode,c,f);syncBack(btn.parentNode,c,f);syncRepeat(btn.parentNode,c,f);syncNext(btn.parentNode,c,f);syncLast(btn.parentNode,c,f);syncProgress(btn.parentNode,c,f);syncCaption(btn.parentNode,c,f);syncSaved(btn.parentNode,c,f)}
   if(st!=='playing'){
    if(playingId===id)playingId=null;
    if(st==='stopped'&&suppressAutoId===id){suppressAutoId=null;return}
@@ -352,7 +521,7 @@ function speakLesson(c,f,btn,idx,total,forceStart,startOverride){
  playingId=started?id:null;
  if(started){currentChunk[id]=startAt;currentCtx={c:c,f:f,btn:btn,idx:idx,total:total,id:id};armSleep()}
  if(btn)btn.textContent=started?T('Stop Lecture','व्याख्यान बंद करें'):playLabel(id,text,code);
- if(btn&&btn.parentNode){syncRestart(btn.parentNode,c,f);syncFirst(btn.parentNode,c,f);syncBack(btn.parentNode,c,f);syncRepeat(btn.parentNode,c,f);syncNext(btn.parentNode,c,f);syncLast(btn.parentNode,c,f)}
+ if(btn&&btn.parentNode){syncRestart(btn.parentNode,c,f);syncFirst(btn.parentNode,c,f);syncBack(btn.parentNode,c,f);syncRepeat(btn.parentNode,c,f);syncNext(btn.parentNode,c,f);syncLast(btn.parentNode,c,f);syncProgress(btn.parentNode,c,f);syncCaption(btn.parentNode,c,f);syncSaved(btn.parentNode,c,f)}
 }
 /* z210: skip back one sentence. While playing, the same-id tap is
    a manual Stop (place saved, auto-next suppressed), then speech
@@ -451,6 +620,21 @@ function repeatSentence(c,f,btn,idx,total){
   speakLesson(c,f,btn,idx,total,false,target);
  },450);
 }
+/* z256: while listening, save the present sentence without
+   interrupting the voice; beside Resume, hear the saved one. */
+function savedSentence(c,f,btn,idx,total){
+ var id='course-'+c.id+'-'+f.mi+'-'+f.li;
+ var text=lessonText(c,f),code=hi()?'hi':'en';
+ if(playingId===id&&typeof currentChunk[id]==='number'){
+  savedSentences[id]={chunk:currentChunk[id],total:currentTotal[id]||0,key:textKey(text,code),at:Date.now()};
+  saveMarks();
+  if(btn&&btn.parentNode)syncSaved(btn.parentNode,c,f);
+  return;
+ }
+ var mark=markFor(id,text,code);
+ if(!mark)return;
+ speakLesson(c,f,btn,idx,total,false,mark.chunk);
+}
 function openLessonAt(c,idx,autoplay,forceStart){
  var sheet=document.getElementById('stDetailSheet');if(!sheet)return;
  var flat=flatOf(c),f=flat[idx];if(!f)return;
@@ -483,6 +667,9 @@ function openLessonAt(c,idx,autoplay,forceStart){
   var last=document.createElement('button');last.type='button';last.className='alt dgLecLast';
   last.style.display='none';
   last.addEventListener('click',function(){lastSentence(c,f,play,idx,flat.length)});
+  var saved=document.createElement('button');saved.type='button';saved.className='alt dgLecSaved';
+  saved.style.display='none';
+  saved.addEventListener('click',function(){savedSentence(c,f,play,idx,flat.length)});
   var guru=document.createElement('button');guru.type='button';guru.className='alt';
   guru.textContent=T('Guru Introduction','गुरु परिचय');
   guru.addEventListener('click',function(){
@@ -499,7 +686,7 @@ function openLessonAt(c,idx,autoplay,forceStart){
     var v=m.querySelector('video');if(v)v.play().catch(function(){});
    }
   });
-  bar.appendChild(play);bar.appendChild(first);bar.appendChild(back);bar.appendChild(rep2);bar.appendChild(fwd);bar.appendChild(last);bar.appendChild(restart);bar.appendChild(guru);
+  bar.appendChild(play);bar.appendChild(first);bar.appendChild(back);bar.appendChild(rep2);bar.appendChild(fwd);bar.appendChild(last);bar.appendChild(saved);bar.appendChild(restart);bar.appendChild(guru);
   if(idx>0){
    var prev=document.createElement('button');prev.type='button';prev.className='alt dgLecPrev';
    prev.textContent='\u2190 '+T('Previous Lesson','पिछला पाठ');
@@ -560,12 +747,18 @@ function openLessonAt(c,idx,autoplay,forceStart){
   sleepExtend.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();extendSleep()});
   sleepLab.appendChild(sleepExtend);
   bar.appendChild(sleepLab);syncSleepLeft();
+  var progress=document.createElement('span');progress.className='dgLecProgress';
+  progress.style.display='none';progress.setAttribute('aria-live','off');
+  bar.appendChild(progress);
+  var caption=document.createElement('div');caption.className='dgLecCaption';
+  caption.style.display='none';caption.setAttribute('aria-live','off');
+  bar.appendChild(caption);
   var note=document.createElement('p');note.className='dgLecNote';
-  note.textContent=T('Narration in a clear women\u2019s voice. Stop remembers your place on this device; Resume continues from that sentence, First sentence returns to the opening line, Previous sentence repeats the line before it, Repeat this sentence hears the present line again, Next sentence moves one line ahead, Last sentence goes straight to the closing line, the Sleep timer stops narration after the chosen time (with the time left shown beside it, and +5 min to add five minutes while it counts) or at the end of this lesson while keeping your place, and Repeat this lesson hears a finished lesson again from the beginning until you switch it off.','स्पष्ट महिला स्वर में व्याख्यान। बंद करने पर आपका स्थान इस डिवाइस पर सहेजा रहेगा; जारी रखें उसी वाक्य से आगे बढ़ाएगा, प्रथम वाक्य आरम्भिक पंक्ति पर ले जाएगा, पिछला वाक्य उससे पहले की पंक्ति दोहराएगा, यही वाक्य फिर सुनें वर्तमान पंक्ति फिर सुनाएगा, अगला वाक्य एक पंक्ति आगे बढ़ाएगा, अन्तिम वाक्य सीधे अन्तिम पंक्ति पर ले जाएगा, नींद टाइमर चुने समय के बाद (शेष समय उसके पास दिखेगा, और चल रहे टाइमर में +5 मिनट जोड़ने का विकल्प रहेगा) या इस पाठ के अंत पर आपका स्थान सहेजकर व्याख्यान बंद कर देगा, और यह पाठ दोहराएँ समाप्त पाठ को आरम्भ से फिर सुनाएगा जब तक आप इसे बंद न करें।');
+  note.textContent=T('Narration in a clear women\u2019s voice. Stop remembers your place on this device; Resume continues from that sentence, First sentence returns to the opening line, Previous sentence repeats the line before it, Repeat this sentence hears the present line again, Next sentence moves one line ahead, Last sentence goes straight to the closing line, the Sleep timer stops narration after the chosen time (with the time left shown beside it, and +5 min to add five minutes while it counts) or at the end of this lesson while keeping your place, Repeat this lesson hears a finished lesson again from the beginning until you switch it off, and the sentence position shows where the voice is in the lesson, with about how long the rest takes at your chosen speed, the sentence being spoken is shown under the controls so you can read along with the voice, and Save this sentence keeps one line of this lesson on this device to hear again later.','स्पष्ट महिला स्वर में व्याख्यान। बंद करने पर आपका स्थान इस डिवाइस पर सहेजा रहेगा; जारी रखें उसी वाक्य से आगे बढ़ाएगा, प्रथम वाक्य आरम्भिक पंक्ति पर ले जाएगा, पिछला वाक्य उससे पहले की पंक्ति दोहराएगा, यही वाक्य फिर सुनें वर्तमान पंक्ति फिर सुनाएगा, अगला वाक्य एक पंक्ति आगे बढ़ाएगा, अन्तिम वाक्य सीधे अन्तिम पंक्ति पर ले जाएगा, नींद टाइमर चुने समय के बाद (शेष समय उसके पास दिखेगा, और चल रहे टाइमर में +5 मिनट जोड़ने का विकल्प रहेगा) या इस पाठ के अंत पर आपका स्थान सहेजकर व्याख्यान बंद कर देगा, यह पाठ दोहराएँ समाप्त पाठ को आरम्भ से फिर सुनाएगा जब तक आप इसे बंद न करें, और वाक्य-स्थान बताएगा कि आवाज़ पाठ में कहाँ है, साथ में आपकी चुनी गति पर शेष भाग में लगभग कितना समय लगेगा, बोला जा रहा वाक्य नियंत्रणों के नीचे दिखेगा ताकि आप आवाज़ के साथ-साथ पढ़ सकें, और यह वाक्य सहेजें इस पाठ की एक पंक्ति इस डिवाइस पर बाद में फिर सुनने के लिए रखेगा।');
   el.appendChild(bar);el.appendChild(note);
  }
  var lessonId='course-'+c.id+'-'+f.mi+'-'+f.li;
- syncRestart(bar,c,f);syncFirst(bar,c,f);syncBack(bar,c,f);syncRepeat(bar,c,f);syncNext(bar,c,f);syncLast(bar,c,f);
+ syncRestart(bar,c,f);syncFirst(bar,c,f);syncBack(bar,c,f);syncRepeat(bar,c,f);syncNext(bar,c,f);syncLast(bar,c,f);syncProgress(bar,c,f);syncCaption(bar,c,f);syncSaved(bar,c,f);
  if(!autoplay&&playingId!==lessonId){
   var existingPlay=bar.querySelector('.dgLecPlay');
   if(existingPlay)existingPlay.textContent=playLabel(lessonId,lessonText(c,f),hi()?'hi':'en');
@@ -604,5 +797,9 @@ window.__dgCourseRepeat={sync:syncRepeat};
 window.__dgCourseLast={sync:syncLast};
 window.__dgCourseFirst={sync:syncFirst};
 window.__dgCourseSleep={get:function(){return sleepMinutes},deadline:function(){return sleepDeadline},set:setSleep,expire:expireSleep,left:sleepLeftMs,refreshLeft:syncSleepLeft,extend:extendSleep};
+window.__dgCourseProgress={sync:syncProgress};
+window.__dgCourseCaption={sync:syncCaption,text:captionText};
+window.__dgCourseTimeLeft={seconds:leftSeconds,label:leftLabel,estimate:estimateLeft};
 window.__dgCourseRepeatLesson={get:function(){return repeatLesson},pending:function(){return !!repeatTimer}};
+window.__dgCourseSavedSentence={get:function(id){return savedSentences[id]||null},all:function(){return Object.assign({},savedSentences)},sync:syncSaved};
 })();

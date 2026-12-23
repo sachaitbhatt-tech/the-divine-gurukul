@@ -12,7 +12,7 @@
    be handed back untouched so the browser follows them itself, and
    real non-OK responses (404 etc.) must be returned as-is; the
    offline fallback is only for genuine network failure. */
-const CACHE_NAME = "dg-v20261222z242";
+const CACHE_NAME = "dg-v20261223z257";
 const CORE_SHELL_URLS = ["/", "/offline.html"];
 const OPTIONAL_SHELL_URLS = [
   "/manifest.webmanifest",
