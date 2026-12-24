@@ -1,0 +1,146 @@
+
+/* Kavyakalpalata continued:
+   Pratana 3, Shlesha-siddhi,
+   Stabaka 5, Chitra-prapancha
+   complete here (entries
+   3.40-3.50, pp. 85-105,
+   printed sutra verses
+   101-189), akara-bandhas,
+   fourfold chyuta and gudha
+   and the Pratana 3 colophon
+   added,
+   transcribed and proofread
+   from the printed Hoshinga
+   edition; Pratanas 1-3 done,
+   Pratana 4's seven stabakas
+   awaited
+   part by part, never
+   fabricated; book still NOT
+   counted among the complete
+   texts. Contents/reader/
+   search/downloads pick up
+   the fourteenth section and
+   the closing Source section
+   from /assets/books/
+   9329d39f1985620e5a55.json
+   through the generic systems;
+   reference-jump extended to
+   entries 3.1-3.50 (sections
+   10-14). */
+(function(){
+ if(typeof BOOKS==="undefined")return;
+ var b=BOOKS.filter(function(x){return x.id==="kavyakalpalata"})[0];
+ if(!b)return;
+ if(b.about){
+  if(b.about.en)b.about.en=b.about.en
+   .replace("and chitra-prapancha continued, picture-poetry by restriction of vowel, consonant, place, movement and shape and by the chyuta and gudha devices, the one-letter and two-vowel word-stores, the indeclinables, the one-letter roots, the two-letter words complete, place-chitra, movement-chitra with gomutrika, turagapada and padagata-pratyagata, and the anuloma-pratiloma word-stores. The rest of Chitra and the remaining seven stabakas are awaited part by part;",
+   "and chitra-prapancha complete, picture-poetry by restriction of vowel, consonant, place, movement and shape and by the chyuta and gudha devices, the one-letter and two-vowel word-stores, the indeclinables, the one-letter roots, the two-letter words complete, place-chitra, movement-chitra with gomutrika, turagapada and padagata-pratyagata, the anuloma-pratiloma word-stores, the bandha examples, the fourfold chyuta and gudha, and the colophon closing Pratana 3. The remaining seven stabakas of Pratana 4 are awaited part by part;");
+  if(b.about.hi)b.about.hi=b.about.hi
+   .replace("और चित्रप्रपञ्च आगे, स्वर-व्यञ्जन-स्थान-गति-आकार नियन्त्रण और च्युत-गूढ उपायों से चित्रकाव्य, एकाक्षर-द्विस्वर शब्दभण्डार, अव्यय, एकाक्षर धातु, द्वयक्षर शब्द पूर्ण, स्थानचित्र और गोमूत्रिका-तुरगपद-पादगतप्रत्यागत सहित गतिचित्र। चित्र का शेष भाग और शेष सात स्तबक भागशः प्रतीक्षित हैं;",
+   "और चित्रप्रपञ्च पूर्ण, स्वर-व्यञ्जन-स्थान-गति-आकार नियन्त्रण और च्युत-गूढ उपायों से चित्रकाव्य, एकाक्षर-द्विस्वर शब्दभण्डार, अव्यय, एकाक्षर धातु, द्वयक्षर शब्द पूर्ण, स्थानचित्र, गोमूत्रिका-तुरगपद-पादगतप्रत्यागत सहित गतिचित्र, अनुलोमप्रतिलोम शब्दभण्डार, बन्ध-उदाहरण, चतुर्विध च्युत और गूढ, और तृतीय प्रतान की समाप्ति की पुष्पिका। चतुर्थ प्रतान के शेष सात स्तबक भागशः प्रतीक्षित हैं;");
+ }
+ if(typeof LAZY_BOOK_SECTIONS!=="undefined")LAZY_BOOK_SECTIONS["kavyakalpalata"]=15;
+ if(typeof LAZY_BOOK_EXTENT!=="undefined")
+  LAZY_BOOK_EXTENT["kavyakalpalata"]={en:"4 pratānas · 21 stabakas · guided opening — Pratana 1 complete here, Stabakas 1–5 (entries 1.1–1.48), Pratana 2 complete here, Stabakas 1–4 (entries 2.1–2.45), and Pratana 3 complete here, Stabakas 1–5 (entries 3.1–3.50) · complete text awaited",hi:"4 प्रतान · 21 स्तबक · मार्गदर्शित आरम्भ — प्रथम प्रतान यहाँ संपूर्ण, स्तबक 1–5 (प्रविष्टियाँ 1.1–1.48), द्वितीय प्रतान यहाँ संपूर्ण, स्तबक 1–4 (प्रविष्टियाँ 2.1–2.45), और तृतीय प्रतान यहाँ संपूर्ण, स्तबक 1–5 (प्रविष्टियाँ 3.1–3.50) · संपूर्ण पाठ प्रतीक्षित"};
+ if(typeof STRUCT!=="undefined"&&STRUCT["kavyakalpalata"]){
+  STRUCT["kavyakalpalata"].t={en:"4 pratānas · 21 stabakas · guided opening — Pratana 1 complete here, Stabakas 1–5 (entries 1.1–1.48), Pratana 2 complete here, Stabakas 1–4 (entries 2.1–2.45), and Pratana 3 complete here, Stabakas 1–5 (entries 3.1–3.50) · complete text awaited",hi:"4 प्रतान · 21 स्तबक · मार्गदर्शित आरम्भ — प्रथम प्रतान यहाँ संपूर्ण, स्तबक 1–5 (प्रविष्टियाँ 1.1–1.48), द्वितीय प्रतान यहाँ संपूर्ण, स्तबक 1–4 (प्रविष्टियाँ 2.1–2.45), और तृतीय प्रतान यहाँ संपूर्ण, स्तबक 1–5 (प्रविष्टियाँ 3.1–3.50) · संपूर्ण पाठ प्रतीक्षित"};
+  var _kk16Old="Pratana 3 · Shlesha-siddhi, Stabaka 5 · Chitra-prapancha — Continued Here (Entries 3.40–3.49)";
+  var _kk16Item="Pratana 3 · Shlesha-siddhi, Stabaka 5 · Chitra-prapancha — Complete Here (Entries 3.40–3.50)";
+  var _kk16OldIdx=STRUCT["kavyakalpalata"].items.indexOf(_kk16Old);
+  if(_kk16OldIdx>=0)STRUCT["kavyakalpalata"].items[_kk16OldIdx]=_kk16Item;
+  if(STRUCT["kavyakalpalata"].items.indexOf(_kk16Item)<0){
+   var _kk16Src=STRUCT["kavyakalpalata"].items.indexOf("Source");
+   if(_kk16Src>=0)STRUCT["kavyakalpalata"].items.splice(_kk16Src,0,_kk16Item);
+   else STRUCT["kavyakalpalata"].items.push(_kk16Item,"Source");
+  }
+ }
+ if(typeof BOOK_ALIASES!=="undefined"&&BOOK_ALIASES["kavyakalpalata"]&&BOOK_ALIASES["kavyakalpalata"].indexOf("khadgabandha")<0)
+  BOOK_ALIASES["kavyakalpalata"]+=" khadgabandha kamalabandha chakrabandha chyuta gudha आकारचित्र खड्गबन्ध कमलबन्ध चक्रबन्ध च्युत गूढ";
+ try{
+  ["sahityamimamsa","kavyamimamsa"].forEach(function(id){
+   var ob=BOOKS.filter(function(x){return x.id===id})[0];
+   if(ob&&ob.about){
+    if(ob.about.en)ob.about.en=ob.about.en.replace("Pratanas 1–2 complete and Pratana 3, Stabakas 1–4 and Chitra continued, the rest awaited part by part","Pratanas 1–3 complete, the rest awaited part by part");
+    if(ob.about.hi)ob.about.hi=ob.about.hi.replace("प्रथम दो प्रतान संपूर्ण और तृतीय प्रतान के स्तबक १–४ तथा चित्र आगे, शेष भागशः प्रतीक्षित","प्रथम तीन प्रतान संपूर्ण, शेष भागशः प्रतीक्षित");
+   }
+  });
+ }catch(e){}
+ if(typeof parseVerseRef==="function"){
+  var _parseVerseRefKk15=parseVerseRef;
+  parseVerseRef=function(raw){
+   var q=(typeof latinDigits==="function")?latinDigits(String(raw||"").trim()):String(raw||"").trim();
+   var m=/^(.+?)\s+(\d{1,2})\.(\d{1,3})$/i.exec(q);
+   if(m){
+    var name=(typeof fold==="function")?fold(m[1].trim()):m[1].toLowerCase();
+    if(/kavyakalpalata|kavya kalpalata|arisimha|amarachandra|amaracandra|काव्यकल्पलता|अरिसिंह|अमरचन्द्र/.test(name)&&+m[2]===3&&+m[3]>=1&&+m[3]<=50){
+     var targetRef="3."+(+m[3]),targetSec=(+m[3]<=16)?9:((+m[3]<=22)?10:((+m[3]<=30)?11:((+m[3]<=39)?12:13)));
+     return {kind:"verse",glyph:"लता",
+      title:T("Kavyakalpalata","काव्यकल्पलता")+" "+targetRef,
+      sub:T("Entry ","प्रविष्टि ")+targetRef+" · "+T("Arisimha and Amarachandra","अरिसिंह और अमरचन्द्र"),
+      kw:(typeof fold==="function")?fold("Kavyakalpalata "+targetRef+" arisimha amarachandra pratana stabaka shlesha siddhi sarva varnana uddishta varnana adbhuta vidhi yamaka vakrokti chitra prapancha chyuta gudha ekakshara avyaya dhatu dvyakshara sthana dantya akanthya gati gomutrika turagapada hayapada padagata pratyagata sarvatobhadra anuloma pratiloma akara khadgabandha kamalabandha chakrabandha chyuta gudha"):("kavyakalpalata "+targetRef),
+      act:function(){
+       var tries=0,opened=false;
+       function goKk15(){
+        tries++;
+        var reader=document.getElementById("bookReader");
+        var isOpen=!!(reader&&reader.classList.contains("open"));
+        var isCur=(typeof curBook!=="undefined"&&!!curBook&&curBook.id==="kavyakalpalata");
+        if(isOpen&&isCur)opened=true;
+        if(!isOpen||!isCur){
+         if(opened&&tries>12)return true;
+         if(typeof ensureVerseBook==="function")ensureVerseBook("kavyakalpalata");
+         openBook("kavyakalpalata",targetSec);
+         reader=document.getElementById("bookReader");
+         if(reader&&reader.classList.contains("open"))opened=true;
+        }
+        if(typeof UP_DATA!=="undefined"&&UP_DATA["kavyakalpalata"]){
+         upGoRef(targetRef);
+         var el=document.getElementById("upm-"+targetRef.replace(/\./g,"-"));
+         if(el&&typeof upSec!=="undefined"&&upSec===targetSec)return true;
+        }
+        return false;
+       }
+       if(goKk15())return;
+       var waitKk15=setInterval(function(){if(goKk15()||tries>80)clearInterval(waitKk15)},150);
+      }};
+    }
+   }
+   return _parseVerseRefKk15(raw);
+  };
+ }
+ try{
+  if(typeof POPULAR!=="undefined"&&POPULAR.indexOf("Kavyakalpalata 3.50")<0)
+   POPULAR.splice(2,0,"Kavyakalpalata 3.50");
+ }catch(e){}
+ function kk16BooksDesc(){
+  try{
+   var bd=document.querySelector('[data-i18n="booksDesc"]');
+   if(!bd)return;
+   var t=bd.textContent
+    .replace("Pratanas 1–2 complete and Pratana 3, Stabakas 1–4 and Chitra continued, the rest awaited part by part","Pratanas 1–3 complete, the rest awaited part by part")
+    .replace("प्रथम दो प्रतान संपूर्ण और तृतीय प्रतान के स्तबक १–४ तथा चित्र आगे, शेष भागशः प्रतीक्षित","प्रथम तीन प्रतान संपूर्ण, शेष भागशः प्रतीक्षित");
+   if(t!==bd.textContent)bd.textContent=t;
+  }catch(e){}
+ }
+ kk16BooksDesc();setTimeout(kk16BooksDesc,500);setTimeout(kk16BooksDesc,3500);setTimeout(kk16BooksDesc,4500);
+ try{
+  if(typeof window.applyLang==="function"&&!window.__kk16LangWrap){
+   window.__kk16LangWrap=1;
+   var _applyLangKk15=window.applyLang;
+   window.applyLang=function(code){
+    var r=_applyLangKk15.apply(this,arguments);
+    setTimeout(kk16BooksDesc,3200);setTimeout(kk16BooksDesc,4200);
+    return r;
+   };
+  }
+ }catch(e){}
+ if(typeof bookBadge==="function"){
+  var _bookBadgeKk15=bookBadge;
+  bookBadge=function(bk2){
+   if(bk2.id==="kavyakalpalata")
+    return '<span class="selBadge">'+(hi()?"मार्गदर्शित आरम्भ · प्रथम तीन प्रतान संपूर्ण · 143 प्रविष्टियाँ · संपूर्ण पाठ प्रतीक्षित · खण्ड-सार अर्थ":"Guided opening · Pratanas 1–3 complete · 143 entries · complete text awaited · section-summary meaning")+"</span>";
+   return _bookBadgeKk15(bk2);
+  };
+ }
+ try{if(typeof renderBooks==="function")renderBooks();}catch(e){}
+})();
